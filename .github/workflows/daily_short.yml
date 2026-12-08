@@ -2,12 +2,13 @@ name: Wild Pact daily Short
 
 # One Short a day. It is uploaded as private with publishAt = 21:00 UTC (4 PM New York, 9 PM London;
 # Fridays 22:00 UTC), the peak Shorts window, so YouTube releases it on time even if GitHub runs late.
-# Runs are staggered away from Margin Ledger (14:17 UTC) and Gen-Deen (05:23 UTC).
+# Runs AFTER Margin Ledger's main slot (14:17 UTC) and Gen-Deen (05:23 UTC) so those channels always get
+# the shared YouTube API quota first; Wild Pact only uses what is left (1 upload, ~1,600 units).
 # Lean: one job, ~6-9 minutes, no artifacts kept (the mp4 is deleted after upload).
 on:
   schedule:
-    - cron: "43 11 * * *"     # main run
-    - cron: "53 16 * * *"     # backup: GitHub sometimes drops scheduled runs; exits at once if today's Short exists
+    - cron: "13 17 * * *"     # main run
+    - cron: "53 19 * * *"     # backup: GitHub sometimes drops scheduled runs; exits at once if today's Short exists
   workflow_dispatch:
     inputs:
       dry_run:

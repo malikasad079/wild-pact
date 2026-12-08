@@ -6,7 +6,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
-| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 11:43 (+16:53 backup) | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
+| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video (9-11 min, 1920x1080) | Your PC, Task Scheduler | Sat + Mon 20:30 local | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
 
