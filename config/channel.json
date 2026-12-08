@@ -1,0 +1,39 @@
+{
+  "name": "Wild Pact",
+  "handle": "@WildPactTV",
+  "channelId": "UCRG1tAcDhWR-qN8ndwpgWNw",
+  "categoryId": "15",
+  "language": "en",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "_syntheticNote": "Footage is real licensed wildlife video. Only the narration voice is synthetic, which YouTube does not require us to disclose. If an AI-generated clip is ever added, set this to true.",
+  "tagline": "Real wild animals. Real alliances. Real hunts.",
+  "schedule": {
+    "_timezone": "Audience is US/UK. Times are UTC. 21:00 UTC = 4 PM New York / 9 PM London.",
+    "shortPublishUtc": "21:00",
+    "fridayShortPublishUtc": "22:00",
+    "longDays": ["Sunday", "Tuesday"],
+    "longPublishUtc": "15:00"
+  },
+  "voices": [
+    "en-US-AndrewNeural",
+    "en-US-BrianNeural",
+    "en-GB-RyanNeural",
+    "en-US-ChristopherNeural",
+    "en-AU-WilliamNeural"
+  ],
+  "competitors": {
+    "LatestSightings": 1.0,
+    "BBCEarth": 1.0,
+    "NatGeoWILD": 0.9,
+    "wildernesstvchannel": 0.8,
+    "wildlife.animals379": 0.7,
+    "Animalogic": 0.6,
+    "AfricanWildlifeFoundation": 0.4
+  },
+  "baseTags": [
+    "wildlife", "animals", "wild animals", "nature", "animal behavior",
+    "predator vs prey", "animals helping each other", "animal friendship",
+    "safari", "wildlife video", "amazing animals", "animal instincts"
+  ]
+}

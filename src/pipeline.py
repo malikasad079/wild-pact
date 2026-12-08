@@ -1,0 +1,154 @@
+"""Wild Pact end-to-end runner.
+
+  python -m src.pipeline --short            # GitHub Actions, daily: script -> voice -> real footage -> upload
+  python -m src.pipeline --long             # owner's PC (Task Scheduler), Sat + Mon evening
+  python -m src.pipeline --short --dry-run  # render only, no upload, keeps the mp4 in output/
+  python -m src.pipeline --banner           # one-time: upload branding/banner_2560x1440.png
+  python -m src.pipeline --weekly           # competitor comparison + self-tuning
+
+Videos are uploaded as private with publishAt = the peak slot (config/channel.json -> schedule), so YouTube
+releases them at the right minute. After a successful upload the local mp4 and all work files are deleted
+(owner's rule: no copies kept on GitHub or the PC).
+"""
+from __future__ import annotations
+
+import argparse
+import shutil
+import sys
+from datetime import datetime, timedelta, timezone
+
+from src.common import CONFIG, OUT, WORK, save_json
+from src.script import remember, write_long, write_short
+
+
+def _slot(days_ahead: int, hhmm: str) -> datetime:
+    h, m = map(int, hhmm.split(":"))
+    d = datetime.now(timezone.utc) + timedelta(days=days_ahead)
+    return d.replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def next_short_slot() -> datetime:
+    sch = CONFIG["schedule"]
+    for ahead in (0, 1):
+        day = datetime.now(timezone.utc) + timedelta(days=ahead)
+        hhmm = sch["fridayShortPublishUtc"] if day.strftime("%A") == "Friday" else sch["shortPublishUtc"]
+        slot = _slot(ahead, hhmm)
+        if slot - datetime.now(timezone.utc) > timedelta(minutes=25):   # YouTube needs a little lead time
+            return slot
+    return _slot(1, sch["shortPublishUtc"])
+
+
+def next_long_slot() -> datetime:
+    sch = CONFIG["schedule"]
+    for ahead in range(0, 8):
+        day = datetime.now(timezone.utc) + timedelta(days=ahead)
+        if day.strftime("%A") in sch["longDays"]:
+            slot = _slot(ahead, sch["longPublishUtc"])
+            if slot - datetime.now(timezone.utc) > timedelta(hours=1):
+                return slot
+    return _slot(2, sch["longPublishUtc"])
+
+
+def _iso(dt: datetime) -> str:
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def cleanup(*paths) -> None:
+    for p in paths:
+        if p:
+            shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
+
+
+def already_scheduled(slot: datetime, max_seconds: int) -> bool:
+    from src.upload import published_since
+    try:
+        for v in published_since(36, max_seconds):
+            when = datetime.fromisoformat(v["when"].replace("Z", "+00:00"))
+            if when.date() == slot.date():
+                print(f"Already have one for {slot.date()}: {v['title']}")
+                return True
+    except Exception as exc:  # noqa: BLE001  (never block on the guard)
+        print(f"guard skipped: {exc}")
+    return False
+
+
+def do_short(dry: bool) -> int:
+    from src.render import render_short
+    slot = next_short_slot()
+    if not dry and already_scheduled(slot, 180):
+        return 0
+    script = write_short()
+    print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
+    res = render_short(script)
+    print(f"[short] rendered {res['video']} ({res['duration']:.1f}s)")
+    if dry:
+        save_json(res["video"].with_suffix(".json"), script)
+        return 0
+    from src.upload import description, upload
+    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot))
+    remember(script, vid)
+    cleanup(res["video"], WORK / script["slug"])
+    return 0
+
+
+def do_long(dry: bool, theme: str | None) -> int:
+    from src.render import render_long
+    slot = next_long_slot()
+    if not dry and already_scheduled(slot, 10 ** 6):
+        return 0
+    script = write_long(theme)
+    print(f"[long] {script['title']} -> {slot}")
+    res = render_long(script)
+    print(f"[long] rendered {res['video']} ({res['duration'] / 60:.1f} min)")
+    if dry:
+        save_json(res["video"].with_suffix(".json"), script)
+        return 0
+    from src.upload import description, upload
+    vid = upload(res["video"], script, description(script, res["credits"], res["chapters"]), _iso(slot),
+                 thumb=res.get("thumbnail"))
+    remember(script, vid)
+    cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
+    return 0
+
+
+def do_banner() -> int:
+    from googleapiclient.http import MediaFileUpload
+    from src.common import ROOT
+    from src.upload import client
+    yt = client()
+    url = yt.channelBanners().insert(media_body=MediaFileUpload(str(ROOT / "branding" / "banner_2560x1440.png"))
+                                     ).execute()["url"]
+    ch = yt.channels().list(part="brandingSettings", mine=True).execute()["items"][0]
+    bs = ch["brandingSettings"]
+    bs.setdefault("image", {})["bannerExternalUrl"] = url
+    bs.setdefault("channel", {})["unsubscribedTrailer"] = bs["channel"].get("unsubscribedTrailer", "")
+    yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": bs}).execute()
+    print("banner set")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--short", action="store_true")
+    ap.add_argument("--long", action="store_true")
+    ap.add_argument("--weekly", action="store_true")
+    ap.add_argument("--banner", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--theme")
+    a = ap.parse_args()
+    if a.short:
+        return do_short(a.dry_run)
+    if a.long:
+        return do_long(a.dry_run, a.theme)
+    if a.weekly:
+        from src.weekly import run
+        run()
+        return 0
+    if a.banner:
+        return do_banner()
+    ap.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

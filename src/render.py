@@ -1,0 +1,249 @@
+"""FFmpeg renderer: real clips cut to the narration, word-by-word captions, natural sound bed.
+
+Short: 1080x1920, a new shot every ~2.5 s, ends cleanly on the last word so the loop restarts seamlessly.
+Long : 1920x1080, chapter cards, slower 4-6 s shots.
+"""
+from __future__ import annotations
+
+import os
+import random
+import sys
+from pathlib import Path
+
+from src.common import OUT, WORK, duration, ffmpeg, has_audio, run
+from src.footage import download, find_clips, mark_used
+from src.voice import Line, narrate
+
+FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
+GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5"
+
+
+# ---------------------------------------------------------------- footage
+def _shot(src: Path, dur: float, w: int, h: int, out: Path, push: bool) -> None:
+    total = duration(src)
+    start = random.uniform(0, max(0.0, total - dur - 0.2)) if total > dur + 0.5 else 0.0
+    loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
+    zoom = random.choice([1.0, 1.04, 1.08]) if push else 1.0
+    sw, sh = int(w * zoom) // 2 * 2, int(h * zoom) // 2 * 2
+    vf = (f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+          f"fps=30,{GRADE},setsar=1,format=yuv420p")
+    run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
+         "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
+
+
+def _ambience(src: Path, dur: float, out: Path) -> bool:
+    """Keep the clip's own natural sound (birds, water, wind) when it has any."""
+    if not has_audio(src):
+        return False
+    try:
+        run([ffmpeg(), "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{dur:.3f}",
+             "-vn", "-ac", "2", "-ar", "48000", str(out)])
+        return True
+    except RuntimeError:
+        return False
+
+
+def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
+                shot_len: float, workdir: Path, gap: float = 0.10) -> tuple[list[Path], list[Path], list[dict]]:
+    portrait = h > w
+    shots, ambi, credits, used_ids = [], [], [], set()
+    n = 0
+    for idx, (line, query) in enumerate(zip(lines, queries)):
+        span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
+        pieces = max(1, round(span / shot_len))
+        piece_dur = span / pieces
+        clips = find_clips(query, portrait, need=pieces, exclude=used_ids)
+        if len(clips) < pieces:
+            clips += find_clips(random.choice(seed_words), portrait, need=pieces - len(clips), exclude=used_ids)
+        if not clips:
+            raise RuntimeError(f"no footage for '{query}'")
+        for p in range(pieces):
+            clip = clips[p % len(clips)]
+            path = download(clip)
+            if not path:
+                continue
+            used_ids.add(clip["id"])
+            if clip not in credits:
+                credits.append(clip)
+            out = workdir / f"shot{n:03d}.mp4"
+            _shot(path, piece_dur, w, h, out, push=True)
+            shots.append(out)
+            a = workdir / f"amb{n:03d}.wav"
+            if _ambience(path, piece_dur, a):
+                ambi.append(a)
+            else:
+                run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                     "-t", f"{piece_dur:.3f}", str(a)])
+                ambi.append(a)
+            n += 1
+    mark_used(list(used_ids))
+    return shots, ambi, credits
+
+
+# ---------------------------------------------------------------- captions
+def _ts(t: float) -> str:
+    h, rem = divmod(max(0.0, t), 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool) -> None:
+    size = 86 if short else 58
+    margin = 600 if short else 70
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,2,60,60,{margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    events = []
+    group = 3 if short else 6
+    for line, off in zip(lines, offsets):
+        words = line.words
+        for i in range(0, len(words), group):
+            chunk = words[i:i + group]
+            start = off + chunk[0][0]
+            end = off + (words[i + group][0] if i + group < len(words) else line.dur)
+            for j, (ws, we, _) in enumerate(chunk):          # highlight the word being spoken
+                ws_abs = off + ws
+                we_abs = off + (chunk[j + 1][0] if j + 1 < len(chunk) else (end - off))
+                text = " ".join((r"{\c&H0000E5FF&\fscx108\fscy108}" + c[2].upper() + r"{\r}") if k == j
+                                else c[2].upper() for k, c in enumerate(chunk)) if short else \
+                    " ".join(c[2] for c in chunk)
+                events.append(f"Dialogue: 0,{_ts(ws_abs)},{_ts(we_abs)},Cap,,0,0,0,,{text}")
+                if not short:
+                    break
+            if not short:
+                events[-1] = f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,," + " ".join(c[2] for c in chunk)
+    out.write_text(head + "\n".join(events) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------- assemble
+def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = False) -> None:
+    lst = workdir / f"{out.stem}_list.txt"
+    lst.write_text("".join(f"file '{f.resolve().as_posix()}'\n" for f in files), encoding="utf-8")
+    codec = ["-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"] if reencode_audio else ["-c", "copy"]
+    run([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *codec, str(out)])
+
+
+def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
+             workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None) -> Path:
+    # narration track with tiny breaths between lines
+    pieces, offsets, t = [], [], 0.0
+    silence = workdir / "gap.wav"
+    run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+         "-t", f"{gap:.2f}", str(silence)])
+    for i, line in enumerate(lines):
+        wav = workdir / f"v{i:02d}.wav"
+        run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(line.audio), "-ar", "48000", "-ac", "2", str(wav)])
+        offsets.append(t)
+        pieces.append(wav)
+        t += line.dur
+        if i < len(lines) - 1:
+            pieces.append(silence)
+            t += gap
+    voice = workdir / "voice.wav"
+    _concat(pieces, voice, workdir, reencode_audio=True)
+    total = duration(voice)
+    # footage: stretch the cut list to the voice length (gaps included)
+    video = workdir / "video.mp4"
+    _concat(shots, video, workdir)
+    amb = workdir / "ambience.wav"
+    _concat(ambi, amb, workdir, reencode_audio=True)
+    ass = workdir / "captions.ass"
+    captions_ass(lines, offsets, w, h, ass, short)
+    ass_arg = ass.resolve().as_posix().replace(":", r"\:")
+    vf = f"tpad=stop_mode=clone:stop_duration=2,ass='{ass_arg}'"
+    if cards:
+        for start, txt in cards:                                   # chapter titles (long videos)
+            safe = txt.replace("'", "").replace(":", " ")
+            vf += (f",drawtext=text='{safe.upper()}':fontcolor=white:fontsize=96:borderw=6:bordercolor=black"
+                   f":x=(w-text_w)/2:y=h*0.12:enable='between(t,{start:.2f},{start + 2.8:.2f})'"
+                   + (":font='DejaVu Sans'" if sys.platform != "win32" else ":font='Arial'"))
+    # sound: voice mastered for phones + the clips' own nature sound + faint air bed so it never sounds dead
+    af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
+          "equalizer=f=3000:t=q:w=1:g=2,volume=1.0[v];"
+          "[2:a]volume=0.16,lowpass=f=9000[a];"
+          "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
+          "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb),
+         "-filter_complex", f"[0:v]{vf}[vid];{af}", "-map", "[vid]", "-map", "[out]",
+         "-t", f"{total + (0.15 if short else 1.5):.3f}", "-r", "30",
+         "-c:v", "libx264", "-preset", os.getenv("X264_PRESET", "medium"), "-crf", "19", "-pix_fmt", "yuv420p",
+         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+    return out
+
+
+def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | None:
+    try:
+        from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+        tmp = out.with_suffix(".frame.jpg")
+        d = duration(frame_src)
+        run([ffmpeg(), "-y", "-loglevel", "error", "-ss", f"{d * 0.4:.2f}", "-i", str(frame_src), "-frames:v", "1",
+             "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", str(tmp)])
+        img = ImageEnhance.Contrast(Image.open(tmp).convert("RGB")).enhance(1.15)
+        img = ImageEnhance.Color(img).enhance(1.25)
+        draw = ImageDraw.Draw(img)
+        font = None
+        for f in ("C:/Windows/Fonts/ariblk.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                  "C:/Windows/Fonts/arialbd.ttf"):
+            if Path(f).exists():
+                font = ImageFont.truetype(f, int(h * 0.13))
+                break
+        font = font or ImageFont.load_default()
+        txt = text.upper()[:28]
+        tw = draw.textlength(txt, font=font)
+        x, y = (w - tw) / 2, h * 0.70
+        draw.text((x, y), txt, font=font, fill=(255, 229, 0), stroke_width=int(h * 0.012), stroke_fill=(0, 0, 0))
+        img.save(out, quality=92)
+        tmp.unlink(missing_ok=True)
+        return out
+    except Exception as exc:  # noqa: BLE001
+        print(f"[render] thumbnail skipped: {exc}")
+        return None
+
+
+def render_short(script: dict) -> dict:
+    work = WORK / script["slug"]
+    work.mkdir(parents=True, exist_ok=True)
+    texts = [x["text"] for x in script["lines"]]
+    queries = [x["footage"] for x in script["lines"]]
+    lines = narrate(texts, script["voice"], work / "voice")
+    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 2.6, work, gap=0.10)
+    out = OUT / "shorts" / f"{script['slug']}.mp4"
+    assemble(lines, shots, ambi, 1080, 1920, out, work, short=True)
+    return {"video": out, "credits": credits, "duration": duration(out)}
+
+
+def render_long(script: dict) -> dict:
+    work = WORK / script["slug"]
+    work.mkdir(parents=True, exist_ok=True)
+    texts, queries, chapter_at_line = [script["intro"]], [script.get("intro_footage") or "wildlife"], {}
+    for c in script["chapters"]:
+        chapter_at_line[len(texts)] = c["heading"]
+        for x in c["lines"]:
+            texts.append(x["text"])
+            queries.append(x["footage"])
+    texts.append(script["outro"])
+    queries.append(queries[-1])
+    lines = narrate(texts, script["voice"], work / "voice")
+    seeds = [q.split()[0] for q in queries]
+    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25)
+    t, cards, chapters = 0.0, [], []
+    for i, ln in enumerate(lines):
+        if i in chapter_at_line:
+            cards.append((t, chapter_at_line[i]))
+            chapters.append((t, chapter_at_line[i]))
+        t += ln.dur + 0.25
+    out = OUT / "long" / f"{script['slug']}.mp4"
+    assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards)
+    thumb = thumbnail(shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
+    return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb}

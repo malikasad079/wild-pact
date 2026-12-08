@@ -1,0 +1,8 @@
+# Wild Pact: 100% free stack (no paid APIs)
+google-auth>=2.29
+google-auth-oauthlib>=1.1
+google-api-python-client>=2.100
+edge-tts>=7.0
+Pillow>=10
+imageio-ffmpeg>=0.4.9
+pytest>=8

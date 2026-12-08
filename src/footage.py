@@ -1,0 +1,161 @@
+"""Real wildlife footage from free licensed libraries.
+
+1. Pexels videos  (PEXELS_API_KEY, Pexels License: free for commercial use, no attribution needed)
+2. Pixabay videos (PIXABAY_API_KEY, Pixabay Content License: same)
+3. Wikimedia Commons (no key; only CC0/CC-BY/CC-BY-SA clips, credited in the description)
+
+Every clip ID is remembered in data/seen_clips.json so the same shot is not reused for 60 days.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from src.common import DATA, WORK, load_json, save_json
+
+SEEN = DATA / "seen_clips.json"
+CLIPS = WORK / "clips"
+CLIPS.mkdir(parents=True, exist_ok=True)
+UA = {"User-Agent": "animal-channel-auto/1.0 (github.com/malikasad079)"}
+MAX_BYTES = 60 * 1024 * 1024
+REUSE_DAYS = 60
+
+
+def _get_json(url: str, headers: dict | None = None) -> dict:
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _seen() -> dict:
+    data = load_json(SEEN, {})
+    cutoff = time.time() - REUSE_DAYS * 86400
+    return {k: v for k, v in data.items() if v > cutoff}
+
+
+def mark_used(clip_ids: list[str]) -> None:
+    data = _seen()
+    for cid in clip_ids:
+        data[cid] = time.time()
+    save_json(SEEN, data)
+
+
+def search_pexels(query: str, portrait: bool) -> list[dict]:
+    key = os.getenv("PEXELS_API_KEY")
+    if not key:
+        return []
+    q = urllib.parse.urlencode({"query": query, "per_page": 30, "size": "medium",
+                                **({"orientation": "portrait"} if portrait else {"orientation": "landscape"})})
+    try:
+        data = _get_json(f"https://api.pexels.com/videos/search?{q}", {"Authorization": key})
+    except Exception as exc:  # noqa: BLE001
+        print(f"[footage] pexels '{query}': {exc}")
+        return []
+    out = []
+    for v in data.get("videos", []):
+        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("height")]
+        if not files:
+            continue
+        target = 1920 if portrait else 1080
+        files.sort(key=lambda f: abs(max(f["height"], f["width"]) - target * (1 if portrait else 16 / 9)))
+        best = files[0]
+        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "w": best["width"], "h": best["height"],
+                    "dur": v.get("duration", 0), "credit": v.get("user", {}).get("name", "Pexels"),
+                    "page": v.get("url", ""), "license": "Pexels License"})
+    return out
+
+
+def search_pixabay(query: str, portrait: bool) -> list[dict]:
+    key = os.getenv("PIXABAY_API_KEY")
+    if not key:
+        return []
+    q = urllib.parse.urlencode({"key": key, "q": query, "per_page": 30, "safesearch": "true",
+                                "video_type": "film"})
+    try:
+        data = _get_json(f"https://pixabay.com/api/videos/?{q}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[footage] pixabay '{query}': {exc}")
+        return []
+    out = []
+    for h in data.get("hits", []):
+        vids = h.get("videos", {})
+        f = vids.get("large") if vids.get("large", {}).get("url") else vids.get("medium", {})
+        if not f or not f.get("url"):
+            continue
+        out.append({"id": f"pixabay-{h['id']}", "url": f["url"], "w": f.get("width", 0), "h": f.get("height", 0),
+                    "dur": h.get("duration", 0), "credit": h.get("user", "Pixabay"),
+                    "page": h.get("pageURL", ""), "license": "Pixabay Content License"})
+    return out
+
+
+def search_commons(query: str, portrait: bool) -> list[dict]:
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
+                                "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6, "gsrlimit": 20,
+                                "prop": "imageinfo", "iiprop": "url|size|extmetadata|mediatype",
+                                "iiurlwidth": 1280})
+    try:
+        data = _get_json(f"https://commons.wikimedia.org/w/api.php?{q}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[footage] commons '{query}': {exc}")
+        return []
+    out = []
+    for page in (data.get("query", {}).get("pages", {}) or {}).values():
+        info = (page.get("imageinfo") or [{}])[0]
+        lic = (info.get("extmetadata", {}).get("LicenseShortName", {}) or {}).get("value", "")
+        if not any(ok in lic for ok in ("CC0", "CC BY", "Public domain", "CC-BY")) or "NC" in lic or "ND" in lic:
+            continue
+        if info.get("size", 0) > MAX_BYTES or not info.get("width"):
+            continue
+        artist = (info.get("extmetadata", {}).get("Artist", {}) or {}).get("value", "Wikimedia Commons")
+        import re
+        out.append({"id": f"commons-{page.get('pageid')}", "url": info["url"], "w": info.get("width", 0),
+                    "h": info.get("height", 0), "dur": float(info.get("duration", 0) or 0),
+                    "credit": re.sub("<[^>]+>", "", artist)[:60], "page": info.get("descriptionurl", ""),
+                    "license": lic})
+    return out
+
+
+def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:
+    """Up to `need` unused clips for a query; falls back to broader words (animal name only)."""
+    seen = set(_seen()) | (exclude or set())
+    queries = [query]
+    first = query.split()[0]
+    if first != query:
+        queries.append(first)
+    for q in queries:
+        found = search_pexels(q, portrait) + search_pixabay(q, portrait)
+        if not found:
+            found = search_commons(q, portrait)
+        found = [c for c in found if c["id"] not in seen and 3 <= (c["dur"] or 5) <= 120]
+        random.shuffle(found)
+        # prefer clips already in the right orientation and at least 720p
+        found.sort(key=lambda c: (((c["h"] > c["w"]) != portrait), min(c["w"], c["h"]) < 720))
+        if found:
+            return found[:need]
+    return []
+
+
+def download(clip: dict) -> Path | None:
+    ext = ".webm" if clip["url"].lower().endswith(".webm") else ".mp4"
+    dest = CLIPS / f"{clip['id']}{ext}"
+    if dest.exists() and dest.stat().st_size > 10000:
+        return dest
+    try:
+        req = urllib.request.Request(clip["url"], headers=UA)
+        with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
+            size = 0
+            while chunk := r.read(1 << 20):
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    raise IOError("clip too large")
+                f.write(chunk)
+        return dest
+    except Exception as exc:  # noqa: BLE001
+        print(f"[footage] download failed {clip['id']}: {exc}")
+        dest.unlink(missing_ok=True)
+        return None

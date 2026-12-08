@@ -1,0 +1,60 @@
+name: Wild Pact daily Short
+
+# One Short a day. It is uploaded as private with publishAt = 21:00 UTC (4 PM New York, 9 PM London;
+# Fridays 22:00 UTC), the peak Shorts window, so YouTube releases it on time even if GitHub runs late.
+# Runs are staggered away from Margin Ledger (14:17 UTC) and Gen-Deen (05:23 UTC).
+# Lean: one job, ~6-9 minutes, no artifacts kept (the mp4 is deleted after upload).
+on:
+  schedule:
+    - cron: "43 11 * * *"     # main run
+    - cron: "53 16 * * *"     # backup: GitHub sometimes drops scheduled runs; exits at once if today's Short exists
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: render only, no upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write     # saves the small data/ files (used topics, learned weights) back to the repo
+  models: read        # free GitHub Models LLM via GITHUB_TOKEN
+
+concurrency:
+  group: wild-pact-short
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+      CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      X264_PRESET: veryfast
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -r requirements.txt
+      - name: Tests
+        run: pytest -q tests
+      - name: Make and schedule today's Short
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m src.pipeline --short --dry-run; else python -m src.pipeline --short; fi
+      - name: Save memory (topics used, clips used)
+        if: success() && inputs.dry_run != true
+        run: |
+          git config user.name "wild-pact-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
