@@ -21,7 +21,7 @@ from src.common import DATA, WORK, load_json, save_json
 SEEN = DATA / "seen_clips.json"
 CLIPS = WORK / "clips"
 CLIPS.mkdir(parents=True, exist_ok=True)
-UA = {"User-Agent": "animal-channel-auto/1.0 (github.com/malikasad079)"}
+UA = {"User-Agent": "WildPactBot/1.0 (https://github.com/malikasad079/wild-pact; low-volume, 1 video/day)"}
 MAX_BYTES = 80 * 1024 * 1024
 REUSE_DAYS = 60
 
@@ -149,6 +149,8 @@ def download(clip: dict) -> Path | None:
     dest = CLIPS / f"{clip['id']}{ext}"
     if dest.exists() and dest.stat().st_size > 10000:
         return dest
+    if clip["id"].startswith("commons-"):
+        time.sleep(3)                     # Wikimedia asks bots to go slowly
     try:
         req = urllib.request.Request(clip["url"], headers=UA)
         with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
