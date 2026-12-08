@@ -51,7 +51,9 @@ def client():
 
 
 def description(script: dict, credits: list[dict], chapters: list[tuple[float, str]] | None = None) -> str:
-    parts = [script["description"].strip(), ""]
+    import re
+    body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
+    parts = [body.strip(), ""]
     if chapters:
         for t, name in chapters:
             parts.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
