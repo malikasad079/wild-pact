@@ -53,10 +53,14 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
         clips = find_clips(query, portrait, need=pieces, exclude=used_ids)
-        if len(clips) < pieces:
-            clips += find_clips(random.choice(seed_words), portrait, need=pieces - len(clips), exclude=used_ids)
+        for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
+            if len(clips) >= pieces:
+                break
+            clips += find_clips(fallback, portrait, need=pieces - len(clips), exclude=used_ids | {c["id"] for c in clips})
+        if not clips and credits:
+            clips = [random.choice(credits)]                  # reuse a clip already in this video
         if not clips:
-            raise RuntimeError(f"no footage for '{query}'")
+            raise RuntimeError(f"no footage at all for '{query}' (are PEXELS/PIXABAY keys set?)")
         for p in range(pieces):
             clip = clips[p % len(clips)]
             path = download(clip)

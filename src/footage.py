@@ -22,7 +22,7 @@ SEEN = DATA / "seen_clips.json"
 CLIPS = WORK / "clips"
 CLIPS.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "animal-channel-auto/1.0 (github.com/malikasad079)"}
-MAX_BYTES = 60 * 1024 * 1024
+MAX_BYTES = 80 * 1024 * 1024
 REUSE_DAYS = 60
 
 
@@ -109,11 +109,15 @@ def search_commons(query: str, portrait: bool) -> list[dict]:
         lic = (info.get("extmetadata", {}).get("LicenseShortName", {}) or {}).get("value", "")
         if not any(ok in lic for ok in ("CC0", "CC BY", "Public domain", "CC-BY")) or "NC" in lic or "ND" in lic:
             continue
-        if info.get("size", 0) > MAX_BYTES or not info.get("width"):
+        if not info.get("width") or not info.get("url"):
             continue
+        url = info["url"]
+        if info.get("size", 0) > MAX_BYTES and "/commons/" in url:   # use Commons' own 720p transcode instead
+            head, name = url.rsplit("/", 1)
+            url = head.replace("/commons/", "/commons/transcoded/") + f"/{name}/{name}.720p.vp9.webm"
         artist = (info.get("extmetadata", {}).get("Artist", {}) or {}).get("value", "Wikimedia Commons")
         import re
-        out.append({"id": f"commons-{page.get('pageid')}", "url": info["url"], "w": info.get("width", 0),
+        out.append({"id": f"commons-{page.get('pageid')}", "url": url, "w": info.get("width", 0),
                     "h": info.get("height", 0), "dur": float(info.get("duration", 0) or 0),
                     "credit": re.sub("<[^>]+>", "", artist)[:60], "page": info.get("descriptionurl", ""),
                     "license": lic})
@@ -141,7 +145,7 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
 
 
 def download(clip: dict) -> Path | None:
-    ext = ".webm" if clip["url"].lower().endswith(".webm") else ".mp4"
+    ext = ".webm" if ".webm" in clip["url"].lower() else ".mp4"
     dest = CLIPS / f"{clip['id']}{ext}"
     if dest.exists() and dest.stat().st_size > 10000:
         return dest
