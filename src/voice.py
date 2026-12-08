@@ -54,6 +54,21 @@ def _kokoro(text: str, out: Path) -> list:
     return []
 
 
+def _trim_tail(path: Path) -> Path:
+    """Edge/Kokoro add ~0.5-0.9 s of silence after every line; stacked between lines it sounds like the
+    video went mute. Cut trailing silence (keep 0.12 s of natural decay) and leading silence > 0.15 s."""
+    out = path.with_name(path.stem + "_t.wav")
+    af = ("silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.08,"
+          "areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.12,areverse")
+    try:
+        run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(path), "-af", af, "-ar", "48000", str(out)])
+        if duration(out) > 0.3:
+            return out
+    except RuntimeError:
+        pass
+    return path
+
+
 def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
     words = text.split()
     step = dur / max(1, len(words))
@@ -90,6 +105,9 @@ def _narrate(lines: list[str], voice: str, workdir: Path, rate: str) -> list[Lin
                 secs = max(1.5, len(text.split()) / 2.6)
                 run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                      "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}", str(out)])
+        out = _trim_tail(out)
         d = duration(out)
+        if words:                                  # never let captions run past the trimmed audio
+            words = [(a, min(b, d), w) for a, b, w in words if a < d]
         result.append(Line(text, out, d, words or _even_words(text, d)))
     return result

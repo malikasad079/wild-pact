@@ -186,6 +186,31 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     return out
 
 
+def quality_check(video: Path, voice: Path, short: bool) -> list[str]:
+    """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black."""
+    import re
+    import subprocess
+    problems = []
+    r = subprocess.run([ffmpeg(), "-i", str(voice), "-af", "silencedetect=noise=-40dB:d=0.7", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    total = duration(voice)
+    for start, dur in zip(re.findall(r"silence_start: ([\d.]+)", r.stderr),
+                          re.findall(r"silence_duration: ([\d.]+)", r.stderr)):
+        if float(start) < total - 0.8:                       # ignore the very end
+            problems.append(f"narration silent {float(dur):.1f}s at {float(start):.1f}s")
+    r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
+                        "-an", "-f", "null", "-"], capture_output=True, text=True)
+    vdur = duration(video)
+    for t in re.findall(r"freeze_start: ([\d.]+)", r.stderr):
+        if float(t) < vdur - 2.2:                            # the last frame is held on purpose
+            problems.append(f"picture frozen from {float(t):.1f}s")
+    for t in re.findall(r"black_start:([\d.]+)", r.stderr):
+        problems.append(f"black picture at {float(t):.1f}s")
+    if abs(vdur - total) > (0.6 if short else 2.0):
+        problems.append(f"video {vdur:.1f}s vs narration {total:.1f}s")
+    return problems
+
+
 def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | None:
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -224,6 +249,9 @@ def render_short(script: dict) -> dict:
     shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 2.6, work, gap=0.10)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True)
+    problems = quality_check(out, work / "voice.wav", short=True)
+    if problems:
+        raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out)}
 
 
@@ -249,5 +277,8 @@ def render_long(script: dict) -> dict:
         t += ln.dur + 0.25
     out = OUT / "long" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards)
+    problems = quality_check(out, work / "voice.wav", short=False)
+    if problems:
+        raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     thumb = thumbnail(shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb}
