@@ -52,6 +52,13 @@ jobs:
       - name: Make and schedule today's Short
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then python -m src.pipeline --short --dry-run; else python -m src.pipeline --short; fi
+      - name: Dry-run preview (kept 1 day, then GitHub deletes it)
+        if: inputs.dry_run == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-short
+          path: output/shorts/
+          retention-days: 1
       - name: Save memory (topics used, clips used)
         if: success() && inputs.dry_run != true
         run: |
