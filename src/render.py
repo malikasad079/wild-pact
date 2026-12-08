@@ -220,7 +220,7 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = narrate(texts, script["voice"], work / "voice")
+    lines = narrate(texts, script["voice"], work / "voice", max_total=57.0)
     shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 2.6, work, gap=0.10)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True)

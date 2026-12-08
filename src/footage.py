@@ -111,7 +111,7 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
     out = []
     for h in data.get("hits", []):
         vids = h.get("videos", {})
-        f = vids.get("large") if vids.get("large", {}).get("url") else vids.get("medium", {})
+        f = vids.get("medium") if vids.get("medium", {}).get("url") else vids.get("large", {})   # 1080p, small files
         if not f or not f.get("url"):
             continue
         out.append({"id": f"pixabay-{h['id']}", "url": f["url"], "w": f.get("width", 0), "h": f.get("height", 0),
