@@ -31,7 +31,7 @@ audio to -14 LUFS. `src/upload.py` refuses to upload to any channel except Wild 
 ## Free-limit budget (shared with your other projects)
 * GitHub Actions: Short ~7 min/day, review ~3 min/week. Long videos render on the PC (0 minutes). No artifacts or caches stored.
 * YouTube Data API (same Google project as your other channels, 10,000 units/day shared): 1 upload (~1,600) + ~10 units/day.
-* Pexels ~10 searches per Short (limit 20,000/month), Pixabay well under its limit, Edge voices free.
+* Pixabay key is shared with your other channels: max 12 searches per run, 2 s apart, 24 h cache, stops on the first "too many requests". Edge voices free.
 
 ## Setup (once)
 Double-click `SETUP_WILD_PACT.bat` in `D:\Projects\Animal Helping`, choose the Wild Pact channel in the Google window.

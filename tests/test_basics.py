@@ -29,3 +29,18 @@ def test_topic_and_format_pick():
     t = script.pick_topic()
     assert t["topic"] and t["footage"]
     assert script.pick_format() in script.FORMATS
+
+
+def test_pixabay_budget(monkeypatch):
+    from src import footage
+    monkeypatch.setenv("PIXABAY_API_KEY", "x")
+    monkeypatch.setattr(footage, "SEARCH_CACHE", footage.DATA / "_test_cache.json")
+    calls = []
+    monkeypatch.setattr(footage, "_get_json", lambda url, h=None: calls.append(url) or {"hits": []})
+    monkeypatch.setattr(footage.time, "sleep", lambda s: None)
+    footage._pix.update(calls=0, last=0.0, blocked=False)
+    for i in range(30):
+        footage.search_pixabay(f"q{i}", True)
+    footage.search_pixabay("q0", True)            # cached, no new call
+    assert len(calls) == footage.MAX_PIXABAY_CALLS
+    (footage.DATA / "_test_cache.json").unlink(missing_ok=True)

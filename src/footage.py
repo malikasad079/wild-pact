@@ -70,17 +70,44 @@ def search_pexels(query: str, portrait: bool) -> list[dict]:
     return out
 
 
+# Pixabay key is SHARED with the owner's other channels: stay far below its free limit
+# (100 requests / 60 s). Results are cached 24 h (Pixabay's own rule), at most MAX_PIXABAY_CALLS
+# live searches per run, >= 2 s apart, and the first 429 switches Pixabay off for the rest of the run.
+SEARCH_CACHE = DATA / "pixabay_cache.json"
+MAX_PIXABAY_CALLS = int(os.getenv("MAX_PIXABAY_CALLS", "12"))
+_pix = {"calls": 0, "last": 0.0, "blocked": False}
+
+
 def search_pixabay(query: str, portrait: bool) -> list[dict]:
     key = os.getenv("PIXABAY_API_KEY")
     if not key:
         return []
-    q = urllib.parse.urlencode({"key": key, "q": query, "per_page": 30, "safesearch": "true",
-                                "video_type": "film"})
-    try:
-        data = _get_json(f"https://pixabay.com/api/videos/?{q}")
-    except Exception as exc:  # noqa: BLE001
-        print(f"[footage] pixabay '{query}': {exc}")
-        return []
+    cache = load_json(SEARCH_CACHE, {})
+    hit = cache.get(query.lower())
+    if hit and time.time() - hit["t"] < 86400:
+        data = hit["data"]
+    else:
+        if _pix["blocked"] or _pix["calls"] >= MAX_PIXABAY_CALLS:
+            return []
+        wait = 2.0 - (time.time() - _pix["last"])
+        if wait > 0:
+            time.sleep(wait)
+        q = urllib.parse.urlencode({"key": key, "q": query, "per_page": 30, "safesearch": "true",
+                                    "video_type": "film"})
+        _pix["calls"] += 1
+        _pix["last"] = time.time()
+        try:
+            data = _get_json(f"https://pixabay.com/api/videos/?{q}")
+        except Exception as exc:  # noqa: BLE001
+            if "429" in str(exc):
+                _pix["blocked"] = True          # shared key is busy: back off for this run
+            print(f"[footage] pixabay '{query}': {exc}")
+            return []
+        data = {"hits": [{k: h.get(k) for k in ("id", "videos", "duration", "user", "pageURL")}
+                         for h in data.get("hits", [])]}
+        cache = {k: v for k, v in cache.items() if time.time() - v["t"] < 86400}
+        cache[query.lower()] = {"t": time.time(), "data": data}
+        save_json(SEARCH_CACHE, cache)
     out = []
     for h in data.get("hits", []):
         vids = h.get("videos", {})
