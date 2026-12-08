@@ -44,3 +44,11 @@ def test_pixabay_budget(monkeypatch):
     footage.search_pixabay("q0", True)            # cached, no new call
     assert len(calls) == footage.MAX_PIXABAY_CALLS
     (footage.DATA / "_test_cache.json").unlink(missing_ok=True)
+
+
+def test_relevance_filter():
+    from src.footage import relevant
+    assert relevant({"id": "pixabay-1", "text": "elephant, baby elephant, savanna"}, "baby elephant")
+    assert not relevant({"id": "pixabay-2", "text": "father, baby, family, love"}, "baby elephant")
+    assert not relevant({"id": "pixabay-3", "text": "lion, man, safari"}, "lion pride")
+    assert relevant({"id": "pexels-4", "text": "https://www.pexels.com/video/lions-resting-in-grass-123/"}, "lion pride")

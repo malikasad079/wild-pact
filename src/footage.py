@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -64,7 +65,7 @@ def search_pexels(query: str, portrait: bool) -> list[dict]:
         target = 1920 if portrait else 1080
         files.sort(key=lambda f: abs(max(f["height"], f["width"]) - target * (1 if portrait else 16 / 9)))
         best = files[0]
-        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "w": best["width"], "h": best["height"],
+        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "text": v.get("url", ""), "w": best["width"], "h": best["height"],
                     "dur": v.get("duration", 0), "credit": v.get("user", {}).get("name", "Pexels"),
                     "page": v.get("url", ""), "license": "Pexels License"})
     return out
@@ -103,7 +104,7 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
                 _pix["blocked"] = True          # shared key is busy: back off for this run
             print(f"[footage] pixabay '{query}': {exc}")
             return []
-        data = {"hits": [{k: h.get(k) for k in ("id", "videos", "duration", "user", "pageURL")}
+        data = {"hits": [{k: h.get(k) for k in ("id", "videos", "duration", "user", "pageURL", "tags")}
                          for h in data.get("hits", [])]}
         cache = {k: v for k, v in cache.items() if time.time() - v["t"] < 86400}
         cache[query.lower()] = {"t": time.time(), "data": data}
@@ -115,6 +116,7 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
         if not f or not f.get("url"):
             continue
         out.append({"id": f"pixabay-{h['id']}", "url": f["url"], "w": f.get("width", 0), "h": f.get("height", 0),
+                    "text": f"{h.get('tags', '')} {h.get('pageURL', '')}",
                     "dur": h.get("duration", 0), "credit": h.get("user", "Pixabay"),
                     "page": h.get("pageURL", ""), "license": "Pixabay Content License"})
     return out
@@ -143,12 +145,28 @@ def search_commons(query: str, portrait: bool) -> list[dict]:
             head, name = url.rsplit("/", 1)
             url = head.replace("/commons/", "/commons/transcoded/") + f"/{name}/{name}.720p.vp9.webm"
         artist = (info.get("extmetadata", {}).get("Artist", {}) or {}).get("value", "Wikimedia Commons")
-        import re
         out.append({"id": f"commons-{page.get('pageid')}", "url": url, "w": info.get("width", 0),
                     "h": info.get("height", 0), "dur": float(info.get("duration", 0) or 0),
                     "credit": re.sub("<[^>]+>", "", artist)[:60], "page": info.get("descriptionurl", ""),
                     "license": lic})
     return out
+
+
+PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|child|children|kid|kids|family|father|mother|"
+                    r"dad|mom|human|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
+
+
+def relevant(clip: dict, query: str) -> bool:
+    """Clip must actually show the animal (its name in tags/URL) and no people, toys or CGI."""
+    text = clip.get("text", "").lower().replace("-", " ")
+    if not text:
+        return clip["id"].startswith("commons-")
+    if PEOPLE.search(text):
+        return False
+    animal = query.lower().split()[-1] if query.lower().split()[0] in ("baby", "young", "wild", "mother") else \
+        query.lower().split()[0]
+    stem = animal.rstrip("s")
+    return stem in text
 
 
 def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:
@@ -162,7 +180,7 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
         found = search_pexels(q, portrait) + search_pixabay(q, portrait)
         if not found:
             found = search_commons(q, portrait)
-        found = [c for c in found if c["id"] not in seen and 3 <= (c["dur"] or 5) <= 120]
+        found = [c for c in found if c["id"] not in seen and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
         random.shuffle(found)
         # prefer clips already in the right orientation and at least 720p
         found.sort(key=lambda c: (((c["h"] > c["w"]) != portrait), min(c["w"], c["h"]) < 720))
