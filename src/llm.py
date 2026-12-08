@@ -42,7 +42,8 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            body = json.loads(r.read().decode("utf-8", "replace"))
+            raw = r.read().decode("utf-8", "replace")
+        body = json.loads(raw) if raw.strip() else {}
     except urllib.error.HTTPError as exc:
         raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}: {exc.read()[:300]!r}") from exc
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
@@ -51,6 +52,22 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
         return str(body["choices"][0]["message"]["content"])
     except (KeyError, IndexError, TypeError) as exc:
         raise LLMError("unexpected reply shape") from exc
+
+
+def _gh_cli(system: str, user: str) -> str:
+    """`gh models run` with the Actions GITHUB_TOKEN (same fallback Margin Ledger uses)."""
+    import shutil
+    import subprocess
+    gh = shutil.which("gh")
+    if not gh:
+        raise LLMError("gh CLI not available")
+    env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")}
+    subprocess.run([gh, "extension", "install", "github/gh-models"], env=env, capture_output=True, timeout=120)
+    r = subprocess.run([gh, "models", "run", os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini"],
+                       input=f"{system}\n\n{user}", env=env, capture_output=True, text=True, timeout=240)
+    if r.returncode:
+        raise LLMError(f"gh models failed: {r.stderr[-300:]}")
+    return r.stdout
 
 
 def _providers():
@@ -68,8 +85,9 @@ def _providers():
     gh = os.getenv("GITHUB_TOKEN")
     if gh:
         yield "github_models", lambda s, u, n: _post(
-            "https://models.github.ai/inference/chat/completions", gh, os.getenv("GITHUB_MODEL") or "openai/gpt-4.1",
-            s, u, n, extra={"Accept": "application/vnd.github+json"})
+            "https://models.github.ai/inference/chat/completions", gh, os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini",
+            s, u, n, extra={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+        yield "github_models_cli", lambda s, u, n: _gh_cli(s, u)
     if os.getenv("ALLOW_PUBLIC_LLM", "1") == "1":
         yield "pollinations", lambda s, u, n: _post(
             "https://text.pollinations.ai/openai", "none", "openai", s, u, n)
@@ -85,6 +103,8 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
                 problems = validate(data) if validate else []
                 if problems:
                     errors.append(f"{name}: {problems[:3]}")
+                    if name == "pollinations":
+                        time.sleep(50)        # its free tier allows one reply per 45 s
                     user = user + "\n\nYour last draft had these problems, fix them: " + "; ".join(problems)
                     continue
                 print(f"[llm] used {name}")
@@ -92,8 +112,8 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
             except LLMError as exc:
                 msg = str(exc)
                 errors.append(f"{name}: {msg[:160]}")
-                if "429" in msg and attempt == 0:
-                    time.sleep(20)
+                if ("429" in msg or "402" in msg or "FREE_LIMIT" in msg) and attempt == 0:
+                    time.sleep(50)
                     continue
                 break
     raise LLMError("no free LLM produced a valid script: " + " | ".join(errors[-8:]))

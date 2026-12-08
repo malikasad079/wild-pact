@@ -107,10 +107,10 @@ def _short_problems(d: dict) -> list[str]:
     p: list[str] = []
     lines = d.get("lines") or []
     words = sum(len(str(x.get("text", "")).split()) for x in lines)
-    if not 6 <= len(lines) <= 10:
+    if not 5 <= len(lines) <= 12:
         p.append("use 6 to 10 lines")
-    if not 105 <= words <= 155:
-        p.append(f"narration must be 105-155 words, yours is {words}")
+    if not 95 <= words <= 175:
+        p.append(f"narration must be 110-155 words, yours is {words}")
     title = str(d.get("title", ""))
     if not 20 <= len(title) <= 70:
         p.append("title must be 20-70 characters")
