@@ -123,7 +123,7 @@ def _short_problems(d: dict) -> list[str]:
     return p + text_problems(blob)
 
 
-def write_short(topic: dict | None = None, fmt: str | None = None) -> dict:
+def write_short(topic: dict | None = None, fmt: str | None = None, extra: str = "") -> dict:
     topic = topic or pick_topic()
     fmt = fmt or pick_format()
     user = f"""Write a YouTube Short (45-55 seconds when read aloud).
@@ -140,11 +140,15 @@ Rules:
   viewer noticing the restart (e.g. last line "...and that is exactly why" -> hook "This lion never chases first.").
 - Put a one-line opinion question for comments in "question" (it goes in the pinned comment, not the narration).
 - For each line give a 1-3 word footage search phrase for a real stock wildlife clip (animal name first).
-- Title: 20-70 characters, curiosity + main animal name early, honest (no claims the clip can't show). Max one emoji.
+- Title: 20-70 characters, curiosity + main animal name early, honest. Max one emoji.
+- The footage is ordinary real stock wildlife video (animals running, walking, herds, close-ups, swimming, flying).
+  Never promise a specific split-second moment the clips may not show (a kill, a tongue strike, a bite). Build the
+  wow from a jaw-dropping TRUE fact told over strong visuals (speed, scale, numbers, teamwork).
 - Description: 2-3 natural sentences rich in search words people actually type (animal names, behaviour, place), then a line
   of 3 hashtags. Never say educational/study.
 - 12-18 tags, lowercase, mixing broad (wildlife, animals) and exact searches (e.g. "cheetah hunting strategy").
 {insights_brief()}
+{extra}
 
 JSON shape:
 {{"title": "...", "hook": "...", "lines": [{{"text": "...", "footage": "..."}}], "question": "...",

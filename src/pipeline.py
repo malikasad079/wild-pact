@@ -72,12 +72,18 @@ def already_scheduled(slot: datetime, max_seconds: int) -> bool:
     return False
 
 
-def do_short(dry: bool) -> int:
+def do_short(dry: bool, topic: str | None = None, force: bool = False) -> int:
     from src.render import render_short
     slot = next_short_slot()
-    if not dry and already_scheduled(slot, 180):
+    if not dry and not force and already_scheduled(slot, 180):
         return 0
-    script = write_short()
+    chosen, extra = None, ""
+    if topic:   # "kind|topic|footage1,footage2,footage3[|format]" from a manual run
+        parts = topic.split("|")
+        chosen = {"kind": parts[0], "topic": parts[1], "footage": parts[2].split(",")}
+        extra = ("This is a flagship video: the hook must stop the scroll in the first second with a shocking true "
+                 "number or contrast, every line must escalate, and the last line must make people replay it.")
+    script = write_short(chosen, parts[3] if topic and len(parts) > 3 else None, extra)
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     res = render_short(script)
     print(f"[short] rendered {res['video']} ({res['duration']:.1f}s)")
@@ -135,9 +141,11 @@ def main() -> int:
     ap.add_argument("--banner", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--theme")
+    ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
+    ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     a = ap.parse_args()
     if a.short:
-        return do_short(a.dry_run)
+        return do_short(a.dry_run, a.topic, a.force)
     if a.long:
         return do_long(a.dry_run, a.theme)
     if a.weekly:

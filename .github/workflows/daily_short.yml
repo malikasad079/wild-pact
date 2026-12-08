@@ -15,6 +15,14 @@ on:
         description: "Dry run: render only, no upload"
         type: boolean
         default: false
+      topic:
+        description: "Optional hand-picked topic: kind|topic|footage,words[|format]"
+        type: string
+        default: ""
+      force:
+        description: "Upload even if today's Short already exists"
+        type: boolean
+        default: false
 
 permissions:
   contents: write     # saves the small data/ files (used topics, learned weights) back to the repo
@@ -51,8 +59,14 @@ jobs:
       - name: Tests
         run: pytest -q tests
       - name: Make and schedule today's Short
+        env:
+          TOPIC: ${{ inputs.topic }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m src.pipeline --short --dry-run; else python -m src.pipeline --short; fi
+          ARGS=(--short)
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
+          [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
+          [ -n "$TOPIC" ] && ARGS+=(--topic "$TOPIC")
+          python -m src.pipeline "${ARGS[@]}"
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
         if: inputs.dry_run == true
         uses: actions/upload-artifact@v4
