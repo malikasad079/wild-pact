@@ -103,19 +103,33 @@ def text_problems(text: str) -> list[str]:
     return [f"remove banned wording matching {h}" for h in hits]
 
 
+TARGET_WORDS = (70, 90)          # ~28-34 s at our voice pace
+MIN_WORDS, MAX_WORDS = 60, 100
+
+
 def _short_problems(d: dict) -> list[str]:
     p: list[str] = []
     lines = d.get("lines") or []
     words = sum(len(str(x.get("text", "")).split()) for x in lines)
-    if not 5 <= len(lines) <= 12:
-        p.append("use 6 to 10 lines")
-    if not 95 <= words <= 175:
-        p.append(f"narration must be 110-155 words, yours is {words}")
+    # Our own data (Dec 2026): the 32 s Shorts got 1.3-1.9k views, the 40-50 s ones 25-440. Keep them short.
+    if not 5 <= len(lines) <= 9:
+        p.append("use 5 to 8 lines")
+    if words > MAX_WORDS:
+        p.append(f"narration is {words} words, the limit is {TARGET_WORDS[1]}: cut about {words - TARGET_WORDS[1] + 5} "
+                 "words (shorten or drop middle lines, keep the hook and the last 2 lines)")
+    elif words < MIN_WORDS:
+        p.append(f"narration is {words} words, it must be {TARGET_WORDS[0]}-{TARGET_WORDS[1]}: "
+                 f"add about {TARGET_WORDS[0] + 5 - words} words")
     title = str(d.get("title", ""))
     if not 20 <= len(title) <= 70:
         p.append("title must be 20-70 characters")
-    if len(str(d.get("hook", "")).split()) > 14:
-        p.append("hook must be 14 words or fewer")
+    hook = str(d.get("hook", ""))
+    if len(hook.split()) > 12:
+        p.append("hook must be 12 words or fewer")
+    if re.match(r"\s*(did you know|have you ever|meet |this is |in the |here is|here's|today)", hook, flags=re.I):
+        p.append("the hook opens with a slow setup phrase: start mid-action with a shocking claim or threat")
+    if not 1 <= len(str(d.get("hook_text", "")).split()) <= 5:
+        p.append("hook_text must be 1-5 words")
     if any(not x.get("footage") for x in lines):
         p.append("every line needs a footage search phrase")
     blob = " ".join([title, str(d.get("hook", "")), str(d.get("description", "")),
@@ -126,21 +140,30 @@ def _short_problems(d: dict) -> list[str]:
 def write_short(topic: dict | None = None, fmt: str | None = None, extra: str = "") -> dict:
     topic = topic or pick_topic()
     fmt = fmt or pick_format()
-    user = f"""Write a YouTube Short (45-55 seconds when read aloud).
+    user = f"""Write a YouTube Short (28-34 seconds when read aloud). Short and dense beats long and slow.
 Topic: {topic['topic']}
 Footage available (real wildlife clips found by search): {', '.join(topic['footage'])}
 Narrative format: {fmt} - {FORMATS[fmt]}
 
 Rules:
-- The hook is the first spoken line: it must create curiosity or tension in under 2 seconds. No "Did you know".
-- 6-10 lines, 105-155 words in total. Short punchy sentences. One surprising, true detail in the middle.
-- Retention is everything: a new visual or new fact every 3-5 seconds, an open loop right after the hook
-  ("but that's not the scary part"), and the payoff saved for the last 2 lines.
+- 55% of our viewers swipe away in the first 2 seconds. The hook is the first spoken line (max 10 words) and must
+  start MID-ACTION with a threat, a bold claim or a mystery the viewer needs answered, e.g. "This lion is about to
+  lose to a bird." / "Nothing on the savanna wants to touch this." NEVER open with scene-setting
+  ("Meerkats forage together...", "In the African savanna..."), a name intro, "Did you know" or "Have you ever".
+- "hook_text": 2-5 punchy words shown huge on screen during the first 2 seconds (NOT the same words as the hook),
+  e.g. "LIONS BACK OFF?!", "IT FAKES DEATH". This stops the scroll for muted viewers.
+- The FIRST line's footage phrase must be the most dramatic, moving shot possible (charging, leaping, attacking,
+  a close-up face), never a calm landscape.
+- 5-8 lines, {TARGET_WORDS[0]}-{TARGET_WORDS[1]} words in total. Sentences of 4-10 words. Zero filler or wind-up.
+- Retention is everything: an open loop in line 2 ("but that's not the crazy part"), a new surprising true fact in
+  every line, rising stakes, and the payoff saved for the last 2 lines. Cut anything a viewer could skip.
 - SEAMLESS LOOP: the LAST spoken line must flow straight back into the hook, so the video replays without the
   viewer noticing the restart (e.g. last line "...and that is exactly why" -> hook "This lion never chases first.").
 - Put a one-line opinion question for comments in "question" (it goes in the pinned comment, not the narration).
 - For each line give a 1-3 word footage search phrase for a real stock wildlife clip (animal name first).
-- Title: 20-70 characters, curiosity + main animal name early, honest. Max one emoji.
+- Title: 20-60 characters, written as a bold claim or a question a viewer must answer, main animal early, honest
+  (e.g. "Why Lions Refuse to Touch This Animal", "This Bird Fools a Hawk Every Time"). No documentary-style
+  "Animal: Subtitle" colon titles. Max one emoji.
 - The footage is ordinary real stock wildlife video (animals running, walking, herds, close-ups, swimming, flying).
   Never promise a specific split-second moment the clips may not show (a kill, a tongue strike, a bite). Build the
   wow from a jaw-dropping TRUE fact told over strong visuals (speed, scale, numbers, teamwork).
@@ -151,7 +174,7 @@ Rules:
 {extra}
 
 JSON shape:
-{{"title": "...", "hook": "...", "lines": [{{"text": "...", "footage": "..."}}], "question": "...",
+{{"title": "...", "hook": "...", "hook_text": "2-5 WORDS", "lines": [{{"text": "...", "footage": "..."}}], "question": "...",
   "description": "...", "hashtags": ["#wildlife", "#..", "#.."], "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
     data, provider = generate_json(SYSTEM, user, 2500, validate=_short_problems)
     data.update({"kind": topic["kind"], "topic": topic["topic"], "format": fmt, "voice": pick_voice(),

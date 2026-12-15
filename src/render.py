@@ -91,7 +91,8 @@ def _ts(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool) -> None:
+def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
+                 hook_text: str = "") -> None:
     size = 86 if short else 58
     margin = 600 if short else 70
     head = f"""[Script Info]
@@ -103,11 +104,16 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,2,60,60,{margin},1
+Style: Hook,{FONT},132,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,70,330,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = []
+    if short and hook_text:            # huge on-screen hook for the first 2.2 s: stops the scroll on muted phones
+        txt = hook_text.upper().replace("{", "").replace("}", "")
+        events.append(r"Dialogue: 1,0:00:00.00,0:00:02.20,Hook,,0,0,0,,"
+                      r"{\fscx70\fscy70\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}" + txt)
     group = 3 if short else 6
     for line, off in zip(lines, offsets):
         words = line.words
@@ -138,7 +144,8 @@ def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = 
 
 
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
-             workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None) -> Path:
+             workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
+             hook_text: str = "") -> Path:
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -162,7 +169,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     amb = workdir / "ambience.wav"
     _concat(ambi, amb, workdir, reencode_audio=True)
     ass = workdir / "captions.ass"
-    captions_ass(lines, offsets, w, h, ass, short)
+    captions_ass(lines, offsets, w, h, ass, short, hook_text)
     ass_arg = ass.resolve().as_posix().replace(":", r"\:")
     vf = f"tpad=stop_mode=clone:stop_duration=2,ass='{ass_arg}'"
     if cards:
@@ -245,10 +252,12 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = narrate(texts, script["voice"], work / "voice", max_total=57.0)
-    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 2.6, work, gap=0.10)
+    lines = narrate(texts, script["voice"], work / "voice", max_total=38.0)
+    # a new shot every ~1.8 s (was 2.6): fast cuts keep thumbs off the swipe
+    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 1.8, work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
-    assemble(lines, shots, ambi, 1080, 1920, out, work, short=True)
+    assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
+             hook_text=script.get("hook_text") or script.get("thumbnail_text", ""))
     problems = quality_check(out, work / "voice.wav", short=True)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))

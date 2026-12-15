@@ -178,9 +178,9 @@ Never suggest staged rescues, distress bait, gore, or calling the channel educat
     today = date.today().isoformat()
     md = [f"# {CONFIG['name']} weekly review, {today}", "",
           "## Leaders this week", *[f"- {r['channel']}: {r['title']} ({r['views']:,} views)" for r in comp["rows"][:10]], "",
-          "## Our videos", *[f"- {m['title']}: {m['views']:,} views, {m['vpd']:.0f}/day, "
-                             f"{m.get('avg_viewed_pct', '?')}% viewed, {m['comments']} comments" for m in ours[:20]]
-          or ["- no published videos yet"], "",
+          "## Our videos", *([f"- {m['title']}: {m['views']:,} views, {m['vpd']:.0f}/day, "
+                              f"{m.get('avg_viewed_pct', '?')}% viewed, {m['comments']} comments" for m in ours[:20]]
+                             or ["- no published videos yet"]), "",
           "## Weaknesses found", *[f"- {w}" for w in advice.get("weaknesses", [])], "",
           "## Fixes applied to next week's scripts", *[f"- {t}" for t in advice.get("tips", [])], "",
           f"## Topic weights now\n- kinds: {learned.get('kind_weights', 'default')}\n- formats: {learned.get('format_weights', 'default')}",

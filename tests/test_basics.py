@@ -11,11 +11,13 @@ def test_banned_words_caught():
 
 def test_short_validation():
     good = {"title": "Why this lion never chases first", "hook": "This lion never chases first.",
-            "description": "Lions hunting as a team on the savanna.",
-            "lines": [{"text": "word " * 18, "footage": "lion"} for _ in range(7)]}
+            "hook_text": "LIONS WAIT?!", "description": "Lions hunting as a team on the savanna.",
+            "lines": [{"text": "word " * 12, "footage": "lion"} for _ in range(7)]}
     assert script._short_problems(good) == []
-    bad = dict(good, lines=good["lines"][:2])
-    assert script._short_problems(bad)
+    assert script._short_problems(dict(good, lines=good["lines"][:2]))
+    assert script._short_problems(dict(good, lines=[{"text": "word " * 20, "footage": "lion"}] * 7))  # too long
+    assert script._short_problems(dict(good, hook="In the African savanna, lions rest."))          # slow opener
+    assert script._short_problems(dict(good, hook_text=""))
 
 
 def test_slots_in_future():
