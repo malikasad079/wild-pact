@@ -1,7 +1,4 @@
-"""Free LLM chain (same order as Margin Ledger): Groq -> OpenRouter free -> GitHub Models -> Pollinations.
-
-No paid API. GitHub Models uses the workflow's built-in GITHUB_TOKEN (permissions: models: read).
-"""
+"""Free LLM chain: Groq -> OpenRouter free -> Pollinations (keyed, then anonymous). No paid API."""
 from __future__ import annotations
 
 import json
@@ -57,26 +54,6 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
         raise LLMError("unexpected reply shape") from exc
 
 
-def _gh_cli(system: str, user: str) -> str:
-    """`gh models run` with the Actions GITHUB_TOKEN (same fallback Margin Ledger uses)."""
-    import shutil
-    import subprocess
-    gh = shutil.which("gh")
-    if not gh:
-        raise LLMError("gh CLI not available")
-    env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")}
-    subprocess.run([gh, "extension", "install", "github/gh-models"], env=env, capture_output=True, timeout=120)
-    # Prompt goes as an argument (stdin alone made `gh models run` print its usage text and exit 1).
-    r = subprocess.run([gh, "models", "run", os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini", user,
-                        "--system-prompt", system, "--max-tokens", "3000"],
-                       env=env, capture_output=True, text=True, timeout=240, stdin=subprocess.DEVNULL)
-    if r.returncode:
-        err = (r.stderr or r.stdout).strip()
-        first = next((ln for ln in err.splitlines() if ln.strip()), "")
-        raise LLMError(f"gh models failed: {first[:200]} ... {err[-120:]}")
-    return r.stdout
-
-
 def _providers():
     groq = os.getenv("GROQ_API_KEY")
     if groq:
@@ -89,29 +66,31 @@ def _providers():
         yield "openrouter", lambda s, u, n: _post(
             "https://openrouter.ai/api/v1/chat/completions", orr, os.getenv("OPENROUTER_MODEL") or "openrouter/free",
             s, u, n, extra={"HTTP-Referer": "https://github.com/malikasad079/animal-channel-auto", "X-Title": "Wild"})
-    gh = os.getenv("GITHUB_TOKEN")
-    if gh:
-        yield "github_models", lambda s, u, n: _post(
-            "https://models.github.ai/inference/chat/completions", gh, os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini",
-            s, u, n, extra={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-        yield "github_models_cli", lambda s, u, n: _gh_cli(s, u)
+    # GitHub Models was retired by GitHub on 30 Jul 2026 (its endpoint now just answers "OK"), so it is gone.
+    pk = os.getenv("POLLINATIONS_API_KEY")          # optional free key from enter.pollinations.ai
+    if pk:
+        for model in ("openai", "openai-fast", "mistral"):
+            yield f"pollinations_key:{model}", lambda s, u, n, m=model: _post(
+                "https://gen.pollinations.ai/v1/chat/completions", pk, m, s, u, n)
     if os.getenv("ALLOW_PUBLIC_LLM", "1") == "1":
-        yield "pollinations", lambda s, u, n: _post(
-            "https://text.pollinations.ai/openai", "none", "openai", s, u, n)
+        # anonymous legacy endpoint; on 15 Dec 2026 its "openai" alias broke, so try other free models too
+        for model in ("openai", "openai-fast", "mistral", "gemini-fast", "deepseek"):
+            yield f"pollinations:{model}", lambda s, u, n, m=model: _post(
+                "https://text.pollinations.ai/openai", "none", m, s, u, n)
 
 
 def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None) -> tuple[dict, str]:
     """Return (parsed JSON, provider). `validate(dict)` may return a list of problems to force a retry."""
     errors: list[str] = []
     for name, fn in _providers():
-        tries = 3 if name == "pollinations" else 2     # last free option: give it one more rewrite
+        tries = 3 if name.startswith("pollinations") else 2     # last free option: give it one more rewrite
         for attempt in range(tries):
             try:
                 data = extract_json(fn(system, user, max_tokens))
                 problems = validate(data) if validate else []
                 if problems:
                     errors.append(f"{name}: {problems[:3]}")
-                    if name == "pollinations":
+                    if name.startswith("pollinations"):
                         time.sleep(50)        # its free tier allows one reply per 45 s
                     user = user + "\n\nYour last draft had these problems, fix them: " + "; ".join(problems)
                     continue
