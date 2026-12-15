@@ -103,8 +103,8 @@ def text_problems(text: str) -> list[str]:
     return [f"remove banned wording matching {h}" for h in hits]
 
 
-TARGET_WORDS = (70, 90)          # ~28-34 s at our voice pace
-MIN_WORDS, MAX_WORDS = 60, 100
+TARGET_WORDS = (80, 100)         # ~27-33 s at our voice pace once pauses are tightened
+MIN_WORDS, MAX_WORDS = 72, 112
 
 
 def _short_problems(d: dict) -> list[str]:

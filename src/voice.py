@@ -43,6 +43,21 @@ def _edge(text: str, voice: str, out: Path, rate: str, pitch: str) -> list[tuple
     return words
 
 
+def _edge_retry(text: str, voice: str, out: Path, rate: str, pitch: str) -> list:
+    """Edge sometimes drops one request (close code 1006). Retry with back-off before giving up on the line,
+    so one hiccup no longer leaves seconds of silence that the quality check rejects."""
+    import time
+    last: Exception | None = None
+    for wait in (0, 3, 8, 20):
+        time.sleep(wait)
+        try:
+            return _edge(text, voice, out, rate, pitch)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"[voice] edge retry after: {str(exc)[:120]}")
+    raise last or RuntimeError("edge failed")
+
+
 def _kokoro(text: str, out: Path) -> list:
     from kokoro import KPipeline  # optional dependency
     import numpy as np
@@ -130,7 +145,7 @@ def _narrate(lines: list[str], voice: str, workdir: Path, rate: str) -> list[Lin
         out = workdir / f"line{i:02d}.mp3"
         words: list = []
         try:
-            words = _edge(_tts_text(text), voice, out, rate, pitch)
+            words = _edge_retry(_tts_text(text), voice, out, rate, pitch)
         except Exception as exc:  # noqa: BLE001
             print(f"[voice] edge failed ({exc}); trying kokoro")
             try:
