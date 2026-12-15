@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -42,6 +43,21 @@ def _edge(text: str, voice: str, out: Path, rate: str, pitch: str) -> list[tuple
     return words
 
 
+def _edge_retry(text: str, voice: str, out: Path, rate: str, pitch: str) -> list:
+    """Edge sometimes drops one request (close code 1006). Retry with back-off before giving up on the line,
+    so one hiccup no longer leaves seconds of silence that the quality check rejects."""
+    import time
+    last: Exception | None = None
+    for wait in (0, 3, 8, 20):
+        time.sleep(wait)
+        try:
+            return _edge(text, voice, out, rate, pitch)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"[voice] edge retry after: {str(exc)[:120]}")
+    raise last or RuntimeError("edge failed")
+
+
 def _kokoro(text: str, out: Path) -> list:
     from kokoro import KPipeline  # optional dependency
     import numpy as np
@@ -67,6 +83,40 @@ def _trim_tail(path: Path) -> Path:
     except RuntimeError:
         pass
     return path
+
+
+def _tts_text(text: str) -> str:
+    """Ellipses and dashes make Edge pause for up to a second; on Shorts that reads as dead air."""
+    text = re.sub(r"\s*(\.\.\.|\u2026|\u2014|\u2013|\s-\s)\s*", ", ", text)
+    return re.sub(r",\s*,", ",", text).strip(" ,")
+
+
+def _tighten(path: Path, words: list, keep: float = 0.22) -> tuple[Path, list]:
+    """Shrink every pause inside a line longer than `keep` s to `keep` s, and shift the word timings to match."""
+    import subprocess
+    r = subprocess.run([ffmpeg(), "-i", str(path), "-af", "silencedetect=noise=-42dB:d=0.35", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    gaps = [(a + keep / 2, b - keep / 2) for a, b in zip(starts, ends) if b - a > keep + 0.05 and a > 0.05]
+    if not gaps:
+        return path, words
+    keep_parts, t = [], 0.0
+    for a, b in gaps:
+        keep_parts.append((t, a))
+        t = b
+    keep_parts.append((t, None))
+    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" if b is not None else f"gte(t,{a:.3f})" for a, b in keep_parts)
+    out = path.with_name(path.stem + "_k.wav")
+    try:
+        run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(path), "-af",
+             f"aselect='{sel}',asetpts=N/SR/TB", "-ar", "48000", str(out)])
+    except RuntimeError:
+        return path, words
+
+    def shift(x: float) -> float:
+        return x - sum(min(max(x - a, 0.0), b - a) for a, b in gaps)
+    return out, [(shift(a), shift(b), w) for a, b, w in words]
 
 
 def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
@@ -95,17 +145,18 @@ def _narrate(lines: list[str], voice: str, workdir: Path, rate: str) -> list[Lin
         out = workdir / f"line{i:02d}.mp3"
         words: list = []
         try:
-            words = _edge(text, voice, out, rate, pitch)
+            words = _edge_retry(_tts_text(text), voice, out, rate, pitch)
         except Exception as exc:  # noqa: BLE001
             print(f"[voice] edge failed ({exc}); trying kokoro")
             try:
-                words = _kokoro(text, out)
+                words = _kokoro(_tts_text(text), out)
             except Exception as exc2:  # noqa: BLE001
                 print(f"[voice] kokoro failed ({exc2}); silent placeholder (dry run only)")
                 secs = max(1.5, len(text.split()) / 2.6)
                 run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                      "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}", str(out)])
         out = _trim_tail(out)
+        out, words = _tighten(out, words)
         d = duration(out)
         if words:                                  # never let captions run past the trimmed audio
             words = [(a, min(b, d), w) for a, b, w in words if a < d]

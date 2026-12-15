@@ -8,6 +8,19 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Keep EVERYTHING inside the project folder (on the PC: D:\Projects\Animal Helping\wild-pact), never on C:.
+# Python temp files, pip, Hugging Face / Kokoro voice models, torch and matplotlib caches all default to the
+# user profile on C:, so point them here before any of those libraries is imported.
+CACHE = ROOT / ".cache"
+TMP = CACHE / "tmp"
+TMP.mkdir(parents=True, exist_ok=True)
+import os as _os
+import tempfile as _tempfile
+for _k, _v in {"TEMP": TMP, "TMP": TMP, "TMPDIR": TMP, "PIP_CACHE_DIR": CACHE / "pip",
+               "HF_HOME": CACHE / "huggingface", "TORCH_HOME": CACHE / "torch", "XDG_CACHE_HOME": CACHE,
+               "MPLCONFIGDIR": CACHE / "matplotlib", "NLTK_DATA": CACHE / "nltk"}.items():
+    _os.environ[_k] = str(_v)
+_tempfile.tempdir = str(TMP)
 CONFIG = json.loads((ROOT / "config" / "channel.json").read_text(encoding="utf-8"))
 DATA = ROOT / "data"
 OUT = ROOT / "output"
@@ -77,3 +90,17 @@ def run(cmd: list[str]) -> None:
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"command failed: {' '.join(cmd[:6])} ...\n{r.stderr[-1500:]}")
+
+
+def free_space() -> None:
+    """After an upload: delete downloaded clips and temp files (clips are never reused for 60 days anyway).
+    Voice models in .cache/huggingface are kept so they are not downloaded again every day."""
+    for d in (WORK / "clips", TMP):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True, exist_ok=True)
+    for d in WORK.iterdir() if WORK.exists() else []:
+        if d.is_dir() and d.name != "clips":
+            shutil.rmtree(d, ignore_errors=True)
+    for f in OUT.rglob("*"):
+        if f.is_file() and f.suffix.lower() in (".mp4", ".wav", ".mp3", ".jpg", ".png"):
+            f.unlink(missing_ok=True)

@@ -8,3 +8,5 @@ __pycache__/
 *.mp3
 *.wav
 logs/
+.cache/
+.venv/
