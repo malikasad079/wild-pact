@@ -144,10 +144,13 @@ def main() -> int:
     ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     a = ap.parse_args()
-    if a.short:
-        return do_short(a.dry_run, a.topic, a.force)
-    if a.long:
-        return do_long(a.dry_run, a.theme)
+    if a.short or a.long:
+        from src.common import free_space
+        try:
+            return do_short(a.dry_run, a.topic, a.force) if a.short else do_long(a.dry_run, a.theme)
+        finally:
+            if not a.dry_run:          # uploaded (or failed): leave no clips, renders or temp files behind
+                free_space()
     if a.weekly:
         from src.weekly import run
         run()

@@ -8,8 +8,15 @@ if not exist wild-pact\.git (
   cd wild-pact & git pull -q & cd ..
 )
 cd wild-pact
-py -3 -m pip install -q -r requirements.txt
-py -3 scripts\pc_setup.py %*
+if not exist .cache\tmp mkdir .cache\tmp
+set "TEMP=%CD%\.cache\tmp"
+set "TMP=%CD%\.cache\tmp"
+set "PIP_CACHE_DIR=%CD%\.cache\pip"
+set "HF_HOME=%CD%\.cache\huggingface"
+rem Python packages go into .venv inside this folder (on D:), not into the Python install on C:
+if not exist .venv\Scripts\python.exe py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -q --no-cache-dir -r requirements.txt
+.venv\Scripts\python.exe scripts\pc_setup.py %*
 echo.
 echo Done. Long videos render here on Saturday and Monday evenings. You can close this window.
 pause
