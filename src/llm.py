@@ -74,7 +74,7 @@ def _providers():
                 "https://gen.pollinations.ai/v1/chat/completions", pk, m, s, u, n)
     if os.getenv("ALLOW_PUBLIC_LLM", "1") == "1":
         # anonymous legacy endpoint; on 15 Dec 2026 its "openai" alias broke, so try other free models too
-        for model in ("openai-fast", "gemini-fast", "openai"):   # the Classic API's free models
+        for model in ("openai",):       # the only model the anonymous Classic API serves
             yield f"pollinations:{model}", lambda s, u, n, m=model: _post(
                 "https://text.pollinations.ai/openai", "none", m, s, u, n)
 
