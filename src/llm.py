@@ -41,7 +41,7 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
-        raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}: {exc.read()[:300]!r}") from exc
+        raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}: {exc.read()[:600]!r}") from exc
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         raise LLMError(f"{url.split('/')[2]}: {exc}") from exc
     try:
@@ -74,7 +74,7 @@ def _providers():
                 "https://gen.pollinations.ai/v1/chat/completions", pk, m, s, u, n)
     if os.getenv("ALLOW_PUBLIC_LLM", "1") == "1":
         # anonymous legacy endpoint; on 15 Dec 2026 its "openai" alias broke, so try other free models too
-        for model in ("openai", "openai-fast", "mistral", "gemini-fast", "deepseek"):
+        for model in ("openai-fast", "gemini-fast", "openai"):   # the Classic API's free models
             yield f"pollinations:{model}", lambda s, u, n, m=model: _post(
                 "https://text.pollinations.ai/openai", "none", m, s, u, n)
 
@@ -98,8 +98,8 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
                 return data, name
             except LLMError as exc:
                 msg = str(exc)
-                errors.append(f"{name}: {msg[:160]}")
-                if ("429" in msg or "402" in msg or "FREE_LIMIT" in msg) and attempt == 0:
+                errors.append(f"{name}: {msg[:260]}")
+                if any(k in msg for k in ("429", "402", "503", "FREE_LIMIT", "at its limit")) and attempt < tries - 1:
                     time.sleep(50)
                     continue
                 break
