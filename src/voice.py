@@ -77,7 +77,7 @@ def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
 
 def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None = None) -> list[Line]:
     """Voice every line; if max_total is given and the read runs long, re-voice a little faster (max +22%)."""
-    rate_pct = random.choice([4, 6, 8, 10])                    # Shorts pacing: a touch faster than default
+    rate_pct = random.choice([8, 10, 12])                       # Shorts pacing: brisk, no dead air
     while True:
         out = _narrate(lines, voice, workdir, f"+{rate_pct}%")
         total = sum(x.dur for x in out) + 0.1 * len(out)
