@@ -43,11 +43,14 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read().decode("utf-8", "replace")
-        body = json.loads(raw) if raw.strip() else {}
     except urllib.error.HTTPError as exc:
         raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}: {exc.read()[:300]!r}") from exc
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         raise LLMError(f"{url.split('/')[2]}: {exc}") from exc
+    try:
+        body = json.loads(raw) if raw.strip() else {}
+    except ValueError as exc:     # e.g. an HTML error page with status 200: show it so the log says why
+        raise LLMError(f"{url.split('/')[2]}: non-JSON reply {raw[:200]!r}") from exc
     try:
         return str(body["choices"][0]["message"]["content"])
     except (KeyError, IndexError, TypeError) as exc:
@@ -63,10 +66,14 @@ def _gh_cli(system: str, user: str) -> str:
         raise LLMError("gh CLI not available")
     env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")}
     subprocess.run([gh, "extension", "install", "github/gh-models"], env=env, capture_output=True, timeout=120)
-    r = subprocess.run([gh, "models", "run", os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini"],
-                       input=f"{system}\n\n{user}", env=env, capture_output=True, text=True, timeout=240)
+    # Prompt goes as an argument (stdin alone made `gh models run` print its usage text and exit 1).
+    r = subprocess.run([gh, "models", "run", os.getenv("GITHUB_MODEL") or "openai/gpt-4.1-mini", user,
+                        "--system-prompt", system, "--max-tokens", "3000"],
+                       env=env, capture_output=True, text=True, timeout=240, stdin=subprocess.DEVNULL)
     if r.returncode:
-        raise LLMError(f"gh models failed: {r.stderr[-300:]}")
+        err = (r.stderr or r.stdout).strip()
+        first = next((ln for ln in err.splitlines() if ln.strip()), "")
+        raise LLMError(f"gh models failed: {first[:200]} ... {err[-120:]}")
     return r.stdout
 
 
@@ -97,7 +104,8 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
     """Return (parsed JSON, provider). `validate(dict)` may return a list of problems to force a retry."""
     errors: list[str] = []
     for name, fn in _providers():
-        for attempt in range(2):
+        tries = 3 if name == "pollinations" else 2     # last free option: give it one more rewrite
+        for attempt in range(tries):
             try:
                 data = extract_json(fn(system, user, max_tokens))
                 problems = validate(data) if validate else []

@@ -109,8 +109,11 @@ def _short_problems(d: dict) -> list[str]:
     words = sum(len(str(x.get("text", "")).split()) for x in lines)
     if not 5 <= len(lines) <= 12:
         p.append("use 6 to 10 lines")
-    if not 95 <= words <= 175:
-        p.append(f"narration must be 110-155 words, yours is {words}")
+    if words > 175:
+        p.append(f"narration is {words} words, the limit is 155: cut about {words - 145} words "
+                 "(shorten or drop middle lines, keep the hook and the last 2 lines)")
+    elif words < 95:
+        p.append(f"narration is {words} words, it must be 110-155: add about {120 - words} words")
     title = str(d.get("title", ""))
     if not 20 <= len(title) <= 70:
         p.append("title must be 20-70 characters")
