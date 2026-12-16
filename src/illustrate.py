@@ -22,7 +22,7 @@ from src.common import ffmpeg, run
 
 STYLE = ("photorealistic wildlife documentary still, shot on a full-frame cinema camera with a telephoto lens, "
          "National Geographic quality, natural light, shallow depth of field, realistic fur and feather detail, "
-         "true-to-life colours, cinematic film grade, 8k, sharp focus on the animal's eyes, no text, no watermark")
+         "true-to-life colours, cinematic film grade, 8k, sharp focus on the animal's eyes, no text, no signs, no billboards, no writing, no watermark")
 NEGATIVE = ("cartoon, illustration, painting, anime, 3d render, cgi, plastic, text, letters, words, watermark, logo, "
             "signature, blurry, deformed, extra legs, extra limbs, distorted face, gore, blood")
 UA = {"User-Agent": "WildPactBot/1.0 (low-volume, 1 video/day)"}

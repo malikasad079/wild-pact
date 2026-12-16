@@ -102,6 +102,7 @@ def test_story_editor_gate(monkeypatch):
     prompts = []
     monkeypatch.setattr(story, "generate_json", lambda s, u, n, validate=None: prompts.append(u) or (next(drafts), "t"))
     monkeypatch.setattr(story, "critique", lambda st, d: next(reviews))
+    monkeypatch.setattr(story.time, "sleep", lambda s: None)
     out = story.write_story_short(story.pick_story(story_id="hachiko"))
     assert out["title"] == "A Better Title About a Loyal Dog" and out["kind"] == "true"
     assert out["visual"] == "illustrated" and out["synthetic"]
