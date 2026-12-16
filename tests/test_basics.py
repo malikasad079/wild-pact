@@ -54,3 +54,81 @@ def test_relevance_filter():
     assert not relevant({"id": "pixabay-2", "text": "father, baby, family, love"}, "baby elephant")
     assert not relevant({"id": "pixabay-3", "text": "lion, man, safari"}, "lion pride")
     assert relevant({"id": "pexels-4", "text": "https://www.pexels.com/video/lions-resting-in-grass-123/"}, "lion pride")
+
+
+def test_story_bank_and_pick():
+    from src import story
+    bank = story._bank()
+    assert len(bank["stories"]) >= 30
+    ids = [s["id"] for s in bank["stories"]]
+    assert len(ids) == len(set(ids))
+    for s in bank["stories"]:
+        assert s["kind"] in ("true", "journey") and len(s["facts"]) >= 4 and len(s["footage"]) == 3
+        assert not script.text_problems(" ".join(s["facts"] + [s["title_seed"]])), s["id"]
+    assert story.pick_story(story_id="hachiko")["id"] == "hachiko"
+    assert story.pick_story()["facts"]
+
+
+def _story_draft():
+    beats = ["hook", "setup", "struggle", "struggle", "struggle", "turn", "payoff", "payoff"]
+    return {"title": "This Dog Waited 9 Years for Someone Who Never Came", "hook_text": "9 YEARS WAITING",
+            "description": "The true story of Hachiko.",
+            "lines": [{"beat": b, "text": "He waited at this station every day for him " if b == "hook"
+                       else "word " * 13, "footage": "akita dog"} for b in beats]}
+
+
+def test_story_validation():
+    from src import story
+    good = _story_draft()
+    assert story._story_problems(good) == []
+    bad = dict(good, lines=[dict(x, beat="story") for x in good["lines"]])
+    assert story._story_problems(bad)                                          # no beats
+    slow = dict(good, lines=[dict(good["lines"][0], text="Meet Hachiko, a dog in Tokyo")] + good["lines"][1:])
+    assert story._story_problems(slow)                                         # slow opener
+    long = dict(good, lines=[dict(x, text="word " * 20) for x in good["lines"]])
+    assert story._story_problems(long)                                         # too many words
+
+
+def test_story_editor_gate(monkeypatch):
+    from src import story
+    assert story.passes({"hook": 9, "arc": 8, "emotion": 8, "accuracy": 9, "invented": [], "policy_risks": []})
+    assert not story.passes({"hook": 6, "arc": 9, "emotion": 9, "accuracy": 9})
+    assert not story.passes({"hook": 9, "arc": 9, "emotion": 9, "accuracy": 9, "invented": ["born in 1921"]})
+    assert not story.passes({"hook": 9, "arc": 9, "emotion": 9, "accuracy": 9, "policy_risks": ["gore"]})
+    drafts = iter([_story_draft(), dict(_story_draft(), title="A Better Title About a Loyal Dog")])
+    reviews = iter([{"hook": 6, "arc": 7, "emotion": 7, "title": 6, "accuracy": 9, "fixes": ["stronger hook"]},
+                    {"hook": 9, "arc": 9, "emotion": 8, "title": 9, "accuracy": 10}])
+    prompts = []
+    monkeypatch.setattr(story, "generate_json", lambda s, u, n, validate=None: prompts.append(u) or (next(drafts), "t"))
+    monkeypatch.setattr(story, "critique", lambda st, d: next(reviews))
+    out = story.write_story_short(story.pick_story(story_id="hachiko"))
+    assert out["title"] == "A Better Title About a Loyal Dog" and out["illustrative"] and out["kind"] == "true"
+    assert "stronger hook" in prompts[1] and out["format"] == "story_true"
+
+
+def test_story_label_and_description():
+    from src.render import story_tag
+    from src.upload import description, playlist_for
+    s = dict(_story_draft(), type="short", kind="true", format="story_true", illustrative=True)
+    assert story_tag(s) == ("True story", "Illustrative footage")
+    assert story_tag({"type": "short", "format": "pov"}) is None
+    d = description(s, [{"credit": "A", "license": "Pexels License"}])
+    assert "not film of the actual animal" in d
+    assert playlist_for(s) == "True Animal Stories"
+
+
+def test_story_footage_and_cta_rules():
+    from src import story
+    d = _story_draft()
+    seeds = ["akita dog", "dog waiting", "train station"]
+    assert story.footage_problems(d, seeds) == []
+    bad = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], footage="statue")])
+    assert story.footage_problems(bad, seeds)
+    cta = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], text="Like for more true animal stories " * 2)])
+    assert story._story_problems(cta)
+
+
+def test_relevance_accepts_any_animal_word():
+    from src.footage import relevant
+    assert relevant({"id": "pexels-5", "text": "https://www.pexels.com/video/dog-lying-on-floor-1/"}, "akita dog")
+    assert not relevant({"id": "pexels-6", "text": "https://www.pexels.com/video/cat-sleeping-2/"}, "akita dog closeup")

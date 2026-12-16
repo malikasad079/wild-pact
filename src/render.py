@@ -52,20 +52,35 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
-        clips = find_clips(query, portrait, need=pieces, exclude=used_ids)
+        clips = find_clips(query, portrait, need=pieces + 3, exclude=used_ids)
         for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
-            if len(clips) >= pieces:
+            if len(clips) >= pieces + 2:
                 break
-            clips += find_clips(fallback, portrait, need=pieces - len(clips), exclude=used_ids | {c["id"] for c in clips})
-        if not clips and credits:
-            clips = [random.choice(credits)]                  # reuse a clip already in this video
-        if not clips:
+            clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
+                                exclude=used_ids | {c["id"] for c in clips})
+        ready: list[tuple[dict, Path]] = []
+        for clip in clips:                                     # downloads can 404 or be too big: keep going
+            if len(ready) >= pieces:
+                break
+            path = download(clip)
+            if path:
+                ready.append((clip, path))
+        for fallback in seed_words if not ready else []:       # every result failed to download: widen
+            for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
+                path = download(clip)
+                if path:
+                    ready.append((clip, path))
+                    break
+            if ready:
+                break
+        if not ready and credits:                              # reuse a clip already in this video
+            clip = random.choice(credits)
+            path = download(clip)
+            ready = [(clip, path)] if path else []
+        if not ready:
             raise RuntimeError(f"no footage at all for '{query}' (are PEXELS/PIXABAY keys set?)")
         for p in range(pieces):
-            clip = clips[p % len(clips)]
-            path = download(clip)
-            if not path:
-                continue
+            clip, path = ready[p % len(ready)]
             used_ids.add(clip["id"])
             if clip not in credits:
                 credits.append(clip)
@@ -92,7 +107,7 @@ def _ts(t: float) -> str:
 
 
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
-                 hook_text: str = "") -> None:
+                 hook_text: str = "", tag: tuple[str, str] | None = None) -> None:
     size = 86 if short else 58
     margin = 600 if short else 70
     head = f"""[Script Info]
@@ -104,6 +119,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,2,60,60,{margin},1
+Style: Tag,{FONT},{46 if short else 34},&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,1,7,60,60,{170 if short else 40},1
 Style: Hook,{FONT},132,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,70,330,1
 
 [Events]
@@ -114,6 +130,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         txt = hook_text.upper().replace("{", "").replace("}", "")
         events.append(r"Dialogue: 1,0:00:00.00,0:00:02.20,Hook,,0,0,0,,"
                       r"{\fscx70\fscy70\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}" + txt)
+    if tag:                            # "TRUE STORY / Illustrative footage": honest label, top-left, first 4 s
+        big, small = (t.replace("{", "").replace("}", "") for t in tag)
+        events.append(f"Dialogue: 2,0:00:00.00,0:00:04.00,Tag,,0,0,0,,{{\\fad(150,300)}}{big.upper()}"
+                      + (f"\\N{{\\fs{30 if short else 24}\\c&H00FFFFFF&\\b0}}{small}" if small else ""))
     group = 3 if short else 6
     for line, off in zip(lines, offsets):
         words = line.words
@@ -145,7 +165,7 @@ def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = 
 
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
-             hook_text: str = "") -> Path:
+             hook_text: str = "", tag: tuple[str, str] | None = None) -> Path:
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -169,7 +189,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     amb = workdir / "ambience.wav"
     _concat(ambi, amb, workdir, reencode_audio=True)
     ass = workdir / "captions.ass"
-    captions_ass(lines, offsets, w, h, ass, short, hook_text)
+    captions_ass(lines, offsets, w, h, ass, short, hook_text, tag)
     ass_arg = ass.resolve().as_posix().replace(":", r"\:")
     vf = f"tpad=stop_mode=clone:stop_duration=2,ass='{ass_arg}'"
     if cards:
@@ -247,17 +267,25 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
         return None
 
 
+def story_tag(script: dict) -> tuple[str, str] | None:
+    if str(script.get("format", "")).startswith("story"):
+        return ("True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story",
+                "Illustrative footage" if script.get("illustrative") else "")
+    return None
+
+
 def render_short(script: dict) -> dict:
     work = WORK / script["slug"]
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = narrate(texts, script["voice"], work / "voice", max_total=38.0)
-    # a new shot every ~1.8 s (was 2.6): fast cuts keep thumbs off the swipe
-    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920, 1.8, work, gap=0.06)
+    lines = narrate(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
+    # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
+    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
+                                       script.get("shot_len", 1.8), work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
-             hook_text=script.get("hook_text") or script.get("thumbnail_text", ""))
+             hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script))
     problems = quality_check(out, work / "voice.wav", short=True)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
@@ -285,7 +313,7 @@ def render_long(script: dict) -> dict:
             chapters.append((t, chapter_at_line[i]))
         t += ln.dur + 0.25
     out = OUT / "long" / f"{script['slug']}.mp4"
-    assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards)
+    assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards, tag=story_tag(script))
     problems = quality_check(out, work / "voice.wav", short=False)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))

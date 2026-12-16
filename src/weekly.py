@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from src.common import CONFIG, DATA, ROOT, load_json, save_json
 from src.llm import generate_json
+from src.script import text_problems
 
 INSIGHTS = DATA / "competitor_insights.json"
 LEARNED = DATA / "learned.json"
@@ -121,10 +122,15 @@ def reweight(mine: list[dict]) -> dict:
     shorts = [m for m in mine if m.get("type") == "short"]
     if len(shorts) >= 6:
         med = statistics.median([m["vpd"] for m in shorts]) or 1
-        for field, key, base in (("kind", "kind_weights", {"ally": .45, "hunt": .35, "clever": .2}),
-                                 ("format", "format_weights", {})):
+        story = [m for m in shorts if str(m.get("format", "")).startswith("story")]
+        classic = [m for m in shorts if m not in story]
+        for field, key, base, subset in (("kind", "kind_weights", {"ally": .45, "hunt": .35, "clever": .2}, classic),
+                                         ("format", "format_weights", {}, classic),
+                                         ("kind", "story_weights", {"true": .6, "journey": .4}, story)):
+            if len(subset) < 4:
+                continue
             groups = defaultdict(list)
-            for m in shorts:
+            for m in subset:
                 score = m["vpd"] / med * (1 + (m.get("avg_viewed_pct", 70) - 70) / 100)
                 groups[m.get(field)].append(score)
             old = learned.get(key, base)
@@ -159,6 +165,11 @@ Return JSON: {{"weaknesses": ["...5 concrete weaknesses vs the leaders..."],
  "tips": ["...5 short, specific instructions for next week's scripts (hooks, titles, pacing, topics)..."],
  "fresh_topics": [{{"kind": "ally|hunt|clever", "topic": "...true, well documented animal behaviour...",
                    "footage": ["animal word", "animal action", "habitat"]}}  ...10 items],
+ "fresh_stories": [{{"kind": "true|journey", "id": "short-kebab-id", "title_seed": "one-line hook of the story",
+                    "facts": ["5-6 short facts. true = a real, well documented individual animal (name, place, year);
+                              journey = a real species' documented life challenge. Only facts you are sure of."],
+                    "footage": ["species word", "species action", "habitat"]}}  ...6 items, none involving animal
+                    cruelty, staged rescues or gore],
  "schedule_note": "one sentence: keep or change our posting times and why"}}
 Never suggest staged rescues, distress bait, gore, or calling the channel educational."""
     try:
@@ -175,6 +186,13 @@ Never suggest staged rescues, distress bait, gore, or calling the channel educat
         if isinstance(t, dict) and t.get("topic") and t.get("footage") and t["topic"].lower() not in known:
             fresh.append({"kind": t.get("kind", "ally"), "topic": t["topic"], "footage": list(t["footage"])[:3]})
     save_json(DATA / "fresh_topics.json", fresh[-120:])
+    stories = load_json(DATA / "fresh_stories.json", [])
+    known = {t["id"] for t in stories} | {t["id"] for t in load_json(ROOT / "content" / "stories.json", {}).get("stories", [])}
+    for t in advice.get("fresh_stories", []):
+        if (isinstance(t, dict) and t.get("id") and t.get("facts") and t.get("footage") and t["id"] not in known
+                and t.get("kind") in ("true", "journey") and not text_problems(" ".join(map(str, t["facts"])))):
+            stories.append({k: t[k] for k in ("kind", "id", "title_seed", "facts", "footage") if k in t})
+    save_json(DATA / "fresh_stories.json", stories[-80:])
     today = date.today().isoformat()
     md = [f"# {CONFIG['name']} weekly review, {today}", "",
           "## Leaders this week", *[f"- {r['channel']}: {r['title']} ({r['views']:,} views)" for r in comp["rows"][:10]], "",
@@ -183,7 +201,7 @@ Never suggest staged rescues, distress bait, gore, or calling the channel educat
                              or ["- no published videos yet"]), "",
           "## Weaknesses found", *[f"- {w}" for w in advice.get("weaknesses", [])], "",
           "## Fixes applied to next week's scripts", *[f"- {t}" for t in advice.get("tips", [])], "",
-          f"## Topic weights now\n- kinds: {learned.get('kind_weights', 'default')}\n- formats: {learned.get('format_weights', 'default')}",
+          f"## Topic weights now\n- stories: {learned.get('story_weights', 'default')}\n- kinds: {learned.get('kind_weights', 'default')}\n- formats: {learned.get('format_weights', 'default')}",
           "", f"## Schedule\n{advice.get('schedule_note', '')}", ""]
     path = ROOT / "reports" / f"weekly_{today}.md"
     path.parent.mkdir(exist_ok=True)

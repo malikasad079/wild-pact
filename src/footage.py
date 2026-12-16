@@ -156,6 +156,11 @@ PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|child|childr
                     r"dad|mom|human|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
 
 
+GENERIC = {"baby", "young", "wild", "mother", "closeup", "close", "up", "running", "walking", "flying", "swimming",
+           "waiting", "jumping", "standing", "lying", "sleeping", "eating", "underwater", "slow", "motion", "macro",
+           "night", "herd", "pack", "group", "two", "big", "small", "little", "old", "face", "portrait", "shot"}
+
+
 def relevant(clip: dict, query: str) -> bool:
     """Clip must actually show the animal (its name in tags/URL) and no people, toys or CGI."""
     text = clip.get("text", "").lower().replace("-", " ")
@@ -163,10 +168,8 @@ def relevant(clip: dict, query: str) -> bool:
         return clip["id"].startswith("commons-")
     if PEOPLE.search(text):
         return False
-    animal = query.lower().split()[-1] if query.lower().split()[0] in ("baby", "young", "wild", "mother") else \
-        query.lower().split()[0]
-    stem = animal.rstrip("s")
-    return stem in text
+    words = [w for w in query.lower().split() if w not in GENERIC] or query.lower().split()[:1]
+    return any(w.rstrip("s") in text for w in words)       # "akita dog" accepts a clip tagged "dog"
 
 
 def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:

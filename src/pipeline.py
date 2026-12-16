@@ -1,6 +1,8 @@
 """Wild Pact end-to-end runner.
 
-  python -m src.pipeline --short            # GitHub Actions, daily: script -> voice -> real footage -> upload
+  python -m src.pipeline --short            # GitHub Actions, daily: story script -> voice -> real footage -> upload
+  python -m src.pipeline --short --story hachiko   # a chosen story from content/stories.json
+  python -m src.pipeline --short --classic  # the old fact-style Short instead of a story
   python -m src.pipeline --long             # owner's PC (Task Scheduler), Sat + Mon evening
   python -m src.pipeline --short --dry-run  # render only, no upload, keeps the mp4 in output/
   python -m src.pipeline --banner           # one-time: upload branding/banner_2560x1440.png
@@ -72,11 +74,26 @@ def already_scheduled(slot: datetime, max_seconds: int) -> bool:
     return False
 
 
-def do_short(dry: bool, topic: str | None = None, force: bool = False) -> int:
+def _story_script(story_id: str | None) -> dict:
+    from src.llm import LLMError
+    from src.story import pick_story, write_story_short
+    story = pick_story(story_id=story_id)
+    try:
+        return write_story_short(story)
+    except LLMError as exc:          # a risky or unwritable story: try a different one before giving up
+        print(f"[short] story '{story['id']}' rejected ({exc}); trying another")
+        return write_story_short(pick_story())
+
+
+def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
+             classic: bool = False) -> int:
     from src.render import render_short
     slot = next_short_slot()
     if not dry and not force and already_scheduled(slot, 180):
         return 0
+    if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
+        script = _story_script(story)
+        return _finish_short(script, slot, dry, render_short)
     chosen, extra = None, ""
     if topic:   # "kind|topic|footage1,footage2,footage3[|format]" from a manual run
         parts = topic.split("|")
@@ -84,7 +101,13 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False) -> int:
         extra = ("This is a flagship video: the hook must stop the scroll in the first second with a shocking true "
                  "number or contrast, every line must escalate, and the last line must make people replay it.")
     script = write_short(chosen, parts[3] if topic and len(parts) > 3 else None, extra)
+    return _finish_short(script, slot, dry, render_short)
+
+
+def _finish_short(script: dict, slot: datetime, dry: bool, render_short) -> int:
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
+    print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
+                                             for x in script["lines"]))
     res = render_short(script)
     print(f"[short] rendered {res['video']} ({res['duration']:.1f}s)")
     if dry:
@@ -102,7 +125,11 @@ def do_long(dry: bool, theme: str | None) -> int:
     slot = next_long_slot()
     if not dry and already_scheduled(slot, 10 ** 6):
         return 0
-    script = write_long(theme)
+    if theme or CONFIG.get("shortMode", "story") != "story":
+        script = write_long(theme)
+    else:
+        from src.story import write_story_long
+        script = write_story_long()
     print(f"[long] {script['title']} -> {slot}")
     res = render_long(script)
     print(f"[long] rendered {res['video']} ({res['duration'] / 60:.1f} min)")
@@ -143,11 +170,13 @@ def main() -> int:
     ap.add_argument("--theme")
     ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
+    ap.add_argument("--story", help="story id from content/stories.json")
+    ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
     if a.short or a.long:
         from src.common import free_space
         try:
-            return do_short(a.dry_run, a.topic, a.force) if a.short else do_long(a.dry_run, a.theme)
+            return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:
             if not a.dry_run:          # uploaded (or failed): leave no clips, renders or temp files behind
                 free_space()
