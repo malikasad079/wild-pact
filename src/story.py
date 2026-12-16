@@ -149,7 +149,8 @@ Story structure (label each line with "beat"):
 {insights_brief()}
 {extra}
 
-Example of the quality bar (a DIFFERENT story, for style only, never copy its words):
+Example of the quality bar. It is a DIFFERENT story, shown for style only: do NOT tell this pigeon story,
+tell the story above:
   [hook] She was shot down. She kept flying anyway.
   [setup] Cher Ami was a small pigeon in the First World War.
   [struggle] Five hundred soldiers were trapped in a forest, and their own army was shelling them by mistake.
@@ -226,12 +227,27 @@ def _score(review: dict) -> float:
     return sum(review.get(k, 0) for k in ("hook", "arc", "emotion", "title", "accuracy")) - penalty
 
 
+def on_story_problems(d: dict, story: dict) -> list[str]:
+    """The writer must tell THIS story, not the style example (it once retold Cher Ami instead of Hachiko)."""
+    from src.footage import GENERIC
+    text = " ".join([str(d.get("title", ""))] + [str(x.get("text", "")) for x in d.get("lines", [])]).lower()
+    p = []
+    if story["id"] != "cher-ami" and re.search(r"cher ami|pigeon|194 men|lost battalion", text):
+        p.append("you retold the STYLE EXAMPLE (the pigeon). Tell the story you were given instead")
+    animals = {w.rstrip("s") for f in story["footage"] for w in f.lower().split() if w not in GENERIC}
+    names = {w.lower() for w in re.findall(r"\b[A-Z][a-z]{3,}\b", " ".join(story["facts"]))}
+    if not any(a in text for a in animals) and not any(n in text for n in names):
+        p.append(f"this script is not about the story given ({story['title_seed']}): tell that story")
+    return p
+
+
 def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 3) -> dict:
     story = story or pick_story()
     best, best_review, notes = None, None, ""
     for r in range(rounds):
         data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
-                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"]))
+                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
+                                       + on_story_problems(d, story))
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
         try:

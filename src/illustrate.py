@@ -47,7 +47,7 @@ def _cloudflare(prompt: str, seed: int) -> bytes | None:
     import base64
     import json
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-    bodies = [{"prompt": prompt[:2000], "steps": 6, "seed": seed}, {"prompt": prompt[:1000], "steps": 4},
+    bodies = [{"prompt": prompt[:2000], "steps": 8}, {"prompt": prompt[:1000], "steps": 4},
               {"prompt": prompt[:500]}]
     for attempt in range(3):
         body = json.dumps(bodies[min(attempt, len(bodies) - 1)]).encode()

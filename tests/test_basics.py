@@ -152,3 +152,12 @@ def test_cta_variants_rejected():
     for cta in ("Like & share if you felt his heart", "Subscribe for more stories like this one today"):
         bad = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], text=cta + " word word word word word word")])
         assert story._story_problems(bad), cta
+
+
+def test_story_must_be_the_given_one():
+    from src import story
+    h = story.pick_story(story_id="hachiko")
+    assert story.on_story_problems(_story_draft(), h) == []
+    pigeon = dict(_story_draft(), title="How a Wounded Pigeon Saved 194 Soldiers",
+                  lines=[{"text": "Cher Ami flew on", "footage": "pigeon"}])
+    assert story.on_story_problems(pigeon, h)
