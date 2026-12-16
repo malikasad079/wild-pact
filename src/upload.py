@@ -55,7 +55,7 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
     parts = [body.strip(), ""]
     if script.get("visual") == "illustrated":
-        parts += ["Illustrated with AI-generated artwork, narrated with an AI voice. "
+        parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
                      "Based on the real life of this species."), ""]
     elif script.get("illustrative"):

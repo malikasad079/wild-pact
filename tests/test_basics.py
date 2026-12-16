@@ -140,8 +140,8 @@ def test_illustrated_label_and_disclosure():
     from src.render import story_tag
     from src.upload import description
     s = dict(_story_draft(), type="short", kind="true", format="story_true", visual="illustrated", synthetic=True)
-    assert story_tag(s) == ("True story", "AI-illustrated")
-    assert "AI-generated artwork" in description(s, [])
+    assert story_tag(s) == ("True story", "AI-generated visuals")
+    assert "AI-generated (realistic recreations" in description(s, [])
     from src.illustrate import MOVES, scene_prompt
     assert "Akita" in scene_prompt(s["character"], "at the station", "Close-up portrait") and len(MOVES) == 5
 

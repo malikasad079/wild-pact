@@ -271,7 +271,7 @@ def story_tag(script: dict) -> tuple[str, str] | None:
     if str(script.get("format", "")).startswith("story"):
         big = "True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story"
         if script.get("visual") == "illustrated":
-            return big, "AI-illustrated"
+            return big, "AI-generated visuals"
         return big, "Illustrative footage" if script.get("illustrative") else ""
     return None
 

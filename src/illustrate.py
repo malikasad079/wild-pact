@@ -1,4 +1,4 @@
-"""Illustrated story scenes: free AI pictures of the SAME animal in every scene, animated with camera motion.
+"""Story scenes: free photorealistic AI pictures of the SAME animal in every scene, animated with camera motion.
 
 Images come from Pollinations (free; POLLINATIONS_API_KEY optional, anonymous endpoint otherwise). One fixed
 character description, art style and seed per video keep the animal looking the same from scene to scene.
@@ -19,9 +19,11 @@ from pathlib import Path
 
 from src.common import ffmpeg, run
 
-STYLE = ("cinematic digital painting, Pixar-quality storybook illustration, rich warm colours, soft volumetric "
-         "light, expressive eyes, highly detailed, vertical composition, no text, no letters, no watermark")
-NEGATIVE = "text, letters, words, watermark, logo, signature, blurry, deformed, extra legs, gore, blood"
+STYLE = ("photorealistic wildlife documentary still, shot on a full-frame cinema camera with a telephoto lens, "
+         "National Geographic quality, natural light, shallow depth of field, realistic fur and feather detail, "
+         "true-to-life colours, cinematic film grade, 8k, sharp focus on the animal's eyes, no text, no watermark")
+NEGATIVE = ("cartoon, illustration, painting, anime, 3d render, cgi, plastic, text, letters, words, watermark, logo, "
+            "signature, blurry, deformed, extra legs, extra limbs, distorted face, gore, blood")
 UA = {"User-Agent": "WildPactBot/1.0 (low-volume, 1 video/day)"}
 _last = {"t": 0.0, "fails": 0}
 
@@ -94,7 +96,7 @@ def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 3) -
 
 
 def scene_prompt(character: str, scene: str, shot: str) -> str:
-    return f"{shot} of {character}, the animal in the centre of the frame. {scene}. {STYLE}"
+    return f"{STYLE}. {shot} of {character}, the animal in the centre of the frame. {scene}. Photograph, real life."
 
 
 MOVES = [
@@ -113,7 +115,8 @@ def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int) -> None
     z, x, y = (s.format(n=frames) for s in MOVES[move % len(MOVES)])
     vf = (f"scale={w * 2}:{h * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w * 2}:{h * 2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,"
-          f"eq=contrast=1.04:saturation=1.08,vignette=PI/6,fade=t=in:st=0:d=0.18,setsar=1,format=yuv420p")
+          f"eq=contrast=1.05:saturation=1.04:gamma=0.98,colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.03,"
+          f"noise=alls=5:allf=t,vignette=PI/5,fade=t=in:st=0:d=0.25,setsar=1,format=yuv420p")
     run([ffmpeg(), "-y", "-loglevel", "error", "-loop", "1", "-i", str(img), "-frames:v", str(frames),
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
 
@@ -129,8 +132,8 @@ def build_scenes(lines, script: dict, w: int, h: int, workdir: Path, gap: float,
         x = script["lines"][idx]
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)
         pieces = max(1, round(span / shot_len))
-        framing = ["Wide cinematic shot", "Close-up portrait"] if pieces > 1 else \
-            [random.choice(["Cinematic medium shot", "Dramatic close-up", "Wide cinematic shot"])]
+        framing = ["Wide establishing shot", "Telephoto close-up"] if pieces > 1 else \
+            [random.choice(["Medium telephoto shot", "Intimate close-up", "Wide establishing shot"])]
         done: list[Path] = []
         for p in range(pieces):
             img = picture(scene_prompt(character, x.get("scene") or x["text"], framing[p % len(framing)]),

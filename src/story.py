@@ -134,8 +134,9 @@ Story structure (label each line with "beat"):
 - "character": ONE fixed visual description of the main animal, used for every illustrated scene so it looks the
   same each time: species, colours, markings, age, one distinctive detail (e.g. "a cream and white Akita dog with a
   curled tail and a red collar"). Real appearance when it is a real animal.
-- Each line gets a "scene": what the picture shows (setting, action, time of day, weather, mood, other animals or
-  people as silhouettes), 12-30 words, no text or signs in the picture, nothing gory.
+- Each line gets a "scene": what a wildlife photographer would capture (setting, action, time of day, weather,
+  light, mood; people only as distant silhouettes), 12-30 words, realistic and physically possible, no text or
+  signs in the picture, nothing gory.
 - NO "like / subscribe / follow" in the narration. NO dates as the first words of a line. Never just list facts:
   every line must make the viewer need the next one.
 - "hook_text": 2-5 words shown huge on screen for the first 2 seconds (not the same words as the hook),
