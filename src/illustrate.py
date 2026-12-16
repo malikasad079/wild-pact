@@ -14,6 +14,7 @@ import os
 import random
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -45,18 +46,26 @@ def _cloudflare(prompt: str, seed: int) -> bytes | None:
         return None
     import base64
     import json
-    body = json.dumps({"prompt": prompt[:2000], "steps": 6, "seed": seed}).encode()
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    bodies = [{"prompt": prompt[:2000], "steps": 6, "seed": seed}, {"prompt": prompt[:1000], "steps": 4},
+              {"prompt": prompt[:500]}]
     for attempt in range(3):
+        body = json.dumps(bodies[min(attempt, len(bodies) - 1)]).encode()
         try:
             req = urllib.request.Request(url, data=body, method="POST", headers={
-                **UA, "Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+                **UA, "Authorization": f"Bearer {tok.strip()}", "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 res = json.loads(r.read().decode())
             img = (res.get("result") or {}).get("image")
             if img:
                 return base64.b64decode(img)
             print(f"[illustrate] cloudflare: no image {str(res)[:160]}")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read()[:300].decode("utf-8", "replace")
+            print(f"[illustrate] cloudflare failed (try {attempt + 1}): HTTP {exc.code} {detail}")
+            if exc.code in (401, 403):
+                break
+            time.sleep(3)
         except Exception as exc:  # noqa: BLE001
             print(f"[illustrate] cloudflare failed (try {attempt + 1}): {str(exc)[:160]}")
             time.sleep(5 + 5 * attempt)
