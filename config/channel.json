@@ -6,13 +6,16 @@
   "language": "en",
   "madeForKids": false,
   "containsSyntheticMedia": false,
-  "_syntheticNote": "Footage is real licensed wildlife video. Only the narration voice is synthetic, which YouTube does not require us to disclose. If an AI-generated clip is ever added, set this to true.",
-  "tagline": "Real wild animals. Real alliances. Real hunts.",
+  "_syntheticNote": "Footage is real licensed wildlife video. Only the narration voice is synthetic, which YouTube does not require us to disclose. True stories use real footage of the same species and are labelled 'Illustrative footage' on screen and in the description. If an AI-generated clip is ever added, set this to true.",
+  "tagline": "Real animals. True stories.",
   "schedule": {
     "_timezone": "Audience is US/UK. Times are UTC. 21:00 UTC = 4 PM New York / 9 PM London.",
     "shortPublishUtc": "21:00",
     "fridayShortPublishUtc": "22:00",
-    "longDays": ["Sunday", "Tuesday"],
+    "longDays": [
+      "Sunday",
+      "Tuesday"
+    ],
     "longPublishUtc": "15:00"
   },
   "voices": [
@@ -32,8 +35,22 @@
     "AfricanWildlifeFoundation": 0.4
   },
   "baseTags": [
-    "wildlife", "animals", "wild animals", "nature", "animal behavior",
-    "predator vs prey", "animals helping each other", "animal friendship",
-    "safari", "wildlife video", "amazing animals", "animal instincts"
-  ]
+    "animal stories",
+    "true animal stories",
+    "animals",
+    "wildlife",
+    "amazing animals",
+    "animal story",
+    "loyal animals",
+    "animal friendship",
+    "nature",
+    "wild animals"
+  ],
+  "shortMode": "story",
+  "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
+  "playlists": {
+    "true": "True Animal Stories",
+    "journey": "Wild Journeys",
+    "long": "True Animal Stories (Full Episodes)"
+  }
 }

@@ -19,6 +19,14 @@ on:
         description: "Optional hand-picked topic: kind|topic|footage,words[|format]"
         type: string
         default: ""
+      story:
+        description: "Optional story id from content/stories.json (e.g. hachiko). Empty = pick one"
+        type: string
+        default: ""
+      classic:
+        description: "Make the old fact-style Short instead of a story"
+        type: boolean
+        default: false
       force:
         description: "Upload even if today's Short already exists"
         type: boolean
@@ -62,11 +70,14 @@ jobs:
       - name: Make and schedule today's Short
         env:
           TOPIC: ${{ inputs.topic }}
+          STORY: ${{ inputs.story }}
         run: |
           ARGS=(--short)
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
           [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
           [ -n "$TOPIC" ] && ARGS+=(--topic "$TOPIC")
+          [ -n "$STORY" ] && ARGS+=(--story "$STORY")
+          [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
         if: inputs.dry_run == true

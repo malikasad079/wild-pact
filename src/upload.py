@@ -54,13 +54,18 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     import re
     body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
     parts = [body.strip(), ""]
+    if script.get("illustrative"):
+        parts += ["True story. The clips are real wildlife footage of the same species used to illustrate it, "
+                  "not film of the actual animal.", ""]
+    elif str(script.get("format", "")).startswith("story"):
+        parts += ["A real species' real life journey, told as one animal's story with real wildlife footage.", ""]
     if chapters:
         for t, name in chapters:
             parts.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
         parts.append("")
     if script.get("question"):
         parts += [f"💬 {script['question']}", ""]
-    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a new wild story every day.")
+    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.")
     parts.append("")
     parts.append("Footage: " + "; ".join(sorted({f"{c['credit']} ({c['license']})" for c in credits}))[:900])
     tags = script.get("hashtags") or ["#wildlife", "#animals", "#nature"]
@@ -106,6 +111,7 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
         except Exception as exc:  # noqa: BLE001  (needs a verified channel)
             print(f"thumbnail not set: {exc}")
+    add_to_playlist(yt, vid, script)
     if script.get("question"):
         try:   # comment from the channel (pin it in Studio; the API cannot pin)
             yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {
@@ -113,6 +119,36 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         except Exception as exc:  # noqa: BLE001  (comments open only after publish on some channels)
             print(f"comment skipped: {exc}")
     return vid
+
+
+def playlist_for(script: dict) -> str | None:
+    fmt = str(script.get("format", ""))
+    if not fmt.startswith("story"):
+        return None
+    return CONFIG.get("playlists", {}).get("long" if script["type"] == "long" else script.get("kind", "true"))
+
+
+def add_to_playlist(yt, vid: str, script: dict) -> None:
+    """Series playlists keep viewers binge-watching (session time is a strong ranking signal)."""
+    name = playlist_for(script)
+    if not name:
+        return
+    try:
+        pid = None
+        resp = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        for p in resp.get("items", []):
+            if p["snippet"]["title"] == name:
+                pid = p["id"]
+        if not pid:
+            pid = yt.playlists().insert(part="snippet,status", body={
+                "snippet": {"title": name, "description": f"{name} from {CONFIG['name']}. "
+                                                          "Real animals, real stories, a new one every day."},
+                "status": {"privacyStatus": "public"}}).execute()["id"]
+        yt.playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+        print(f"added to playlist '{name}'")
+    except Exception as exc:  # noqa: BLE001  (never fail an upload over a playlist)
+        print(f"playlist skipped: {exc}")
 
 
 def published_since(hours: float, max_seconds: int) -> list[dict]:

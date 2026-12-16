@@ -14,6 +14,20 @@ Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late af
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
 
+## Story mode (default since Dec 2026)
+Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> turn -> payoff), not a fact list.
+* `content/stories.json`: 32 seeds. `true` = a real, documented animal (Hachiko, Togo, Wisdom, Binti Jua...) and the
+  script may only use the facts listed. `journey` = a real species' real life challenge (salmon run, emperor penguin dad).
+  The weekly review adds new seeds to `data/fresh_stories.json`.
+* `src/story.py` writes the script, then a second LLM pass scores it like a strict editor (hook, arc, emotion, title,
+  accuracy, invented details, policy risks). Below 8/8/7/8, or any invented detail or policy risk, it is rewritten
+  (3 drafts max; a story that still carries a policy risk is dropped for another one).
+* True stories show "TRUE STORY / Illustrative footage" on screen for 4 s and say so in the description, because the
+  clips are real footage of the same species, not of that exact animal. No AI visuals, so `containsSyntheticMedia` stays false.
+* Videos go into series playlists ("True Animal Stories", "Wild Journeys") so viewers binge.
+* Long videos are 5-7 true stories, one chapter each.
+* Manual run: Actions -> daily Short -> `story` = an id such as `hachiko`; `classic` = the old fact Short.
+
 ## Pipeline
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 and a different voice, then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
