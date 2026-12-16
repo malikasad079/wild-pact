@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import random
 import re
+import time
 from datetime import datetime, timezone
 
 from src.common import CONFIG, DATA, ROOT, load_json, slugify
@@ -131,9 +132,12 @@ Story structure (label each line with "beat"):
 - Each line gets a 1-3 word footage search phrase for a stock clip, built ONLY from these: {', '.join(story['footage'])}
   (you may add an action word: "dog running", "albatross flying"). Never objects or ideas ("statue", "clock").
   The first line's footage must be a strong close-up or moving shot.
-- "character": ONE fixed visual description of the main animal, used for every illustrated scene so it looks the
-  same each time: species, colours, markings, age, one distinctive detail (e.g. "a cream and white Akita dog with a
-  curled tail and a red collar"). Real appearance when it is a real animal.
+- "character": ONE fixed visual description of the main animal, used for every scene so it looks the same each
+  time. Start with the exact common species name, then its REAL natural colours and markings as a wildlife
+  photographer would see them (e.g. "a young blue wildebeest calf with smooth tan-brown fur and a dark face",
+  "a cream and white Akita dog with a curled tail"). Never invent fantasy colours or patterns.
+- Each line gets a "shot": one of "wide", "action", "medium", "close-up", "aerial". Vary them like a real
+  documentary: at least half must be wide, action or aerial, never two close-ups in a row.
 - Each line gets a "scene": what a wildlife photographer would capture (setting, action, time of day, weather,
   light, mood; people only as distant silhouettes), 12-30 words, realistic and physically possible, no text or
   signs in the picture, nothing gory.
@@ -164,7 +168,7 @@ into the first.
 
 JSON shape:
 {{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "character": "...",
-  "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...", "scene": "...", "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
+  "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...", "shot": "wide", "scene": "...", "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
   "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
 
 
@@ -248,6 +252,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
         data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
                                        validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
                                        + on_story_problems(d, story))
+        time.sleep(15 if r else 0)                     # free LLM tier: tokens per minute, let it breathe
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
         try:

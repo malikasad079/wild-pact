@@ -143,7 +143,7 @@ def test_illustrated_label_and_disclosure():
     assert story_tag(s) == ("True story", "AI-generated visuals")
     assert "AI-generated (realistic recreations" in description(s, [])
     from src.illustrate import MOVES, scene_prompt
-    assert "Akita" in scene_prompt(s["character"], "at the station", "Close-up portrait") and len(MOVES) == 5
+    assert "Akita" in scene_prompt(s["character"], "at the station", "close-up") and len(MOVES) == 5
 
 
 def test_cta_variants_rejected():

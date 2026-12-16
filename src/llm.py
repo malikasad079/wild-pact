@@ -57,8 +57,7 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
 def _providers():
     groq = os.getenv("GROQ_API_KEY")
     if groq:
-        for model in [m for m in (os.getenv("GROQ_MODEL"),) if m] + ["openai/gpt-oss-120b", "llama-3.3-70b-versatile",
-                                                                     "openai/gpt-oss-20b"]:
+        for model in [m for m in (os.getenv("GROQ_MODEL"),) if m] + ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]:
             yield f"groq:{model}", lambda s, u, n, m=model: _post(
                 "https://api.groq.com/openai/v1/chat/completions", groq, m, s, u, n, json_mode=True)
     orr = os.getenv("OPENROUTER_API_KEY")

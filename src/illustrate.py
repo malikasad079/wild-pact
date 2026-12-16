@@ -104,8 +104,17 @@ def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 3) -
     return None
 
 
+SHOTS = {"wide": "Wide establishing wildlife photograph, the animal small in a vast real landscape",
+         "action": "Fast-action wildlife photograph with motion and dust or splashes, the animal mid-movement",
+         "aerial": "Aerial drone photograph from high above",
+         "medium": "Medium telephoto wildlife photograph showing the whole animal",
+         "close-up": "Intimate telephoto close-up photograph of the face"}
+
+
 def scene_prompt(character: str, scene: str, shot: str) -> str:
-    return f"{STYLE}. {shot} of {character}, the animal in the centre of the frame. {scene}. Photograph, real life."
+    lead = SHOTS.get(shot.lower(), shot)
+    return (f"{lead}: {character}. {scene}. Anatomically correct real {character.split(' with ')[0]}, exactly as it "
+            f"looks in nature. {STYLE}")
 
 
 MOVES = [
@@ -141,8 +150,8 @@ def build_scenes(lines, script: dict, w: int, h: int, workdir: Path, gap: float,
         x = script["lines"][idx]
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)
         pieces = max(1, round(span / shot_len))
-        framing = ["Wide establishing shot", "Telephoto close-up"] if pieces > 1 else \
-            [random.choice(["Medium telephoto shot", "Intimate close-up", "Wide establishing shot"])]
+        first = str(x.get("shot") or random.choice(["wide", "medium", "action"]))
+        framing = [first, "close-up" if first != "close-up" else "wide"] if pieces > 1 else [first]
         done: list[Path] = []
         for p in range(pieces):
             img = picture(scene_prompt(character, x.get("scene") or x["text"], framing[p % len(framing)]),
