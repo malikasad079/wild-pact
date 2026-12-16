@@ -110,6 +110,9 @@ Story: {story['title_seed']}
 {facts}
 Footage: real stock clips of the same species, found by search: {', '.join(story['footage'])}
 
+First brainstorm 5 very different hooks in "hook_options" (a shocking number, a cliffhanger moment, a mystery,
+an emotional line, a bold claim), then use the single strongest one as the hook line.
+
 Story structure (label each line with "beat"):
 1. hook (1 line, max 12 words): open on the most emotional or shocking moment, mid-story, e.g.
    "He waited at this station every day. For nine years." / "She is 74 and still raising chicks."
@@ -149,7 +152,7 @@ Notice: the hook is the most dramatic moment, short sentences, a cliffhanger eve
 into the first.
 
 JSON shape:
-{{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...",
+{{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...",
   "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
   "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
 
@@ -170,7 +173,12 @@ Facts the writer was given:
  if story['kind'] == 'true' else
  "This is a species story: well-known general facts about the species are fine; flag only specific numbers, names or events that are not in the facts and are not well established."}
 
+Alternative hooks the writer considered: {d.get('hook_options') or []}
+
 Return JSON: {{"hook": 1-10 (would a scrolling viewer stop in 1 second?),
+ "best_hook": "the strongest hook among the script's first line and the alternatives, or a better one you write
+               from the facts (max 12 words, must still lead into line 2)",
+ "best_hook_score": 1-10,
  "arc": 1-10 (clear beginning, struggle, turn, ending; would they watch to the end?),
  "emotion": 1-10, "title": 1-10 (would they click?),
  "accuracy": 1-10 (10 = every claim is in the facts),
@@ -215,6 +223,15 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
         data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
                                        validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"]))
         review = critique(story, data)
+        hook = str(review.get("best_hook") or "").strip()
+        try:
+            better = float(review.get("best_hook_score", 0)) > review.get("hook", 0)
+        except (TypeError, ValueError):
+            better = False
+        if better and hook and len(hook.split()) <= 14 and not text_problems(hook):
+            print(f"[story] editor's stronger hook: {hook}")         # swap in the editor's pick
+            data["lines"][0]["text"] = hook
+            review["hook"] = float(review["best_hook_score"])
         print(f"[story] draft {r + 1}: {data.get('title')} | scores "
               f"{ {k: review.get(k) for k in ('hook', 'arc', 'emotion', 'title', 'accuracy')} } "
               f"invented={review.get('invented')} risks={review.get('policy_risks')}")
