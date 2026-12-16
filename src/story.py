@@ -84,8 +84,21 @@ def _story_problems(d: dict) -> list[str]:
         p.append("hook_text must be 1-5 words")
     if any(not x.get("footage") for x in lines):
         p.append("every line needs a footage search phrase")
+    if re.search(r"\b(like|subscribe|follow|comment)\b.{0,25}\b(for more|this video|the channel|below)\b",
+                 " ".join(str(x.get("text", "")) for x in lines), flags=re.I):
+        p.append("no like/subscribe/comment requests in the narration: they break the loop")
     blob = " ".join([title, str(d.get("description", "")), " ".join(str(x.get("text", "")) for x in lines)])
     return p + text_problems(blob)
+
+
+def footage_problems(d: dict, seeds: list[str]) -> list[str]:
+    """Stock libraries only have the species, not 'statue' or 'clock timeline': keep every shot on the animal."""
+    from src.footage import GENERIC
+    allowed = {w.rstrip("s") for s in seeds for w in s.lower().split() if w not in GENERIC}
+    bad = [x.get("footage", "") for x in d.get("lines", [])
+           if not any(w.rstrip("s") in allowed for w in str(x.get("footage", "")).lower().split())]
+    return [f"footage phrases {bad} will find no clips: every footage phrase must contain one of these words: "
+            f"{', '.join(sorted(allowed))} (e.g. '{seeds[0]}', '{seeds[1]}')"] if bad else []
 
 
 def _prompt(story: dict, extra: str) -> str:
@@ -108,8 +121,11 @@ Story structure (label each line with "beat"):
    hook so the Short loops seamlessly.
 - 6-9 lines, {STORY_WORDS[0]}-{STORY_WORDS[1]} words. Short spoken sentences (4-12 words). Present tense where it fits.
 - Warm, cinematic storyteller voice. Make the viewer FEEL it (loyalty, courage, wonder), never cheap sadness bait.
-- Each line gets a 1-3 word footage search phrase, animal name first ("akita dog", "albatross flying").
+- Each line gets a 1-3 word footage search phrase for a stock clip, built ONLY from these: {', '.join(story['footage'])}
+  (you may add an action word: "dog running", "albatross flying"). Never objects or ideas ("statue", "clock").
   The first line's footage must be a strong close-up or moving shot.
+- NO "like / subscribe / follow" in the narration. NO dates as the first words of a line. Never just list facts:
+  every line must make the viewer need the next one.
 - "hook_text": 2-5 words shown huge on screen for the first 2 seconds (not the same words as the hook),
   e.g. "9 YEARS WAITING", "SHE'S 74?!".
 - Title: 25-60 characters, a curiosity gap that is honest about the story (e.g. "This Dog Waited 9 Years for
@@ -119,6 +135,18 @@ Story structure (label each line with "beat"):
 - 12-18 lowercase tags mixing broad (animal stories, true story, wildlife) and exact searches.
 {insights_brief()}
 {extra}
+
+Example of the quality bar (a DIFFERENT story, for style only, never copy its words):
+  [hook] She was shot down. She kept flying anyway.
+  [setup] Cher Ami was a small pigeon in the First World War.
+  [struggle] Five hundred soldiers were trapped in a forest, and their own army was shelling them by mistake.
+  [struggle] Every runner they sent was lost. One note was left. One bird.
+  [struggle] The moment she took off, the enemy opened fire.
+  [turn] She went down... then she rose again, and flew 25 miles in 25 minutes.
+  [payoff] 194 men walked out alive because a pigeon refused to land.
+  [payoff] And that is how a bird ended up with a medal for courage, because she was shot down, and kept flying.
+Notice: the hook is the most dramatic moment, short sentences, a cliffhanger every line, the last line runs back
+into the first.
 
 JSON shape:
 {{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...",
@@ -184,7 +212,8 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     story = story or pick_story()
     best, best_review, notes = None, None, ""
     for r in range(rounds):
-        data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500, validate=_story_problems)
+        data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
+                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"]))
         review = critique(story, data)
         print(f"[story] draft {r + 1}: {data.get('title')} | scores "
               f"{ {k: review.get(k) for k in ('hook', 'arc', 'emotion', 'title', 'accuracy')} } "

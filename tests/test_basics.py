@@ -115,3 +115,20 @@ def test_story_label_and_description():
     d = description(s, [{"credit": "A", "license": "Pexels License"}])
     assert "not film of the actual animal" in d
     assert playlist_for(s) == "True Animal Stories"
+
+
+def test_story_footage_and_cta_rules():
+    from src import story
+    d = _story_draft()
+    seeds = ["akita dog", "dog waiting", "train station"]
+    assert story.footage_problems(d, seeds) == []
+    bad = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], footage="statue")])
+    assert story.footage_problems(bad, seeds)
+    cta = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], text="Like for more true animal stories " * 2)])
+    assert story._story_problems(cta)
+
+
+def test_relevance_accepts_any_animal_word():
+    from src.footage import relevant
+    assert relevant({"id": "pexels-5", "text": "https://www.pexels.com/video/dog-lying-on-floor-1/"}, "akita dog")
+    assert not relevant({"id": "pexels-6", "text": "https://www.pexels.com/video/cat-sleeping-2/"}, "akita dog closeup")
