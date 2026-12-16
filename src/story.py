@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import random
 import re
+import time
 from datetime import datetime, timezone
 
-from src.common import DATA, ROOT, load_json, slugify
+from src.common import CONFIG, DATA, ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
 from src.script import SYSTEM, USED, insights_brief, pick_voice, text_problems
 
@@ -84,7 +85,11 @@ def _story_problems(d: dict) -> list[str]:
         p.append("hook_text must be 1-5 words")
     if any(not x.get("footage") for x in lines):
         p.append("every line needs a footage search phrase")
-    if re.search(r"\b(like|subscribe|follow|comment)\b.{0,25}\b(for more|this video|the channel|below)\b",
+    if len(str(d.get("character", "")).split()) < 5:
+        p.append("give a 'character' description of the main animal (species, colours, markings, one detail)")
+    if any(len(str(x.get("scene", "")).split()) < 6 for x in lines):
+        p.append("every line needs a 'scene' of 12-30 words describing the picture")
+    if re.search(r"\b(like (and|&|\+|for|if|this)|subscribe|share (this|if|it)|follow (for|us|me)|comment below|(tap|swipe|stay|watch) for more)",
                  " ".join(str(x.get("text", "")) for x in lines), flags=re.I):
         p.append("no like/subscribe/comment requests in the narration: they break the loop")
     blob = " ".join([title, str(d.get("description", "")), " ".join(str(x.get("text", "")) for x in lines)])
@@ -127,6 +132,15 @@ Story structure (label each line with "beat"):
 - Each line gets a 1-3 word footage search phrase for a stock clip, built ONLY from these: {', '.join(story['footage'])}
   (you may add an action word: "dog running", "albatross flying"). Never objects or ideas ("statue", "clock").
   The first line's footage must be a strong close-up or moving shot.
+- "character": ONE fixed visual description of the main animal, used for every scene so it looks the same each
+  time. Start with the exact common species name, then its REAL natural colours and markings as a wildlife
+  photographer would see them (e.g. "a young blue wildebeest calf with smooth tan-brown fur and a dark face",
+  "a cream and white Akita dog with a curled tail"). Never invent fantasy colours or patterns.
+- Each line gets a "shot": one of "wide", "action", "medium", "close-up", "aerial". Vary them like a real
+  documentary: at least half must be wide, action or aerial, never two close-ups in a row.
+- Each line gets a "scene": what a wildlife photographer would capture (setting, action, time of day, weather,
+  light, mood; people only as distant silhouettes), 12-30 words, realistic and physically possible, no text or
+  signs in the picture, nothing gory.
 - NO "like / subscribe / follow" in the narration. NO dates as the first words of a line. Never just list facts:
   every line must make the viewer need the next one.
 - "hook_text": 2-5 words shown huge on screen for the first 2 seconds (not the same words as the hook),
@@ -139,7 +153,8 @@ Story structure (label each line with "beat"):
 {insights_brief()}
 {extra}
 
-Example of the quality bar (a DIFFERENT story, for style only, never copy its words):
+Example of the quality bar. It is a DIFFERENT story, shown for style only: do NOT tell this pigeon story,
+tell the story above:
   [hook] She was shot down. She kept flying anyway.
   [setup] Cher Ami was a small pigeon in the First World War.
   [struggle] Five hundred soldiers were trapped in a forest, and their own army was shelling them by mistake.
@@ -152,8 +167,8 @@ Notice: the hook is the most dramatic moment, short sentences, a cliffhanger eve
 into the first.
 
 JSON shape:
-{{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...",
-  "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
+{{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "character": "...",
+  "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...", "shot": "wide", "scene": "...", "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
   "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
 
 
@@ -216,12 +231,28 @@ def _score(review: dict) -> float:
     return sum(review.get(k, 0) for k in ("hook", "arc", "emotion", "title", "accuracy")) - penalty
 
 
+def on_story_problems(d: dict, story: dict) -> list[str]:
+    """The writer must tell THIS story, not the style example (it once retold Cher Ami instead of Hachiko)."""
+    from src.footage import GENERIC
+    text = " ".join([str(d.get("title", ""))] + [str(x.get("text", "")) for x in d.get("lines", [])]).lower()
+    p = []
+    if story["id"] != "cher-ami" and re.search(r"cher ami|pigeon|194 men|lost battalion", text):
+        p.append("you retold the STYLE EXAMPLE (the pigeon). Tell the story you were given instead")
+    animals = {w.rstrip("s") for f in story["footage"] for w in f.lower().split() if w not in GENERIC}
+    names = {w.lower() for w in re.findall(r"\b[A-Z][a-z]{3,}\b", " ".join(story["facts"]))}
+    if not any(a in text for a in animals) and not any(n in text for n in names):
+        p.append(f"this script is not about the story given ({story['title_seed']}): tell that story")
+    return p
+
+
 def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 3) -> dict:
     story = story or pick_story()
     best, best_review, notes = None, None, ""
     for r in range(rounds):
         data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
-                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"]))
+                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
+                                       + on_story_problems(d, story))
+        time.sleep(15 if r else 0)                     # free LLM tier: tokens per minute, let it breathe
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
         try:
@@ -252,6 +283,8 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),
                  "shot_len": 2.3, "max_seconds": 44.0})
+    if CONFIG.get("storyVisual", "illustrated") == "illustrated":
+        data.update({"visual": "illustrated", "synthetic": True, "illustrative": False})
     return data
 
 

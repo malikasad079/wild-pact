@@ -54,7 +54,11 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     import re
     body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
     parts = [body.strip(), ""]
-    if script.get("illustrative"):
+    if script.get("visual") == "illustrated":
+        parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
+                  + ("The story itself is true." if script.get("kind") == "true" else
+                     "Based on the real life of this species."), ""]
+    elif script.get("illustrative"):
         parts += ["True story. The clips are real wildlife footage of the same species used to illustrate it, "
                   "not film of the actual animal.", ""]
     elif str(script.get("format", "")).startswith("story"):
@@ -95,7 +99,7 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         "status": {"privacyStatus": "private" if publish_at else privacy,
                    **({"publishAt": publish_at} if publish_at else {}),
                    "selfDeclaredMadeForKids": CONFIG["madeForKids"],
-                   "containsSyntheticMedia": bool(CONFIG["containsSyntheticMedia"])},
+                   "containsSyntheticMedia": bool(CONFIG["containsSyntheticMedia"] or script.get("synthetic"))},
     }
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True))

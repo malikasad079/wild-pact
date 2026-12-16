@@ -52,5 +52,7 @@
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
     "long": "True Animal Stories (Full Episodes)"
-  }
+  },
+  "storyVisual": "illustrated",
+  "_storyVisualNote": "illustrated = AI-painted scenes of the same animal, animated, uploaded with containsSyntheticMedia=true and labelled AI-illustrated. footage = real stock clips labelled Illustrative footage."
 }

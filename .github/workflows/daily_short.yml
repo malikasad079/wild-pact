@@ -52,6 +52,8 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       X264_PRESET: veryfast
       PYTHONUNBUFFERED: "1"
@@ -79,6 +81,16 @@ jobs:
           [ -n "$STORY" ] && ARGS+=(--story "$STORY")
           [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
+      - name: Dry-run contact sheet (12 stills on the 'previews' branch, overwritten each time)
+        if: inputs.dry_run == true
+        run: |
+          f=$(ls output/shorts/*.mp4 | head -1)
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
+          cp output/shorts/*.json preview.json || true
+          git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add contact.jpg preview.json
+          git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
         if: inputs.dry_run == true
         uses: actions/upload-artifact@v4

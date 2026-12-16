@@ -72,9 +72,10 @@ def test_story_bank_and_pick():
 def _story_draft():
     beats = ["hook", "setup", "struggle", "struggle", "struggle", "turn", "payoff", "payoff"]
     return {"title": "This Dog Waited 9 Years for Someone Who Never Came", "hook_text": "9 YEARS WAITING",
-            "description": "The true story of Hachiko.",
+            "description": "The true story of Hachiko.", "character": "a cream and white Akita dog with a red collar",
             "lines": [{"beat": b, "text": "He waited at this station every day for him " if b == "hook"
-                       else "word " * 13, "footage": "akita dog"} for b in beats]}
+                       else "word " * 13, "footage": "akita dog",
+                       "scene": "the dog sits by a busy station gate at dusk, commuters as silhouettes"} for b in beats]}
 
 
 def test_story_validation():
@@ -101,8 +102,10 @@ def test_story_editor_gate(monkeypatch):
     prompts = []
     monkeypatch.setattr(story, "generate_json", lambda s, u, n, validate=None: prompts.append(u) or (next(drafts), "t"))
     monkeypatch.setattr(story, "critique", lambda st, d: next(reviews))
+    monkeypatch.setattr(story.time, "sleep", lambda s: None)
     out = story.write_story_short(story.pick_story(story_id="hachiko"))
-    assert out["title"] == "A Better Title About a Loyal Dog" and out["illustrative"] and out["kind"] == "true"
+    assert out["title"] == "A Better Title About a Loyal Dog" and out["kind"] == "true"
+    assert out["visual"] == "illustrated" and out["synthetic"]
     assert "stronger hook" in prompts[1] and out["format"] == "story_true"
 
 
@@ -132,3 +135,30 @@ def test_relevance_accepts_any_animal_word():
     from src.footage import relevant
     assert relevant({"id": "pexels-5", "text": "https://www.pexels.com/video/dog-lying-on-floor-1/"}, "akita dog")
     assert not relevant({"id": "pexels-6", "text": "https://www.pexels.com/video/cat-sleeping-2/"}, "akita dog closeup")
+
+
+def test_illustrated_label_and_disclosure():
+    from src.render import story_tag
+    from src.upload import description
+    s = dict(_story_draft(), type="short", kind="true", format="story_true", visual="illustrated", synthetic=True)
+    assert story_tag(s) == ("True story", "AI-generated visuals")
+    assert "AI-generated (realistic recreations" in description(s, [])
+    from src.illustrate import MOVES, scene_prompt
+    assert "Akita" in scene_prompt(s["character"], "at the station", "close-up") and len(MOVES) == 5
+
+
+def test_cta_variants_rejected():
+    from src import story
+    d = _story_draft()
+    for cta in ("Like & share if you felt his heart", "Subscribe for more stories like this one today"):
+        bad = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], text=cta + " word word word word word word")])
+        assert story._story_problems(bad), cta
+
+
+def test_story_must_be_the_given_one():
+    from src import story
+    h = story.pick_story(story_id="hachiko")
+    assert story.on_story_problems(_story_draft(), h) == []
+    pigeon = dict(_story_draft(), title="How a Wounded Pigeon Saved 194 Soldiers",
+                  lines=[{"text": "Cher Ami flew on", "footage": "pigeon"}])
+    assert story.on_story_problems(pigeon, h)

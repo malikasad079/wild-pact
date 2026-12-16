@@ -213,12 +213,12 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     return out
 
 
-def quality_check(video: Path, voice: Path, short: bool) -> list[str]:
+def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.7) -> list[str]:
     """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black."""
     import re
     import subprocess
     problems = []
-    r = subprocess.run([ffmpeg(), "-i", str(voice), "-af", "silencedetect=noise=-40dB:d=0.7", "-f", "null", "-"],
+    r = subprocess.run([ffmpeg(), "-i", str(voice), "-af", f"silencedetect=noise=-40dB:d={max_pause}", "-f", "null", "-"],
                        capture_output=True, text=True)
     total = duration(voice)
     for start, dur in zip(re.findall(r"silence_start: ([\d.]+)", r.stderr),
@@ -269,8 +269,10 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
 
 def story_tag(script: dict) -> tuple[str, str] | None:
     if str(script.get("format", "")).startswith("story"):
-        return ("True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story",
-                "Illustrative footage" if script.get("illustrative") else "")
+        big = "True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story"
+        if script.get("visual") == "illustrated":
+            return big, "AI-generated visuals"
+        return big, "Illustrative footage" if script.get("illustrative") else ""
     return None
 
 
@@ -281,12 +283,22 @@ def render_short(script: dict) -> dict:
     queries = [x["footage"] for x in script["lines"]]
     lines = narrate(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
-    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
-                                       script.get("shot_len", 1.8), work, gap=0.06)
+    if script.get("visual") == "illustrated":
+        from src.illustrate import build_scenes
+        shots, ambi, credits, made = build_scenes(lines, script, 1080, 1920, work, gap=0.06)
+        print(f"[render] {made} AI-illustrated scenes")
+        if not made:                                   # image service down: honest real-footage video instead
+            script["visual"], script["synthetic"] = "footage", False
+            script["illustrative"] = script.get("kind") == "true"
+    if script.get("visual") != "illustrated":
+        shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
+                                           script.get("shot_len", 1.8), work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script))
-    problems = quality_check(out, work / "voice.wav", short=True)
+    # stories are allowed a dramatic beat ("For nine years.") but never dead air
+    problems = quality_check(out, work / "voice.wav", short=True,
+                             max_pause=1.0 if str(script.get("format", "")).startswith("story") else 0.7)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out)}
