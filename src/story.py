@@ -88,7 +88,7 @@ def _story_problems(d: dict) -> list[str]:
         p.append("give a 'character' description of the main animal (species, colours, markings, one detail)")
     if any(len(str(x.get("scene", "")).split()) < 6 for x in lines):
         p.append("every line needs a 'scene' of 12-30 words describing the picture")
-    if re.search(r"\b(like|subscribe|follow|comment)\b.{0,25}\b(for more|this video|the channel|below)\b",
+    if re.search(r"\b(like (and|&|\+|for|if|this)|subscribe|share (this|if|it)|follow (for|us|me)|comment below)",
                  " ".join(str(x.get("text", "")) for x in lines), flags=re.I):
         p.append("no like/subscribe/comment requests in the narration: they break the loop")
     blob = " ".join([title, str(d.get("description", "")), " ".join(str(x.get("text", "")) for x in lines)])

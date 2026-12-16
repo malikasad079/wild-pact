@@ -144,3 +144,11 @@ def test_illustrated_label_and_disclosure():
     assert "AI-generated artwork" in description(s, [])
     from src.illustrate import MOVES, scene_prompt
     assert "Akita" in scene_prompt(s["character"], "at the station", "Close-up portrait") and len(MOVES) == 5
+
+
+def test_cta_variants_rejected():
+    from src import story
+    d = _story_draft()
+    for cta in ("Like & share if you felt his heart", "Subscribe for more stories like this one today"):
+        bad = dict(d, lines=d["lines"][:-1] + [dict(d["lines"][-1], text=cta + " word word word word word word")])
+        assert story._story_problems(bad), cta

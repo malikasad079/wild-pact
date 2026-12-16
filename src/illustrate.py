@@ -4,7 +4,9 @@ Images come from Pollinations (free; POLLINATIONS_API_KEY optional, anonymous en
 character description, art style and seed per video keep the animal looking the same from scene to scene.
 Every illustrated video is uploaded with containsSyntheticMedia = true and says "AI-illustrated" on screen
 and in the description (YouTube's altered/synthetic content rule).
-If a picture cannot be made, the line falls back to real wildlife footage, so a video is never lost.
+Picture sources, in order: Cloudflare Workers AI (CF_ACCOUNT_ID + CF_API_TOKEN, free daily allowance),
+Pollinations with POLLINATIONS_API_KEY, then anonymous Pollinations. A missing scene reuses the previous one;
+if most scenes fail, the whole video is made from real wildlife footage instead, so a day is never lost.
 """
 from __future__ import annotations
 
@@ -13,7 +15,6 @@ import random
 import time
 import urllib.parse
 import urllib.request
-from dataclasses import replace
 from pathlib import Path
 
 from src.common import ffmpeg, run
@@ -22,7 +23,7 @@ STYLE = ("cinematic digital painting, Pixar-quality storybook illustration, rich
          "light, expressive eyes, highly detailed, vertical composition, no text, no letters, no watermark")
 NEGATIVE = "text, letters, words, watermark, logo, signature, blurry, deformed, extra legs, gore, blood"
 UA = {"User-Agent": "WildPactBot/1.0 (low-volume, 1 video/day)"}
-_last = {"t": 0.0}
+_last = {"t": 0.0, "fails": 0}
 
 
 def _url(prompt: str, w: int, h: int, seed: int) -> tuple[str, dict]:
@@ -35,7 +36,38 @@ def _url(prompt: str, w: int, h: int, seed: int) -> tuple[str, dict]:
     return f"https://image.pollinations.ai/prompt/{p}?{urllib.parse.urlencode(q)}", {}
 
 
-def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 4) -> Path | None:
+def _cloudflare(prompt: str, seed: int) -> bytes | None:
+    """Cloudflare Workers AI, FLUX.1 schnell: free daily allowance (about 200 pictures a day), 1024x1024."""
+    acc, tok = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
+    if not (acc and tok):
+        return None
+    import base64
+    import json
+    body = json.dumps({"prompt": prompt[:2000], "steps": 6, "seed": seed}).encode()
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={
+                **UA, "Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                res = json.loads(r.read().decode())
+            img = (res.get("result") or {}).get("image")
+            if img:
+                return base64.b64decode(img)
+            print(f"[illustrate] cloudflare: no image {str(res)[:160]}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[illustrate] cloudflare failed (try {attempt + 1}): {str(exc)[:160]}")
+            time.sleep(5 + 5 * attempt)
+    return None
+
+
+def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 3) -> Path | None:
+    data = _cloudflare(prompt, seed)
+    if data and len(data) > 20000:
+        out.write_bytes(data)
+        return out
+    if _last["fails"] >= 3:                             # service is refusing us today: stop wasting minutes
+        return None
     for attempt in range(tries):
         wait = 6.0 - (time.time() - _last["t"])         # free tier: one picture at a time, a few seconds apart
         if wait > 0:
@@ -49,16 +81,20 @@ def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 4) -
                 kind = r.headers.get("Content-Type", "")
             if len(data) > 20000 and ("image" in kind or data[:3] == b"\xff\xd8\xff" or data[:4] == b"\x89PNG"):
                 out.write_bytes(data)
+                _last["fails"] = 0
                 return out
             print(f"[illustrate] not an image ({kind}, {len(data)} bytes)")
         except Exception as exc:  # noqa: BLE001
             print(f"[illustrate] picture failed (try {attempt + 1}): {str(exc)[:160]}")
+            if "402" in str(exc) or "401" in str(exc):
+                break
             time.sleep(10 + 10 * attempt)
+    _last["fails"] += 1
     return None
 
 
 def scene_prompt(character: str, scene: str, shot: str) -> str:
-    return f"{shot} of {character}. {scene}. {STYLE}"
+    return f"{shot} of {character}, the animal in the centre of the frame. {scene}. {STYLE}"
 
 
 MOVES = [
@@ -84,11 +120,11 @@ def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int) -> None
 
 def build_scenes(lines, script: dict, w: int, h: int, workdir: Path, gap: float, shot_len: float = 3.2):
     """Returns (shots, ambience, credits, made) like render.build_shots. `made` = pictures that worked."""
-    from src.render import build_shots
     character = script.get("character") or script.get("footage_seed", ["wild animal"])[0]
     seed = random.randint(1, 10 ** 6)
     shots, ambi, credits, made, n, move = [], [], [], 0, 0, random.randint(0, 4)
     workdir.mkdir(parents=True, exist_ok=True)
+    plans = []                                              # 1) make every picture first
     for idx, line in enumerate(lines):
         x = script["lines"][idx]
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)
@@ -101,16 +137,15 @@ def build_scenes(lines, script: dict, w: int, h: int, workdir: Path, gap: float,
                           workdir / f"scene{idx:02d}_{p}.jpg", 768, 1344 if h > w else 432, seed + idx * 7 + p)
             if img:
                 done.append(img)
-        if not done:                                        # no picture for this line: real footage instead
-            fb = workdir / f"fb{idx}"
-            fb.mkdir(parents=True, exist_ok=True)
-            s, a, c = build_shots([replace(line, dur=span)], [x.get("footage") or script["footage_seed"][0]],
-                                  script["footage_seed"], w, h, 2.3, fb, gap=0.0)
-            shots += s
-            ambi += a
-            credits += [k for k in c if k not in credits]
-            continue
-        made += len(done)
+        plans.append((line, span, done))
+    made = sum(len(d) for _, _, d in plans)
+    if sum(1 for _, _, d in plans if d) < max(2, len(plans) * 0.6):
+        print(f"[illustrate] only {made} pictures made: using real footage for this video instead")
+        return [], [], [], 0
+    last: list[Path] = next(d for _, _, d in plans if d)
+    for line, span, done in plans:                          # 2) animate; a missing scene reuses the last one
+        done = done or last[-1:]
+        last = done
         piece = span / len(done)
         for img in done:
             out = workdir / f"ishot{n:03d}.mp4"
