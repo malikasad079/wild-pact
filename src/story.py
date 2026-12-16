@@ -15,7 +15,7 @@ import random
 import re
 from datetime import datetime, timezone
 
-from src.common import DATA, ROOT, load_json, slugify
+from src.common import CONFIG, DATA, ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
 from src.script import SYSTEM, USED, insights_brief, pick_voice, text_problems
 
@@ -84,6 +84,10 @@ def _story_problems(d: dict) -> list[str]:
         p.append("hook_text must be 1-5 words")
     if any(not x.get("footage") for x in lines):
         p.append("every line needs a footage search phrase")
+    if len(str(d.get("character", "")).split()) < 5:
+        p.append("give a 'character' description of the main animal (species, colours, markings, one detail)")
+    if any(len(str(x.get("scene", "")).split()) < 6 for x in lines):
+        p.append("every line needs a 'scene' of 12-30 words describing the picture")
     if re.search(r"\b(like|subscribe|follow|comment)\b.{0,25}\b(for more|this video|the channel|below)\b",
                  " ".join(str(x.get("text", "")) for x in lines), flags=re.I):
         p.append("no like/subscribe/comment requests in the narration: they break the loop")
@@ -127,6 +131,11 @@ Story structure (label each line with "beat"):
 - Each line gets a 1-3 word footage search phrase for a stock clip, built ONLY from these: {', '.join(story['footage'])}
   (you may add an action word: "dog running", "albatross flying"). Never objects or ideas ("statue", "clock").
   The first line's footage must be a strong close-up or moving shot.
+- "character": ONE fixed visual description of the main animal, used for every illustrated scene so it looks the
+  same each time: species, colours, markings, age, one distinctive detail (e.g. "a cream and white Akita dog with a
+  curled tail and a red collar"). Real appearance when it is a real animal.
+- Each line gets a "scene": what the picture shows (setting, action, time of day, weather, mood, other animals or
+  people as silhouettes), 12-30 words, no text or signs in the picture, nothing gory.
 - NO "like / subscribe / follow" in the narration. NO dates as the first words of a line. Never just list facts:
   every line must make the viewer need the next one.
 - "hook_text": 2-5 words shown huge on screen for the first 2 seconds (not the same words as the hook),
@@ -152,8 +161,8 @@ Notice: the hook is the most dramatic moment, short sentences, a cliffhanger eve
 into the first.
 
 JSON shape:
-{{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...",
-  "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
+{{"hook_options": ["...5 hooks..."], "title": "...", "hook_text": "2-5 WORDS", "character": "...",
+  "lines": [{{"beat": "hook|setup|struggle|turn|payoff", "text": "...", "scene": "...", "footage": "..."}}], "question": "...", "description": "...", "hashtags": ["#animals", "#..", "#.."],
   "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
 
 
@@ -252,6 +261,8 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),
                  "shot_len": 2.3, "max_seconds": 44.0})
+    if CONFIG.get("storyVisual", "illustrated") == "illustrated":
+        data.update({"visual": "illustrated", "synthetic": True, "illustrative": False})
     return data
 
 

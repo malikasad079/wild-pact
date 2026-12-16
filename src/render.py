@@ -269,8 +269,10 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
 
 def story_tag(script: dict) -> tuple[str, str] | None:
     if str(script.get("format", "")).startswith("story"):
-        return ("True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story",
-                "Illustrative footage" if script.get("illustrative") else "")
+        big = "True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story"
+        if script.get("visual") == "illustrated":
+            return big, "AI-illustrated"
+        return big, "Illustrative footage" if script.get("illustrative") else ""
     return None
 
 
@@ -281,8 +283,16 @@ def render_short(script: dict) -> dict:
     queries = [x["footage"] for x in script["lines"]]
     lines = narrate(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
-    shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
-                                       script.get("shot_len", 1.8), work, gap=0.06)
+    if script.get("visual") == "illustrated":
+        from src.illustrate import build_scenes
+        shots, ambi, credits, made = build_scenes(lines, script, 1080, 1920, work, gap=0.06)
+        if not made:                                   # image service down: honest real-footage video instead
+            script["visual"], script["synthetic"] = "footage", False
+            script["illustrative"] = script.get("kind") == "true"
+        print(f"[render] {made} AI-illustrated scenes")
+    else:
+        shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
+                                           script.get("shot_len", 1.8), work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script))

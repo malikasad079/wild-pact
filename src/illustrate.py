@@ -1,0 +1,125 @@
+"""Illustrated story scenes: free AI pictures of the SAME animal in every scene, animated with camera motion.
+
+Images come from Pollinations (free; POLLINATIONS_API_KEY optional, anonymous endpoint otherwise). One fixed
+character description, art style and seed per video keep the animal looking the same from scene to scene.
+Every illustrated video is uploaded with containsSyntheticMedia = true and says "AI-illustrated" on screen
+and in the description (YouTube's altered/synthetic content rule).
+If a picture cannot be made, the line falls back to real wildlife footage, so a video is never lost.
+"""
+from __future__ import annotations
+
+import os
+import random
+import time
+import urllib.parse
+import urllib.request
+from dataclasses import replace
+from pathlib import Path
+
+from src.common import ffmpeg, run
+
+STYLE = ("cinematic digital painting, Pixar-quality storybook illustration, rich warm colours, soft volumetric "
+         "light, expressive eyes, highly detailed, vertical composition, no text, no letters, no watermark")
+NEGATIVE = "text, letters, words, watermark, logo, signature, blurry, deformed, extra legs, gore, blood"
+UA = {"User-Agent": "WildPactBot/1.0 (low-volume, 1 video/day)"}
+_last = {"t": 0.0}
+
+
+def _url(prompt: str, w: int, h: int, seed: int) -> tuple[str, dict]:
+    q = {"width": w, "height": h, "seed": seed, "model": os.getenv("IMAGE_MODEL", "flux"), "nologo": "true",
+         "enhance": "false", "negative_prompt": NEGATIVE, "safe": "true"}
+    key = os.getenv("POLLINATIONS_API_KEY")
+    p = urllib.parse.quote(prompt[:900], safe="")
+    if key:
+        return f"https://gen.pollinations.ai/image/{p}?{urllib.parse.urlencode(q)}", {"Authorization": f"Bearer {key}"}
+    return f"https://image.pollinations.ai/prompt/{p}?{urllib.parse.urlencode(q)}", {}
+
+
+def picture(prompt: str, out: Path, w: int, h: int, seed: int, tries: int = 4) -> Path | None:
+    for attempt in range(tries):
+        wait = 6.0 - (time.time() - _last["t"])         # free tier: one picture at a time, a few seconds apart
+        if wait > 0:
+            time.sleep(wait)
+        url, headers = _url(prompt, w, h, seed + attempt * 101)
+        _last["t"] = time.time()
+        try:
+            req = urllib.request.Request(url, headers={**UA, **headers})
+            with urllib.request.urlopen(req, timeout=150) as r:
+                data = r.read()
+                kind = r.headers.get("Content-Type", "")
+            if len(data) > 20000 and ("image" in kind or data[:3] == b"\xff\xd8\xff" or data[:4] == b"\x89PNG"):
+                out.write_bytes(data)
+                return out
+            print(f"[illustrate] not an image ({kind}, {len(data)} bytes)")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[illustrate] picture failed (try {attempt + 1}): {str(exc)[:160]}")
+            time.sleep(10 + 10 * attempt)
+    return None
+
+
+def scene_prompt(character: str, scene: str, shot: str) -> str:
+    return f"{shot} of {character}. {scene}. {STYLE}"
+
+
+MOVES = [
+    # (zoom expression, x expression, y expression): slow, smooth, never the same twice in a row
+    ("1.0+0.10*on/{n}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),                       # push in
+    ("1.10-0.10*on/{n}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),                      # pull out
+    ("1.12", "(iw-iw/zoom)*on/{n}", "ih/2-(ih/zoom/2)"),                                # pan right
+    ("1.12", "(iw-iw/zoom)*(1-on/{n})", "ih/2-(ih/zoom/2)"),                            # pan left
+    ("1.05+0.08*on/{n}", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*(1-on/{n})"),                # rise + push
+]
+
+
+def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int) -> None:
+    """Ken Burns camera move on a still: upscale 2x first so the motion is smooth, not jittery."""
+    frames = max(2, int(round(dur * 30)))
+    z, x, y = (s.format(n=frames) for s in MOVES[move % len(MOVES)])
+    vf = (f"scale={w * 2}:{h * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w * 2}:{h * 2},"
+          f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,"
+          f"eq=contrast=1.04:saturation=1.08,vignette=PI/6,fade=t=in:st=0:d=0.18,setsar=1,format=yuv420p")
+    run([ffmpeg(), "-y", "-loglevel", "error", "-loop", "1", "-i", str(img), "-frames:v", str(frames),
+         "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
+
+
+def build_scenes(lines, script: dict, w: int, h: int, workdir: Path, gap: float, shot_len: float = 3.2):
+    """Returns (shots, ambience, credits, made) like render.build_shots. `made` = pictures that worked."""
+    from src.render import build_shots
+    character = script.get("character") or script.get("footage_seed", ["wild animal"])[0]
+    seed = random.randint(1, 10 ** 6)
+    shots, ambi, credits, made, n, move = [], [], [], 0, 0, random.randint(0, 4)
+    workdir.mkdir(parents=True, exist_ok=True)
+    for idx, line in enumerate(lines):
+        x = script["lines"][idx]
+        span = line.dur + (gap if idx < len(lines) - 1 else 0.0)
+        pieces = max(1, round(span / shot_len))
+        framing = ["Wide cinematic shot", "Close-up portrait"] if pieces > 1 else \
+            [random.choice(["Cinematic medium shot", "Dramatic close-up", "Wide cinematic shot"])]
+        done: list[Path] = []
+        for p in range(pieces):
+            img = picture(scene_prompt(character, x.get("scene") or x["text"], framing[p % len(framing)]),
+                          workdir / f"scene{idx:02d}_{p}.jpg", 768, 1344 if h > w else 432, seed + idx * 7 + p)
+            if img:
+                done.append(img)
+        if not done:                                        # no picture for this line: real footage instead
+            fb = workdir / f"fb{idx}"
+            fb.mkdir(parents=True, exist_ok=True)
+            s, a, c = build_shots([replace(line, dur=span)], [x.get("footage") or script["footage_seed"][0]],
+                                  script["footage_seed"], w, h, 2.3, fb, gap=0.0)
+            shots += s
+            ambi += a
+            credits += [k for k in c if k not in credits]
+            continue
+        made += len(done)
+        piece = span / len(done)
+        for img in done:
+            out = workdir / f"ishot{n:03d}.mp4"
+            animate(img, piece, w, h, out, move)
+            move += random.choice([1, 2, 3])
+            a = workdir / f"iamb{n:03d}.wav"
+            run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                 "-t", f"{piece:.3f}", str(a)])
+            shots.append(out)
+            ambi.append(a)
+            n += 1
+    return shots, ambi, credits, made
