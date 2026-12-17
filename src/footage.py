@@ -161,6 +161,15 @@ GENERIC = {"baby", "young", "wild", "mother", "closeup", "close", "up", "running
            "night", "herd", "pack", "group", "two", "big", "small", "little", "old", "face", "portrait", "shot"}
 
 
+HABITAT = {"river", "stream", "ocean", "sea", "beach", "waves", "water", "forest", "jungle", "rainforest", "mountain",
+           "mountains", "snow", "snowstorm", "ice", "sky", "stars", "island", "tropical", "savanna", "serengeti",
+           "tundra", "desert", "grass", "field", "lake", "fjord", "station", "train", "city", "countryside", "english",
+           "sunset", "sunrise", "night", "fog", "hot", "spring", "flower", "reef", "coral", "deep", "arctic",
+           "antarctica", "galapagos", "ship", "underwater"}
+FOOD = re.compile(r"\b(food|sushi|dish|plate|meal|cooking|cooked|cook|kitchen|restaurant|fillet|grilled|fried|"
+                  r"recipe|dinner|lunch|salad|menu|seafood|meat|market|steak|fork)\b", re.I)
+
+
 def relevant(clip: dict, query: str) -> bool:
     """Clip must actually show the animal (its name in tags/URL) and no people, toys or CGI."""
     text = clip.get("text", "").lower().replace("-", " ")
@@ -168,8 +177,11 @@ def relevant(clip: dict, query: str) -> bool:
         return clip["id"].startswith("commons-")
     if PEOPLE.search(text):
         return False
+    if FOOD.search(text):                                   # "salmon" must never find sushi
+        return False
     words = [w for w in query.lower().split() if w not in GENERIC] or query.lower().split()[:1]
-    return any(w.rstrip("s") in text for w in words)       # "akita dog" accepts a clip tagged "dog"
+    animals = [w for w in words if w not in HABITAT]        # "salmon river" needs salmon, not just a river
+    return any(w.rstrip("s") in text for w in (animals or words))   # "akita dog" accepts a clip tagged "dog"
 
 
 def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:

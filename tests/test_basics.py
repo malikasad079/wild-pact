@@ -162,3 +162,11 @@ def test_story_must_be_the_given_one():
     pigeon = dict(_story_draft(), title="How a Wounded Pigeon Saved 194 Soldiers",
                   lines=[{"text": "Cher Ami flew on", "footage": "pigeon"}])
     assert story.on_story_problems(pigeon, h)
+
+
+def test_relevance_needs_the_animal_not_the_habitat():
+    from src.footage import relevant
+    assert not relevant({"id": "pixabay-7", "text": "river, mountains, forest, water"}, "salmon river")
+    assert relevant({"id": "pixabay-8", "text": "salmon, fish, river, jumping"}, "salmon river")
+    assert not relevant({"id": "pixabay-9", "text": "salmon, sushi, food, plate"}, "salmon jumping")
+    assert relevant({"id": "pixabay-10", "text": "train, station, platform"}, "train station")
