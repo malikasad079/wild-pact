@@ -170,3 +170,9 @@ def test_relevance_needs_the_animal_not_the_habitat():
     assert relevant({"id": "pixabay-8", "text": "salmon, fish, river, jumping"}, "salmon river")
     assert not relevant({"id": "pixabay-9", "text": "salmon, sushi, food, plate"}, "salmon jumping")
     assert relevant({"id": "pixabay-10", "text": "train, station, platform"}, "train station")
+
+
+def test_no_flowers_or_fishing_for_salmon():
+    from src.footage import relevant
+    assert not relevant({"id": "pixabay-11", "text": "rose, salmon, flower, garden"}, "salmon jumping")
+    assert not relevant({"id": "pixabay-12", "text": "fishing, salmon, rod, lake"}, "salmon river")

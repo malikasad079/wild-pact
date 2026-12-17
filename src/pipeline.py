@@ -74,10 +74,26 @@ def already_scheduled(slot: datetime, max_seconds: int) -> bool:
     return False
 
 
+def _has_footage(story: dict, need: int = 6) -> bool:
+    """Stock libraries barely film some animals (salmon, godwits): pick stories we can actually show."""
+    from src.footage import find_clips
+    seen: set[str] = set()
+    for q in story["footage"][:2]:
+        seen |= {c["id"] for c in find_clips(q, True, need=need, exclude=seen)}
+    print(f"[short] footage check '{story['id']}': {len(seen)} usable clips")
+    return len(seen) >= need
+
+
 def _story_script(story_id: str | None) -> dict:
+    from src.common import CONFIG as C
     from src.llm import LLMError
     from src.story import pick_story, write_story_short
     story = pick_story(story_id=story_id)
+    if not story_id and C.get("storyVisual") == "footage":
+        for _ in range(3):
+            if _has_footage(story):
+                break
+            story = pick_story()
     try:
         return write_story_short(story)
     except LLMError as exc:          # a risky or unwritable story: try a different one before giving up

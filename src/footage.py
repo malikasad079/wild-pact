@@ -167,7 +167,8 @@ HABITAT = {"river", "stream", "ocean", "sea", "beach", "waves", "water", "forest
            "sunset", "sunrise", "night", "fog", "hot", "spring", "flower", "reef", "coral", "deep", "arctic",
            "antarctica", "galapagos", "ship", "underwater"}
 FOOD = re.compile(r"\b(food|sushi|dish|plate|meal|cooking|cooked|cook|kitchen|restaurant|fillet|grilled|fried|"
-                  r"recipe|dinner|lunch|salad|menu|seafood|meat|market|steak|fork)\b", re.I)
+                  r"recipe|dinner|lunch|salad|menu|seafood|meat|market|steak|fork|rose|roses|flower|flowers|"
+                  r"garden|petal|petals|bouquet|fishing|angler|rod|reel|bait|hook|pink|colour|color)\b", re.I)
 
 
 def relevant(clip: dict, query: str) -> bool:
