@@ -282,7 +282,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
                  "voice": pick_voice(), "footage_seed": story["footage"], "provider": provider, "type": "short",
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),
-                 "shot_len": 2.3, "max_seconds": 44.0})
+                 "shot_len": 3.4, "max_seconds": 44.0})    # documentary pace: longer real scenes, fewer cuts
     if CONFIG.get("storyVisual", "illustrated") == "illustrated":
         data.update({"visual": "illustrated", "synthetic": True, "illustrative": False})
     return data

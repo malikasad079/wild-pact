@@ -105,7 +105,7 @@ def test_story_editor_gate(monkeypatch):
     monkeypatch.setattr(story.time, "sleep", lambda s: None)
     out = story.write_story_short(story.pick_story(story_id="hachiko"))
     assert out["title"] == "A Better Title About a Loyal Dog" and out["kind"] == "true"
-    assert out["visual"] == "illustrated" and out["synthetic"]
+    assert out.get("visual") != "illustrated" and out["illustrative"]
     assert "stronger hook" in prompts[1] and out["format"] == "story_true"
 
 
