@@ -176,3 +176,13 @@ def test_no_flowers_or_fishing_for_salmon():
     from src.footage import relevant
     assert not relevant({"id": "pixabay-11", "text": "rose, salmon, flower, garden"}, "salmon jumping")
     assert not relevant({"id": "pixabay-12", "text": "fishing, salmon, rod, lake"}, "salmon river")
+
+
+def test_story_footage_mostly_animal():
+    from src import story
+    d = _story_draft()
+    seeds = ["akita dog", "dog waiting", "train station"]
+    one = dict(d, lines=[dict(d["lines"][0], footage="train station")] + d["lines"][1:])
+    assert story.footage_problems(one, seeds) == []
+    two = dict(d, lines=[dict(x, footage="train station") for x in d["lines"][:2]] + d["lines"][2:])
+    assert story.footage_problems(two, seeds)
