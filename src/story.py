@@ -98,12 +98,21 @@ def _story_problems(d: dict) -> list[str]:
 
 def footage_problems(d: dict, seeds: list[str]) -> list[str]:
     """Stock libraries only have the species, not 'statue' or 'clock timeline': keep every shot on the animal."""
-    from src.footage import GENERIC
-    allowed = {w.rstrip("s") for s in seeds for w in s.lower().split() if w not in GENERIC}
-    bad = [x.get("footage", "") for x in d.get("lines", [])
-           if not any(w.rstrip("s") in allowed for w in str(x.get("footage", "")).lower().split())]
-    return [f"footage phrases {bad} will find no clips: every footage phrase must contain one of these words: "
-            f"{', '.join(sorted(allowed))} (e.g. '{seeds[0]}', '{seeds[1]}')"] if bad else []
+    from src.footage import GENERIC, HABITAT
+    words = {w.rstrip("s") for s in seeds for w in s.lower().split() if w not in GENERIC}
+    animals = {w for w in words if w not in HABITAT} or words
+    lines = d.get("lines", [])
+    off = [str(x.get("footage", "")) for x in lines
+           if not any(w.rstrip("s") in words for w in str(x.get("footage", "")).lower().split())]
+    scenery = [str(x.get("footage", "")) for x in lines
+               if not any(w.rstrip("s") in animals for w in str(x.get("footage", "")).lower().split())]
+    p = []
+    if off:
+        p.append(f"footage phrases {off} will find no clips: use only these words: {', '.join(sorted(words))}")
+    if len(scenery) > 1:          # viewers came for the animal: at most one landscape shot per story
+        p.append(f"footage phrases {scenery} show no animal: every footage phrase except one must contain "
+                 f"{' or '.join(sorted(animals))}")
+    return p
 
 
 def _prompt(story: dict, extra: str) -> str:
@@ -282,7 +291,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
                  "voice": pick_voice(), "footage_seed": story["footage"], "provider": provider, "type": "short",
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),
-                 "shot_len": 2.3, "max_seconds": 44.0})
+                 "shot_len": 3.4, "max_seconds": 44.0})    # documentary pace: longer real scenes, fewer cuts
     if CONFIG.get("storyVisual", "illustrated") == "illustrated":
         data.update({"visual": "illustrated", "synthetic": True, "illustrative": False})
     return data

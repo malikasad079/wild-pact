@@ -105,7 +105,7 @@ def test_story_editor_gate(monkeypatch):
     monkeypatch.setattr(story.time, "sleep", lambda s: None)
     out = story.write_story_short(story.pick_story(story_id="hachiko"))
     assert out["title"] == "A Better Title About a Loyal Dog" and out["kind"] == "true"
-    assert out["visual"] == "illustrated" and out["synthetic"]
+    assert out.get("visual") != "illustrated" and out["illustrative"]
     assert "stronger hook" in prompts[1] and out["format"] == "story_true"
 
 
@@ -162,3 +162,27 @@ def test_story_must_be_the_given_one():
     pigeon = dict(_story_draft(), title="How a Wounded Pigeon Saved 194 Soldiers",
                   lines=[{"text": "Cher Ami flew on", "footage": "pigeon"}])
     assert story.on_story_problems(pigeon, h)
+
+
+def test_relevance_needs_the_animal_not_the_habitat():
+    from src.footage import relevant
+    assert not relevant({"id": "pixabay-7", "text": "river, mountains, forest, water"}, "salmon river")
+    assert relevant({"id": "pixabay-8", "text": "salmon, fish, river, jumping"}, "salmon river")
+    assert not relevant({"id": "pixabay-9", "text": "salmon, sushi, food, plate"}, "salmon jumping")
+    assert relevant({"id": "pixabay-10", "text": "train, station, platform"}, "train station")
+
+
+def test_no_flowers_or_fishing_for_salmon():
+    from src.footage import relevant
+    assert not relevant({"id": "pixabay-11", "text": "rose, salmon, flower, garden"}, "salmon jumping")
+    assert not relevant({"id": "pixabay-12", "text": "fishing, salmon, rod, lake"}, "salmon river")
+
+
+def test_story_footage_mostly_animal():
+    from src import story
+    d = _story_draft()
+    seeds = ["akita dog", "dog waiting", "train station"]
+    one = dict(d, lines=[dict(d["lines"][0], footage="train station")] + d["lines"][1:])
+    assert story.footage_problems(one, seeds) == []
+    two = dict(d, lines=[dict(x, footage="train station") for x in d["lines"][:2]] + d["lines"][2:])
+    assert story.footage_problems(two, seeds)
