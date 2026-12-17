@@ -1,0 +1,120 @@
+{
+  "hook_options": [
+    "They vanished through the fence, sparking a nation‑wide chase",
+    "A fence gives way, and two pigs disappear into legend",
+    "The fence cracks—two pigs slip into history",
+    "Escape begins with a broken fence and a river roar",
+    "From a tiny gap in a fence, a wild adventure erupts"
+  ],
+  "title": "Two Pigs Outrun the Fence and Find a Sanctuary",
+  "hook_text": "FENCE BREACH!",
+  "character": "a sturdy Tamworth pig with pink skin, dark snout and bristly black hair along its back",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "They vanished through the fence, sparking a nation‑wide chase.",
+      "shot": "close-up",
+      "scene": "Early morning mist over a low stone fence, dew glistening on the wood as the pigs slip through the gap.",
+      "footage": "pigs"
+    },
+    {
+      "beat": "setup",
+      "text": "Two Tamworth pigs escape in Malmesbury, England, in January.",
+      "shot": "wide",
+      "scene": "A quiet English village street lined with thatched roofs, distant silhouettes of villagers watching the commotion.",
+      "footage": "english countryside"
+    },
+    {
+      "beat": "struggle",
+      "text": "They slip into the River Avon, swimming under gray winter clouds.",
+      "shot": "action",
+      "scene": "Cold river water rippling, the pigs paddling against a soft current, overcast sky reflected on the surface.",
+      "footage": "pig running"
+    },
+    {
+      "beat": "struggle",
+      "text": "For a week they hide in gardens and woodland, while reporters track every snort.",
+      "shot": "wide",
+      "scene": "Sun‑dappled garden hedges and mossy woodland paths, faint footprints in soft earth, distant figures with cameras as silhouettes.",
+      "footage": "pigs"
+    },
+    {
+      "beat": "turn",
+      "text": "When officers finally corner them, the crowd’s outpouring of love saves them.",
+      "shot": "medium",
+      "scene": "A meadow at dusk, gentle lantern light, officers kneeling, locals gathering with open hands, the pigs standing calm.",
+      "footage": "english countryside"
+    },
+    {
+      "beat": "payoff",
+      "text": "The pigs are gently moved to a sanctuary, living out peaceful days.",
+      "shot": "aerial",
+      "scene": "Rolling green fields dotted with trees, a modest sanctuary barn visible, sunrise casting golden light over the landscape.",
+      "footage": "english countryside"
+    },
+    {
+      "beat": "payoff",
+      "text": "And the chase ends where it began, a quiet field echoing their soft grunts.",
+      "shot": "close-up",
+      "scene": "Close view of the pigs resting side by side on soft grass, sun low, a serene breeze stirring the grass.",
+      "footage": "pigs"
+    }
+  ],
+  "question": "If you saw the pigs on the run, would you help them or let them go?",
+  "description": "A true 1998 story of two Tamworth pigs that broke free, swam the River Avon and hid for a week before a compassionate rescue sent them to a sanctuary. Witness the chase, the crowd’s kindness, and the peaceful ending.",
+  "hashtags": [
+    "#animals",
+    "#true story",
+    "#wildlife"
+  ],
+  "tags": [
+    "animals",
+    "true story",
+    "wildlife",
+    "pigs escape",
+    "english countryside",
+    "river swim",
+    "sanctuary rescue",
+    "malmesbury",
+    "tamworth pig",
+    "nature documentary"
+  ],
+  "thumbnail_text": "RUNNING PIGS",
+  "kind": "true",
+  "topic": "tamworth-two",
+  "format": "story_true",
+  "voice": "en-US-BrianNeural",
+  "footage_seed": [
+    "pigs",
+    "pig running",
+    "english countryside"
+  ],
+  "provider": "groq:openai/gpt-oss-120b",
+  "type": "short",
+  "hook": "They vanished through the fence, sparking a nation‑wide chase.",
+  "illustrative": true,
+  "review": {
+    "hook": 8.0,
+    "best_hook": "They vanished through the fence, sparking a nation‑wide chase",
+    "best_hook_score": 7,
+    "arc": 6.0,
+    "emotion": 6.0,
+    "title": 5.0,
+    "accuracy": 9.0,
+    "invented": [
+      "Butch and Sundance",
+      "nation‑wide chase"
+    ],
+    "policy_risks": [],
+    "fixes": [
+      "Replace invented pig names with generic \"the pigs\" or mention they were unnamed in reports",
+      "Trim the script to 45‑60 seconds by cutting one struggle beat",
+      "Add a clear emotional beat when the crowd shows love to boost engagement",
+      "Strengthen the title with a curiosity hook, e.g., \"Two Pigs Escape Fence, Find Sanctuary\""
+    ]
+  },
+  "slug": "two-pigs-outrun-the-fence-and-find-a-sanctuary",
+  "created": "2026-12-17T22:04:18.840588+00:00",
+  "shot_len": 3.4,
+  "max_seconds": 44.0
+}
