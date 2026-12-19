@@ -54,6 +54,10 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     import re
     body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
     parts = [body.strip(), ""]
+    funny = script.get("kind") == "funny"
+    if funny:
+        parts = [f"😂 {body.strip()}", "",
+                 "🐾 Real animals, real footage, our own silly voice-over. New funny animal Short every day! 🎬", ""]
     if script.get("visual") == "illustrated":
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
@@ -67,19 +71,24 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         for t, name in chapters:
             parts.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
         parts.append("")
-    if script.get("question"):
+    if script.get("pet_question"):
+        parts += [script["pet_question"], ""]
+    elif script.get("question"):
         parts += [f"💬 {script['question']}", ""]
-    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.")
+    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a funny animal Short and a true animal story every day! 🐶🐱🦦"
+                 if funny else f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.")
     parts.append("")
     parts.append("Footage: " + "; ".join(sorted({f"{c['credit']} ({c['license']})" for c in credits}))[:900])
-    tags = script.get("hashtags") or ["#wildlife", "#animals", "#nature"]
+    tags = script.get("hashtags") or (["#funnyanimals", "#funnypets", "#animals"] if funny
+                                      else ["#wildlife", "#animals", "#nature"])
     parts += ["", " ".join(tags[:3] + (["#shorts"] if script["type"] == "short" else []))]
     return "\n".join(parts)[:4900]
 
 
 def tags_for(script: dict) -> list[str]:
     seen, out, total = set(), [], 0
-    for t in (script.get("tags") or []) + CONFIG["baseTags"]:
+    base = CONFIG.get("funnyTags", []) if script.get("kind") == "funny" else CONFIG["baseTags"]
+    for t in (script.get("tags") or []) + base:
         t = str(t).strip().lstrip("#").lower()
         if t and t not in seen and total + len(t) + 1 < 480:
             seen.add(t)
@@ -127,6 +136,8 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
 
 def playlist_for(script: dict) -> str | None:
     fmt = str(script.get("format", ""))
+    if fmt.startswith("funny"):
+        return CONFIG.get("playlists", {}).get("funny")
     if not fmt.startswith("story"):
         return None
     return CONFIG.get("playlists", {}).get("long" if script["type"] == "long" else script.get("kind", "true"))

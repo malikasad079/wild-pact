@@ -16,7 +16,9 @@
       "Sunday",
       "Tuesday"
     ],
-    "longPublishUtc": "15:00"
+    "longPublishUtc": "15:00",
+    "funnyPublishUtc": "16:00",
+    "_funnyNote": "Funny animal Short, every day at 16:00 UTC (11 AM New York, 4 PM London, 9 PM Pakistan), 5 h before the story Short so the two never compete. Uploaded the day before, so a late GitHub run never misses it."
   },
   "voices": [
     "en-US-AndrewNeural",
@@ -46,12 +48,23 @@
     "nature",
     "wild animals"
   ],
+  "funnyTags": [
+    "funny animals",
+    "funny animal videos",
+    "funny pets",
+    "cute animals",
+    "animals being silly",
+    "funny shorts",
+    "try not to laugh animals",
+    "animals"
+  ],
   "shortMode": "story",
   "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
   "playlists": {
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
-    "long": "True Animal Stories (Full Episodes)"
+    "long": "True Animal Stories (Full Episodes)",
+    "funny": "Funny Animals 😂"
   },
   "storyVisual": "footage",
   "_storyVisualNote": "illustrated = AI-painted scenes of the same animal, animated, uploaded with containsSyntheticMedia=true and labelled AI-illustrated. footage = real stock clips labelled Illustrative footage."

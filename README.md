@@ -6,6 +6,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
+| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 daily (11 AM New York, 4 PM London), uploaded a day ahead |
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video (9-11 min, 1920x1080) | Your PC, Task Scheduler | Sat + Mon 20:30 local | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
@@ -27,6 +28,16 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 * Videos go into series playlists ("True Animal Stories", "Wild Journeys") so viewers binge.
 * Long videos are 5-7 true stories, one chapter each.
 * Manual run: Actions -> daily Short -> `story` = an id such as `hachiko`; `classic` = the old fact Short.
+
+## Funny animal Shorts (second daily Short, since Dec 2026)
+* Real licensed clips of animals being naturally silly (goats, cats, dog zoomies, otters...) + an original comic
+  voice-over in a rotating style (inner monologue, deadpan documentary, sports commentator, job review, roast,
+  conspiracy). Never clips copied from other creators, never pranks or scared / hurt animals played for laughs.
+* `content/funny.json`: 30 seeds with true quirks for the jokes, and 7 hand-written scripts used first (one a day),
+  then `src/funny.py` has the LLM write new ones under the same rules.
+* Mon / Wed / Fri the description and the channel's comment ask viewers for their pets' funniest moments.
+* They go in the "Funny Animals 😂" playlist; the weekly review learns which comic styles work (`funny_weights`).
+* Manual run: Actions -> daily Short -> `funny` = funny (only), `funny_seed` = an id such as `dog-zoomies`.
 
 ## Pipeline
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
