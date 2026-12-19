@@ -186,3 +186,50 @@ def test_story_footage_mostly_animal():
     assert story.footage_problems(one, seeds) == []
     two = dict(d, lines=[dict(x, footage="train station") for x in d["lines"][:2]] + d["lines"][2:])
     assert story.footage_problems(two, seeds)
+
+
+def test_funny_bank_and_ready_scripts():
+    from src import funny
+    b = funny.bank()
+    ids = [s["id"] for s in b["seeds"]]
+    assert len(ids) >= 25 and len(ids) == len(set(ids))
+    for s in b["seeds"]:
+        assert len(s["footage"]) == 3 and s["quirks"], s["id"]
+    assert len(b["ready"]) >= 7
+    for r in b["ready"]:
+        assert r["id"] in ids and r["style"] in b["styles"]
+        assert funny.funny_problems(r, funny.pick_seed(r["id"])) == [], r["id"]
+
+
+def test_funny_rules():
+    from src import funny
+    seed = funny.pick_seed("goat-parkour")
+    good = funny.bank()["ready"][0]
+    mean = dict(good, lines=good["lines"][:-1] + [{"text": "Then we prank the scared goat for fun lol", "footage": "goat"}])
+    assert funny.funny_problems(mean, seed)
+    off = dict(good, lines=good["lines"][:-1] + [{"text": "And that is the whole show, folks, goodnight", "footage": "trophy"}])
+    assert funny.funny_problems(off, seed)
+
+
+def test_funny_uses_ready_scripts_first(monkeypatch):
+    from src import funny
+    monkeypatch.setattr(funny, "USED", funny.DATA / "_no_such_file.json")       # a fresh channel: nothing used yet
+    out = funny.write_funny_short()
+    assert out["kind"] == "funny" and out["format"].startswith("funny_ready") and out["provider"] == "hand-written"
+
+
+def test_funny_slot_description_and_playlist():
+    from src import funny
+    from src.pipeline import next_funny_slot
+    from src.upload import description, playlist_for, tags_for
+    now = datetime.now(timezone.utc)
+    s = next_funny_slot()
+    assert s - now > __import__("datetime").timedelta(hours=6) and s.strftime("%H:%M") == "16:00"
+    mon = datetime(2026, 12, 21, 16, tzinfo=timezone.utc)
+    assert funny.pet_question_day(mon) and not funny.pet_question_day(datetime(2026, 12, 22, tzinfo=timezone.utc))
+    r = dict(funny.bank()["ready"][0], type="short", kind="funny", format="funny_ready_sports",
+             pet_question=funny.pet_question(mon))
+    d = description(r, [{"credit": "Pexels", "license": "Pexels License"}])
+    assert d.startswith("😂") and "pet" in d.lower() and "#funnyanimals" in d and "#shorts" in d
+    assert playlist_for(r) == "Funny Animals 😂"
+    assert "funny animal videos" in tags_for(r) and "true animal stories" not in tags_for(r)

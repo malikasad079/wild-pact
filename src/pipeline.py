@@ -3,6 +3,7 @@
   python -m src.pipeline --short            # GitHub Actions, daily: story script -> voice -> real footage -> upload
   python -m src.pipeline --short --story hachiko   # a chosen story from content/stories.json
   python -m src.pipeline --short --classic  # the old fact-style Short instead of a story
+  python -m src.pipeline --funny            # GitHub Actions, daily: funny animal Short (2nd slot, see config)
   python -m src.pipeline --long             # owner's PC (Task Scheduler), Sat + Mon evening
   python -m src.pipeline --short --dry-run  # render only, no upload, keeps the mp4 in output/
   python -m src.pipeline --banner           # one-time: upload branding/banner_2560x1440.png
@@ -51,6 +52,16 @@ def next_long_slot() -> datetime:
     return _slot(2, sch["longPublishUtc"])
 
 
+def next_funny_slot() -> datetime:
+    """Tomorrow's (or the next) funny slot at least 6 h away, so a late GitHub run never misses it."""
+    hhmm = CONFIG["schedule"].get("funnyPublishUtc", "16:00")
+    for ahead in (0, 1, 2):
+        slot = _slot(ahead, hhmm)
+        if slot - datetime.now(timezone.utc) > timedelta(hours=6):
+            return slot
+    return _slot(2, hhmm)
+
+
 def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -61,12 +72,15 @@ def cleanup(*paths) -> None:
             shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
 
 
-def already_scheduled(slot: datetime, max_seconds: int) -> bool:
+def already_scheduled(slot: datetime, max_seconds: int, window_hours: float | None = None) -> bool:
+    """A video already set for this slot? With window_hours, only one published within that many hours of the slot
+    counts (the story Short and the funny Short share a day, at different times)."""
     from src.upload import published_since
     try:
         for v in published_since(36, max_seconds):
             when = datetime.fromisoformat(v["when"].replace("Z", "+00:00"))
-            if when.date() == slot.date():
+            near = abs((when - slot).total_seconds()) <= window_hours * 3600 if window_hours else True
+            if when.date() == slot.date() and near:
                 print(f"Already have one for {slot.date()}: {v['title']}")
                 return True
     except Exception as exc:  # noqa: BLE001  (never block on the guard)
@@ -105,7 +119,7 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
              classic: bool = False) -> int:
     from src.render import render_short
     slot = next_short_slot()
-    if not dry and not force and already_scheduled(slot, 180):
+    if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         script = _story_script(story)
@@ -134,6 +148,19 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short) -> int:
     remember(script, vid)
     cleanup(res["video"], WORK / script["slug"])
     return 0
+
+
+def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
+    from src.funny import pet_question, pet_question_day, write_funny_short
+    from src.render import render_short
+    slot = next_funny_slot()
+    if not dry and not force and already_scheduled(slot, 180, window_hours=3):
+        return 0
+    script = write_funny_short(seed)
+    if pet_question_day(slot):          # Mon / Wed / Fri: ask viewers about their own pets
+        script["pet_question"] = pet_question(slot)
+        script["question"] = script["pet_question"]
+    return _finish_short(script, slot, dry, render_short)
 
 
 def do_long(dry: bool, theme: str | None) -> int:
@@ -180,6 +207,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--long", action="store_true")
+    ap.add_argument("--funny", action="store_true", help="funny animal Short for the second daily slot")
+    ap.add_argument("--seed", help="seed id from content/funny.json for --funny")
     ap.add_argument("--weekly", action="store_true")
     ap.add_argument("--banner", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -189,9 +218,11 @@ def main() -> int:
     ap.add_argument("--story", help="story id from content/stories.json")
     ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
-    if a.short or a.long:
+    if a.short or a.long or a.funny:
         from src.common import free_space
         try:
+            if a.funny:
+                return do_funny(a.dry_run, a.force, a.seed)
             return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:
             if not a.dry_run:          # uploaded (or failed): leave no clips, renders or temp files behind

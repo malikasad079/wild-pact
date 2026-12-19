@@ -1,10 +1,13 @@
 name: Wild Pact daily Short
 
-# One Short a day. It is uploaded as private with publishAt = 21:00 UTC (4 PM New York, 9 PM London;
+# Two Shorts a day: the story Short (below) and, in the same run, tomorrow's funny animal Short
+# (publishAt 16:00 UTC = 11 AM New York, 4 PM London). One workflow so the two never race on data/ commits.
+# The story Short: one a day. It is uploaded as private with publishAt = 21:00 UTC (4 PM New York, 9 PM London;
 # Fridays 22:00 UTC), the peak Shorts window, so YouTube releases it on time even if GitHub runs late.
 # Runs AFTER Margin Ledger's main slot (14:17 UTC) and Gen-Deen (05:23 UTC) so those channels always get
-# the shared YouTube API quota first; Wild Pact only uses what is left (1 upload, ~1,600 units).
-# Lean: one job, ~6-9 minutes, no artifacts kept (the mp4 is deleted after upload).
+# the shared YouTube API quota first; Wild Pact only uses what is left (2 uploads, ~3,300 units).
+# Free-minute budget: ~14-18 min a day for both Shorts.
+# Lean: one job, no artifacts kept (the mp4 is deleted after upload).
 on:
   schedule:
     - cron: "13 17 * * *"     # main run
@@ -31,6 +34,15 @@ on:
         description: "Upload even if today's Short already exists"
         type: boolean
         default: false
+      funny:
+        description: "Which Shorts: both (default), story only, or funny only"
+        type: choice
+        options: [both, story, funny]
+        default: both
+      funny_seed:
+        description: "Optional funny seed id from content/funny.json (e.g. goat-parkour). Empty = pick one"
+        type: string
+        default: ""
 
 permissions:
   contents: write     # saves the small data/ files (used topics, learned weights) back to the repo
@@ -43,7 +55,7 @@ concurrency:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45     # two Shorts, ~7-9 min each
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
@@ -68,8 +80,10 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
           pip install -q -r requirements.txt
       - name: Tests
+        id: tests
         run: pytest -q tests
       - name: Make and schedule today's Short
+        if: inputs.funny != 'funny'
         env:
           TOPIC: ${{ inputs.topic }}
           STORY: ${{ inputs.story }}
@@ -81,10 +95,27 @@ jobs:
           [ -n "$STORY" ] && ARGS+=(--story "$STORY")
           [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
+      - name: Save memory after the story Short
+        if: success() && inputs.dry_run != true && inputs.funny != 'funny'
+        run: |
+          git config user.name "wild-pact-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
+      - name: Make and schedule tomorrow's funny animal Short
+        id: funny
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' }}
+        env:
+          SEED: ${{ inputs.funny_seed }}
+        run: |
+          ARGS=(--funny)
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
+          [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
+          [ -n "$SEED" ] && ARGS+=(--seed "$SEED")
+          python -m src.pipeline "${ARGS[@]}"
       - name: Dry-run contact sheet (12 stills on the 'previews' branch, overwritten each time)
         if: inputs.dry_run == true
         run: |
-          f=$(ls output/shorts/*.mp4 | head -1)
+          f=$(ls -t output/shorts/*.mp4 | head -1)   # the newest render (the funny one on a "both" dry run)
           d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
           ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
           cp output/shorts/*.json preview.json || true
@@ -99,8 +130,8 @@ jobs:
           path: output/shorts/
           retention-days: 1
       - name: Save memory (topics used, clips used)
-        if: success() && inputs.dry_run != true
+        if: ${{ !cancelled() && inputs.dry_run != true && steps.funny.outcome == 'success' }}
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ && git commit -qm "data: funny short $(date -u +%F)" && git push -q || echo "nothing to save"

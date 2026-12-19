@@ -123,10 +123,12 @@ def reweight(mine: list[dict]) -> dict:
     if len(shorts) >= 6:
         med = statistics.median([m["vpd"] for m in shorts]) or 1
         story = [m for m in shorts if str(m.get("format", "")).startswith("story")]
-        classic = [m for m in shorts if m not in story]
+        funny = [m for m in shorts if str(m.get("format", "")).startswith("funny")]
+        classic = [m for m in shorts if m not in story and m not in funny]
         for field, key, base, subset in (("kind", "kind_weights", {"ally": .45, "hunt": .35, "clever": .2}, classic),
                                          ("format", "format_weights", {}, classic),
-                                         ("kind", "story_weights", {"true": .6, "journey": .4}, story)):
+                                         ("kind", "story_weights", {"true": .6, "journey": .4}, story),
+                                         ("format", "funny_weights", {}, funny)):
             if len(subset) < 4:
                 continue
             groups = defaultdict(list)
