@@ -296,9 +296,9 @@ def render_short(script: dict) -> dict:
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script))
-    # stories are allowed a dramatic beat ("For nine years.") but never dead air
+    # stories are allowed a dramatic beat ("For nine years.") and funny Shorts a comic beat, but never dead air
     problems = quality_check(out, work / "voice.wav", short=True,
-                             max_pause=1.0 if str(script.get("format", "")).startswith("story") else 0.7)
+                             max_pause=1.0 if str(script.get("format", "")).startswith(("story", "funny")) else 0.7)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out)}
