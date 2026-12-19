@@ -152,5 +152,16 @@
     "title": "This Goat Thinks It's an Olympic Athlete 😂",
     "created": "2026-12-19T20:16:46.166156+00:00",
     "video_id": "zAUUfoh5X0Q"
+  },
+  {
+    "type": "short",
+    "topic": "arctic-tern",
+    "theme": null,
+    "kind": "journey",
+    "format": "story_journey",
+    "voice": "en-AU-WilliamNeural",
+    "title": "The Tiny Tern That Races 70,000 km a Year",
+    "created": "2026-12-19T22:37:55.795287+00:00",
+    "video_id": "yXkGldWwNjQ"
   }
 ]
