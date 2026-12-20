@@ -163,5 +163,16 @@
     "title": "The Tiny Tern That Races 70,000 km a Year",
     "created": "2026-12-19T22:37:55.795287+00:00",
     "video_id": "yXkGldWwNjQ"
+  },
+  {
+    "type": "short",
+    "topic": "turtle-hatchling",
+    "theme": null,
+    "kind": "journey",
+    "format": "story_journey",
+    "voice": "en-GB-RyanNeural",
+    "title": "Moonlit Beach: A Tiny Turtle’s Fight for Survival",
+    "created": "2026-12-20T20:36:01.128346+00:00",
+    "video_id": "d8FMe1-V5to"
   }
 ]
