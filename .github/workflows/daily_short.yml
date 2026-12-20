@@ -118,10 +118,11 @@ jobs:
           f=$(ls -t output/shorts/*.mp4 | head -1)   # the newest render (the funny one on a "both" dry run)
           d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
           ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
+          ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3   # to check the music mix
           j=$(ls -t output/shorts/*.json 2>/dev/null | head -1)   # the json beside that render
           if [ -n "$j" ]; then cp "$j" preview.json; else echo "{}" > preview.json; fi
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan previews && git rm -rqf --cached . && git add contact.jpg preview.json
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add contact.jpg preview.json preview_audio.mp3
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
         if: inputs.dry_run == true

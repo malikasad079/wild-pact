@@ -4,5 +4,6 @@ google-auth-oauthlib>=1.1
 google-api-python-client>=2.100
 edge-tts>=7.0
 Pillow>=10
+numpy>=1.26
 imageio-ffmpeg>=0.4.9
 pytest>=8
