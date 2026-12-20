@@ -67,19 +67,21 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
                                 exclude=used_ids | {c["id"] for c in clips})
         ready: list[tuple[dict, Path]] = []
+        rejected: list[tuple[dict, Path]] = []
         for clip in clips:                                     # downloads can 404 or be too big: keep going
             if len(ready) >= pieces:
                 break
             path = download(clip)
-            if path and not shows_animal(path):                # loose stock tags: harbours, empty forests...
+            if path and not shows_animal(path, query):                # loose stock tags: harbours, empty forests...
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
+                rejected.append((clip, path))
                 continue
             if path:
                 ready.append((clip, path))
         for fallback in seed_words if not ready else []:       # every result failed to download: widen
             for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
                 path = download(clip)
-                if path and shows_animal(path):
+                if path and shows_animal(path, fallback):
                     ready.append((clip, path))
                     break
             if ready:
@@ -88,6 +90,8 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             clip = random.choice(credits)
             path = download(clip)
             ready = [(clip, path)] if path else []
+        if not ready and rejected:                             # last resort: never stop the daily video
+            ready = rejected[:1]
         if not ready:
             raise RuntimeError(f"no footage at all for '{query}' (are PEXELS/PIXABAY keys set?)")
         for p in range(pieces):

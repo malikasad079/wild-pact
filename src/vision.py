@@ -16,9 +16,16 @@ from pathlib import Path
 
 from src.common import ROOT, duration, ffmpeg
 
-ANIMALS = set(json.loads((ROOT / "content" / "imagenet_animals.json").read_text(encoding="utf-8"))["animals"])
-MAX_CALLS = int(os.getenv("MAX_VISION_CALLS", "120"))     # ~2 per clip; ResNet costs a tiny slice of the free tier
-MIN_SCORE = 0.06
+_LIST = json.loads((ROOT / "content" / "imagenet_animals.json").read_text(encoding="utf-8"))["animals"]
+ANIMALS = set(_LIST)
+# when the search names one of these, the frame must show that family, not just "an animal"
+GROUPS = [
+    (r"dog|pupp|collie|akita|husky|terrier|shepherd|retriever|labrador|yorkie|hound|poodle|corgi", set(_LIST[151:269])),
+    (r"\bcats?\b|kitten|kitty", set(_LIST[281:286])),
+    (r"\bgoats?\b|\bsheep\b|\blamb", set(_LIST[345:354])),
+]
+MAX_CALLS = int(os.getenv("MAX_VISION_CALLS", "240"))     # 3 frames per clip; ResNet is a tiny slice of the free tier
+MIN_SCORE = 0.08
 _state = {"calls": 0, "off": False}
 _cache: dict[str, bool] = {}
 
@@ -47,14 +54,24 @@ def is_animal(label: str) -> bool:
     return label in ANIMALS or any(part.strip() in ANIMALS for part in label.split(","))
 
 
-def shows_animal(clip: Path) -> bool:
-    """True if either test frame shows an animal (or the check is unavailable)."""
-    key = str(clip)
+def _wanted(query: str) -> set[str] | None:
+    import re
+    for pat, labels in GROUPS:
+        if re.search(pat, query.lower()):
+            return labels
+    return None
+
+
+def shows_animal(clip: Path, query: str = "") -> bool:
+    """True if at least 2 of 3 frames across the clip show an animal of the searched family (or the check is off).
+    Shots start at a random point, so one good frame is not enough: harbours and empty roads slipped through."""
+    key = f"{clip}|{query}"
     if key in _cache:
         return _cache[key]
+    wanted = _wanted(query)
     d = duration(clip) or 4.0
     verdicts = []
-    for at in (0.3, 0.7):
+    for at in (0.15, 0.5, 0.85):
         r = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{d * at:.2f}", "-i", str(clip), "-frames:v", "1",
                             "-vf", "scale=384:-2", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"],
                            capture_output=True)
@@ -64,12 +81,13 @@ def shows_animal(clip: Path) -> bool:
         if labels is None:
             _cache[key] = True
             return True
-        hit = [(lab, s) for lab, s in labels[:5] if s >= MIN_SCORE and is_animal(lab)]
+        hit = [(lab, s) for lab, s in labels[:5] if s >= MIN_SCORE and is_animal(lab)
+               and (wanted is None or lab in wanted or any(p.strip() in wanted for p in lab.split(",")))]
         verdicts.append(bool(hit))
-        if hit:
+        if sum(verdicts) >= 2 or verdicts.count(False) >= 2:
             break
-    ok = any(verdicts) or not verdicts
+    ok = sum(verdicts) >= 2 or not verdicts or (len(verdicts) == 1 and verdicts[0])
     if not ok:
-        print(f"[vision] dropped {clip.name}: no animal in frame")
+        print(f"[vision] dropped {clip.name} for '{query}': {'no ' + query if wanted else 'no animal'} in frame")
     _cache[key] = ok
     return ok
