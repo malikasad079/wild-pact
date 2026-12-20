@@ -275,3 +275,20 @@ def test_captions_emphasis():
     assert "E5FF" in _word("waited", True)              # spoken word pops yellow
     assert "7AFF55" in _word("nine", False) or "7AFF55" in _word("9", False)
     assert _word("station", False) == "STATION"
+
+
+def test_true_story_numbers_must_be_in_facts():
+    from src.story import number_problems
+    story = {"kind": "true", "facts": ["The journey was about 2,500 miles", "Six months later, in 1924, he came home"]}
+    assert number_problems({"lines": [{"text": "He walked half-a-thousand miles"}]}, story)
+    assert number_problems({"lines": [{"text": "For 12 years he waited"}]}, story)
+    assert not number_problems({"lines": [{"text": "Six months. 2,500 miles. Thousands of steps."}]}, story)
+    assert not number_problems({"lines": [{"text": "For 12 years"}]}, dict(story, kind="journey"))
+
+
+def test_vision_labels_and_fail_open(tmp_path, monkeypatch):
+    from src import vision
+    assert vision.is_animal("border collie") and vision.is_animal("Tabby, tabby cat") is not None
+    assert not vision.is_animal("pier") and not vision.is_animal("beach wagon")
+    monkeypatch.delenv("CF_ACCOUNT_ID", raising=False)
+    assert vision.shows_animal(tmp_path / "missing.mp4")            # no keys / no frame: keep the clip

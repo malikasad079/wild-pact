@@ -14,6 +14,7 @@ from pathlib import Path
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.soundtrack import mood_for
+from src.vision import shows_animal
 from src.voice import Line, narrate
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
@@ -59,7 +60,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
-        clips = find_clips(query, portrait, need=pieces + 3, exclude=used_ids)
+        clips = find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
         for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
             if len(clips) >= pieces + 2:
                 break
@@ -70,12 +71,15 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if len(ready) >= pieces:
                 break
             path = download(clip)
+            if path and not shows_animal(path):                # loose stock tags: harbours, empty forests...
+                used_ids.add(clip["id"])                       # remembered, so it is not offered again
+                continue
             if path:
                 ready.append((clip, path))
         for fallback in seed_words if not ready else []:       # every result failed to download: widen
             for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
                 path = download(clip)
-                if path:
+                if path and shows_animal(path):
                     ready.append((clip, path))
                     break
             if ready:
