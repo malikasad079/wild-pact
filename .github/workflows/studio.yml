@@ -1,0 +1,98 @@
+name: Wild Pact Studio (script to video)
+
+# Turn any script into a finished video, free. Put a script in studio/inbox/ (GitHub web or phone app: Add file),
+# or type it into "script_text", then Run workflow. Format: see the top of src/studio.py or studio/inbox/*.txt.
+# Dry run (default): renders it, puts 12 stills on the 'previews' branch and the mp4 as a download kept 1 day.
+# Upload: releases it on Wild Pact at publish_at (UTC) or 30 minutes from now, then moves the script to studio/done/.
+on:
+  workflow_dispatch:
+    inputs:
+      script_file:
+        description: "Script file in the repo, e.g. studio/inbox/hachiko.txt"
+        type: string
+        default: ""
+      script_text:
+        description: "Or the script itself (one line is fine: sentences become scenes)"
+        type: string
+        default: ""
+      long:
+        description: "Long 16:9 video instead of a Short"
+        type: boolean
+        default: false
+      upload:
+        description: "Upload to Wild Pact (off = preview only)"
+        type: boolean
+        default: false
+      publish_at:
+        description: "Release time UTC, e.g. 2026-12-24T21:00:00Z (empty = 30 min from now)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: wild-pact-short        # shares the data/ files and the footage budget with the daily Shorts
+  cancel-in-progress: false
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+      CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      X264_PRESET: veryfast
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -r requirements.txt
+      - name: Make the video
+        env:
+          FILE: ${{ inputs.script_file }}
+          TEXT: ${{ inputs.script_text }}
+          WHEN: ${{ inputs.publish_at }}
+        run: |
+          ARGS=()
+          if [ -n "$FILE" ]; then ARGS+=("$FILE"); else ARGS+=(--text "$TEXT"); fi
+          [ "${{ inputs.long }}" = "true" ] && ARGS+=(--long)
+          [ "${{ inputs.upload }}" = "true" ] && ARGS+=(--upload)
+          [ -n "$WHEN" ] && ARGS+=(--publish-at "$WHEN")
+          python -m src.studio "${ARGS[@]}"
+      - name: Contact sheet (12 stills on the 'previews' branch, overwritten each time)
+        if: inputs.upload != true
+        run: |
+          f=$(ls -t output/*/*.mp4 | head -1)
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
+          ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3
+          cp "${f%.mp4}.json" preview.json || true
+          git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f contact.jpg preview.json preview_audio.mp3
+          git commit -qm "studio preview $(date -u +%FT%H%M)" && git push -qf origin previews
+      - name: Preview video (kept 1 day, then GitHub deletes it)
+        if: inputs.upload != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-preview
+          path: output/
+          retention-days: 1
+      - name: Save memory and move the script to studio/done
+        if: success() && inputs.upload == true
+        env:
+          FILE: ${{ inputs.script_file }}
+        run: |
+          git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
+          if [ -n "$FILE" ] && [ -f "$FILE" ]; then mkdir -p studio/done && git mv "$FILE" studio/done/; fi
+          git add data/ studio/ && git commit -qm "studio: uploaded $(date -u +%F)" && git push -q || echo "nothing to save"

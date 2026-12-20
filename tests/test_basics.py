@@ -233,3 +233,78 @@ def test_funny_slot_description_and_playlist():
     assert d.startswith("😂") and "pet" in d.lower() and "#funnyanimals" in d and "#shorts" in d
     assert playlist_for(r) == "Funny Animals 😂"
     assert "funny animal videos" in tags_for(r) and "true animal stories" not in tags_for(r)
+
+
+def test_studio_parses_plain_script():
+    from src.studio import parse_script, problems
+    s = parse_script("title: The Dog Who Waited\nhook: 9 YEARS\nanimal: akita dog\nkind: true\n\n"
+                     "Every evening, one dog sat outside a station. [akita dog]\n"
+                     "He waited. For nine years, he never missed a day.\n"
+                     "In the end, a penguin waddled past.\n")
+    assert s["type"] == "short" and s["illustrative"] and s["hook_text"] == "9 YEARS"
+    assert [x["footage"] for x in s["lines"]] == ["akita dog", "akita dog", "penguin"]
+    assert s["lines"][1]["text"] == "He waited. For nine years, he never missed a day."   # tiny sentence joined
+    assert problems(s) == []
+    assert problems(parse_script("A great lesson for students about the lion."))
+
+
+def test_studio_long_has_intro_chapters_outro():
+    from src.studio import parse_script
+    s = parse_script("Three animals refused to quit.\n## Hachiko\nAn akita dog waited. [akita dog]\n"
+                     "He waited for years.\n## Penguin\nA penguin stood in the storm.\nWhich one moved you?", long=True)
+    assert s["intro"].startswith("Three") and s["outro"].startswith("Which")
+    assert [c["heading"] for c in s["chapters"]] == ["Hachiko", "Penguin"]
+
+
+def test_soundtrack_moods_and_levels(tmp_path):
+    import wave
+    from src import soundtrack
+    assert soundtrack.mood_for({"kind": "funny"}) == "playful"
+    assert soundtrack.mood_for({"lines": [{"text": "The lion hunts. The zebra must escape the predator."}]}) == "tense"
+    assert soundtrack.mood_for({"lines": [{"text": "He waited for his owner."}]}) == "emotional"
+    loop = soundtrack.compose("playful", "t", bars=4)
+    assert loop.shape[0] == 2 and 0.5 < abs(loop).max() <= 0.9
+    out = soundtrack.music_track("emotional", 6.0, tmp_path / "m.wav", "t")
+    with wave.open(str(out)) as w:
+        assert abs(w.getnframes() / w.getframerate() - 6.0) < 0.01
+    soundtrack.sfx_track(5.0, tmp_path / "s.wav", [1.0, 2.5], True)
+
+
+def test_captions_emphasis():
+    from src.render import _word
+    assert "E5FF" in _word("waited", True)              # spoken word pops yellow
+    assert "7AFF55" in _word("nine", False) or "7AFF55" in _word("9", False)
+    assert _word("station", False) == "STATION"
+
+
+def test_true_story_numbers_must_be_in_facts():
+    from src.story import number_problems
+    story = {"kind": "true", "facts": ["The journey was about 2,500 miles", "Six months later, in 1924, he came home"]}
+    assert number_problems({"lines": [{"text": "He walked half-a-thousand miles"}]}, story)
+    assert number_problems({"lines": [{"text": "For 12 years he waited"}]}, story)
+    assert not number_problems({"lines": [{"text": "Six months. 2,500 miles. Thousands of steps."}]}, story)
+    assert not number_problems({"lines": [{"text": "For 12 years"}]}, dict(story, kind="journey"))
+
+
+def test_vision_labels_and_fail_open(tmp_path, monkeypatch):
+    from src import vision
+    assert vision.is_animal("border collie") and vision.is_animal("Tabby, tabby cat") is not None
+    assert not vision.is_animal("pier") and not vision.is_animal("beach wagon")
+    monkeypatch.delenv("CF_ACCOUNT_ID", raising=False)
+    assert vision.shows_animal(tmp_path / "missing.mp4")            # no keys / no frame: keep the clip
+
+
+def test_queue_scripts_are_valid_and_true_to_facts():
+    from src.studio import QUEUE, next_queued, parse_script, problems
+    from src.story import _bank, number_problems
+    bank = {s["id"]: s for s in _bank()["stories"]}
+    files = sorted(QUEUE.glob("*.txt"))
+    assert files
+    for f in files:
+        s = parse_script(f.read_text(encoding="utf-8"))
+        assert problems(s) == [], f.name
+        assert 60 <= sum(len(x["text"].split()) for x in s["lines"]) <= 125, f.name
+        if s.get("topic") in bank:
+            assert number_problems(s, bank[s["topic"]]) == [], f.name
+    assert next_queued(funny=False)[0]["kind"] != "funny"
+    assert next_queued(funny=True)[0]["kind"] == "funny"

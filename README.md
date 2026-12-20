@@ -39,6 +39,30 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 * They go in the "Funny Animals 😂" playlist; the weekly review learns which comic styles work (`funny_weights`).
 * Manual run: Actions -> daily Short -> `funny` = funny (only), `funny_seed` = an id such as `dog-zoomies`.
 
+## Wild Pact Studio: any script -> finished video (free, since Dec 2026)
+A free replacement for paid script-to-video tools (InVideo, Pictory, CapCut, Submagic). Every daily video uses
+the same engine, and you can feed it your own scripts:
+* **PC:** drag a `.txt` script onto `scripts\make_video.bat` (add `--long` for 16:9, `--upload` to publish).
+* **GitHub (phone works):** add the script to `studio/inbox/`, then Actions -> *Wild Pact Studio* -> Run workflow
+  with `script_file` = its path (or paste one line into `script_text`). Off by default = preview only: 12 stills
+  + audio on the `previews` branch and the mp4 as a 1-day download. Tick `upload` to release it.
+* Format: optional `title: / hook: / animal: / mood: / kind: / tags: / question:` lines, then one line per scene,
+  with an optional `[footage phrase]` at the end. Examples in `studio/inbox/`. Full notes at the top of `src/studio.py`.
+
+What it adds over the old renderer, modelled on the top editors:
+* **Original music** (`src/soundtrack.py`): a new score composed for every video (emotional / playful / tense /
+  epic, picked from the script), ducking under each word. No stock tracks, so no copyright claims.
+* **Sound design:** a whoosh into every scene change, a cinematic hit under the hook title.
+* **Captions:** the spoken word pops yellow with a bounce, numbers and power words stay green.
+* **Camera motion:** a slow drift across every real clip, like a documentary camera move.
+* `config/channel.json -> music` sets the levels or turns it off.
+
+## Gen Z voice (owner's rule, Dec 2026)
+Every script must feel viral to Gen Z (16-28) and have a unique angle: `GENZ` in `src/script.py` is added to every
+writer (stories, funny, classic, long) and the story editor scores drafts as a 19-year-old would. Funny Shorts gained
+4 Gen Z styles (`genz_narrator`, `pov`, `group_chat`, `side_quest`), picked twice as often until the weekly review
+learns which styles actually win. Facts stay 100% true.
+
 ## Pipeline
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 and a different voice, then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.

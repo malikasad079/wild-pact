@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 from src.common import CONFIG, DATA, ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
-from src.script import SYSTEM, USED, insights_brief, pick_voice, text_problems
+from src.script import GENZ, SYSTEM, USED, insights_brief, pick_voice, text_problems
 
 STORIES = ROOT / "content" / "stories.json"
 FRESH = DATA / "fresh_stories.json"
@@ -33,7 +33,7 @@ STORY_SYSTEM = SYSTEM + (
     "and an ending that makes people feel something and replay it. For a true story you may ONLY use the facts you "
     "are given: never add names, dates, numbers, quotes or events that are not in them. Telling it vividly is fine; "
     "inventing is not."
-)
+) + GENZ
 
 
 def _bank() -> dict:
@@ -125,7 +125,7 @@ Story: {story['title_seed']}
 Footage: real stock clips of the same species, found by search: {', '.join(story['footage'])}
 
 First brainstorm 5 very different hooks in "hook_options" (a shocking number, a cliffhanger moment, a mystery,
-an emotional line, a bold claim), then use the single strongest one as the hook line.
+an emotional line, a bold claim, a "POV:" line), then use the single strongest one as the hook line.
 
 Story structure (label each line with "beat"):
 1. hook (1 line, max 12 words): open on the most emotional or shocking moment, mid-story, e.g.
@@ -185,7 +185,8 @@ def critique(story: dict, d: dict) -> dict:
     """Second LLM pass: score the draft like a strict YouTube editor. Returns scores + fixes."""
     text = "\n".join(f"[{x.get('beat')}] {x.get('text')}" for x in d.get("lines", []))
     user = f"""Score this YouTube Short script as a strict editor for a channel that needs millions of views and must
-stay monetized. Be harsh: 10 = best Short you've seen this year.
+stay monetized. Be harsh: 10 = best Short you've seen this year. Judge it as a 19-year-old scrolling TikTok and
+Shorts would: score low anything that sounds like a TV documentary, a school video or a story they've seen before.
 Title: {d.get('title')}
 On-screen hook: {d.get('hook_text')}
 Script:
@@ -209,7 +210,8 @@ Return JSON: {{"hook": 1-10 (would a scrolling viewer stop in 1 second?),
  "invented": ["any names, numbers or events NOT in the facts"],
  "policy_risks": ["anything risking YouTube limited ads or removal: gore, animal cruelty shown as entertainment,
                   staged rescue, misleading claims, shock bait. Empty if none."],
- "fixes": ["up to 4 concrete rewrite instructions that would raise the lowest scores"]}}"""
+ "fixes": ["up to 4 concrete rewrite instructions that would raise the lowest scores, including how to make it
+            feel fresher and more Gen Z if it reads generic"]}}"""
     try:
         res, _ = generate_json("You are a strict YouTube Shorts editor. Reply with JSON only.", user, 1200,
                                validate=lambda r: [] if all(k in r for k in ("hook", "arc", "accuracy")) else
@@ -240,6 +242,34 @@ def _score(review: dict) -> float:
     return sum(review.get(k, 0) for k in ("hook", "arc", "emotion", "title", "accuracy")) - penalty
 
 
+NUMBER_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
+                                            "thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"
+                                            .split())}
+NUMBER_WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "hundred": 100, "thousand": 1000, "million": 10 ** 6})
+
+
+def _numbers(text: str) -> set[float]:
+    vals = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+    vals |= {float(NUMBER_WORDS[w]) for w in re.findall(r"[a-z]+", text.lower()) if w in NUMBER_WORDS}
+    vals |= {NUMBER_WORDS[w] / 2 for w in re.findall(r"half[\s-]+an?[\s-]+(hundred|thousand|million)", text.lower())}
+    return vals - {0.0, 1.0}
+
+
+def number_problems(d: dict, story: dict) -> list[str]:
+    """A true story may only use numbers that are in its facts ("half-a-thousand miles" for 2,500 got through)."""
+    if story.get("kind") != "true":
+        return []
+    allowed = _numbers(" ".join(story["facts"]))
+    allowed |= {v * 1000 for v in allowed} | {v / 1000 for v in allowed}   # "2.5 thousand" style rewrites
+    said = _numbers(" ".join([str(d.get("title", "")), str(d.get("hook_text", ""))]
+                             + [str(x.get("text", "")) for x in d.get("lines", [])]))
+    bad = sorted(v for v in said if v not in allowed and not (v in (100, 1000) and any(a > v for a in allowed)))
+    if bad:
+        return [f"these numbers are not in the facts, remove or correct them: {', '.join(f'{v:g}' for v in bad)} "
+                f"(numbers in the facts: {', '.join(f'{v:g}' for v in sorted(_numbers(' '.join(story['facts']))))})"]
+    return []
+
+
 def on_story_problems(d: dict, story: dict) -> list[str]:
     """The writer must tell THIS story, not the style example (it once retold Cher Ami instead of Hachiko)."""
     from src.footage import GENERIC
@@ -260,7 +290,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     for r in range(rounds):
         data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
                                        validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
-                                       + on_story_problems(d, story))
+                                       + on_story_problems(d, story) + number_problems(d, story))
         time.sleep(15 if r else 0)                     # free LLM tier: tokens per minute, let it breathe
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
