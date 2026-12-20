@@ -71,23 +71,23 @@ def duration(path) -> float:
     probe = ffprobe()
     if probe:
         r = subprocess.run([probe, "-v", "error", "-show_entries", "format=duration", "-of",
-                            "default=nw=1:nk=1", str(path)], capture_output=True, text=True)
+                            "default=nw=1:nk=1", str(path)], capture_output=True, text=True, errors="replace")
         try:
             return float(r.stdout.strip())
         except ValueError:
             pass
-    r = subprocess.run([ffmpeg(), "-i", str(path)], capture_output=True, text=True)
+    r = subprocess.run([ffmpeg(), "-i", str(path)], capture_output=True, text=True, errors="replace")
     m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
 
 
 def has_audio(path) -> bool:
-    r = subprocess.run([ffmpeg(), "-i", str(path)], capture_output=True, text=True)
+    r = subprocess.run([ffmpeg(), "-i", str(path)], capture_output=True, text=True, errors="replace")
     return "Audio:" in r.stderr
 
 
 def run(cmd: list[str]) -> None:
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if r.returncode:
         raise RuntimeError(f"command failed: {' '.join(cmd[:6])} ...\n{r.stderr[-1500:]}")
 
