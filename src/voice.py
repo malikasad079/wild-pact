@@ -95,7 +95,7 @@ def _tighten(path: Path, words: list, keep: float = 0.22) -> tuple[Path, list]:
     """Shrink every pause inside a line longer than `keep` s to `keep` s, and shift the word timings to match."""
     import subprocess
     r = subprocess.run([ffmpeg(), "-i", str(path), "-af", "silencedetect=noise=-42dB:d=0.35", "-f", "null", "-"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, errors="replace")
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
     gaps = [(a + keep / 2, b - keep / 2) for a, b in zip(starts, ends) if b - a > keep + 0.05 and a > 0.05]

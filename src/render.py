@@ -219,14 +219,14 @@ def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.7)
     import subprocess
     problems = []
     r = subprocess.run([ffmpeg(), "-i", str(voice), "-af", f"silencedetect=noise=-40dB:d={max_pause}", "-f", "null", "-"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, errors="replace")
     total = duration(voice)
     for start, dur in zip(re.findall(r"silence_start: ([\d.]+)", r.stderr),
                           re.findall(r"silence_duration: ([\d.]+)", r.stderr)):
         if float(start) < total - 0.8:                       # ignore the very end
             problems.append(f"narration silent {float(dur):.1f}s at {float(start):.1f}s")
     r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
-                        "-an", "-f", "null", "-"], capture_output=True, text=True)
+                        "-an", "-f", "null", "-"], capture_output=True, text=True, errors="replace")
     vdur = duration(video)
     for t in re.findall(r"freeze_start: ([\d.]+)", r.stderr):
         if float(t) < vdur - 2.2:                            # the last frame is held on purpose
