@@ -100,7 +100,7 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ studio/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
       - name: Make and schedule tomorrow's funny animal Short
         id: funny
         if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' }}
@@ -138,4 +138,4 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ && git commit -qm "data: funny short $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ studio/ && git commit -qm "data: funny short $(date -u +%F)" && git push -q || echo "nothing to save"

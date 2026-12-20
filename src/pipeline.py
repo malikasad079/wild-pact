@@ -122,6 +122,10 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
+        from src.studio import next_queued
+        queued = None if story else next_queued(funny=False)
+        if queued:                                   # hand-written Gen Z scripts in studio/queue/ go first
+            return _finish_short(queued[0], slot, dry, render_short, queued[1])
         script = _story_script(story)
         return _finish_short(script, slot, dry, render_short)
     chosen, extra = None, ""
@@ -134,7 +138,7 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
     return _finish_short(script, slot, dry, render_short)
 
 
-def _finish_short(script: dict, slot: datetime, dry: bool, render_short) -> int:
+def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None) -> int:
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))
@@ -146,6 +150,9 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short) -> int:
     from src.upload import description, upload
     vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot))
     remember(script, vid)
+    if queue_file:
+        from src.studio import mark_done
+        mark_done(queue_file)
     cleanup(res["video"], WORK / script["slug"])
     return 0
 
@@ -156,11 +163,13 @@ def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
     slot = next_funny_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
-    script = write_funny_short(seed)
+    from src.studio import next_queued
+    queued = None if seed else next_queued(funny=True)
+    script = queued[0] if queued else write_funny_short(seed)
     if pet_question_day(slot):          # Mon / Wed / Fri: ask viewers about their own pets
         script["pet_question"] = pet_question(slot)
         script["question"] = script["pet_question"]
-    return _finish_short(script, slot, dry, render_short)
+    return _finish_short(script, slot, dry, render_short, queued[1] if queued else None)
 
 
 def do_long(dry: bool, theme: str | None) -> int:

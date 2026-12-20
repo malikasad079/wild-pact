@@ -292,3 +292,19 @@ def test_vision_labels_and_fail_open(tmp_path, monkeypatch):
     assert not vision.is_animal("pier") and not vision.is_animal("beach wagon")
     monkeypatch.delenv("CF_ACCOUNT_ID", raising=False)
     assert vision.shows_animal(tmp_path / "missing.mp4")            # no keys / no frame: keep the clip
+
+
+def test_queue_scripts_are_valid_and_true_to_facts():
+    from src.studio import QUEUE, next_queued, parse_script, problems
+    from src.story import _bank, number_problems
+    bank = {s["id"]: s for s in _bank()["stories"]}
+    files = sorted(QUEUE.glob("*.txt"))
+    assert files
+    for f in files:
+        s = parse_script(f.read_text(encoding="utf-8"))
+        assert problems(s) == [], f.name
+        assert 60 <= sum(len(x["text"].split()) for x in s["lines"]) <= 125, f.name
+        if s.get("topic") in bank:
+            assert number_problems(s, bank[s["topic"]]) == [], f.name
+    assert next_queued(funny=False)[0]["kind"] != "funny"
+    assert next_queued(funny=True)[0]["kind"] == "funny"

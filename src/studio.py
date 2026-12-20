@@ -45,8 +45,8 @@ from pathlib import Path
 
 from src.common import CONFIG, ROOT, WORK, save_json, slugify
 
-HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description",
-           "type", "thumbnail"}
+HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
+           "type", "thumbnail", "footage"}
 FOOTAGE_TAG = re.compile(r"\s*[\[{]\s*(?:footage\s*:\s*)?([^\]}]+?)\s*[\]}]\s*$", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 ANIMALS = sorted({
@@ -145,6 +145,7 @@ def parse_script(text: str, long: bool = False) -> dict:
         "hook_text": meta.get("hook") or meta.get("thumbnail") or "",
         "thumbnail_text": meta.get("thumbnail") or meta.get("hook") or " ".join(title.split()[:4]),
         "kind": (meta.get("kind") or "").lower() or None,
+        "topic": meta.get("story") or None,                      # story id: the AI writer won't repeat it soon
         "mood": (meta.get("mood") or "").lower() or None,
         "voice": meta.get("voice") or None,
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
@@ -189,6 +190,30 @@ def _finish(data: dict) -> dict:
         data.setdefault("shot_len", 2.0 if kind == "funny" else 2.8)
         data.setdefault("max_seconds", min(58.0, max(20.0, words / 2.5 + 4)))
     return data
+
+
+QUEUE = ROOT / "studio" / "queue"
+DONE = ROOT / "studio" / "done"
+
+
+def next_queued(funny: bool) -> tuple[dict, Path] | None:
+    """Hand-written scripts in studio/queue/ go out first, in file-name order (funny ones in the funny slot)."""
+    for f in sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []:
+        try:
+            script = parse_script(f.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001  (a broken file must never stop the daily Short)
+            print(f"[studio] skipping {f.name}: {exc}")
+            continue
+        if (script.get("kind") == "funny") == funny and not any(p.startswith("remove banned")
+                                                                for p in problems(script)):
+            print(f"[studio] queued script: {f.name}")
+            return script, f
+    return None
+
+
+def mark_done(path: Path) -> None:
+    DONE.mkdir(parents=True, exist_ok=True)
+    path.replace(DONE / path.name)
 
 
 def problems(script: dict) -> list[str]:
