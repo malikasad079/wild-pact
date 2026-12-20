@@ -7,11 +7,13 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import sys
 from pathlib import Path
 
-from src.common import OUT, WORK, duration, ffmpeg, has_audio, run
+from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
+from src.soundtrack import mood_for
 from src.voice import Line, narrate
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
@@ -23,9 +25,14 @@ def _shot(src: Path, dur: float, w: int, h: int, out: Path, push: bool) -> None:
     total = duration(src)
     start = random.uniform(0, max(0.0, total - dur - 0.2)) if total > dur + 0.5 else 0.0
     loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    zoom = random.choice([1.0, 1.04, 1.08]) if push else 1.0
+    zoom = random.choice([1.08, 1.12, 1.16]) if push else 1.0
     sw, sh = int(w * zoom) // 2 * 2, int(h * zoom) // 2 * 2
-    vf = (f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+    # slow camera drift across the frame (the "Ken Burns" move every pro editor adds): start/end points 0..1
+    (x0, x1), (y0, y1) = (random.sample([0.0, 0.5, 1.0], 2) for _ in range(2)) if push else ((0.5, 0.5),) * 2
+    k = f"min(t/{dur:.3f},1)"
+    crop = (f"crop={w}:{h}:x='(iw-{w})*({x0}+({x1 - x0})*{k})':y='(ih-{h})*({y0}+({y1 - y0})*{k})'"
+            if push else f"crop={w}:{h}")
+    vf = (f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,{crop},"
           f"fps=30,{GRADE},setsar=1,format=yuv420p")
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
@@ -106,6 +113,23 @@ def _ts(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
+POWER = re.compile(r"^(never|ever|only|first|last|every|still|alone|always|nobody|nothing|everything|forever|"
+                   r"home|saved?|finally|instead|why|secret|impossible|biggest|smallest|fastest|deadliest|"
+                   r"years?|miles|days|hours|thousands?|millions?|hundreds?|wrong|refused|waited|died|"
+                   r"lived|loyal|love[sd]?|best|worst|true|real)$", re.I)
+
+
+def _word(raw: str, active: bool) -> str:
+    """Submagic-style word: the spoken word pops (yellow, quick scale bounce); numbers and power words stay green."""
+    w = raw.upper().replace("{", "").replace("}", "")
+    core = re.sub(r"[^\w']", "", w)
+    if active:
+        return r"{\c&H0000E5FF&\fscx128\fscy128\t(0,110,\fscx110\fscy110)}" + w + r"{\r}"
+    if re.search(r"\d", core) or POWER.match(core):
+        return r"{\c&H007AFF55&}" + w + r"{\r}"
+    return w
+
+
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
                  hook_text: str = "", tag: tuple[str, str] | None = None) -> None:
     size = 86 if short else 58
@@ -144,8 +168,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j, (ws, we, _) in enumerate(chunk):          # highlight the word being spoken
                 ws_abs = off + ws
                 we_abs = off + (chunk[j + 1][0] if j + 1 < len(chunk) else (end - off))
-                text = " ".join((r"{\c&H0000E5FF&\fscx108\fscy108}" + c[2].upper() + r"{\r}") if k == j
-                                else c[2].upper() for k, c in enumerate(chunk)) if short else \
+                text = " ".join(_word(c[2], k == j) for k, c in enumerate(chunk)) if short else \
                     " ".join(c[2] for c in chunk)
                 events.append(f"Dialogue: 0,{_ts(ws_abs)},{_ts(we_abs)},Cap,,0,0,0,,{text}")
                 if not short:
@@ -165,7 +188,8 @@ def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = 
 
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
-             hook_text: str = "", tag: tuple[str, str] | None = None) -> Path:
+             hook_text: str = "", tag: tuple[str, str] | None = None, mood: str | None = None,
+             seed: str = "") -> Path:
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -199,13 +223,35 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
                    f":x=(w-text_w)/2:y=h*0.12:enable='between(t,{start:.2f},{start + 2.8:.2f})'"
                    + (":font='DejaVu Sans'" if sys.platform != "win32" else ":font='Arial'"))
     # sound: voice mastered for phones + the clips' own nature sound + faint air bed so it never sounds dead
-    af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
-          "equalizer=f=3000:t=q:w=1:g=2,volume=1.0[v];"
-          "[2:a]volume=0.16,lowpass=f=9000[a];"
-          "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
-          "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
+    # + (studio) an original mood score that ducks under every word, whooshes on scene changes, a hit on the hook
+    extra_in, music_on = [], bool(mood) and CONFIG.get("music", {}).get("enabled", True)
+    if music_on:
+        from src.soundtrack import music_track, sfx_track
+        mcfg = CONFIG.get("music", {})
+        length = total + 2.5
+        music_track(mood, length, workdir / "music.wav", seed or out.stem)
+        cuts = [offsets[i] for i in range(1, len(lines))] if short else [c[0] for c in cards or [] if c[0] > 1]
+        sfx_track(length, workdir / "sfx.wav", cuts if mcfg.get("whooshes", True) else [],
+                  with_hit=short and bool(hook_text) and mcfg.get("hookHit", True), seed=seed or out.stem,
+                  level=float(mcfg.get("sfxLevel", 0.30)))
+        extra_in = ["-i", str(workdir / "music.wav"), "-i", str(workdir / "sfx.wav")]
+        mvol = float(mcfg.get("level", 0.17) if short else mcfg.get("longLevel", 0.13))
+        af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
+              "equalizer=f=3000:t=q:w=1:g=2,volume=1.0,asplit=2[v][key];"
+              "[2:a]volume=0.16,lowpass=f=9000[a];"
+              "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.35[n];"
+              f"[3:a]volume={mvol},equalizer=f=2500:t=q:w=1.2:g=-4[mraw];"     # carve room for the voice
+              "[mraw][key]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350:makeup=1[m];"
+              "[4:a]volume=1.0[fx];"
+              "[v][a][n][m][fx]amix=inputs=5:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
+    else:
+        af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
+              "equalizer=f=3000:t=q:w=1:g=2,volume=1.0[v];"
+              "[2:a]volume=0.16,lowpass=f=9000[a];"
+              "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
+              "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
     out.parent.mkdir(parents=True, exist_ok=True)
-    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb),
+    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb), *extra_in,
          "-filter_complex", f"[0:v]{vf}[vid];{af}", "-map", "[vid]", "-map", "[out]",
          "-t", f"{total + (0.15 if short else 1.5):.3f}", "-r", "30",
          "-c:v", "libx264", "-preset", os.getenv("X264_PRESET", "medium"), "-crf", "19", "-pix_fmt", "yuv420p",
@@ -295,7 +341,8 @@ def render_short(script: dict) -> dict:
                                            script.get("shot_len", 1.8), work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
-             hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script))
+             hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),
+             mood=mood_for(script), seed=script["slug"])
     # stories are allowed a dramatic beat ("For nine years.") and funny Shorts a comic beat, but never dead air
     problems = quality_check(out, work / "voice.wav", short=True,
                              max_pause=1.0 if str(script.get("format", "")).startswith(("story", "funny")) else 0.7)
@@ -309,7 +356,8 @@ def render_long(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts, queries, chapter_at_line = [script["intro"]], [script.get("intro_footage") or "wildlife"], {}
     for c in script["chapters"]:
-        chapter_at_line[len(texts)] = c["heading"]
+        if c.get("heading"):                       # studio scripts may have no chapter titles
+            chapter_at_line[len(texts)] = c["heading"]
         for x in c["lines"]:
             texts.append(x["text"])
             queries.append(x["footage"])
@@ -325,7 +373,8 @@ def render_long(script: dict) -> dict:
             chapters.append((t, chapter_at_line[i]))
         t += ln.dur + 0.25
     out = OUT / "long" / f"{script['slug']}.mp4"
-    assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards, tag=story_tag(script))
+    assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards, tag=story_tag(script),
+             mood=mood_for(script), seed=script["slug"])
     problems = quality_check(out, work / "voice.wav", short=False)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))

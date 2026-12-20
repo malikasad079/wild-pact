@@ -6,8 +6,14 @@
     "sports": "A live sports commentator calling the action like a championship final, rising excitement.",
     "job_review": "The animal's workplace performance review or job interview, read by an exhausted manager.",
     "roast": "An affectionate roast of the animal, like a friend teasing them at a party. Kind, never mean.",
-    "conspiracy": "A narrator who is absolutely convinced this animal is secretly running a scheme."
+    "conspiracy": "A narrator who is absolutely convinced this animal is secretly running a scheme.",
+    "genz_narrator": "A Gen Z narrator reacting to the animal like it's the main character of the internet: 'the audacity', 'main character energy', 'it's giving', 'no thoughts, just vibes', 'rent free'. Max 3 slang phrases, used naturally, never cringe.",
+    "pov": "Every line is a 'POV:' moment from the animal's side, relatable to a 20-year-old's daily life (alarm clocks, group projects, Monday mornings, the 'quick' Target run).",
+    "group_chat": "The animal narrating its day like texts to the group chat: 'not me...', 'be so fr', 'the way I...', plot twists, read out loud.",
+    "side_quest": "The animal's day as a video game: side quests, NPCs, boss fights, speedrun attempts, achievement unlocked."
   },
+  "_style_boost": "Gen Z styles are picked twice as often until the weekly review has learned real weights for them.",
+  "style_boost": {"genz_narrator": 2.0, "pov": 2.0, "group_chat": 2.0, "side_quest": 2.0},
   "seeds": [
     {"id": "goat-parkour", "premise": "Goats climbing and jumping on everything for no reason", "quirks": ["Goats are natural climbers and can balance on very narrow ledges", "Young goats jump and twist in the air when they play, called pronking or kidding around"], "footage": ["goat", "baby goat", "goat jumping"]},
     {"id": "cat-knocks-things", "premise": "Cats staring at you and pushing things off tables", "quirks": ["Cats paw at objects to test them, a hunting instinct", "Cats often slow-blink at people they trust"], "footage": ["cat", "kitten", "cat playing"]},

@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 from src.common import DATA, ROOT, load_json, slugify
 from src.llm import generate_json
-from src.script import SYSTEM, USED, pick_voice, text_problems
+from src.script import GENZ, SYSTEM, USED, pick_voice, text_problems
 
 FUNNY = ROOT / "content" / "funny.json"
 LEARNED = DATA / "learned.json"
@@ -41,7 +41,7 @@ FUNNY_SYSTEM = SYSTEM + (
     " You are now a stand-up comedy writer who loves animals. You write a funny voice-over for real footage of "
     "animals doing ordinary, naturally silly things. The humour is warm and clever, never cruel: the animal is the "
     "hero of the joke. Never joke about an animal being scared, hurt, stressed, pranked or in danger."
-)
+) + GENZ
 
 
 def bank() -> dict:
@@ -71,7 +71,8 @@ def pick_style() -> str:
     used = [u.get("format", "").replace("funny_", "") for u in load_json(USED, []) if u.get("kind") == "funny"][-2:]
     options = [s for s in styles if s not in used] or styles
     learned = load_json(LEARNED, {}).get("funny_weights", {})
-    return random.choices(options, weights=[learned.get("funny_" + s, 1.0) for s in options])[0]
+    boost = bank().get("style_boost", {})          # Gen Z styles first, until real results say otherwise
+    return random.choices(options, weights=[learned.get("funny_" + s, boost.get(s, 1.0)) for s in options])[0]
 
 
 def pet_question_day(when: datetime) -> bool:

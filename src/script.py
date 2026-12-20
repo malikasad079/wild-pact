@@ -77,6 +77,19 @@ def pick_format() -> str:
     return random.choices(options, weights=[best.get(f, 1.0) for f in options])[0]
 
 
+# Owner's rule (Dec 2026): every script must feel viral to Gen Z (16-28) and be a fresh, unique idea.
+GENZ = (
+    " AUDIENCE: Gen Z (16-28) scrolling at full speed. Write like the best creators they actually watch, not like a "
+    "TV narrator: a scroll-stopping first line (a POV, a 'wait for it', a wild true number, a bold take), relatable "
+    "framing from their own life (school, jobs, friends, group chats, situationships, Monday mornings), fast "
+    "sentences, real emotion said plainly. Internet-native phrasing is welcome but natural and rare (at most two "
+    "phrases per Short, e.g. 'main character energy', 'the audacity', 'core memory', 'no because why'), never "
+    "forced, never outdated memes, never 'fellow kids' cringe, no swearing. Every video needs ONE unique angle "
+    "nobody else has used for this animal: a surprising comparison, an unexpected point of view or a twist, "
+    "never the generic version of the story. Facts stay 100% true."
+)
+
+
 def pick_voice() -> str:
     used = load_json(USED, [])
     last = used[-1].get("voice") if used else None
@@ -176,7 +189,7 @@ Rules:
 JSON shape:
 {{"title": "...", "hook": "...", "hook_text": "2-5 WORDS", "lines": [{{"text": "...", "footage": "..."}}], "question": "...",
   "description": "...", "hashtags": ["#wildlife", "#..", "#.."], "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
-    data, provider = generate_json(SYSTEM, user, 2500, validate=_short_problems)
+    data, provider = generate_json(SYSTEM + GENZ, user, 2500, validate=_short_problems)
     data.update({"kind": topic["kind"], "topic": topic["topic"], "format": fmt, "voice": pick_voice(),
                  "footage_seed": topic["footage"], "provider": provider, "type": "short",
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat()})
@@ -222,7 +235,7 @@ Rules:
 JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],
  "outro": "...", "description": "...", "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
-    data, provider = generate_json(SYSTEM, user, 6000, validate=_long_problems)
+    data, provider = generate_json(SYSTEM + GENZ, user, 6000, validate=_long_problems)
     data.update({"type": "long", "theme": theme, "voice": random.choice(CONFIG["voices"][:3]),
                  "provider": provider, "slug": slugify(data["title"]),
                  "created": datetime.now(timezone.utc).isoformat()})

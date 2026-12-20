@@ -20,6 +20,15 @@
     "funnyPublishUtc": "16:00",
     "_funnyNote": "Funny animal Short, every day at 16:00 UTC (11 AM New York, 4 PM London, 9 PM Pakistan), 5 h before the story Short so the two never compete. Uploaded the day before, so a late GitHub run never misses it."
   },
+  "music": {
+    "_note": "Original score composed by src/soundtrack.py for every video (no stock tracks, no copyright claims). level = music volume under the voice (it also ducks while words are spoken). Set enabled false to go back to nature sound only.",
+    "enabled": true,
+    "level": 0.17,
+    "longLevel": 0.13,
+    "sfxLevel": 0.30,
+    "whooshes": true,
+    "hookHit": true
+  },
   "voices": [
     "en-US-AndrewNeural",
     "en-US-BrianNeural",
