@@ -17,7 +17,7 @@ from src.soundtrack import mood_for
 from src.voice import Line, narrate
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
-GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5"
+GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
 
 
 # ---------------------------------------------------------------- footage
@@ -133,7 +133,7 @@ def _word(raw: str, active: bool) -> str:
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
                  hook_text: str = "", tag: tuple[str, str] | None = None) -> None:
     size = 86 if short else 58
-    margin = 600 if short else 70
+    margin = 690 if short else 70          # Shorts: inside the middle third, clear of the UI
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}

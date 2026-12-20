@@ -79,7 +79,7 @@ jobs:
           ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3
           cp "${f%.mp4}.json" preview.json || true
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan previews && git rm -rqf --cached . && git add contact.jpg preview.json preview_audio.mp3
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f contact.jpg preview.json preview_audio.mp3
           git commit -qm "studio preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Preview video (kept 1 day, then GitHub deletes it)
         if: inputs.upload != true

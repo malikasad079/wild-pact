@@ -112,20 +112,22 @@ jobs:
           [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
           [ -n "$SEED" ] && ARGS+=(--seed "$SEED")
           python -m src.pipeline "${ARGS[@]}"
-      - name: Dry-run contact sheet (12 stills on the 'previews' branch, overwritten each time)
-        if: inputs.dry_run == true
+      - name: Dry-run contact sheet (12 stills + audio per render on the 'previews' branch, overwritten each time)
+        if: ${{ !cancelled() && inputs.dry_run == true }}
         run: |
-          f=$(ls -t output/shorts/*.mp4 | head -1)   # the newest render (the funny one on a "both" dry run)
-          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
-          ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
-          ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3   # to check the music mix
-          j=$(ls -t output/shorts/*.json 2>/dev/null | head -1)   # the json beside that render
-          if [ -n "$j" ]; then cp "$j" preview.json; else echo "{}" > preview.json; fi
+          mkdir -p prev
+          for f in output/shorts/*.mp4; do
+            n=$(basename "$f" .mp4)
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 "prev/$n.jpg"
+            ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k "prev/$n.mp3"     # to check the music mix
+            [ -f "output/shorts/$n.json" ] && cp "output/shorts/$n.json" "prev/$n.json"
+          done
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan previews && git rm -rqf --cached . && git add contact.jpg preview.json preview_audio.mp3
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
-        if: inputs.dry_run == true
+        if: ${{ !cancelled() && inputs.dry_run == true }}
         uses: actions/upload-artifact@v4
         with:
           name: preview-short
