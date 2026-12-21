@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "ally",
+    "topic": "Why honeybees protect their queen during storms",
+    "footage": [
+      "bee",
+      "defending hive",
+      "rainy meadow"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "The silent stalk of the snow leopard in winter",
+    "footage": [
+      "snow leopard",
+      "pouncing",
+      "rocky cliffs"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "How octopuses solve puzzles to open jars",
+    "footage": [
+      "octopus",
+      "manipulating jar",
+      "kelp forest"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Elephants forming a living bridge over a river",
+    "footage": [
+      "elephant",
+      "forming bridge",
+      "savanna river"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "The lightning-fast strike of the mantis shrimp",
+    "footage": [
+      "mantis shrimp",
+      "snapping claw",
+      "coral reef"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Clever crows using tools to crack nuts",
+    "footage": [
+      "crow",
+      "using stick",
+      "forest floor"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Dolphins coordinating to herd fish schools",
+    "footage": [
+      "dolphin",
+      "herding fish",
+      "open ocean"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "The night-time ambush of the tiger catfish",
+    "footage": [
+      "catfish",
+      "lurking",
+      "riverbed"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "How meerkats use sentinel calls to avoid predators",
+    "footage": [
+      "meerkat",
+      "standing guard",
+      "dry savanna"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Penguins sharing warmth during Antarctic storms",
+    "footage": [
+      "penguin",
+      "huddling",
+      "ice floe"
+    ]
+  }
+]

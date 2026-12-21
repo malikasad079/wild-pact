@@ -1,0 +1,627 @@
+{
+  "updated": "2026-12-21T15:12:01.536815+00:00",
+  "top_titles": [
+    "The Ancient Fossils That Baffled Scientists | BBC Earth Science",
+    "Could concrete become a surprising environmental ally? #Shorts",
+    "What could the future of nuclear power look like? ⚡️ #Shorts",
+    "The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science",
+    "I Rescued Abandoned Puppies and Built Them an Amazing Mud House with a Crystal Blue Fish Pond 🐶🐟",
+    "From food waste to garden gold🪴 #Shorts",
+    "This family adopted a little piglet from a farm and showered it with love…",
+    "This family found a duck egg in their backyard and cared for it with all their love…",
+    "A wonderful day feeding and caring for these amazing hippos…",
+    "Hilarious Elephant Moment",
+    "This man adopted a lost baby goat and took it home to care for it.",
+    "This man rescued stranded fish and found them a new home."
+  ],
+  "top_words": [
+    "earth",
+    "bbc",
+    "science",
+    "home",
+    "built",
+    "house",
+    "fish",
+    "man",
+    "earth's",
+    "rescued",
+    "pond",
+    "found",
+    "could",
+    "puppies",
+    "family",
+    "adopted",
+    "then",
+    "them",
+    "egg",
+    "took",
+    "dog",
+    "giant",
+    "ancient",
+    "scientists",
+    "become"
+  ],
+  "best_hours_utc": [
+    [
+      14,
+      8
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      16,
+      2
+    ]
+  ],
+  "best_days": [
+    [
+      "Friday",
+      9
+    ],
+    [
+      "Saturday",
+      8
+    ],
+    [
+      "Sunday",
+      8
+    ],
+    [
+      "Thursday",
+      5
+    ]
+  ],
+  "median_title_len": 65.5,
+  "rows": [
+    {
+      "channel": "BBCEarth",
+      "title": "The Ancient Fossils That Baffled Scientists | BBC Earth Science",
+      "views": 739027,
+      "vpd": 80732.0791616363,
+      "published": "2026-12-12T11:30:10+00:00",
+      "hour_utc": 11,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "Could concrete become a surprising environmental ally? #Shorts",
+      "views": 205317,
+      "vpd": 51225.563173296214,
+      "published": "2026-12-17T15:00:22+00:00",
+      "hour_utc": 15,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "What could the future of nuclear power look like? ⚡️ #Shorts",
+      "views": 756396,
+      "vpd": 42002.62086754183,
+      "published": "2026-12-03T15:00:04+00:00",
+      "hour_utc": 15,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science",
+      "views": 898856,
+      "vpd": 34532.729958687865,
+      "published": "2026-11-25T14:30:07+00:00",
+      "hour_utc": 14,
+      "weekday": "Wednesday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Rescued Abandoned Puppies and Built Them an Amazing Mud House with a Crystal Blue Fish Pond 🐶🐟",
+      "views": 7197397,
+      "vpd": 32316.125314205245,
+      "published": "2026-06-26T11:00:23+00:00",
+      "hour_utc": 11,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "From food waste to garden gold🪴 #Shorts",
+      "views": 800132,
+      "vpd": 32048.002705529325,
+      "published": "2026-11-26T16:00:01+00:00",
+      "hour_utc": 16,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This family adopted a little piglet from a farm and showered it with love…",
+      "views": 75803,
+      "vpd": 27371.759525403664,
+      "published": "2026-12-19T16:40:29+00:00",
+      "hour_utc": 16,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This family found a duck egg in their backyard and cared for it with all their love…",
+      "views": 18451,
+      "vpd": 25831.399999999998,
+      "published": "2026-12-21T04:48:13+00:00",
+      "hour_utc": 4,
+      "weekday": "Monday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "A wonderful day feeding and caring for these amazing hippos…",
+      "views": 36690,
+      "vpd": 25732.57785727294,
+      "published": "2026-12-20T15:14:48+00:00",
+      "hour_utc": 15,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "LatestSightings",
+      "title": "Hilarious Elephant Moment",
+      "views": 2080402,
+      "vpd": 24971.876693321698,
+      "published": "2026-09-29T07:45:55+00:00",
+      "hour_utc": 7,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man adopted a lost baby goat and took it home to care for it.",
+      "views": 62738,
+      "vpd": 19650.44844140429,
+      "published": "2026-12-19T09:33:47+00:00",
+      "hour_utc": 9,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man rescued stranded fish and found them a new home.",
+      "views": 27928,
+      "vpd": 19033.334715080906,
+      "published": "2026-12-20T14:32:58+00:00",
+      "hour_utc": 14,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man adopted a stray chicken and took it home to care for it.",
+      "views": 25917,
+      "vpd": 17136.79207487905,
+      "published": "2026-12-20T13:47:34+00:00",
+      "hour_utc": 13,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Violent Birth Of Earth's Atmosphere | BBC Earth Science",
+      "views": 423113,
+      "vpd": 14564.988279027146,
+      "published": "2026-11-22T14:00:01+00:00",
+      "hour_utc": 14,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "Scientists Finally Know Why Female Reindeer Keep Their Antlers And Eat Them",
+      "views": 59742,
+      "vpd": 13747.172015375501,
+      "published": "2026-12-19T00:37:17+00:00",
+      "hour_utc": 0,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The green tech that could future-proof your home | Fixing The Planet | BBC Earth Science",
+      "views": 144147,
+      "vpd": 13045.4892801851,
+      "published": "2026-12-10T14:00:39+00:00",
+      "hour_utc": 14,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Hidden Evidence Of Earth's Oxygen Revolution | BBC Earth Science",
+      "views": 254482,
+      "vpd": 12692.453066372034,
+      "published": "2026-12-01T14:00:13+00:00",
+      "hour_utc": 14,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "The most touching moments when animals find their way back to loving hearts…",
+      "views": 8933,
+      "vpd": 12506.199999999999,
+      "published": "2026-12-21T06:11:29+00:00",
+      "hour_utc": 6,
+      "weekday": "Monday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This girl found a duck egg and decided to take it home to hatch.",
+      "views": 38660,
+      "vpd": 12277.299006861473,
+      "published": "2026-12-19T10:17:56+00:00",
+      "hour_utc": 10,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "Emotional reunions that prove animals never forget kindness…",
+      "views": 32938,
+      "vpd": 12041.70762507085,
+      "published": "2026-12-19T17:14:49+00:00",
+      "hour_utc": 17,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "Why Your Food Waste Is A Bigger Problem Than You Think | Fixing the Planet | BBC Earth Science",
+      "views": 347822,
+      "vpd": 10852.548939760592,
+      "published": "2026-11-19T14:00:19+00:00",
+      "hour_utc": 14,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man rescued a crocodile caught on a fishing hook and adopted it, then…",
+      "views": 26758,
+      "vpd": 10652.997270204265,
+      "published": "2026-12-19T21:00:09+00:00",
+      "hour_utc": 21,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "Unlocking The Human Brain From Mind Uploading To Neuroplasticity | BBC Earth Science",
+      "views": 12035,
+      "vpd": 10427.276125206998,
+      "published": "2026-12-20T11:30:00+00:00",
+      "hour_utc": 11,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This family rescued a raccoon from a hollow tree and gave it a loving home.",
+      "views": 14993,
+      "vpd": 9647.839178771652,
+      "published": "2026-12-20T13:05:34+00:00",
+      "hour_utc": 13,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This family took in an abandoned dog and brought it home, then…",
+      "views": 17304,
+      "vpd": 7627.744678009362,
+      "published": "2026-12-20T01:05:19+00:00",
+      "hour_utc": 1,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man saved a broken double-yolk egg, then…",
+      "views": 5396,
+      "vpd": 7554.4,
+      "published": "2026-12-21T06:51:12+00:00",
+      "hour_utc": 6,
+      "weekday": "Monday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Fish Pond & Waterfalls Around My Kittens’ House!",
+      "views": 620909,
+      "vpd": 7511.021552349703,
+      "published": "2026-10-16T12:00:21+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "Could Mars Ever Become Humanity's Second Home? | BBC Earth Science",
+      "views": 112195,
+      "vpd": 6945.428503374896,
+      "published": "2026-12-05T11:30:34+00:00",
+      "hour_utc": 11,
+      "weekday": "Saturday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Mud Tree House & Fish Pond for My Puppies",
+      "views": 186783,
+      "vpd": 6191.726788736036,
+      "published": "2026-11-27T12:00:10+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The Only Seal Species on Earth That Lives in Fresh Water",
+      "views": 162498,
+      "vpd": 5775.64859939788,
+      "published": "2026-12-04T18:03:22+00:00",
+      "hour_utc": 18,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Pirate Ship House for Rescued Puppies—with a Waterfall & Fish Pond! 🏴‍☠️🐶",
+      "views": 664825,
+      "vpd": 5650.082953214005,
+      "published": "2026-09-18T12:00:19+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "How Earth's First Landmasses Emerged From The Oceans | BBC Earth Science",
+      "views": 124827,
+      "vpd": 5634.53374659906,
+      "published": "2026-11-29T11:30:23+00:00",
+      "hour_utc": 11,
+      "weekday": "Sunday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "30 Prehistoric Discoveries You Missed in 2026",
+      "views": 84719,
+      "vpd": 5191.3377114819605,
+      "published": "2026-12-11T20:12:09+00:00",
+      "hour_utc": 20,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant FIFA World Cup Trophy Dog House 🏆🐶 With a Beautiful Fish Pond!",
+      "views": 969920,
+      "vpd": 5166.878029603144,
+      "published": "2026-07-24T11:00:00+00:00",
+      "hour_utc": 11,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built My Puppies a Dog House Shaped Like a Christmas Train",
+      "views": 61077,
+      "vpd": 4821.909524400167,
+      "published": "2026-12-11T12:00:09+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Unexpected Cause Of Earth's Ancient Global Cooling | BBC Earth Science",
+      "views": 56748,
+      "vpd": 4352.0508713855315,
+      "published": "2026-12-08T14:15:20+00:00",
+      "hour_utc": 14,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "Somebody Found An Extinct Turtle On A Volcano Island",
+      "views": 221989,
+      "vpd": 4330.013592763894,
+      "published": "2026-11-20T20:56:54+00:00",
+      "hour_utc": 20,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Extraordinary History Of Earth Before Humans Evolved | BBC Earth Science",
+      "views": 25888,
+      "vpd": 4279.077545578699,
+      "published": "2026-12-15T14:00:10+00:00",
+      "hour_utc": 14,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The Most Unexpected Animal Discoveries on Earth",
+      "views": 37778,
+      "vpd": 4206.40421570418,
+      "published": "2026-12-16T05:52:23+00:00",
+      "hour_utc": 5,
+      "weekday": "Wednesday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This man found a weasel in his yard and decided to adopt it, then...",
+      "views": 2986,
+      "vpd": 4180.4,
+      "published": "2026-12-21T11:52:45+00:00",
+      "hour_utc": 11,
+      "weekday": "Monday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Halloween Pumpkin House for Puppies 🎃🐶",
+      "views": 220517,
+      "vpd": 3320.2220180628387,
+      "published": "2026-10-29T12:00:24+00:00",
+      "hour_utc": 12,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Clay Lighthouse House for Rescued Kittens! 🐱💡",
+      "views": 301550,
+      "vpd": 3010.4979492867387,
+      "published": "2026-10-02T12:00:37+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "How Did Stegosaurus Go From This To That?",
+      "views": 118397,
+      "vpd": 2994.323713398288,
+      "published": "2026-11-27T21:49:03+00:00",
+      "hour_utc": 21,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildlife.animals379",
+      "title": "This family rescued a parrot egg from its deceased mother and incubated it themselves.",
+      "views": 2068,
+      "vpd": 2895.2,
+      "published": "2026-12-21T12:34:37+00:00",
+      "hour_utc": 12,
+      "weekday": "Monday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Fish Pond & Bridge for My Puppies’ Pumpkin House",
+      "views": 133219,
+      "vpd": 2794.819857613416,
+      "published": "2026-11-13T12:00:20+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Clay Octopus Cat House with a Red Fish Pond! 🐙🐱",
+      "views": 494989,
+      "vpd": 2412.0083093131802,
+      "published": "2026-07-10T11:00:11+00:00",
+      "hour_utc": 11,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "LatestSightings",
+      "title": "8 Curious Lion Cubs Discover A Vulture For The First Time",
+      "views": 149095,
+      "vpd": 2402.5928529254493,
+      "published": "2026-10-20T13:51:34+00:00",
+      "hour_utc": 13,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The Only Seal Species on Earth That Lives in Fresh Water #Shorts #Seal #Baikal #Animals #Wildlife",
+      "views": 46785,
+      "vpd": 2345.839671761108,
+      "published": "2026-12-09T16:00:34+00:00",
+      "hour_utc": 16,
+      "weekday": "Wednesday"
+    },
+    {
+      "channel": "BBCEarth",
+      "title": "The Mystery Of How Life Survived Snowball Earth | BBC Earth Science",
+      "views": 59152,
+      "vpd": 1907.640771364036,
+      "published": "2026-11-20T15:00:36+00:00",
+      "hour_utc": 15,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Dragon House for a Dog Family With 8 Puppies! 🐶🐉",
+      "views": 250726,
+      "vpd": 1642.7344863593776,
+      "published": "2026-08-21T12:45:28+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "LatestSightings",
+      "title": "Watch What Mom Does When Her Tiny Calf Refuses To Get Up",
+      "views": 75235,
+      "vpd": 1627.721235491689,
+      "published": "2026-11-05T09:53:42+00:00",
+      "hour_utc": 9,
+      "weekday": "Thursday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Pirate Ship Dog House for Rescued Puppies! 🏴‍☠️🐶",
+      "views": 173226,
+      "vpd": 1281.5765847492485,
+      "published": "2026-09-04T12:00:25+00:00",
+      "hour_utc": 12,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The Most Surprising Dinosaur Discoveries Ever Made",
+      "views": 56372,
+      "vpd": 1236.9865470257055,
+      "published": "2026-11-24T06:57:47+00:00",
+      "hour_utc": 6,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant Clay Puppy Maze! Can They Find the Food? 🐶",
+      "views": 202700,
+      "vpd": 1191.0047153230776,
+      "published": "2026-08-07T11:30:20+00:00",
+      "hour_utc": 11,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "LatestSightings",
+      "title": "This Rhino Found The Perfect Way To Relieve An Itch",
+      "views": 156208,
+      "vpd": 1027.3847024125582,
+      "published": "2026-07-22T14:08:13+00:00",
+      "hour_utc": 14,
+      "weekday": "Wednesday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The First New Penguin in 100 Years Was Hiding on Earth’s Loneliest Island",
+      "views": 58535,
+      "vpd": 923.2637097777656,
+      "published": "2026-11-13T14:14:21+00:00",
+      "hour_utc": 14,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "T. rex Hatchlings Were Smaller Than Your Cat #Shorts #Dinosaur #Animals #Wildlife #Nature",
+      "views": 8608,
+      "vpd": 893.0122886083816,
+      "published": "2026-12-15T20:23:41+00:00",
+      "hour_utc": 20,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "Animalogic",
+      "title": "The Most Unlikely Mammals on Earth",
+      "views": 43008,
+      "vpd": 752.2129349621008,
+      "published": "2026-11-17T07:52:34+00:00",
+      "hour_utc": 7,
+      "weekday": "Tuesday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "Rescued Puppies Get a Luxury Bamboo House with a Giant Koi Pond!",
+      "views": 176337,
+      "vpd": 734.0686687452686,
+      "published": "2026-06-12T11:00:07+00:00",
+      "hour_utc": 11,
+      "weekday": "Friday"
+    },
+    {
+      "channel": "wildernesstvchannel",
+      "title": "I Built a Giant FIFA World Cup Trophy Dog House 🏆🐶 Handmade from Clay",
+      "views": 114172,
+      "vpd": 577.4470679946543,
+      "published": "2026-07-16T11:00:15+00:00",
+      "hour_utc": 11,
+      "weekday": "Thursday"
+    }
+  ]
+}

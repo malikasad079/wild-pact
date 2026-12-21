@@ -1,0 +1,28 @@
+{
+  "kind_weights": {
+    "ally": 0.517,
+    "hunt": 0.245,
+    "clever": 0.167
+  },
+  "format_weights": {
+    "question": 0.705,
+    "versus": 1.003,
+    "myth": 1.146,
+    "countdown": 0.831,
+    "pov": 1.565
+  },
+  "story_weights": {
+    "true": 0.915,
+    "journey": 0.363,
+    "ally": 0.29,
+    "clever": 0.358
+  },
+  "tips": [
+    "Add a power word or mystery hook in the first 3 words of every title (e.g., “Hidden”, “Secret”, “Why”)",
+    "Publish shorts between 11:00‑14:00 UTC on Friday–Sunday to match the leaders’ peak hours",
+    "Swap half of the “funny_ready_sports” tags for emotional “rescued/family” angles to capture broader audience",
+    "Use a rapid 3‑second hook: show the most dramatic animal moment, then overlay a bold question on screen",
+    "Include a clear call‑to‑action at the end (e.g., “Watch the full migration story tomorrow”)"
+  ],
+  "updated": "2026-12-21T15:12:09.540604+00:00"
+}
