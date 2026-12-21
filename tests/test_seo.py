@@ -2,7 +2,7 @@ from src import seo, upload
 from src.voice import Line
 
 
-def _fake_suggest(q):
+def _fake_suggest(q, hl="en", gl="US"):
     return {"hachiko": ["hachiko", "hachiko true story", "hachiko movie", "hachiko statue", "hachiko dog"],
             "hachiko true story": ["hachiko true story", "hachiko true story real footage"]}.get(q, [])
 
@@ -24,7 +24,7 @@ def test_research_ranks_real_searches(monkeypatch):
 
 
 def test_prepare_offline_keeps_upload_working(monkeypatch):
-    monkeypatch.setattr(seo, "suggest", lambda q: [])
+    monkeypatch.setattr(seo, "suggest", lambda q, hl="en", gl="US": [])
     monkeypatch.setitem(seo.SEO, "llm", False)
     s = _hachiko(hand_written=True)
     pack = seo.prepare(s)
@@ -74,3 +74,23 @@ def test_localizations_need_title_and_lead():
     s = {"seo": {"localizations": {"es": {"title": "Hachiko", "lead": "La historia real"}, "xx": {"title": "a"},
                                    "fr": {"title": "Hachiko"}}}}
     assert list(seo.localizations(s, "desc")) == ["es"]
+
+
+def test_global_research_and_translations(monkeypatch):
+    calls = []
+
+    def fake(q, hl="en", gl="US"):
+        calls.append((hl, gl))
+        if hl == "es":
+            return ["hachiko perro", "hachiko perro historia real", "receta de pollo"]
+        return ["hachiko true story"] + (["hachiko statue"] if gl == "US" else [])
+    monkeypatch.setattr(seo, "suggest", fake)
+    kw = seo.research(_hachiko())
+    assert {gl for _, gl in calls} >= {"US", "GB", "IN", "CA", "AU"}
+    assert kw["primary"] == "hachiko true story"            # searched in every market beats a US-only phrase
+    local = seo.local_searches({"es": {"keyword": "hachiko perro"}, "fr": {"keyword": ""}})
+    assert local == {"es": ["hachiko perro", "hachiko perro historia real"]}
+    s = _hachiko(seo={"primary": "hachiko true story", "keywords": [], "local_keywords": local,
+                      "localizations": {"es": {"title": "Hachiko 🥺", "description": "La historia real."}}})
+    assert "hachiko perro" in seo.tags(s, ["animals"])
+    assert seo.localizations(s, "EN")["es"]["description"] == "La historia real.\n\nEN"

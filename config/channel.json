@@ -71,7 +71,9 @@
     "_note": "src/seo.py runs before every upload: YouTube autocomplete keyword research, keyword-first title (hand-written Studio titles are kept, keyword added as ' | Keyword' only if missing), keyword-rich first 150 characters of the description, valid chapters, playlist + subscribe links, tags packed to the 500-character limit, translated titles for the languages in localize, and exact captions (captions: long | all | off; each caption upload costs 400 API units). Set enabled false to go back to the writer's metadata.",
     "enabled": true,
     "llm": true,
-    "localize": ["es", "pt", "hi", "fr", "de", "id"],
+    "_globalNote": "markets = countries whose English YouTube searches are researched. localize = languages that get a native title + description (viewers there see their own language) and a local search tag.",
+    "markets": ["US", "GB", "IN", "CA", "AU"],
+    "localize": ["es", "pt", "hi", "ar", "id", "fr", "de", "ru", "ja", "tr", "vi", "ko", "it", "th", "ur", "bn", "fil"],
     "captions": "long"
   },
   "shortMode": "story",

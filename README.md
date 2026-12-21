@@ -75,7 +75,11 @@ learns which styles actually win. Facts stay 100% true.
   YouTube actually accepts (0:00 first, 3+, 10 s+ each), the series playlist link, a subscribe link, credits,
   3 hashtags last (#shorts on Shorts).
 - **Tags**: exact searches first, then the writer's, the brand and broad tags, packed to the 500-character limit.
-- **Translated titles** (Spanish, Portuguese, Hindi, French, German, Indonesian) in the same upload call.
+- **Global ranking**: keywords researched in 5 English markets (US, UK, India, Canada, Australia; phrases searched
+  in many countries rank first), native titles + descriptions in the 17 biggest YouTube languages (Spanish,
+  Portuguese, Hindi, Arabic, Indonesian, French, German, Russian, Japanese, Turkish, Vietnamese, Korean, Italian,
+  Thai, Urdu, Bengali, Filipino), and each language's real local search phrase added as a tag. Same upload call,
+  no extra quota. Change the lists in `seo.markets` / `seo.localize`.
 - **Exact captions** from the narration timings on long videos (400 API units each; `seo.captions` = long | all | off).
 
 Dry runs print and save the exact title, description and tags (`seo_preview` in the preview JSON).
