@@ -11,8 +11,9 @@ What it does, right before an upload:
                        a subscribe link, credits, and 3 hashtags (#shorts on Shorts) on the last line.
   4. tags              exact search phrases first, then broad ones, packed to YouTube's 500-character limit
                        (YouTube counts quotes around multi-word tags, so we do too).
-  5. localizations     translated title + opening for big non-English audiences, so the video shows up in
-                       Spanish, Portuguese, Hindi... searches. Same upload call, no extra quota.
+  5. global reach      keywords from 5 English markets (US, UK, India, Canada, Australia; searched in many
+                       = ranked higher), native titles + descriptions in the 17 biggest YouTube languages, and
+                       each language's real local search phrase added as a tag. Same upload call, no extra quota.
   6. captions          an exact English caption file from the narration timings (search indexes captions).
 
 Everything is best-effort: if the autocomplete or the free LLM is down, the original metadata is used and the
@@ -45,14 +46,16 @@ def has_keyword(title: str, primary: str) -> bool:
 
 
 # ---------------------------------------------------------------- keyword research
-def suggest(query: str) -> list[str]:
-    """YouTube search autocomplete for a query (free, no key, no API quota). [] if unreachable."""
+def suggest(query: str, hl: str = "en", gl: str = "US") -> list[str]:
+    """YouTube search autocomplete for a query in one language (hl) and country (gl).
+    Free, no key, no API quota. [] if unreachable."""
     q = query.strip().lower()
     if not q:
         return []
-    if q in _cache:
-        return _cache[q]
-    url = ("https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=en&gl=US&q="
+    key = f"{hl}|{gl}|{q}"
+    if key in _cache:
+        return _cache[key]
+    url = (f"https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl={hl}&gl={gl}&q="
            + urllib.parse.quote(q))
     out: list[str] = []
     try:
@@ -62,7 +65,7 @@ def suggest(query: str) -> list[str]:
         out = [str(s).strip().lower() for s in data[1] if str(s).strip()][:10]
     except Exception:  # noqa: BLE001  (offline, blocked, or format changed: SEO is never worth a failed upload)
         out = []
-    _cache[q] = out
+    _cache[key] = out
     return out
 
 
@@ -105,16 +108,24 @@ def research(script: dict) -> dict:
     blob = set(_words(_blob(script)))
     found: dict[str, float] = {}
     sd = seeds(script)
+    markets = SEO.get("markets", ["US", "GB", "IN", "CA", "AU"])
     for rank, s in enumerate(sd):
         found.setdefault(s, 2.0 - rank * 0.2)            # the seed itself is a real phrase from the script
-        for pos, phrase in enumerate(suggest(s)):
+        hits: dict[str, int] = {}                        # phrase -> best position over all English markets
+        n_markets: dict[str, int] = {}
+        for gl in markets:
+            for pos, phrase in enumerate(suggest(s, "en", gl)):
+                hits[phrase] = min(hits.get(phrase, 99), pos)
+                n_markets[phrase] = n_markets.get(phrase, 0) + 1
+        for phrase, pos in hits.items():
             words = _words(phrase)
             if not words or len(phrase) > 60:
                 continue
             match = sum(w in blob for w in words) / len(words)
             if match < 0.5:                              # "hachiko full movie" for a Short: not our video
                 continue
-            score = match * 2 + (10 - pos) / 10 - rank * 0.15 + (0.3 if 2 <= len(words) <= 4 else 0)
+            score = (match * 2 + (10 - pos) / 10 - rank * 0.15 + (0.3 if 2 <= len(words) <= 4 else 0)
+                     + 0.25 * (n_markets[phrase] - 1))   # searched in many countries = global keyword
             found[phrase] = max(found.get(phrase, 0), score)
     bad = re.compile(r"\b(movie|full|film|trailer|song|lyrics|game|minecraft|roblox|cartoon|drawing|ai|"
                      r"real or fake|died|death|dead|kill|attack|blood)\b")
@@ -125,8 +136,12 @@ def research(script: dict) -> dict:
 
 
 # ---------------------------------------------------------------- LLM pass (title, opening, translations)
-LANGS = {"es": "Spanish", "pt": "Portuguese", "hi": "Hindi", "fr": "French", "de": "German", "id": "Indonesian",
-         "ar": "Arabic", "ja": "Japanese"}
+# The biggest YouTube audiences after English (plus Urdu and Bengali for South Asia).
+LANGS = {"es": "Spanish", "pt": "Portuguese", "hi": "Hindi", "ar": "Arabic", "id": "Indonesian", "fr": "French",
+         "de": "German", "ru": "Russian", "ja": "Japanese", "tr": "Turkish", "vi": "Vietnamese", "ko": "Korean",
+         "it": "Italian", "th": "Thai", "ur": "Urdu", "bn": "Bengali", "fil": "Filipino"}
+DEFAULT_LANGS = list(LANGS)
+SUGGEST_HL = {"fil": "tl"}                     # autocomplete's code for Filipino
 
 
 def _title_problems(title: str, primary: str, script: dict) -> list[str]:
@@ -145,7 +160,6 @@ def _title_problems(title: str, primary: str, script: dict) -> list[str]:
 
 def _llm(script: dict, kw: dict) -> dict:
     from src.llm import generate_json
-    langs = [l for l in SEO.get("localize", ["es", "pt", "hi", "fr", "de", "id"]) if l in LANGS]
     keep_title = bool(script.get("hand_written"))
     blob = _blob(script)[:1500]
     user = f"""You are a YouTube SEO expert for the animal channel "{CONFIG['name']}" ({CONFIG.get('tagline', '')}).
@@ -158,15 +172,13 @@ Primary keyword: {kw['primary']}
 Return JSON only:
 {{"title": "{'(keep the current title exactly)' if keep_title else 'optimized title'}",
   "lead": "first line of the description, max 150 characters",
-  "tags": ["15-20 lowercase tags"], "hashtags": ["#..", "#..", "#.."],
-  "localizations": {{{', '.join(f'"{l}": {{"title": "...", "lead": "..."}}' for l in langs)}}}}}
+  "tags": ["15-20 lowercase tags"], "hashtags": ["#..", "#..", "#.."]}}
 
 Rules:
 - Title: {'copy the current title unchanged.' if keep_title else 'keep the curiosity hook of the current title but put the primary keyword (or its main word, e.g. the animal or the name) in the first 40 characters. 20-70 characters. No clickbait that the video does not deliver. Max one emoji. No "Animal: Subtitle" colon titles.'}
 - Lead: one natural, exciting sentence that contains the primary keyword word for word and makes people want to watch. No hashtags.
 - Tags: exact search phrases from the list first, then the animal, the name, the place, broad ones (animals, wildlife, true story / funny animals).
 - Hashtags: exactly 3, the first about the animal or the name, lowercase, no spaces.
-- Localizations: translate the title and the lead naturally for native speakers (keep names, keep emojis), {', '.join(LANGS[l] for l in langs)}.
 - Never use the words educational, study, lesson, blood, kill."""
 
     def check(d: dict) -> list[str]:
@@ -182,6 +194,57 @@ Rules:
     return data
 
 
+def _translate(script: dict, pack: dict) -> dict:
+    """Title + short description in every big YouTube language, plus the phrase locals would search."""
+    from src.llm import generate_json
+    langs = [l for l in SEO.get("localize", DEFAULT_LANGS) if l in LANGS and l != CONFIG.get("language", "en")]
+    if not langs:
+        return {}
+    body = str(script.get("description", "")).strip()[:400]
+    user = f"""Translate this YouTube video's metadata for native speakers so it ranks in their own YouTube search.
+Title: {pack.get('title') or script['title']}
+Opening line: {pack.get('lead') or ''}
+Description: {body}
+English keyword: {pack.get('primary')}
+
+Return JSON only: {{{', '.join(f'"{l}": {{"title": "...", "description": "...", "keyword": "..."}}' for l in langs)}}}
+({', '.join(f'{l} = {LANGS[l]}' for l in langs)})
+
+Rules:
+- title: natural, catchy, max 90 characters, the local keyword early, keep names and emojis. Not word for word.
+- description: the opening line + description in 1-3 natural sentences, max 300 characters. No hashtags, no links.
+- keyword: 2-4 words a native speaker would type into YouTube search to find this video, in their own script.
+- Never words meaning educational, study, lesson, blood, kill."""
+
+    def check(d: dict) -> list[str]:
+        ok = [l for l in langs if isinstance(d.get(l), dict) and d[l].get("title") and d[l].get("description")]
+        return [] if len(ok) >= max(1, len(langs) * 2 // 3) else [f"give all {len(langs)} languages: {langs}"]
+    data, _ = generate_json("You are a native-level YouTube localization expert. JSON only.", user, 6000,
+                            validate=check)
+    from src.script import text_problems
+    out = {}
+    for l in langs:
+        v = data.get(l)
+        if isinstance(v, dict) and v.get("title") and v.get("description") and not text_problems(
+                f"{v.get('title')} {v.get('description')}"):
+            out[l] = {"title": str(v["title"]).strip()[:100], "description": str(v["description"]).strip()[:600],
+                      "keyword": str(v.get("keyword", "")).strip().lower()[:60]}
+    return out
+
+
+def local_searches(locs: dict) -> dict[str, list[str]]:
+    """Real autocomplete searches for each language's keyword (they become tags, which work in every language)."""
+    out = {}
+    for lang, v in locs.items():
+        kw = v.get("keyword", "")
+        if not kw:
+            continue
+        hl = SUGGEST_HL.get(lang, lang)
+        sugg = [x for x in suggest(kw, hl, "") if any(w in x for w in kw.split() if len(w) > 2)]
+        out[lang] = list(dict.fromkeys([kw] + sugg[:2]))
+    return out
+
+
 # ---------------------------------------------------------------- the package
 def prepare(script: dict) -> dict:
     """Compute (once) script['seo'] = title, lead, tags, hashtags, localizations, keywords. Never raises."""
@@ -195,13 +258,19 @@ def prepare(script: dict) -> dict:
     pack: dict = {"primary": kw["primary"], "keywords": kw["keywords"]}
     if SEO.get("llm", True) and kw["primary"]:
         try:
-            pack.update({k: v for k, v in _llm(script, kw).items() if k in ("title", "lead", "tags", "hashtags",
-                                                                           "localizations")})
+            pack.update({k: v for k, v in _llm(script, kw).items() if k in ("title", "lead", "tags", "hashtags")})
         except Exception as exc:  # noqa: BLE001  (free LLMs all busy: keep the writer's metadata)
             print(f"[seo] LLM pass skipped: {str(exc)[:200]}")
     pack["title"] = best_title(script, pack)
+    if SEO.get("llm", True):
+        try:                                   # global reach: native titles + descriptions + local searches
+            pack["localizations"] = _translate(script, pack)
+            pack["local_keywords"] = local_searches(pack["localizations"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"[seo] translations skipped: {str(exc)[:200]}")
     script["seo"] = pack
-    print(f"[seo] keyword '{pack['primary']}' | title: {pack['title']} | {len(pack['keywords'])} searches found")
+    print(f"[seo] keyword '{pack['primary']}' | title: {pack['title']} | {len(pack['keywords'])} searches found | "
+          f"{len(pack.get('localizations') or {})} languages")
     return pack
 
 
@@ -223,8 +292,10 @@ def best_title(script: dict, pack: dict) -> str:
 def tags(script: dict, base: list[str]) -> list[str]:
     """Exact searches first, then the writer's tags, the brand and the broad ones, within 500 characters."""
     pack = script.get("seo") or {}
-    pool = ([pack.get("primary", "")] + list(pack.get("tags") or []) + list(pack.get("keywords") or [])[:10]
-            + list(script.get("tags") or []) + [CONFIG["name"].lower()] + list(base))
+    local = [v[0] for v in (pack.get("local_keywords") or {}).values() if v]
+    pool = ([pack.get("primary", "")] + list(pack.get("tags") or [])[:12] + list(pack.get("keywords") or [])[:6]
+            + list(script.get("tags") or [])[:6] + [CONFIG["name"].lower()] + local
+            + list(pack.get("tags") or [])[12:] + list(base))
     seen, out, total = set(), [], 0
     for t in pool:
         t = re.sub(r"[<>,\"]", "", str(t)).strip().lstrip("#").lower()
@@ -269,10 +340,10 @@ def localizations(script: dict, english_desc: str) -> dict:
     for lang, v in loc.items():
         if lang not in LANGS or lang == CONFIG.get("language", "en") or not isinstance(v, dict):
             continue
-        title = str(v.get("title", "")).strip()[:100]
-        lead = str(v.get("lead", "")).strip()
-        if title and lead:
-            out[lang] = {"title": title, "description": (lead + "\n\n" + english_desc)[:4900]}
+        title = re.sub(r"[<>]", "", str(v.get("title", "")).strip())[:100]
+        text = re.sub(r"[<>]", "", str(v.get("description") or v.get("lead") or "").strip())
+        if title and text:
+            out[lang] = {"title": title, "description": (text + "\n\n" + english_desc)[:4900]}
     return out
 
 
