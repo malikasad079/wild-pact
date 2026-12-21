@@ -63,6 +63,25 @@ writer (stories, funny, classic, long) and the story editor scores drafts as a 1
 4 Gen Z styles (`genz_narrator`, `pov`, `group_chat`, `side_quest`), picked twice as often until the weekly review
 learns which styles actually win. Facts stay 100% true.
 
+## YouTube SEO on every upload (since Dec 2026)
+
+`src/seo.py` runs right before each upload (daily story Short, funny Short, long videos, Studio scripts):
+
+- **Keyword research** from YouTube's own search autocomplete (free, no API quota): what people really type
+  about this animal or story. Searches that don't match the video ("... movie", "... game") are dropped.
+- **Title** with the main keyword in the first 40 characters, 20-70 characters, hook kept. Hand-written Studio
+  titles stay word for word; if the keyword is missing it is added as ` | Hachiko True Story`.
+- **Description**: keyword-rich first 150 characters (what search and "...more" show), the story, chapters that
+  YouTube actually accepts (0:00 first, 3+, 10 s+ each), the series playlist link, a subscribe link, credits,
+  3 hashtags last (#shorts on Shorts).
+- **Tags**: exact searches first, then the writer's, the brand and broad tags, packed to the 500-character limit.
+- **Translated titles** (Spanish, Portuguese, Hindi, French, German, Indonesian) in the same upload call.
+- **Exact captions** from the narration timings on long videos (400 API units each; `seo.captions` = long | all | off).
+
+Dry runs print and save the exact title, description and tags (`seo_preview` in the preview JSON).
+If autocomplete or the free LLMs are down, the writer's metadata is used and the upload still happens.
+Settings: `config/channel.json` -> `seo`.
+
 ## Pipeline
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 and a different voice, then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.

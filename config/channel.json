@@ -67,6 +67,13 @@
     "try not to laugh animals",
     "animals"
   ],
+  "seo": {
+    "_note": "src/seo.py runs before every upload: YouTube autocomplete keyword research, keyword-first title (hand-written Studio titles are kept, keyword added as ' | Keyword' only if missing), keyword-rich first 150 characters of the description, valid chapters, playlist + subscribe links, tags packed to the 500-character limit, translated titles for the languages in localize, and exact captions (captions: long | all | off; each caption upload costs 400 API units). Set enabled false to go back to the writer's metadata.",
+    "enabled": true,
+    "llm": true,
+    "localize": ["es", "pt", "hi", "fr", "de", "id"],
+    "captions": "long"
+  },
   "shortMode": "story",
   "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
   "playlists": {
