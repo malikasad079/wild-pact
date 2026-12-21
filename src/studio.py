@@ -184,6 +184,7 @@ def _finish(data: dict) -> dict:
     if not data.get("description"):
         data["description"] = " ".join(x["text"] for x in lines[:3])[:600]
     data["visual"] = "footage"
+    data["hand_written"] = True                          # SEO keeps the creator's title word for word
     data.setdefault("created", datetime.now(timezone.utc).isoformat())
     if not long:
         # pace like the daily Shorts: quick cuts for comedy, documentary scenes for stories; keep it under 60 s
@@ -245,7 +246,7 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None) -> d
         from src.upload import description, upload as yt_upload
         when = publish_at or (datetime.now(timezone.utc) + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
         vid = yt_upload(res["video"], script, description(script, res["credits"], res.get("chapters")), when,
-                        thumb=res.get("thumbnail"))
+                        thumb=res.get("thumbnail"), captions=res.get("captions"))
         remember(script, vid)
         res["video_id"] = vid
         cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])

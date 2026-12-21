@@ -145,16 +145,26 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
     res = render_short(script)
     print(f"[short] rendered {res['video']} ({res['duration']:.1f}s)")
     if dry:
+        _seo_preview(script, res)
         save_json(res["video"].with_suffix(".json"), script)
         return 0
     from src.upload import description, upload
-    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot))
+    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
     remember(script, vid)
     if queue_file:
         from src.studio import mark_done
         mark_done(queue_file)
     cleanup(res["video"], WORK / script["slug"])
     return 0
+
+
+def _seo_preview(script: dict, res: dict) -> None:
+    """Dry runs show the exact title, description and tags the upload would use."""
+    from src.upload import description, tags_for, title_for
+    desc = description(script, res["credits"], res.get("chapters"))
+    script["seo_preview"] = {"title": title_for(script), "description": desc, "tags": tags_for(script)}
+    print(f"[seo] title: {script['seo_preview']['title']}\n[seo] tags: {', '.join(script['seo_preview']['tags'])}"
+          f"\n[seo] description:\n{desc}")
 
 
 def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
@@ -186,11 +196,12 @@ def do_long(dry: bool, theme: str | None) -> int:
     res = render_long(script)
     print(f"[long] rendered {res['video']} ({res['duration'] / 60:.1f} min)")
     if dry:
+        _seo_preview(script, res)
         save_json(res["video"].with_suffix(".json"), script)
         return 0
     from src.upload import description, upload
     vid = upload(res["video"], script, description(script, res["credits"], res["chapters"]), _iso(slot),
-                 thumb=res.get("thumbnail"))
+                 thumb=res.get("thumbnail"), captions=res.get("captions"))
     remember(script, vid)
     cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
     return 0

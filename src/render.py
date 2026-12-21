@@ -330,6 +330,16 @@ def story_tag(script: dict) -> tuple[str, str] | None:
     return None
 
 
+def _cues(lines: list[Line], gap: float) -> list[tuple[float, float, str]]:
+    """Caption cues on the same timeline as assemble() (each line starts after the previous line + gap)."""
+    from src.seo import cues
+    offsets, t = [], 0.0
+    for ln in lines:
+        offsets.append(t)
+        t += ln.dur + gap
+    return cues(lines, offsets)
+
+
 def render_short(script: dict) -> dict:
     work = WORK / script["slug"]
     work.mkdir(parents=True, exist_ok=True)
@@ -356,7 +366,7 @@ def render_short(script: dict) -> dict:
                              max_pause=1.0 if str(script.get("format", "")).startswith(("story", "funny")) else 0.7)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    return {"video": out, "credits": credits, "duration": duration(out)}
+    return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}
 
 
 def render_long(script: dict) -> dict:
@@ -387,4 +397,5 @@ def render_long(script: dict) -> dict:
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     thumb = thumbnail(shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
-    return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb}
+    return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
+            "captions": _cues(lines, 0.25)}

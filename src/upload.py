@@ -50,13 +50,21 @@ def client():
     return yt
 
 
+PLAYLIST_LINE = "{PLAYLIST_LINE}"
+
+
 def description(script: dict, credits: list[dict], chapters: list[tuple[float, str]] | None = None) -> str:
+    """SEO description: keyword-rich first 150 characters, story, valid chapters, playlist + subscribe links,
+    credits, 3 hashtags last (YouTube shows the first ones above the title)."""
     import re
+    from src import seo
+    pack = seo.prepare(script)
     body = "\n".join(l for l in script["description"].strip().splitlines() if not re.fullmatch(r"(\s*#\w+)+\s*", l))
-    parts = [body.strip(), ""]
+    lead = str(pack.get("lead") or "").strip()
+    parts = ([lead, ""] if lead else []) + [body.strip(), ""]
     funny = script.get("kind") == "funny"
     if funny:
-        parts = [f"😂 {body.strip()}", "",
+        parts = ([f"😂 {lead}", ""] if lead else []) + [f"{'' if lead else '😂 '}{body.strip()}", "",
                  "🐾 Real animals, real footage, our own silly voice-over. New funny animal Short every day! 🎬", ""]
     if script.get("visual") == "illustrated":
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
@@ -67,7 +75,9 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
                   "not film of the actual animal.", ""]
     elif str(script.get("format", "")).startswith("story"):
         parts += ["A real species' real life journey, told as one animal's story with real wildlife footage.", ""]
+    chapters = seo.valid_chapters(chapters)
     if chapters:
+        parts.append("Chapters:")
         for t, name in chapters:
             parts.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
         parts.append("")
@@ -75,42 +85,54 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += [script["pet_question"], ""]
     elif script.get("question"):
         parts += [f"💬 {script['question']}", ""]
-    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a funny animal Short and a true animal story every day! 🐶🐱🦦"
-                 if funny else f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.")
+    if playlist_for(script):
+        parts.append(PLAYLIST_LINE)          # filled with the real playlist link at upload time
+    handle = str(CONFIG.get("handle", "")).lstrip("@")
+    sub = f" 👉 https://www.youtube.com/@{handle}?sub_confirmation=1" if handle else ""
+    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a funny animal Short and a true animal story every day! 🐶🐱🦦{sub}"
+                 if funny else f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.{sub}")
     parts.append("")
-    parts.append("Footage: " + "; ".join(sorted({f"{c['credit']} ({c['license']})" for c in credits}))[:900])
-    tags = script.get("hashtags") or (["#funnyanimals", "#funnypets", "#animals"] if funny
-                                      else ["#wildlife", "#animals", "#nature"])
-    parts += ["", " ".join(tags[:3] + (["#shorts"] if script["type"] == "short" else []))]
-    return "\n".join(parts)[:4900]
+    if credits:
+        parts.append("Footage: " + "; ".join(sorted({f"{c['credit']} ({c['license']})" for c in credits}))[:900])
+        parts.append("")
+    parts.append(" ".join(seo.hashtags(script) + (["#shorts"] if script["type"] == "short" else [])))
+    text = "\n".join(parts)
+    return re.sub(r"[<>]", "", text)[:4900]      # YouTube rejects < and > in descriptions
 
 
 def tags_for(script: dict) -> list[str]:
-    seen, out, total = set(), [], 0
+    from src import seo
     base = CONFIG.get("funnyTags", []) if script.get("kind") == "funny" else CONFIG["baseTags"]
-    for t in (script.get("tags") or []) + base:
-        t = str(t).strip().lstrip("#").lower()
-        if t and t not in seen and total + len(t) + 1 < 480:
-            seen.add(t)
-            out.append(t)
-            total += len(t) + 1
-    return out
+    return seo.tags(script, base)
+
+
+def title_for(script: dict) -> str:
+    from src import seo
+    return str(seo.prepare(script).get("title") or script["title"])[:100].replace("<", "").replace(">", "")
 
 
 def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy: str = "public",
-           thumb: Path | None = None) -> str:
+           thumb: Path | None = None, captions: list | None = None) -> str:
     from googleapiclient.http import MediaFileUpload
+    from src import seo
+    seo.prepare(script)
     yt = client()
+    pid = playlist_id(yt, script)
+    line = (f"▶ More {playlist_for(script)}: https://www.youtube.com/playlist?list={pid}" if pid else "")
+    desc = desc.replace(PLAYLIST_LINE + "\n", line + "\n" if line else "").replace(PLAYLIST_LINE, line)
+    title = title_for(script)
+    locs = seo.localizations(script, desc)
     body = {
-        "snippet": {"title": script["title"][:100], "description": desc, "tags": tags_for(script),
+        "snippet": {"title": title, "description": desc, "tags": tags_for(script),
                     "categoryId": CONFIG["categoryId"], "defaultLanguage": CONFIG["language"],
                     "defaultAudioLanguage": CONFIG["language"]},
         "status": {"privacyStatus": "private" if publish_at else privacy,
                    **({"publishAt": publish_at} if publish_at else {}),
                    "selfDeclaredMadeForKids": CONFIG["madeForKids"],
                    "containsSyntheticMedia": bool(CONFIG["containsSyntheticMedia"] or script.get("synthetic"))},
+        **({"localizations": locs} if locs else {}),
     }
-    req = yt.videos().insert(part="snippet,status", body=body,
+    req = yt.videos().insert(part="snippet,status" + (",localizations" if locs else ""), body=body,
                              media_body=MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True))
     resp = None
     while resp is None:
@@ -118,13 +140,15 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         if status:
             print(f"upload {int(status.progress() * 100)}%")
     vid = resp["id"]
-    print(f"Uploaded {vid}: {script['title']} (publishAt={publish_at or privacy})")
+    print(f"Uploaded {vid}: {title} (publishAt={publish_at or privacy}, tags {len(body['snippet']['tags'])}, "
+          f"languages {len(locs) + 1})")
     if thumb and Path(thumb).exists():
         try:
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
         except Exception as exc:  # noqa: BLE001  (needs a verified channel)
             print(f"thumbnail not set: {exc}")
-    add_to_playlist(yt, vid, script)
+    add_to_playlist(yt, vid, script, pid)
+    upload_captions(yt, vid, script, captions)
     if script.get("question"):
         try:   # comment from the channel (pin it in Studio; the API cannot pin)
             yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {
@@ -143,22 +167,54 @@ def playlist_for(script: dict) -> str | None:
     return CONFIG.get("playlists", {}).get("long" if script["type"] == "long" else script.get("kind", "true"))
 
 
-def add_to_playlist(yt, vid: str, script: dict) -> None:
+def playlist_id(yt, script: dict) -> str | None:
+    """The series playlist's id (created once if missing), so its link can go in the description."""
+    name = playlist_for(script)
+    if not name:
+        return None
+    try:
+        resp = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        for p in resp.get("items", []):
+            if p["snippet"]["title"] == name:
+                return p["id"]
+        return yt.playlists().insert(part="snippet,status", body={
+            "snippet": {"title": name, "description": f"{name} from {CONFIG['name']}. "
+                                                      "Real animals, real stories, a new one every day."},
+            "status": {"privacyStatus": "public"}}).execute()["id"]
+    except Exception as exc:  # noqa: BLE001
+        print(f"playlist lookup skipped: {exc}")
+        return None
+
+
+def upload_captions(yt, vid: str, script: dict, cues: list | None) -> None:
+    """Exact English captions from the narration (search indexes them; auto-captions can mishear names).
+    Costs 400 API units, so by default only on long videos (config seo.captions: long | all | off)."""
+    from src import seo
+    mode = CONFIG.get("seo", {}).get("captions", "long")
+    if not cues or mode == "off" or (mode == "long" and script.get("type") != "long"):
+        return
+    try:
+        import io
+        from googleapiclient.http import MediaIoBaseUpload
+        media = MediaIoBaseUpload(io.BytesIO(seo.srt(cues).encode("utf-8")), mimetype="application/octet-stream",
+                                  resumable=False)
+        yt.captions().insert(part="snippet", body={"snippet": {
+            "videoId": vid, "language": CONFIG.get("language", "en"), "name": "English", "isDraft": False}},
+            media_body=media).execute()
+        print(f"captions uploaded ({len(cues)} cues)")
+    except Exception as exc:  # noqa: BLE001  (never fail an upload over captions)
+        print(f"captions skipped: {exc}")
+
+
+def add_to_playlist(yt, vid: str, script: dict, pid: str | None = None) -> None:
     """Series playlists keep viewers binge-watching (session time is a strong ranking signal)."""
     name = playlist_for(script)
     if not name:
         return
     try:
-        pid = None
-        resp = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
-        for p in resp.get("items", []):
-            if p["snippet"]["title"] == name:
-                pid = p["id"]
+        pid = pid or playlist_id(yt, script)
         if not pid:
-            pid = yt.playlists().insert(part="snippet,status", body={
-                "snippet": {"title": name, "description": f"{name} from {CONFIG['name']}. "
-                                                          "Real animals, real stories, a new one every day."},
-                "status": {"privacyStatus": "public"}}).execute()["id"]
+            return
         yt.playlistItems().insert(part="snippet", body={"snippet": {
             "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
         print(f"added to playlist '{name}'")
