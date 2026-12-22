@@ -1,0 +1,515 @@
+{
+ "title": "8 True Animal Stories That Sound Completely Made Up",
+ "type": "long",
+ "kind": "true",
+ "format": "story_long",
+ "illustrative": true,
+ "mood": "emotional",
+ "voice": "en-US-AndrewNeural",
+ "theme": "8 True Animal Stories That Sound Completely Made Up",
+ "stories": [
+  "smoky",
+  "clever-hans",
+  "moko",
+  "simon-cat",
+  "owen-mzee",
+  "godwit-b6",
+  "shirley-jenny",
+  "binti-jua"
+ ],
+ "intro": "A dog who did a job no soldier could do. A horse who fooled an entire city. A dolphin who fixed in minutes what people could not fix in an hour. And a gorilla holding a little boy, with a crowd above her, not knowing what she would do next. Every one of these stories sounds made up. Every one of them really happened. Stay for the last one.",
+ "intro_footage": "dog running",
+ "chapters": [
+  {
+   "heading": "The Four-Pound Dog and the Pipe",
+   "lines": [
+    {
+     "text": "A Yorkshire terrier is about to do a job that a whole team of soldiers cannot do.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "Her name is Smoky, and she weighs about four pounds.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "She was found in a foxhole in New Guinea in 1944, in the middle of a war, and nobody knew where she had come from.",
+     "footage": "small dog"
+    },
+    {
+     "text": "An American soldier named William Wynne took her in, and from then on, where he went, she went.",
+     "footage": "small dog"
+    },
+    {
+     "text": "Then, at an airfield on the island of Luzon, the engineers hit a problem.",
+     "footage": "dog running"
+    },
+    {
+     "text": "They needed to run a telegraph wire under the airfield, through a pipe seventy feet long and only eight inches wide.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "No soldier could fit inside. Digging it up would take about three days, out in the open, with the enemy still a threat.",
+     "footage": "small dog"
+    },
+    {
+     "text": "So somebody looked at the pipe, and then looked at the dog.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "They tied the wire to her collar, and Smoky walked into the dark.",
+     "footage": "dog running"
+    },
+    {
+     "text": "Seventy feet later, a tiny face came out of the other end, and the wire came with her.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "Three days of dangerous digging, replaced by one very small dog.",
+     "footage": "small dog"
+    },
+    {
+     "text": "After the war she had a new job. She visited hospitals, and she is often called one of the first therapy dogs.",
+     "footage": "yorkshire terrier"
+    },
+    {
+     "text": "But at least Smoky really did what people said she did. Our next animal fooled an entire city.",
+     "footage": "small dog"
+    }
+   ]
+  },
+  {
+   "heading": "The Horse Who Could Do Maths",
+   "lines": [
+    {
+     "text": "In Berlin, in the early nineteen hundreds, a crowd is watching a horse answer maths questions.",
+     "footage": "horse face"
+    },
+    {
+     "text": "His name is Hans. His owner, Wilhelm von Osten, is a maths teacher, and he asks the questions out loud.",
+     "footage": "horse"
+    },
+    {
+     "text": "Hans answers by tapping his hoof, and he stops on exactly the right number.",
+     "footage": "horse hooves"
+    },
+    {
+     "text": "People called him Clever Hans, and they looked hard for the trick.",
+     "footage": "horse face"
+    },
+    {
+     "text": "Then a psychologist named Oskar Pfungst tried something simple.",
+     "footage": "horse"
+    },
+    {
+     "text": "He had people ask Hans questions when they did not know the answer themselves.",
+     "footage": "horse face"
+    },
+    {
+     "text": "And suddenly, the genius horse had no idea.",
+     "footage": "horse"
+    },
+    {
+     "text": "So Pfungst stopped watching the horse, and started watching the humans.",
+     "footage": "horse face"
+    },
+    {
+     "text": "Every time Hans reached the right number, the person asking changed, by a hair. A tiny shift in the face, a tiny shift in the body.",
+     "footage": "horse face"
+    },
+    {
+     "text": "They had no idea they were doing it. Hans saw it every time, and stopped tapping.",
+     "footage": "horse hooves"
+    },
+    {
+     "text": "So no, he could not do maths. He was doing something nobody had even thought to test.",
+     "footage": "horse"
+    },
+    {
+     "text": "He was reading people, better than people read each other.",
+     "footage": "horse face"
+    },
+    {
+     "text": "Next, an animal who had to solve a problem that humans were losing, fast.",
+     "footage": "horse"
+    }
+   ]
+  },
+  {
+   "heading": "The Dolphin Who Knew the Way Out",
+   "lines": [
+    {
+     "text": "March 2008, Mahia Beach, New Zealand. Two whales are stuck, and they are running out of time.",
+     "footage": "whale underwater"
+    },
+    {
+     "text": "They are pygmy sperm whales, a mother and her calf.",
+     "footage": "whale underwater"
+    },
+    {
+     "text": "Rescuers have been pushing them back towards the sea for more than an hour.",
+     "footage": "ocean waves"
+    },
+    {
+     "text": "Every time, the whales get lost behind the same sandbar, and end up stranded again.",
+     "footage": "ocean waves"
+    },
+    {
+     "text": "The people are tired, and they are close to giving up hope.",
+     "footage": "ocean waves"
+    },
+    {
+     "text": "Then a fin appears in the water.",
+     "footage": "dolphin swimming"
+    },
+    {
+     "text": "It belongs to Moko, a bottlenose dolphin everyone on this beach already knows, because he likes to play with the swimmers.",
+     "footage": "bottlenose dolphin"
+    },
+    {
+     "text": "Moko swims straight up to the two whales.",
+     "footage": "dolphin swimming"
+    },
+    {
+     "text": "And the whales, who would not follow anybody, follow him.",
+     "footage": "dolphin swimming"
+    },
+    {
+     "text": "He leads them along the sandbar, finds the channel, and takes them through it into open water.",
+     "footage": "bottlenose dolphin"
+    },
+    {
+     "text": "The whales did not come back. They were free.",
+     "footage": "whale underwater"
+    },
+    {
+     "text": "And Moko? He turned around, went back to the beach, and carried on playing.",
+     "footage": "dolphin jumping"
+    },
+    {
+     "text": "Nobody asked him to help. Nobody can tell you for certain why he did.",
+     "footage": "bottlenose dolphin"
+    },
+    {
+     "text": "From a hero in the water, to one stuck on board a ship.",
+     "footage": "ocean waves"
+    }
+   ]
+  },
+  {
+   "heading": "The Cat With a War Medal",
+   "lines": [
+    {
+     "text": "Only one cat has ever been given the animal version of the Victoria Cross.",
+     "footage": "cat face"
+    },
+    {
+     "text": "He was black and white, he was called Simon, and he lived on a British warship, HMS Amethyst.",
+     "footage": "black white cat"
+    },
+    {
+     "text": "In 1949, that ship was trapped on the Yangtze River in China.",
+     "footage": "ship sea"
+    },
+    {
+     "text": "It was hit, and Simon was hurt along with the crew.",
+     "footage": "cat lying"
+    },
+    {
+     "text": "The ship would stay trapped for more than three months, and there was a second enemy on board.",
+     "footage": "ship sea"
+    },
+    {
+     "text": "Rats. And they were eating the food the crew needed to survive.",
+     "footage": "cat walking"
+    },
+    {
+     "text": "Simon was still recovering, and he went back to work anyway.",
+     "footage": "black white cat"
+    },
+    {
+     "text": "He hunted the rats, day after day, and he kept the food safe.",
+     "footage": "cat walking"
+    },
+    {
+     "text": "Then he did something that was not his job at all.",
+     "footage": "cat face"
+    },
+    {
+     "text": "He went to visit the injured sailors, and he kept them company.",
+     "footage": "cat lying"
+    },
+    {
+     "text": "For men stuck on a river, far from home, a cat on the bed was a little piece of normal life.",
+     "footage": "cat lying"
+    },
+    {
+     "text": "Simon received the Dickin Medal for it. Dogs have won it. Horses have won it.",
+     "footage": "black white cat"
+    },
+    {
+     "text": "And to this day, he is still the only cat.",
+     "footage": "cat face"
+    },
+    {
+     "text": "Our next hero did not save anybody. He just refused to be alone.",
+     "footage": "cat walking"
+    }
+   ]
+  },
+  {
+   "heading": "The Hippo Who Chose a Tortoise",
+   "lines": [
+    {
+     "text": "December 2004. The Indian Ocean tsunami sweeps a young hippo out to sea, near Malindi in Kenya.",
+     "footage": "hippo water"
+    },
+    {
+     "text": "Villagers and wildlife rangers manage to bring him to shore. They name him Owen.",
+     "footage": "baby hippo"
+    },
+    {
+     "text": "He is safe, but he is on his own, so he is taken to Haller Park, in Mombasa.",
+     "footage": "hippo water"
+    },
+    {
+     "text": "And there he meets Mzee, a giant tortoise, thought to be about 130 years old.",
+     "footage": "giant tortoise"
+    },
+    {
+     "text": "Think about that for a second. One of them has just started his life. The other was alive before the aeroplane.",
+     "footage": "giant tortoise"
+    },
+    {
+     "text": "Owen walks up to this enormous old tortoise, and decides that this is his family now.",
+     "footage": "baby hippo"
+    },
+    {
+     "text": "Wherever Mzee goes, Owen follows.",
+     "footage": "tortoise walking"
+    },
+    {
+     "text": "And Mzee, who could have had a very quiet old age, lets him.",
+     "footage": "giant tortoise"
+    },
+    {
+     "text": "They eat together. They swim together. They sleep side by side.",
+     "footage": "hippo water"
+    },
+    {
+     "text": "A hippo and a tortoise. A mammal and a reptile, with more than a century between them.",
+     "footage": "giant tortoise"
+    },
+    {
+     "text": "It became one of the most famous animal friendships in the world.",
+     "footage": "hippo water"
+    },
+    {
+     "text": "Now, imagine a journey with no friends, no food, and nowhere at all to land.",
+     "footage": "tortoise walking"
+    }
+   ]
+  },
+  {
+   "heading": "Eleven Days Without Landing",
+   "lines": [
+    {
+     "text": "Try to stay awake for one night. Now try to fly for eleven days.",
+     "footage": "shorebird flying"
+    },
+    {
+     "text": "In October 2022, a young bird known only as B6 took off from Alaska.",
+     "footage": "godwit"
+    },
+    {
+     "text": "It was a bar-tailed godwit, about five months old, carrying a tiny satellite tag.",
+     "footage": "godwit"
+    },
+    {
+     "text": "Ahead of it was the Pacific, the biggest ocean on the planet.",
+     "footage": "ocean waves"
+    },
+    {
+     "text": "A godwit is not a seabird that can rest on the waves, so there was no way to stop.",
+     "footage": "shorebird flying"
+    },
+    {
+     "text": "Its body had been getting ready for this. Before the trip, godwits double their weight.",
+     "footage": "godwit"
+    },
+    {
+     "text": "Then they shrink some of their own organs, just to make room for more fuel.",
+     "footage": "godwit"
+    },
+    {
+     "text": "B6 flew through the first night, and the second, and the third.",
+     "footage": "flock of birds"
+    },
+    {
+     "text": "It did not eat. It did not drink. It did not land.",
+     "footage": "shorebird flying"
+    },
+    {
+     "text": "On the map, a little dot kept moving south, day after day after day.",
+     "footage": "ocean waves"
+    },
+    {
+     "text": "Eleven days later, that dot reached Tasmania, in Australia.",
+     "footage": "flock of birds"
+    },
+    {
+     "text": "At least 13,560 kilometres in one go, the longest nonstop flight ever recorded for a bird.",
+     "footage": "shorebird flying"
+    },
+    {
+     "text": "And it had only been alive for five months.",
+     "footage": "godwit"
+    },
+    {
+     "text": "Eleven days is a long time. But our next two waited twenty-two years.",
+     "footage": "flock of birds"
+    }
+   ]
+  },
+  {
+   "heading": "Twenty-Two Years Apart",
+   "lines": [
+    {
+     "text": "In 1999, a truck brings an elephant named Shirley to a sanctuary in Tennessee.",
+     "footage": "asian elephant"
+    },
+    {
+     "text": "Another elephant already lives there. Her name is Jenny.",
+     "footage": "elephant trunk"
+    },
+    {
+     "text": "What happens next, the keepers will say they have never seen before.",
+     "footage": "two elephants"
+    },
+    {
+     "text": "The two of them start pushing towards each other. They roar. They trumpet.",
+     "footage": "asian elephant"
+    },
+    {
+     "text": "They reach their trunks through the bars, and they will not let go.",
+     "footage": "elephant trunk"
+    },
+    {
+     "text": "This is not how strangers behave. And they were not strangers.",
+     "footage": "two elephants"
+    },
+    {
+     "text": "Back in the 1970s, Shirley and Jenny had been in the same circus.",
+     "footage": "asian elephant"
+    },
+    {
+     "text": "Then they were separated, and for about twenty-two years, they lived apart.",
+     "footage": "asian elephant"
+    },
+    {
+     "text": "Twenty-two years. Most of us could not name the people we sat next to at school.",
+     "footage": "elephant trunk"
+    },
+    {
+     "text": "But they knew each other straight away.",
+     "footage": "two elephants"
+    },
+    {
+     "text": "From that day on, the two were inseparable, until Jenny died in 2006.",
+     "footage": "two elephants"
+    },
+    {
+     "text": "People say an elephant never forgets. This time, there were people in the room to see it.",
+     "footage": "elephant trunk"
+    },
+    {
+     "text": "Which leaves one story. It lasted only minutes, and it had a whole crowd holding its breath.",
+     "footage": "asian elephant"
+    }
+   ]
+  },
+  {
+   "heading": "The Gorilla and the Little Boy",
+   "lines": [
+    {
+     "text": "August 1996. Brookfield Zoo, near Chicago. A three-year-old boy falls into the gorilla enclosure.",
+     "footage": "gorilla"
+    },
+    {
+     "text": "It is a drop of about eighteen feet, and there are gorillas down there.",
+     "footage": "gorilla"
+    },
+    {
+     "text": "One of them starts walking towards him.",
+     "footage": "gorilla"
+    },
+    {
+     "text": "She is a female called Binti Jua, and she has her own baby, Koola, holding on to her back.",
+     "footage": "gorilla mother"
+    },
+    {
+     "text": "Above her, all that anybody can do is watch.",
+     "footage": "gorilla"
+    },
+    {
+     "text": "She reaches the boy. She bends down. And she picks him up.",
+     "footage": "gorilla mother"
+    },
+    {
+     "text": "Then she holds him, the way she would hold her own baby.",
+     "footage": "gorilla baby"
+    },
+    {
+     "text": "Other gorillas are close by, and she keeps them away from him.",
+     "footage": "gorilla"
+    },
+    {
+     "text": "And then, with one child on her back and another in her arms, she walks.",
+     "footage": "gorilla mother"
+    },
+    {
+     "text": "She carries him to the door that the keepers use, where people can finally reach him.",
+     "footage": "gorilla mother"
+    },
+    {
+     "text": "The boy recovered after a few days in hospital.",
+     "footage": "gorilla baby"
+    },
+    {
+     "text": "Binti Jua had been raised partly by people. The staff at the zoo had helped to teach her how to be a mother.",
+     "footage": "gorilla baby"
+    },
+    {
+     "text": "And on that day, she was one, to a child who was not even her own species.",
+     "footage": "gorilla mother"
+    }
+   ]
+  }
+ ],
+ "outro": "Eight animals, and every one of them really lived. So tell me in the comments, which one would you want to meet? And if you want another true story tomorrow, subscribe to Wild Pact.",
+ "question": "Which of these 8 animals would you want to meet, and why?",
+ "thumbnail_text": "IT REALLY HAPPENED",
+ "description": "8 true animal stories that sound made up, but really happened: Smoky the Yorkshire terrier who crawled through a 70-foot pipe, Clever Hans the horse, Moko the dolphin who led two stranded whales to safety, Simon the ship's cat with a medal, Owen the hippo and Mzee the giant tortoise, the bird that flew 11 days without landing, elephants Shirley and Jenny, and Binti Jua, the gorilla who protected a little boy.",
+ "tags": [
+  "true animal stories",
+  "amazing animal stories",
+  "animal stories",
+  "animals that saved humans",
+  "binti jua gorilla",
+  "clever hans",
+  "smoky the war dog",
+  "moko the dolphin",
+  "simon the cat",
+  "owen and mzee",
+  "shirley and jenny elephants",
+  "bar tailed godwit",
+  "smart animals",
+  "animal heroes",
+  "animal friendship"
+ ],
+ "footage_seed": [
+  "gorilla",
+  "dolphin",
+  "elephant",
+  "horse"
+ ]
+}

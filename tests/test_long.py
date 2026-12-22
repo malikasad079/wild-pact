@@ -140,3 +140,25 @@ def test_broken_plan_is_set_aside_after_three_failures(job, monkeypatch):
             long_job.run()
     assert not list(plan_dir.glob("*.json"))
     assert (long_job.DATA / "long_plans_failed" / "a.json").exists()
+
+
+def test_a_chapter_with_invented_details_is_never_used(monkeypatch):
+    from src import story
+    draft = {"heading": "Two Clever Dogs", "lines": [{"text": "a", "footage": "dog"}]}
+    monkeypatch.setattr(longform, "generate_json", lambda *a, **k: (draft, "test"))
+    monkeypatch.setattr(longform.time, "sleep", lambda s: None)
+    s = {"id": "x", "kind": "true", "title_seed": "t", "facts": ["f"], "footage": ["dog"]}
+    monkeypatch.setattr(story, "critique", lambda *a: {"arc": 9, "accuracy": 10, "invented": ["a crowd"]})
+    assert longform.write_chapter(s) is None
+    monkeypatch.setattr(story, "critique", lambda *a: {"arc": 9, "accuracy": 6})
+    assert longform.write_chapter(s) is None
+    monkeypatch.setattr(story, "critique", lambda *a: {"arc": 5, "accuracy": 10})      # true but flat: still usable
+    assert longform.write_chapter(s)["story"] == "x"
+
+
+def test_queued_long_scripts_are_valid():
+    from src.studio import parse_script, problems
+    for f in longform.QUEUE.glob("*.json"):
+        s = parse_script(f.read_text(encoding="utf-8"), long=True)
+        assert s["type"] == "long" and s["format"] == "story_long" and not problems(s)
+        assert 1200 <= sum(len(x["text"].split()) for x in longform._lines(s)) <= 1700

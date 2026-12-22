@@ -6,7 +6,8 @@ The owner's PC has no API keys, so the work is split in two:
                           and public clip links.
   PC (src/long_job.py)    takes the oldest plan, voices, renders, uploads and cleans up. No keys needed.
 
-Scripts by hand: put a Studio script (see src/studio.py) in studio/queue_long/*.txt and it is planned first.
+Scripts by hand: put a Studio script (see src/studio.py) in studio/queue_long/ (.txt, or .json in the
+pipeline's own format) and it is planned first.
 
   python -m src.longform              # top up to PLANS_READY plans
   python -m src.longform --count 1    # make sure at least 1 is ready
@@ -16,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -33,6 +35,7 @@ CHAPTERS = 7
 CHAPTER_WORDS = (150, 230)
 MIN_CLIPS = 6                      # a chapter with fewer real clips than this would look repetitive
 POOL = 14
+MIN_ACCURACY, MIN_ARC = 9, 7
 LLM_PAUSE = 25                     # seconds between calls: the free tier counts tokens per minute
 
 
@@ -45,6 +48,10 @@ def _lines(script: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- script, one chapter at a time
+PURPLE = re.compile(r"\b(whisper\w*|testament|echo\w*|ballet|etched|tapestry|living legend|reminds? us|symphony|"
+                    r"silent (?:promise|guardian|roar)|quiet (?:roar|legacy)|steady drum)\b", re.I)
+
+
 def _chapter_problems(d: dict, story: dict) -> list[str]:
     from src.story import footage_problems, number_problems, on_story_problems
     lines = [x for x in d.get("lines") or [] if isinstance(x, dict)]
@@ -62,14 +69,18 @@ def _chapter_problems(d: dict, story: dict) -> list[str]:
         p.append("heading must be 3-6 words")
     p += footage_problems({"lines": lines}, story["footage"]) + on_story_problems(d, story)
     p += number_problems({"title": d.get("heading", ""), "lines": lines}, story)
-    return p + text_problems(" ".join([str(d.get("heading", ""))] + [str(x.get("text", "")) for x in lines]))
+    blob = " ".join([str(d.get("heading", ""))] + [str(x.get("text", "")) for x in lines])
+    purple = sorted({m.group(0).lower() for m in PURPLE.finditer(blob)})
+    if purple:
+        p.append(f"plain words only, remove: {', '.join(purple)}")
+    return p + text_problems(blob)
 
 
 def write_chapter(story: dict) -> dict | None:
     """One story as a chapter, checked by the story editor. None if it cannot be told without inventing things."""
     from src.story import STORY_SYSTEM, critique
     true = story["kind"] != "journey"               # true, trained and pet stories: only the given facts
-    notes = ""
+    notes, best = "", None
     for draft in range(3):
         user = f"""Write ONE chapter of a long YouTube video: one animal story, 165-215 words, 10-15 lines.
 Story: {story['title_seed']}
@@ -78,7 +89,10 @@ Story: {story['title_seed']}
 
 - Open on the most gripping moment (never "Meet", "This is the story of" or a greeting), then who and where,
   the struggle with rising stakes, the surprising turn, and an ending that lands emotionally.
-- Fill the time with tension, feeling and what the moment means, never with invented details, quotes or numbers.
+- Fill the time with tension, questions, plain comparisons from everyday life and what the moment means, never with
+  invented scenes, weather, quotes, numbers or feelings. If the facts do not say it happened, do not say it did.
+- Talk like a friend telling a great true story: short plain sentences, concrete words, one thought per line.
+  No poetry: never "whispers", "testament", "echoing", "ballet", "etched", "living legend", "reminds us".
 - Every line is spoken narration of 8-24 words with a 1-3 word footage phrase, built ONLY from:
   {', '.join(story['footage'])} (you may add an action word such as "running").
 - "heading": 3-6 words with the animal's name if it has one. No like / subscribe requests.
@@ -97,13 +111,20 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
                *(f"remove policy risk: {x}" for x in review.get("policy_risks") or [])]
         print(f"[plan] '{story['id']}' draft {draft + 1}: arc {review.get('arc')}, accuracy {review.get('accuracy')}, "
               f"{len(bad)} to fix")
-        if not bad:
-            return {"heading": str(data["heading"]).strip(), "story": story["id"], "provider": provider,
-                    "seeds": story["footage"],
-                    "lines": [{"text": str(x["text"]).strip(), "footage": str(x["footage"]).strip()}
-                              for x in data["lines"]]}
-        notes = "\n\nAn editor rejected your last draft. Fix all of this: " + "; ".join(bad)
-    return None
+        # facts first: the first test run (22 Dec 2026) passed chapters with made-up scenes, so the bar is explicit
+        if not bad and not review.get("skipped") and review.get("accuracy", 0) < MIN_ACCURACY:
+            bad = [f"accuracy was {review.get('accuracy'):g}/10: cut every scene, feeling or detail the facts do not state"]
+        if not bad and not review.get("skipped"):
+            chapter = {"heading": str(data["heading"]).strip(), "story": story["id"], "provider": provider,
+                       "seeds": story["footage"], "lines": [{"text": str(x["text"]).strip(),
+                                                             "footage": str(x["footage"]).strip()} for x in data["lines"]]}
+            if review.get("arc", 0) >= MIN_ARC:
+                return chapter
+            if best is None or review.get("arc", 0) > best[0]:                  # true but flat: try for a better telling
+                best = (review.get("arc", 0), chapter)
+            bad = [f"the story arc was {review.get('arc'):g}/10", *(review.get("fixes") or [])]
+        notes = "\n\nAn editor rejected your last draft. Fix all of this: " + "; ".join(map(str, bad))
+    return best[1] if best else None
 
 
 def _frame_problems(d: dict, facts: dict) -> list[str]:
@@ -193,32 +214,39 @@ def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dic
     from src.footage import HABITAT, download, find_clips
     from src.vision import shows_animal
     pool: list[dict] = []
-    for q in dict.fromkeys(queries):
-        scenery = all(w in HABITAT for w in q.lower().split())
-        limit = 2 if scenery else size                                       # viewers came for the animal
-        found = 0
-        for clip in find_clips(q, False, need=size + 6, exclude=taken | {c["id"] for c in pool}):
+    bad: set[str] = set()
+    queries = list(dict.fromkeys(queries))
+    share = max(3, -(-size // max(1, len(queries))) + 1)       # every phrase gets clips before one takes them all
+    for final in (False, True):
+        for q in queries:
+            scenery = all(w in HABITAT for w in q.lower().split())
+            limit = 3 if scenery else size if final else share                # viewers came for the animal
+            found = sum(c["query"] == q for c in pool)
             if len(pool) >= size or found >= limit:
-                break
-            path = download(clip)
-            if not path:
                 continue
-            if scenery or shows_animal(path, q):
-                pool.append({**clip, "query": q})
-                found += 1
-            path.unlink(missing_ok=True)
+            for clip in find_clips(q, False, need=size + 6, exclude=taken | bad | {c["id"] for c in pool}):
+                if len(pool) >= size or found >= limit:
+                    break
+                path = download(clip)
+                if path and (scenery or shows_animal(path, q)):
+                    pool.append({**clip, "query": q})
+                    found += 1
+                else:
+                    bad.add(clip["id"])
+                if path:
+                    path.unlink(missing_ok=True)
     print(f"[plan] {len(pool)} checked clips for {queries}")
     return pool
 
 
 def assign_clips(lines: list[dict], pool: list[dict], per_line: int = 3) -> None:
-    """Give every line its own clips: least-used first, then the ones found for that line's phrase."""
+    """Give every line its own clips: the ones found for its phrase, least-used first, never the last shot again."""
     uses = {c["id"]: 0 for c in pool}
     last: set[str] = set()
     for line in lines:
         words = set(line["footage"].lower().split())
-        ranked = sorted(pool, key=lambda c: (c["id"] in last, uses[c["id"]],
-                                             -len(words & set(c.get("query", "").lower().split()))))
+        ranked = sorted(pool, key=lambda c: (c["id"] in last, not words & set(c.get("query", "").lower().split()),
+                                             uses[c["id"]], c.get("query") != line["footage"]))
         line["clips"] = ranked[:per_line]
         if ranked:
             uses[ranked[0]["id"]] += 1                                        # most lines show only the first one
@@ -227,7 +255,7 @@ def assign_clips(lines: list[dict], pool: list[dict], per_line: int = 3) -> None
 
 def _queued_script() -> tuple[dict, list[list[dict]], Path] | None:
     from src.studio import parse_script, problems
-    for f in sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []:
+    for f in sorted([*QUEUE.glob("*.txt"), *QUEUE.glob("*.json")]) if QUEUE.exists() else []:
         try:
             script = parse_script(f.read_text(encoding="utf-8"), long=True)
             bad = [p for p in problems(script) if p.startswith("remove banned")]
