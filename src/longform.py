@@ -32,6 +32,7 @@ QUEUE = ROOT / "studio" / "queue_long"
 DONE = ROOT / "studio" / "done"
 PLANS_READY = 2                    # the PC publishes 2 a week, so there is always one in hand
 CHAPTERS = 7
+MAX_MISSES = 4                     # stories that could not be told properly before the run gives up
 CHAPTER_WORDS = (150, 230)
 MIN_CLIPS = 6                      # a chapter with fewer real clips than this would look repetitive
 POOL = 14
@@ -51,6 +52,10 @@ def _lines(script: dict) -> list[dict]:
 # ---------------------------------------------------------------- script, one chapter at a time
 PURPLE = re.compile(r"\b(whisper\w*|testament|echo\w*|ballet|etched|tapestry|living legend|reminds? us|symphony|"
                     r"silent (?:promise|guardian|roar)|quiet (?:roar|legacy)|steady drum)\b", re.I)
+
+
+class QuotaUsed(RuntimeError):
+    pass
 
 
 def _chapter_problems(d: dict, story: dict) -> list[str]:
@@ -104,6 +109,8 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
             data, provider = generate_json(STORY_SYSTEM, user, 2500, validate=lambda d: _chapter_problems(d, story))
         except LLMError as exc:
             print(f"[plan] '{story['id']}' not written: {str(exc)[:300]}")
+            if "429" in str(exc):                 # the daily Shorts share this free quota: never use up what is left
+                raise QuotaUsed("the free script writer has reached its limit; the next scheduled run tries again")
             return None
         time.sleep(LLM_PAUSE)
         review = critique(story, {"title": data["heading"], "lines": data["lines"]})
@@ -161,9 +168,9 @@ def write_script() -> tuple[dict, list[list[dict]]]:
     recent = _recent_stories()
     order = random.sample(bank, len(bank))
     order.sort(key=lambda s: (s["id"] in recent, s["kind"] == "journey"))    # unused true stories first
-    chapters, pools, told, taken, species = [], [], [], set(), set()
+    chapters, pools, told, taken, species, misses = [], [], [], set(), set(), 0
     for story in order:
-        if len(chapters) >= CHAPTERS:
+        if len(chapters) >= CHAPTERS or misses >= MAX_MISSES:
             break
         animal = story["footage"][0].split()[-1].rstrip("s")
         if animal in species:                                                # two dog stories need the same clips
@@ -174,6 +181,7 @@ def write_script() -> tuple[dict, list[list[dict]]]:
             continue
         chapter = write_chapter(story)
         if not chapter:
+            misses += 1
             continue
         chapters.append(chapter)
         pools.append(pool)
@@ -267,7 +275,7 @@ def _queued_script() -> tuple[dict, list[list[dict]], Path] | None:
                 raise ValueError("; ".join(bad))
             pools, taken = [], set()
             for c in script["chapters"]:
-                pool = clip_pool([x["footage"] for x in c["lines"]] + script["footage_seed"][:1], taken)
+                pool = clip_pool([x["footage"] for x in c["lines"]], taken)
                 if len(pool) < 3:
                     raise ValueError(f"only {len(pool)} clips for chapter '{c.get('heading')}'")
                 pools.append(pool)

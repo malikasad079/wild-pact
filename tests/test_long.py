@@ -162,3 +162,18 @@ def test_queued_long_scripts_are_valid():
         s = parse_script(f.read_text(encoding="utf-8"), long=True)
         assert s["type"] == "long" and s["format"] == "story_long" and not problems(s)
         assert 1200 <= sum(len(x["text"].split()) for x in longform._lines(s)) <= 1700
+
+
+def test_planner_stops_when_the_shared_free_quota_is_used(monkeypatch):
+    def limit(*a, **k):
+        raise longform.LLMError("groq HTTP 429: Rate limit reached")
+    monkeypatch.setattr(longform, "generate_json", limit)
+    with pytest.raises(longform.QuotaUsed):
+        longform.write_chapter({"id": "x", "kind": "true", "title_seed": "t", "facts": ["f"], "footage": ["dog"]})
+
+
+def test_a_hand_written_chapter_only_gets_its_own_animals(monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(longform, "clip_pool", lambda q, t: asked.append(set(q)) or [{"id": f"{len(asked)}{i}"} for i in range(9)])
+    assert longform._queued_script()
+    assert "gorilla" not in asked[0] and "gorilla" in asked[-1]

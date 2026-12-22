@@ -13,7 +13,7 @@ on:
         type: string
         default: "2"
   push:
-    branches: [claude/long-videos-on-pc]      # TEMP: test run 4, removed before merge
+    branches: [claude/long-videos-on-pc]      # TEMP: test run 5, removed before merge
     paths: [.github/workflows/long_plan.yml]
 
 permissions:
