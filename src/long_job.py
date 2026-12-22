@@ -133,12 +133,13 @@ def run(dry: bool = False) -> int:
     if state.get("video_id") and not _finish(state):       # an earlier video is out but was not cleaned up yet
         return 0
     state = load_json(STATE, {})
-    if not dry:
+    finished = bool(state.get("video")) and Path(state["video"]).exists()
+    if not dry and not finished:                            # a finished render never waits: it is only scheduled
         slot = free_slot()
         if slot - datetime.now(timezone.utc) > timedelta(days=4):
             print(f"[long] the coming slots already have videos (next free: {slot:%a %d %b %H:%M} UTC)")
             return 0
-    if state.get("video") and Path(state["video"]).exists():
+    if finished:
         print(f"[long] carrying on with the finished render {state['video']}")
         script = state["script"]
     else:
