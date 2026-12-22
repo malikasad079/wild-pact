@@ -317,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.show:
         print(json.dumps([p.name for p in plans()], indent=1))
         return 0
-    while len(plans()) < a.count:
+    if len(plans()) < a.count:          # one per run: a plan takes up to half of the free writer's 100 requests a day
         make_plan()
     print(f"[plan] {len(plans())} ready")
     return 0
