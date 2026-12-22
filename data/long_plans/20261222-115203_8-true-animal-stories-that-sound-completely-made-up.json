@@ -4572,28 +4572,40 @@
         "query": "horse face"
       },
       {
-        "id": "pixabay-32451",
-        "url": "https://cdn.pixabay.com/video/2020/02/16/32451-392248983_medium.mp4",
-        "w": 1280,
-        "h": 720,
-        "text": "whale shark, snorkeler, snorkeling, underwater, ocean, swimming, swim fin, diving mask, marine life, wildlife, open water, blue water, spotted, encounter, adventure, sea, Saint Helena, tropical, aquatic, shark swimming https://pixabay.com/videos/id-32451/",
-        "dur": 16,
-        "credit": "fortgeblasen_at",
-        "page": "https://pixabay.com/videos/id-32451/",
+        "id": "pixabay-372241",
+        "url": "https://cdn.pixabay.com/video/2026/08/23/372241_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "ocean, sea, dolphins, pacific, swimming, marine, nature, aquatic, wildlife, waves, water, surfing, aerial, drone, coastline, mammal, blue, travel, outdoor, environment https://pixabay.com/videos/id-372241/",
+        "dur": 25,
+        "credit": "phlyingdoctor",
+        "page": "https://pixabay.com/videos/id-372241/",
         "license": "Pixabay Content License",
-        "query": "whale underwater"
+        "query": "bottlenose dolphin"
       },
       {
-        "id": "pixabay-15911",
-        "url": "https://cdn.pixabay.com/video/2018/04/30/15911-267503880_medium.mp4",
+        "id": "pixabay-164571",
+        "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
         "w": 1280,
         "h": 720,
-        "text": "kitten, cat, gray, fur, face, eye, whisker, ear, blinking, looking, curious, cute, pet, animal, resting, basket, straw, close-up, indoor, feline https://pixabay.com/videos/id-15911/",
-        "dur": 22,
-        "credit": "moshehar",
-        "page": "https://pixabay.com/videos/id-15911/",
+        "text": "gorilla, monkey, primate, zoo, wildlife, animal, enclosure, sitting, back view, branch, stick, grass, log, forest, habitat, outdoor, greenery, captivity, mammal, nature, great ape https://pixabay.com/videos/id-164571/",
+        "dur": 10,
+        "credit": "Eaktas06",
+        "page": "https://pixabay.com/videos/id-164571/",
         "license": "Pixabay Content License",
-        "query": "cat face"
+        "query": "gorilla mother"
+      },
+      {
+        "id": "pixabay-215372",
+        "url": "https://cdn.pixabay.com/video/2024/06/05/215372_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "gorilla, ape, primate, mammal, wildlife, feeding, eating, chewing, leaf, branch, stem, foliage, plant, close-up, face, black-fur, herbivore, vegetation, animal, nature https://pixabay.com/videos/id-215372/",
+        "dur": 22,
+        "credit": "Simonus18",
+        "page": "https://pixabay.com/videos/id-215372/",
+        "license": "Pixabay Content License",
+        "query": "gorilla"
       }
     ],
     "outro_clips": [

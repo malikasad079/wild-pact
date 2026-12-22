@@ -9,12 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "How many plans should be ready"
+        description: "Make one more plan if fewer than this are ready"
         type: string
         default: "2"
-  push:
-    branches: [claude/long-videos-on-pc]      # TEMP: test run 5, removed before merge
-    paths: [.github/workflows/long_plan.yml]
 
 permissions:
   contents: write
@@ -26,7 +23,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 150     # two plans; picking and checking clips takes 15-40 min each
+    timeout-minutes: 90      # picking and checking about 100 clips takes 10-40 min
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -51,7 +48,7 @@ jobs:
       - name: Plan the next long videos
         id: plan
         env:
-          COUNT: ${{ inputs.count || (github.event_name == 'push' && '1') || '2' }}
+          COUNT: ${{ inputs.count || '2' }}
           MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
           MAX_VISION_CALLS: "600"
         run: python -m src.longform --count "$COUNT"
