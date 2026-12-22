@@ -118,17 +118,18 @@ Settings: `config/channel.json` -> `seo`.
 
 ## Pipeline
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
-and a different voice, then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
+then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
 `src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never reuses a clip for 60 days.
-`src/voice.py` voices each line (Edge neural voices, Kokoro fallback) with word timings; `src/render.py` cuts a new shot
+`src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
+`config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`); `src/render.py` cuts a new shot
 every ~2.5 s, keeps the clips' natural sound under the voice, adds word-by-word captions above the Shorts UI and masters
 audio to -14 LUFS. `src/upload.py` refuses to upload to any channel except Wild Pact, then the mp4 and work files are deleted.
 
 ## Monetization guardrails
 * Real footage only; `containsSyntheticMedia` is false. If an AI clip is ever added, set it to true in `config/channel.json`.
 * No staged rescues, distress bait or gore (YouTube's July 2026 inauthentic-content update names "animal in distress then rescued").
-* Every video differs in topic, format, voice, pacing and footage; the weekly review keeps adding fresh true topics.
+* Every video differs in topic, format, story and footage; the weekly review keeps adding fresh true topics.
 
 ## Free-limit budget (shared with your other projects)
 * GitHub Actions: Short ~7 min/day, review ~3 min/week. Long videos render on the PC (0 minutes). No artifacts or caches stored.

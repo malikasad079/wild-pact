@@ -264,6 +264,11 @@ def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = 
     run([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *codec, str(out)])
 
 
+# the narrator: chest and weight around 120 Hz, clear consonants at 3 kHz so phones still carry every word
+VOICE_TONE = ("highpass=f=60,equalizer=f=120:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
+              "equalizer=f=3000:t=q:w=1:g=2")
+
+
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
              hook_text: str = "", tag: tuple[str, str] | None = None, mood: str | None = None,
@@ -315,8 +320,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
                   level=float(mcfg.get("sfxLevel", 0.30)))
         extra_in = ["-i", str(workdir / "music.wav"), "-i", str(workdir / "sfx.wav")]
         mvol = float(mcfg.get("level", 0.17) if short else mcfg.get("longLevel", 0.13))
-        af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
-              "equalizer=f=3000:t=q:w=1:g=2,volume=1.0,asplit=2[v][key];"
+        af = (f"[1:a]{VOICE_TONE},volume=1.0,asplit=2[v][key];"
               "[2:a]volume=0.16,lowpass=f=9000[a];"
               "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.35[n];"
               f"[3:a]volume={mvol},equalizer=f=2500:t=q:w=1.2:g=-4[mraw];"     # carve room for the voice
@@ -324,8 +328,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
               "[4:a]volume=1.0[fx];"
               "[v][a][n][m][fx]amix=inputs=5:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
     else:
-        af = ("[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
-              "equalizer=f=3000:t=q:w=1:g=2,volume=1.0[v];"
+        af = (f"[1:a]{VOICE_TONE},volume=1.0[v];"
               "[2:a]volume=0.16,lowpass=f=9000[a];"
               "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
               "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
@@ -412,6 +415,18 @@ def _punctuated(lines: list[Line]) -> list[Line]:
     return lines
 
 
+def _one_voice(texts: list[str], voice: str, folder: Path, **how) -> list[Line]:
+    """The whole video in one voice: if the narrator stops answering, start again with a backup that sounds alike."""
+    last: Exception | None = None
+    for v in [voice, *(x for x in CONFIG["voices"] if x != voice)][:3]:
+        try:
+            return narrate(texts, v, folder, **how)
+        except RuntimeError as exc:
+            last = exc
+            print(f"[voice] {v} is not answering, recording the whole video with another voice")
+    raise last or RuntimeError("no voice")
+
+
 def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
     """Narrate, and keep the result: a run that is cut off later does not have to voice 100 lines again."""
     saved = work / "lines.json"
@@ -422,16 +437,7 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
         if [x.text for x in old] == texts and all(x.audio.exists() for x in old):
             print("[voice] narration already recorded")
             return old
-    lines, last = None, None
-    for v in [voice, *(x for x in CONFIG["voices"] if x != voice)][:3]:     # one voice for the whole video
-        try:
-            lines = narrate(texts, v, work / "voice", patient=True)
-            break
-        except RuntimeError as exc:
-            last = exc
-            print(f"[voice] {v} is not answering, recording the whole video with another voice")
-    if not lines:
-        raise last or RuntimeError("no voice")
+    lines = _one_voice(texts, voice, work / "voice", patient=True)
     saved.write_text(json.dumps({"pace": LONG_PACE, "lines": [
         {"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words} for x in lines]}), encoding="utf-8")
     return lines
@@ -460,7 +466,7 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = narrate(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
+    lines = _one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0), strict=True)
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
     if script.get("visual") == "illustrated":
         from src.illustrate import build_scenes

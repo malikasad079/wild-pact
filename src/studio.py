@@ -20,7 +20,7 @@ Script format (plain text; everything except the lines is optional):
     hook: HE NEVER STOPPED WAITING
     animal: akita dog
     mood: emotional            (emotional | playful | tense | epic; picked automatically if left out)
-    voice: en-US-AndrewNeural
+    voice: en-US-ChristopherNeural
     kind: true                 (true = a real documented story -> "Illustrative footage" label; funny; journey)
     tags: hachiko, loyal dog, true story
     question: Would your dog wait for you?

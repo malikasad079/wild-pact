@@ -338,3 +338,35 @@ def test_funny_shorts_only_on_their_days(monkeypatch):
     assert pipeline.do_funny(dry=False) == 0
     monkeypatch.delitem(pipeline.CONFIG["schedule"], "funnyDays")
     assert pipeline.funny_day(week[1])
+
+
+def test_one_deep_narrator_for_every_video():
+    from src import voice
+    from src.common import CONFIG
+    from src.script import pick_voice
+    assert {pick_voice() for _ in range(10)} == {CONFIG["voices"][0]}
+    assert set(CONFIG["voicePitch"]) == set(CONFIG["voices"])                    # every backup is tuned too
+    assert all(voice.pitch_for(v).endswith("Hz") and voice.pitch_for(v)[0] in "+-" for v in CONFIG["voices"])
+
+
+def test_a_short_never_mixes_two_voices(tmp_path, monkeypatch):
+    from src import render, voice
+    from src.common import CONFIG
+    asked = []
+
+    def edge(text, name, out, rate, pitch, patient=False):
+        asked.append((name, pitch))
+        if name == CONFIG["voices"][0] and text == "Two":
+            raise RuntimeError("no answer")
+        return [(0, 1, text)]
+
+    def no_kokoro(text, out):
+        raise ImportError("kokoro")
+    monkeypatch.setattr(voice, "_edge_retry", edge)
+    monkeypatch.setattr(voice, "_kokoro", no_kokoro)
+    monkeypatch.setattr(voice, "_trim_tail", lambda p: p)
+    monkeypatch.setattr(voice, "_tighten", lambda p, w: (p, w))
+    monkeypatch.setattr(voice, "duration", lambda p: 1.0)
+    lines = render._one_voice(["One", "Two", "Three"], CONFIG["voices"][0], tmp_path, max_total=38.0, strict=True)
+    backup = CONFIG["voices"][1]
+    assert len(lines) == 3 and asked[-3:] == [(backup, voice.pitch_for(backup))] * 3

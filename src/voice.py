@@ -1,7 +1,10 @@
 """Narration: Microsoft Edge neural voices (free) with word timings for captions.
 
 Fallback: Kokoro (offline neural, free) when Edge refuses a cloud IP. Each line is voiced separately so the
-footage cut for that line matches its exact length. Rate/pitch vary a little per video so no two sound identical.
+footage cut for that line matches its exact length.
+
+One deep, calm, confident male narrator for every video: the first entry of "voices" in config/channel.json. The other
+entries are backups that sound alike; "voicePitch" lowers each one to the same depth.
 """
 from __future__ import annotations
 
@@ -12,7 +15,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from src.common import duration, ffmpeg, run
+from src.common import CONFIG, duration, ffmpeg, run
 
 
 @dataclass
@@ -64,7 +67,7 @@ def _kokoro(text: str, out: Path) -> list:
     import numpy as np
     import soundfile as sf
     pipe = KPipeline(lang_code="a")
-    audio = np.concatenate([a for _, _, a in pipe(text, voice=random.choice(["am_michael", "am_adam"]), speed=1.0)])
+    audio = np.concatenate([a for _, _, a in pipe(text, voice="am_onyx", speed=1.0)])
     wav = out.with_suffix(".wav")
     sf.write(wav, audio, 24000)
     run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(wav), str(out)])
@@ -129,12 +132,17 @@ def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
 LONG_PACE = -5          # percent: long videos are told calmly
 
 
+def pitch_for(voice: str) -> str:
+    """How far this voice is lowered (Hz), so the narrator and the backups are equally deep."""
+    return f"{int(CONFIG.get('voicePitch', {}).get(voice, 0)):+d}Hz"
+
+
 def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None = None,
-            patient: bool = False) -> list[Line]:
-    """Voice every line; if max_total is given and the read runs long, re-voice a little faster (max +22%)."""
-    rate_pct = LONG_PACE if patient else random.choice([8, 10, 12])                       # Shorts pacing: brisk, no dead air
+            patient: bool = False, strict: bool = False) -> list[Line]:
+    """Voice every line (strict: raise when a line gets no voice, no silent placeholder); if max_total is given and the read runs long, re-voice a little faster (max +22%)."""
+    rate_pct = LONG_PACE if patient else random.choice([2, 4, 6])     # Shorts: calm and sure, but no dead air
     while True:
-        out = _narrate(lines, voice, workdir, f"{rate_pct:+d}%", patient)
+        out = _narrate(lines, voice, workdir, f"{rate_pct:+d}%", patient, strict)
         total = sum(x.dur for x in out) + 0.1 * len(out)
         if not max_total or total <= max_total or rate_pct >= 22:
             return out
@@ -142,13 +150,14 @@ def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None
         print(f"[voice] {total:.1f}s is too long, re-voicing at +{rate_pct}%")
 
 
-def _narrate(lines: list[str], voice: str, workdir: Path, rate: str, patient: bool = False) -> list[Line]:
+def _narrate(lines: list[str], voice: str, workdir: Path, rate: str, patient: bool = False,
+             strict: bool = False) -> list[Line]:
     workdir.mkdir(parents=True, exist_ok=True)
-    pitch = "-1Hz" if patient else random.choice(["-2Hz", "-1Hz", "+0Hz"])
+    pitch = pitch_for(voice)
     result: list[Line] = []
     for i, text in enumerate(lines):
         out = workdir / f"line{i:02d}.mp3"
-        done, key = out.with_suffix(".json"), [text, voice, rate]
+        done, key = out.with_suffix(".json"), [text, voice, rate, pitch]
         if patient and done.exists():              # long videos: lines recorded before a break are kept
             old = json.loads(done.read_text(encoding="utf-8"))
             if old["key"] == key and Path(old["audio"]).exists():
@@ -163,7 +172,7 @@ def _narrate(lines: list[str], voice: str, workdir: Path, rate: str, patient: bo
             try:
                 words = _kokoro(_tts_text(text), out)
             except Exception as exc2:  # noqa: BLE001
-                if patient:                        # stop now, not after an hour of rendering a silent line
+                if patient or strict:              # stop now, not after an hour of rendering a silent line
                     raise RuntimeError(f"no voice for line {i + 1}: {exc}") from exc2
                 print(f"[voice] kokoro failed ({exc2}); silent placeholder (dry run only)")
                 secs = max(1.5, len(text.split()) / 2.6)
