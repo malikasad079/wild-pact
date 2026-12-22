@@ -35,8 +35,6 @@ jobs:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-      MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
-      MAX_VISION_CALLS: "600"
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +50,9 @@ jobs:
         run: pytest -q tests
       - name: Plan the next long videos
         env:
-          COUNT: ${{ inputs.count || '2' }}
+          COUNT: ${{ inputs.count || '1' }}
+          MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
+          MAX_VISION_CALLS: "600"
         run: python -m src.longform --count "$COUNT"
       - name: Save the plans
         if: ${{ !cancelled() }}
