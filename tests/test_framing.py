@@ -22,10 +22,10 @@ def test_crop_stays_on_the_animal_wherever_it_stands():
             assert 0 <= px <= 1920 - p["cw"] + 0.01 and 0 <= py <= 1080 - p["ch"] + 0.01
 
 
-def test_wide_animal_is_shown_whole():
-    box = (0.2, 0.2, 0.7, 0.9)
+def test_wide_animal_gets_a_wider_view():
+    box = (0.2, 0.2, 0.75, 0.9)
     p = framing.plan(_track(box), 2.0, 1080, 1920)
-    assert p["fit"] and _covers(p, box) > 0.95
+    assert p["fit"] and _covers(p, box) > 0.85
     assert "overlay" in framing.filters(p, 2.0, 1080, 1920, "null")
 
 

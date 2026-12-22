@@ -4,7 +4,7 @@ Stock clips are mostly 16:9. The old renderer cut a narrow 9:16 window out of th
 showed half a head, a pair of legs, or only grass. Now every clip is scanned with YOLOX-s (Apache-2.0, 36 MB,
 downloaded once into .cache/models):
   * the shot starts at a moment where the animal is really there, and the crop follows it;
-  * an animal too wide for the 9:16 window is shown whole on a blurred background instead of being cut in half;
+  * an animal far too wide for the 9:16 window gets a wider view on a blurred background, not half a body;
   * a clip of an animal the detector knows (dog, cat, horse, goat, bird, elephant...) with nobody in it is dropped.
 Animals the detector does not know (dolphin, crab, bee...) are framed on the sharpest part of the picture, which is
 where a camera operator focuses.
@@ -206,9 +206,10 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
     tight = max(bw / cw, bh / ch)
     zoom = min(1.15, max(1.0, 0.8 / tight)) if found and tight > 0 else 1.06
     cw, ch = cw / zoom, ch / zoom
-    fit = found and h > w and bw > cw * 1.12
-    if fit:                                      # too wide for 9:16: show it whole over a blurred background
-        cw, ch = min(sw, bw * 1.08, sh * w / h * 2.4), float(sh)
+    # a full-screen picture beats a strip, so a slightly wide animal may lose a tail or a flank at the edge
+    fit = found and h > w and bw > cw * 1.45
+    if fit:                                      # far too wide for 9:16: widen the view over a blurred background
+        cw, ch = min(sw, bw * 0.92, sh * w / h * 1.9), float(sh)
     # the camera follows the animal, with a small drift so a still subject never looks like a photo
     (ax, ay), (bx, by) = centre(first), centre(second)
     drift = 0.0 if fit else cw * 0.03
