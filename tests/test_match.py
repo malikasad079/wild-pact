@@ -144,3 +144,11 @@ def test_daily_limit_moves_on_at_once(monkeypatch):
         raise llm.LLMError("HTTP 429 tokens per day (TPD)")
     monkeypatch.setattr(llm, "_providers", lambda: iter([("groq:a", used_up), ("cloudflare:b", lambda s, u, n: '{"a": 1}')]))
     assert llm.generate_json("s", "u")[1] == "cloudflare:b" and len(asked) == 1 and not slept
+
+
+def test_unknown_animal_gets_a_wide_view_when_the_guesses_disagree():
+    pts = [(i + 0.5, (0.1, 0.2, 0.3, 0.8), 0.0) for i in range(8)]                 # sharpest on the left
+    track = {"dur": 8.0, "w": 1920, "h": 1080, "points": pts}
+    p = framing.plan(track, 3.0, 1080, 1920, None, (0.0, 8.0), [0.55, 0.85])          # the model says: right
+    assert p["fit"] and all(x <= 0.25 * 1920 and x + p["cw"] >= 0.75 * 1920 for x, _ in p["path"])
+    assert not framing.plan(track, 3.0, 1080, 1920, None, (0.0, 8.0), [0.1, 0.32])["fit"]

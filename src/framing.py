@@ -207,7 +207,16 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
     `at`: [left, right] of the animal doing it, 0..1: with two goats in view, the crop goes to the one that climbs."""
     sw, sh, total = track["w"], track["h"], track["dur"]
     pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
+    unsure = False
     if at and window:
+        inside = [p for p in pts if window[0] <= p[0] <= window[1]]
+        if inside and not any(c for _, _, c in inside):         # a gorilla, say: the detector doesn't know it
+            sharp = float(np.median([(b[0] + b[2]) / 2 for _, b, _ in inside]))
+            if at[1] - at[0] < 0.1 or abs((at[0] + at[1]) / 2 - sharp) > 0.15:       # two different guesses
+                unsure = True
+                mid = (min(max(at[0], 0.0) + 0.05, sharp) + max(at[1] - 0.05, sharp)) / 2
+                at = [max(0.0, mid - 0.2), min(1.0, mid + 0.2)]
+
         def steer(p):
             t, b, c = p
             if not window[0] <= t <= window[1] or (c and b[0] - 0.08 <= (at[0] + at[1]) / 2 <= b[2] + 0.08):
@@ -253,7 +262,9 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
     cw, ch = cw / zoom, ch / zoom
     # a full-screen picture beats a strip, so a slightly wide animal may lose a tail or a flank at the edge
     fit = found and h > w and bw > cw * 1.45
-    if fit:                                      # far too wide for 9:16: widen the view over a blurred background
+    if unsure and h > w:                         # show most of the picture rather than a corner without the animal
+        fit, cw, ch = True, min(sw, sh * w / h * 2.5), float(sh)
+    elif fit:                                    # far too wide for 9:16: widen the view over a blurred background
         cw, ch = min(sw, bw * 0.92, sh * w / h * 1.9), float(sh)
     # the camera follows the animal, with a small drift so a still subject never looks like a photo
     (ax, ay), (bx, by) = centre(first), centre(second)
