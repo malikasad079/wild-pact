@@ -29,11 +29,11 @@ class NoFootage(RuntimeError):
 
 
 def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
-          window: tuple[float, float] | None = None) -> None:
+          window: tuple[float, float] | None = None, at: list[float] | None = None) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid, window)
+    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid, window, at)
     avoid.append(p["start"])
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
          "-filter_complex", framing.filters(p, dur, w, h, GRADE), "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -93,7 +93,8 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         path = download(moment["clip"]) if moment else None
         if path:                                               # one unbroken shot of the action, for the whole line
             clip, out = moment["clip"], workdir / f"shot{n:03d}.mp4"
-            _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]))
+            _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
+                  moment.get("at"))
             if not _too_dark(out):
                 a = workdir / f"amb{n:03d}.wav"
                 _ambience(path, span, a) or _silence(span, a)
@@ -167,13 +168,13 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             out = workdir / f"shot{n:03d}.mp4"
             clip, path = ready[p % len(ready)]
             _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []),
-                  clip.get("query", query) if ready_made else query, clip.get("window"))
+                  clip.get("query", query) if ready_made else query, clip.get("window"), clip.get("at"))
             for other in [c for c in ready_made if c["id"] != clip["id"]] if ready_made and _too_dark(out) else []:
                 other_path = download(other)                   # one black shot would fail the whole long video
                 if other_path:
                     clip, path = other, other_path
                     _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query),
-                          clip.get("window"))
+                          clip.get("window"), clip.get("at"))
                     if not _too_dark(out):
                         break
             used_ids.add(clip["id"])

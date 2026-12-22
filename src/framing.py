@@ -198,12 +198,20 @@ def usable(track: dict, query: str) -> bool:
 
 
 def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None,
-         window: tuple[float, float] | None = None) -> dict:
+         window: tuple[float, float] | None = None, at: list[float] | None = None) -> dict:
     """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
     (source pixels; the crop moves from the first to the second position during the shot).
-    `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them."""
+    `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them.
+    `at`: [left, right] of the animal doing it, 0..1: with two goats in view, the crop goes to the one that climbs."""
     sw, sh, total = track["w"], track["h"], track["dur"]
     pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
+    if at and window:
+        def steer(p):
+            t, b, c = p
+            if not window[0] <= t <= window[1] or (c and b[0] - 0.08 <= (at[0] + at[1]) / 2 <= b[2] + 0.08):
+                return p                                       # another moment, or the detector has the same animal
+            return t, (at[0], b[1] if c else 0.2, at[1], b[3] if c else 0.85), 0.5
+        pts = [steer(p) for p in pts]
     last = max(0.0, total - dur - 0.1)
     starts = sorted({0.0, last, *(min(last, max(0.0, t - 0.2)) for t, _, _ in pts)})
     if window:
@@ -219,6 +227,8 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
         if score > best_score + 1e-6:
             best, best_score = (s, win), score
     start, win = best
+    if at and window:                            # frame the animal that acts, not what walks in afterwards
+        win = [p for p in win if window[0] <= p[0] <= window[1]] or win
     seen = [p for p in win if p[2]] or win
     mid = start + dur / 2
     first = [p for p in seen if p[0] <= mid] or seen

@@ -39,6 +39,7 @@ POOL_SECONDS = 420
 MIN_SHOTS = 6                   # fewer different moments than this: not enough to write a script from
 MIN_MOMENT = 1.2
 WORDS_PER_SECOND = 2.7
+MIN_FIT = 5                     # assign(): a finished line only gets a watched moment that at least fits it
 PASS_SCORE = 6                  # judge(): below this the picture does not show what the line says
 GROQ_MODEL = "qwen/qwen3.8-27b"
 CF_BEST, CF_CHEAP = "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it"
@@ -47,6 +48,7 @@ ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra 
 LIVELY = re.compile(r"\b(climb|jump|run|gallop|play|balanc|scratch|roll|chas|leap|dig|shak|splash|fight|headbutt|hunt|"
                     r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt)\w*", re.I)
 MILD = re.compile(r"\b(eat|feed|drink|walk|groom|nibbl|chew|graz|lick|cuddl|nurs)\w*", re.I)
+BREED = re.compile(r"\b(husky|akita|collie|terrier|yorkshire|shepherd|retriever|labrador|poodle|corgi|beagle|bulldog)", re.I)
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
@@ -75,11 +77,13 @@ def _question(query: str, count: int) -> str:
 Say what the animal visibly DOES, so a narrator can describe it. Compare neighbouring frames to see movement.
 Group frames with the same action. Be literal and exact: only what the pictures prove, no guesses about what happens
 between frames. If it just stands, lies or looks around, say so. Name the object it uses (rock, tree, fence, food, water).
+"x": where the animal doing it is inside its own frame, [left edge, right edge] in percent of that frame's width
+(0 = left side of the frame, 100 = right side).
 
 Reply with JSON only:
 {{"animal": "species seen, or none", "people": true or false,
  "moments": [{{"from": 1, "to": 2, "action": "8-18 words: which animal, what it does, where",
-   "energy": "still | slow | lively"}}]}}"""
+   "energy": "still | slow | lively", "x": [30, 70]}}]}}"""
 
 
 def _chat(url: str, key: str, model: str, text: str, jpg: bytes) -> str:
@@ -110,6 +114,14 @@ def can_see(allow_groq: bool = True) -> bool:
     return any(m not in _off for m, _, _ in _eyes(allow_groq))
 
 
+def _where(x) -> dict:
+    try:
+        a, b = sorted(min(100.0, max(0.0, float(v))) / 100 for v in x)
+    except (TypeError, ValueError):
+        return {}
+    return {"at": [round(a, 2), round(b, 2)]} if b - a >= 0.04 else {}
+
+
 def parse_moments(data: dict, spans: list[tuple[float, float]]) -> list[dict]:
     """The model's frame numbers -> seconds; anything malformed is left out."""
     out = []
@@ -125,7 +137,7 @@ def parse_moments(data: dict, spans: list[tuple[float, float]]) -> list[dict]:
         start, end = spans[a - 1][0], spans[b - 1][1]
         if end - start >= MIN_MOMENT:
             out.append({"start": round(start, 2), "end": round(end, 2), "action": action[:200],
-                        "energy": str(m.get("energy", ""))[:10]})
+                        "energy": str(m.get("energy", ""))[:10], **_where(m.get("x"))})
     return out
 
 
@@ -189,10 +201,11 @@ def action_rank(text: str) -> int:
     return 0 if LIVELY.search(text) else 1 if MILD.search(text) else 2
 
 
-def library(queries: list[str], portrait: bool = True, size: int = POOL) -> list[dict]:
-    """Watched shots of this animal. Empty when nobody can look or there is too little footage."""
+def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False) -> list[dict]:
+    """Watched shots of this animal. Empty when nobody can look or there is too little footage.
+    `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip."""
     queries = list(dict.fromkeys(queries))
-    key = (tuple(queries), portrait)
+    key = (tuple(sorted(queries)), portrait, story)
     if key in _libs:
         return _libs[key]
     _libs[key] = []
@@ -202,28 +215,41 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL) -> list
     from src.longform import _noun, clear_picture, right_animal
     from src.render import _good_clip
     noun = _noun(queries[0])
-    extra = [f"{noun} {a}" for a in ACTIONS] if noun else []
+    extra = [f"{noun} {a}" for a in ACTIONS] if noun and not story else []
+    breeds = {b.lower() for b in BREED.findall(" ".join(queries))} if story else set()
+
+    def rank(q: str, clip: dict) -> tuple:
+        text = clip.get("text", "").lower()
+        missing = sum(w.rstrip("s") not in text for w in q.lower().split())
+        lively = action_rank(text)
+        return (missing, lively) if story else (lively, missing)
     pool: list[dict] = []
     tried: set[str] = set()                                   # two searches often find the same clip
     end = time.time() + POOL_SECONDS
     rows = []
     for q in dict.fromkeys([*queries, *extra]):
-        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)]
-        rows.append([(q, c) for c in sorted(clips, key=lambda c: action_rank(c.get("text", "")))])
-    # one from every search in turn, clips tagged with an action first
+        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)
+                 and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
+        rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
+    # one from every search in turn, the most fitting first
     order = [row[i] for i in range(max(map(len, rows), default=0)) for row in rows if i < len(row)]
-    for q, clip in sorted(order, key=lambda qc: action_rank(qc[1].get("text", ""))):
+    for q, clip in sorted(order, key=lambda qc: rank(*qc)[0]):
         if len(pool) >= size or time.time() > end:
             break
         if clip["id"] in tried:
             continue
         tried.add(clip["id"])
         path = download(clip)
-        if not path or not clear_picture(path) or not _good_clip(path, q):
+        if not path or not clear_picture(path):
+            continue
+        found = _good_clip(path, q)
+        if not found and not LIVELY.search(clip.get("text", "")):
             continue
         moments = watch(clip, path, q)
         if moments is None:
             return []
+        if not found:                              # the detector missed the animal: fine if the model says where it is
+            moments = [m for m in moments if m.get("at") and m["energy"] == "lively"]
         if moments:
             pool.append({**clip, "query": q, "moments": moments})
     shots = number(pool)
@@ -241,6 +267,7 @@ def listing(shots: list[dict]) -> str:
 def attach(line: dict, shot: dict, score: float | None = None) -> None:
     line["footage"] = shot["clip"].get("query") or line.get("footage", "")
     line["moment"] = {"clip": shot["clip"], "start": shot["start"], "end": shot["end"], "action": shot["action"],
+                      **({"at": shot["at"]} if shot.get("at") else {}),
                       **({"score": score} if score is not None else {})}
 
 
@@ -304,7 +331,7 @@ def report(lines: list[dict]) -> None:
 def assign(lines: list[dict], shots: list[dict], reuse: bool = False) -> int:
     """The best moment for every line of a script whose words must stay as they are. Returns how many were given one."""
     by_id = {s["id"]: s for s in shots}
-    text = "\n".join(f"{i}. {x['text']}" for i, x in enumerate(lines, 1))
+    text = "\n".join(f"{i}. {x['text']}  (picture asked for: {x.get('footage', '-')})" for i, x in enumerate(lines, 1))
     user = f"""Edit a video: choose the picture for every line of this finished narration.
 
 NARRATION
@@ -317,8 +344,10 @@ Rules:
 - If a shot shows the action, object or place the line talks about, take that one.
 - If none does, take a calm shot whose mood fits and that does NOT contradict the line (never a sleeping animal while
   the voice says it runs, never an animal eating while the voice says it waits).
+- The setting must fit the story: no beach, bed or toy in a snow story, no other breed, no puppy for an old dog.
 - {'Prefer a different shot for every line; reuse one only when nothing else fits.' if reuse else 'Use every shot at most once while there are enough shots.'}
-- "score": 10 = the shot shows exactly what is said, 6 = fits, 0 = contradicts it.
+- "score": 10 = the shot shows exactly what is said, 6 = fits the mood and setting, 3 = wrong setting,
+  0 = contradicts it.
 
 JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines)} lines)"""
     def check(d: dict) -> list[str]:
@@ -331,8 +360,8 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
             line, shot, score = lines[int(r["line"]) - 1], by_id[str(r["shot"])], float(r.get("score", 0))
         except (KeyError, IndexError, TypeError, ValueError):
             continue
-        if int(r["line"]) < 1 or line.get("moment"):
-            continue
+        if int(r["line"]) < 1 or line.get("moment") or score < MIN_FIT:
+            continue                                          # a bad fit: that line is searched by name, as before
         attach(line, shot, score)
         given += 1
     return given
@@ -344,7 +373,8 @@ def align(script: dict) -> None:
     if not lines or script.get("visual") == "illustrated" or any(x.get("moment") for x in lines):
         return
     try:
-        shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)])
+        shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
+                        story=script.get("kind") != "funny")
         if shots:
             assign(lines, shots, reuse=len(shots) < len(lines) * 1.5)
             report(lines)
@@ -355,7 +385,7 @@ def align(script: dict) -> None:
 def guide(queries: list[str]) -> str:
     """For the story writer: what we can show. The facts still rule; this only steers how a fact is told."""
     try:
-        shots = library(queries)
+        shots = library(queries, story=True)
     except Exception as exc:  # noqa: BLE001
         print(f"[match] no shot list for the writer: {str(exc)[:160]}")
         return ""

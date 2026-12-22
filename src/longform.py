@@ -332,7 +332,7 @@ def match_actions(lines: list[dict], pool: list[dict]) -> None:
     for line, row in zip(lines, rows):
         m = row.get("moment")
         if m and m.get("score", 0) >= match.PASS_SCORE:
-            first = {**m["clip"], "window": [m["start"], m["end"]]}
+            first = {**m["clip"], "window": [m["start"], m["end"]], "at": m.get("at")}
             line["clips"] = [first, *(c for c in line["clips"] if c["id"] != first["id"])][:3]
     match.report(rows)
 

@@ -181,6 +181,8 @@ def relevant(clip: dict, query: str) -> bool:
     text = clip.get("text", "").lower().replace("-", " ")
     if not text:
         return clip["id"].startswith("commons-")
+    if re.search(r"\bgoats?\b", text):
+        text = re.sub(r"\bkids?\b", "", text)               # a kid is a young goat here, not a child
     if PEOPLE.search(text):
         return False
     if FOOD.search(text):                                   # "salmon" must never find sushi

@@ -77,6 +77,20 @@ What it adds over the old renderer, modelled on the top editors:
 YouTube Studio showed most viewers are 25-65+ and only about 5% are under 25, so scripts keep the scroll-stopping
 hooks but drop slang: every line must land with a teenager and a grandparent (`GENZ` in `src/script.py`).
 
+## The animal does what the voice says (`src/match.py`, since 22 Dec 2026)
+Stock tags name the animal, not what it does, so "speedrun up the rock" once played over a goat's nose. Now:
+* **Watch first.** A free vision model (Qwen 3.8 on Groq, the same model or Gemma 4 on Cloudflare while Groq is busy)
+  looks at numbered frames of each clip and notes every action with its seconds. Clips tagged with an action
+  (climbing, running, scratching) are watched first. Results are kept in `data/clip_actions.json`, so a clip is
+  watched once.
+* **Funny Shorts are written from that list**: every line names its shot, and the shot starts at that second. A second
+  pass scores each line against its picture; lines that don't match are rewritten or cut.
+* **True stories and your own Studio scripts keep their words** (facts are never changed to fit a clip). Each line gets
+  the moment that fits it best. If no free clip shows an action, a calm shot that doesn't contradict the line is used.
+* **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
+* The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
+  to searching by animal name, so a video is never lost.
+
 ## The animal stays in the picture (`src/framing.py`)
 Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
 The 9:16 crop starts when the animal is there and follows it; an animal far too wide for the frame gets a wider

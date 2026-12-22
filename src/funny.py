@@ -223,7 +223,10 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
                 validate=lambda d: funny_problems(d, seed, True) + match.shot_problems(d.get("lines") or [], shots))
         except Exception as exc:  # noqa: BLE001
             print(f"[funny] draft {i + 1} from the shots failed: {str(exc)[:300]}")
-            break
+            if best:
+                break
+            time.sleep(60)                            # the free writer counts tokens per minute: let it breathe
+            continue
         for x in data["lines"]:
             match.attach(x, by_id[str(x["shot"]).strip()])
         verdict = match.judge(data["lines"])

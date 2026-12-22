@@ -33,7 +33,7 @@ def test_shot_starts_inside_the_moment():
 
 
 def test_align_gives_lines_their_moment_and_never_raises(monkeypatch):
-    monkeypatch.setattr(match, "library", lambda q, portrait=True: _shots())
+    monkeypatch.setattr(match, "library", lambda q, portrait=True, story=False: _shots())
     monkeypatch.setattr(match, "generate_json", lambda *a, **k: (
         {"lines": [{"line": 1, "shot": "S3", "score": 9}, {"line": 2, "shot": "S4", "score": 6}]}, "x"))
     script = {"lines": [{"text": "He climbs.", "footage": "goat"}, {"text": "Again.", "footage": "goat"}]}
@@ -88,3 +88,20 @@ def test_busy_model_hands_the_clip_to_the_next_one_and_is_asked_again(monkeypatc
     assert match.watch({"id": "a"}, tmp_path, "goat") == match.watch({"id": "a"}, tmp_path, "goat")   # remembered
     assert match.watch({"id": "b"}, tmp_path, "goat")
     assert asked == [match.GROQ_MODEL, match.CF_BEST] * 2
+
+
+def test_crop_goes_to_the_animal_that_acts_and_stories_keep_the_breed():
+    pts = [(i * 0.5 + 0.25, (0.7, 0.5, 0.95, 0.9), 0.9) for i in range(20)]
+    track = {"dur": 10.0, "w": 1920, "h": 1080, "points": pts}
+    p = framing.plan(track, 2.0, 1080, 1920, None, (0.0, 2.5), [0.1, 0.3])
+    assert all(x <= 0.2 * 1920 <= x + p["cw"] for x, _ in p["path"])
+    assert framing.plan(track, 2.0, 1080, 1920, None, (0.0, 2.5), [0.72, 0.9]) == \
+        framing.plan(track, 2.0, 1080, 1920, None, (0.0, 2.5))
+    assert match.BREED.findall("husky snow sled dogs") == ["husky"]
+
+
+def test_goat_kids_are_goats_but_children_stay_out():
+    from src.footage import relevant
+    assert relevant({"id": "pixabay-1", "text": "goat, kid, young goat, climbing, rock"}, "goat climbing")
+    assert not relevant({"id": "pixabay-2", "text": "goat, kid, girl, petting"}, "goat")
+    assert not relevant({"id": "pixabay-3", "text": "dog, kid, playing"}, "dog")
