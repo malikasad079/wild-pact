@@ -227,6 +227,11 @@ LOOKALIKES = {
 }
 
 
+# footage that names the right animal but must never be shown
+UNWANTED = re.compile(r"\b(?:statues?|sculptures?|monuments?|figurines?|toys?|mating|copulat\w+|halloween|christmas|"
+                      r"pumpkins?|orcas?|killer whales?)\b")
+
+
 def _noun(query: str) -> str | None:
     """The animal a search is about: "black white cat" -> cat, "hippo water" -> hippo. None if it names none."""
     from src.studio import _animal_in
@@ -236,10 +241,11 @@ def _noun(query: str) -> str | None:
 
 def right_animal(clip: dict, query: str) -> bool:
     """The clip's own tags must name this animal, and not one that is only similar."""
-    noun = _noun(query)
+    noun, text = _noun(query), str(clip.get("text", "")).lower().replace("-", " ")
+    if UNWANTED.search(text) and not UNWANTED.search(query.lower()):
+        return False
     if not noun:
         return True                                        # a landscape, or a bird the list does not know
-    text = str(clip.get("text", "")).lower().replace("-", " ")
     names = {"tortoise": "tortoise|turtle", "hippo": "hippo|hippopotamus"}.get(noun, noun)
     return bool(re.search(rf"\b(?:{names})(?:e?s)?\b", text)) and not (
         noun in LOOKALIKES and re.search(rf"\b(?:{LOOKALIKES[noun]})\b", text))

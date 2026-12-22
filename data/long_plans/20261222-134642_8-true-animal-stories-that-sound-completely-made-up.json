@@ -198,30 +198,6 @@
             "footage": "dog running",
             "clips": [
               {
-                "id": "pixabay-63216",
-                "url": "https://cdn.pixabay.com/video/2021/01/28/63216-506369695_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dog, Tibetan terrier, terrier, snow, winter, running, playing, pet, canine, shaggy, black, fur, outdoors, snowfield, backyard, animal, motion, cold, playful, collar https://pixabay.com/videos/id-63216/",
-                "dur": 10,
-                "credit": "Nightwolfone",
-                "page": "https://pixabay.com/videos/id-63216/",
-                "license": "Pixabay Content License",
-                "query": "dog running"
-              },
-              {
-                "id": "pixabay-111921",
-                "url": "https://cdn.pixabay.com/video/2022/03/25/111921-692613237_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dog, black, running, playful, pet, canine, animal, countryside, dirt-road, rural, nature, freedom, motion, white-chest, field, leafless-tree, outdoors, road, approach, low-angle, cute https://pixabay.com/videos/id-111921/",
-                "dur": 9,
-                "credit": "Matthias_Groeneveld",
-                "page": "https://pixabay.com/videos/id-111921/",
-                "license": "Pixabay Content License",
-                "query": "dog running"
-              },
-              {
                 "id": "pixabay-1047",
                 "url": "https://cdn.pixabay.com/video/2015/10/16/1047-142621385_medium.mp4",
                 "w": 1280,
@@ -230,6 +206,30 @@
                 "dur": 14,
                 "credit": "Coverr-Free-Footage",
                 "page": "https://pixabay.com/videos/id-1047/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-18333",
+                "url": "https://cdn.pixabay.com/video/2018/09/19/18333-291012938_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "dog, animal, pet, black-and-white, small-dog, mixed-breed, shaggy, long-haired, lying, resting, looking, outdoor, rural, countryside, gravel, grass, fur, collar, monochrome, calm, close-up https://pixabay.com/videos/id-18333/",
+                "dur": 18,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-18333/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-185938",
+                "url": "https://cdn.pixabay.com/video/2023/10/21/185938-876963205_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "chihuahua, dog, small-dog, long-haired, pet, canine, panting, animal, tongue, profile, close-up, black-fur, white-fur, tan-marking, ear, eye, muzzle, indoor, companion-animal, alert, shallow-depth-of-field https://pixabay.com/videos/id-185938/",
+                "dur": 13,
+                "credit": "zekibnc",
+                "page": "https://pixabay.com/videos/id-185938/",
                 "license": "Pixabay Content License",
                 "query": "small dog"
               }
@@ -282,18 +282,6 @@
             "footage": "small dog",
             "clips": [
               {
-                "id": "pixabay-1047",
-                "url": "https://cdn.pixabay.com/video/2015/10/16/1047-142621385_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "puppy, dog, pet, canine, white, lying, grass, lawn, playful, cute, adorable, animal, domestic, small, mammal, outdoors, resting, sniffing, young, cream-colored https://pixabay.com/videos/id-1047/",
-                "dur": 14,
-                "credit": "Coverr-Free-Footage",
-                "page": "https://pixabay.com/videos/id-1047/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
                 "id": "pixabay-18333",
                 "url": "https://cdn.pixabay.com/video/2018/09/19/18333-291012938_medium.mp4",
                 "w": 2560,
@@ -314,6 +302,18 @@
                 "dur": 13,
                 "credit": "zekibnc",
                 "page": "https://pixabay.com/videos/id-185938/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-17779",
+                "url": "https://cdn.pixabay.com/video/2018/08/13/17779-285184155_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, pet, animal, small, furry, cute, fur, outdoors, brown, looking, look, posing https://pixabay.com/videos/id-17779/",
+                "dur": 20,
+                "credit": "moshehar",
+                "page": "https://pixabay.com/videos/id-17779/",
                 "license": "Pixabay Content License",
                 "query": "small dog"
               }
@@ -366,30 +366,6 @@
             "footage": "dog running",
             "clips": [
               {
-                "id": "pixabay-111921",
-                "url": "https://cdn.pixabay.com/video/2022/03/25/111921-692613237_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dog, black, running, playful, pet, canine, animal, countryside, dirt-road, rural, nature, freedom, motion, white-chest, field, leafless-tree, outdoors, road, approach, low-angle, cute https://pixabay.com/videos/id-111921/",
-                "dur": 9,
-                "credit": "Matthias_Groeneveld",
-                "page": "https://pixabay.com/videos/id-111921/",
-                "license": "Pixabay Content License",
-                "query": "dog running"
-              },
-              {
-                "id": "pixabay-18333",
-                "url": "https://cdn.pixabay.com/video/2018/09/19/18333-291012938_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "dog, animal, pet, black-and-white, small-dog, mixed-breed, shaggy, long-haired, lying, resting, looking, outdoor, rural, countryside, gravel, grass, fur, collar, monochrome, calm, close-up https://pixabay.com/videos/id-18333/",
-                "dur": 18,
-                "credit": "TRAPHITHO",
-                "page": "https://pixabay.com/videos/id-18333/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
                 "id": "pixabay-185938",
                 "url": "https://cdn.pixabay.com/video/2023/10/21/185938-876963205_medium.mp4",
                 "w": 2560,
@@ -398,6 +374,30 @@
                 "dur": 13,
                 "credit": "zekibnc",
                 "page": "https://pixabay.com/videos/id-185938/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-17779",
+                "url": "https://cdn.pixabay.com/video/2018/08/13/17779-285184155_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, pet, animal, small, furry, cute, fur, outdoors, brown, looking, look, posing https://pixabay.com/videos/id-17779/",
+                "dur": 20,
+                "credit": "moshehar",
+                "page": "https://pixabay.com/videos/id-17779/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-119587",
+                "url": "https://cdn.pixabay.com/video/2022/06/08/119587-718539686_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "dog, Pomeranian, spitz, pet, canine, fluffy, orange, small dog, indoor, home, sitting, looking down, wooden floor, curtain, cute, companion, groomed, stillness, living room, animal, domestic https://pixabay.com/videos/id-119587/",
+                "dur": 7,
+                "credit": "Marsel_beijing",
+                "page": "https://pixabay.com/videos/id-119587/",
                 "license": "Pixabay Content License",
                 "query": "small dog"
               }
@@ -450,30 +450,6 @@
             "footage": "small dog",
             "clips": [
               {
-                "id": "pixabay-18333",
-                "url": "https://cdn.pixabay.com/video/2018/09/19/18333-291012938_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "dog, animal, pet, black-and-white, small-dog, mixed-breed, shaggy, long-haired, lying, resting, looking, outdoor, rural, countryside, gravel, grass, fur, collar, monochrome, calm, close-up https://pixabay.com/videos/id-18333/",
-                "dur": 18,
-                "credit": "TRAPHITHO",
-                "page": "https://pixabay.com/videos/id-18333/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
-                "id": "pixabay-185938",
-                "url": "https://cdn.pixabay.com/video/2023/10/21/185938-876963205_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "chihuahua, dog, small-dog, long-haired, pet, canine, panting, animal, tongue, profile, close-up, black-fur, white-fur, tan-marking, ear, eye, muzzle, indoor, companion-animal, alert, shallow-depth-of-field https://pixabay.com/videos/id-185938/",
-                "dur": 13,
-                "credit": "zekibnc",
-                "page": "https://pixabay.com/videos/id-185938/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
                 "id": "pixabay-17779",
                 "url": "https://cdn.pixabay.com/video/2018/08/13/17779-285184155_medium.mp4",
                 "w": 1280,
@@ -482,6 +458,30 @@
                 "dur": 20,
                 "credit": "moshehar",
                 "page": "https://pixabay.com/videos/id-17779/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-119587",
+                "url": "https://cdn.pixabay.com/video/2022/06/08/119587-718539686_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "dog, Pomeranian, spitz, pet, canine, fluffy, orange, small dog, indoor, home, sitting, looking down, wooden floor, curtain, cute, companion, groomed, stillness, living room, animal, domestic https://pixabay.com/videos/id-119587/",
+                "dur": 7,
+                "credit": "Marsel_beijing",
+                "page": "https://pixabay.com/videos/id-119587/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-115897",
+                "url": "https://cdn.pixabay.com/video/2022/05/03/115897-705943399_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, poodle, black, curly-haired, pet, walking, leash, coast, seaside, sea, rock, promenade, sunny, blue-sky, outdoors, canine, panting, playful, small-dog, shore, movement https://pixabay.com/videos/id-115897/",
+                "dur": 15,
+                "credit": "Kmeel_com",
+                "page": "https://pixabay.com/videos/id-115897/",
                 "license": "Pixabay Content License",
                 "query": "small dog"
               }
@@ -534,30 +534,6 @@
             "footage": "small dog",
             "clips": [
               {
-                "id": "pixabay-185938",
-                "url": "https://cdn.pixabay.com/video/2023/10/21/185938-876963205_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "chihuahua, dog, small-dog, long-haired, pet, canine, panting, animal, tongue, profile, close-up, black-fur, white-fur, tan-marking, ear, eye, muzzle, indoor, companion-animal, alert, shallow-depth-of-field https://pixabay.com/videos/id-185938/",
-                "dur": 13,
-                "credit": "zekibnc",
-                "page": "https://pixabay.com/videos/id-185938/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
-                "id": "pixabay-17779",
-                "url": "https://cdn.pixabay.com/video/2018/08/13/17779-285184155_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dog, pet, animal, small, furry, cute, fur, outdoors, brown, looking, look, posing https://pixabay.com/videos/id-17779/",
-                "dur": 20,
-                "credit": "moshehar",
-                "page": "https://pixabay.com/videos/id-17779/",
-                "license": "Pixabay Content License",
-                "query": "small dog"
-              },
-              {
                 "id": "pixabay-119587",
                 "url": "https://cdn.pixabay.com/video/2022/06/08/119587-718539686_medium.mp4",
                 "w": 2560,
@@ -566,6 +542,30 @@
                 "dur": 7,
                 "credit": "Marsel_beijing",
                 "page": "https://pixabay.com/videos/id-119587/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-115897",
+                "url": "https://cdn.pixabay.com/video/2022/05/03/115897-705943399_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, poodle, black, curly-haired, pet, walking, leash, coast, seaside, sea, rock, promenade, sunny, blue-sky, outdoors, canine, panting, playful, small-dog, shore, movement https://pixabay.com/videos/id-115897/",
+                "dur": 15,
+                "credit": "Kmeel_com",
+                "page": "https://pixabay.com/videos/id-115897/",
+                "license": "Pixabay Content License",
+                "query": "small dog"
+              },
+              {
+                "id": "pixabay-1047",
+                "url": "https://cdn.pixabay.com/video/2015/10/16/1047-142621385_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "puppy, dog, pet, canine, white, lying, grass, lawn, playful, cute, adorable, animal, domestic, small, mammal, outdoors, resting, sniffing, young, cream-colored https://pixabay.com/videos/id-1047/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-1047/",
                 "license": "Pixabay Content License",
                 "query": "small dog"
               }
@@ -677,18 +677,6 @@
                 "query": "horse hooves"
               },
               {
-                "id": "pixabay-37858",
-                "url": "https://cdn.pixabay.com/video/2020/05/02/37858-415200828_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "equestrian statue, horse, rider, bronze, patina, monument, sculpture, palace, Braunschweig, Germany, historic architecture, neoclassical, column, facade, landmark, outdoor, blue sky, statue, royal, stone pedestal, cultural heritage https://pixabay.com/videos/id-37858/",
-                "dur": 8,
-                "credit": "PascalBeckmann",
-                "page": "https://pixabay.com/videos/id-37858/",
-                "license": "Pixabay Content License",
-                "query": "horse hooves"
-              },
-              {
                 "id": "pixabay-122967",
                 "url": "https://cdn.pixabay.com/video/2022/07/03/122967-726547939_medium.mp4",
                 "w": 2732,
@@ -697,6 +685,18 @@
                 "dur": 14,
                 "credit": "Boal",
                 "page": "https://pixabay.com/videos/id-122967/",
+                "license": "Pixabay Content License",
+                "query": "horse face"
+              },
+              {
+                "id": "pixabay-92852",
+                "url": "https://cdn.pixabay.com/video/2021/10/22/92852-638016650_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "horse, grazing, herd, chestnut, pasture, meadow, grass, farm, livestock, equine, animal, countryside, fence, woodland, green, outdoor, feeding, rural, nature, field https://pixabay.com/videos/id-92852/",
+                "dur": 21,
+                "credit": "23961297",
+                "page": "https://pixabay.com/videos/id-92852/",
                 "license": "Pixabay Content License",
                 "query": "horse face"
               }
@@ -959,48 +959,6 @@
             "footage": "horse hooves",
             "clips": [
               {
-                "id": "pixabay-37858",
-                "url": "https://cdn.pixabay.com/video/2020/05/02/37858-415200828_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "equestrian statue, horse, rider, bronze, patina, monument, sculpture, palace, Braunschweig, Germany, historic architecture, neoclassical, column, facade, landmark, outdoor, blue sky, statue, royal, stone pedestal, cultural heritage https://pixabay.com/videos/id-37858/",
-                "dur": 8,
-                "credit": "PascalBeckmann",
-                "page": "https://pixabay.com/videos/id-37858/",
-                "license": "Pixabay Content License",
-                "query": "horse hooves"
-              },
-              {
-                "id": "pixabay-111320",
-                "url": "https://cdn.pixabay.com/video/2022/03/20/111320-691216294_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "horse, herd, drinking, river, frozen-river, ice, snow, winter, equine, brown-horse, black-horse, white-horse, mane, birch, forest, rural, nature, outdoor, cold, landscape, water, movement https://pixabay.com/videos/id-111320/",
-                "dur": 58,
-                "credit": "azxa661",
-                "page": "https://pixabay.com/videos/id-111320/",
-                "license": "Pixabay Content License",
-                "query": "horse face"
-              },
-              {
-                "id": "pixabay-62028",
-                "url": "https://cdn.pixabay.com/video/2021/01/14/62028-502737559_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "Icelandic horse, horse, pony, hay, feeding, mane, chestnut, cream-colored, pasture, grass, coast, sea, mountain, Iceland, nature, animal, equine, blue sky, grazing, livestock, landscape, outdoors https://pixabay.com/videos/id-62028/",
-                "dur": 16,
-                "credit": "Neugiernase",
-                "page": "https://pixabay.com/videos/id-62028/",
-                "license": "Pixabay Content License",
-                "query": "horse"
-              }
-            ]
-          },
-          {
-            "text": "So no, he could not do maths. He was doing something nobody had even thought to test.",
-            "footage": "horse",
-            "clips": [
-              {
                 "id": "pixabay-62028",
                 "url": "https://cdn.pixabay.com/video/2021/01/14/62028-502737559_medium.mp4",
                 "w": 2560,
@@ -1025,6 +983,36 @@
                 "query": "horse"
               },
               {
+                "id": "pixabay-111320",
+                "url": "https://cdn.pixabay.com/video/2022/03/20/111320-691216294_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "horse, herd, drinking, river, frozen-river, ice, snow, winter, equine, brown-horse, black-horse, white-horse, mane, birch, forest, rural, nature, outdoor, cold, landscape, water, movement https://pixabay.com/videos/id-111320/",
+                "dur": 58,
+                "credit": "azxa661",
+                "page": "https://pixabay.com/videos/id-111320/",
+                "license": "Pixabay Content License",
+                "query": "horse face"
+              }
+            ]
+          },
+          {
+            "text": "So no, he could not do maths. He was doing something nobody had even thought to test.",
+            "footage": "horse",
+            "clips": [
+              {
+                "id": "pixabay-237537",
+                "url": "https://cdn.pixabay.com/video/2024/10/22/237537_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "horse, gray-horse, mammal, equine, feeding, halter, mane, tail, farm, rural, outdoor, dirt, trough, livestock, standing, side-view, tree, sunlight, calm, domesticated https://pixabay.com/videos/id-237537/",
+                "dur": 17,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-237537/",
+                "license": "Pixabay Content License",
+                "query": "horse"
+              },
+              {
                 "id": "pixabay-62474",
                 "url": "https://cdn.pixabay.com/video/2021/01/20/62474-504238972_medium.mp4",
                 "w": 2560,
@@ -1035,6 +1023,18 @@
                 "page": "https://pixabay.com/videos/id-62474/",
                 "license": "Pixabay Content License",
                 "query": "horse"
+              },
+              {
+                "id": "pixabay-111320",
+                "url": "https://cdn.pixabay.com/video/2022/03/20/111320-691216294_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "horse, herd, drinking, river, frozen-river, ice, snow, winter, equine, brown-horse, black-horse, white-horse, mane, birch, forest, rural, nature, outdoor, cold, landscape, water, movement https://pixabay.com/videos/id-111320/",
+                "dur": 58,
+                "credit": "azxa661",
+                "page": "https://pixabay.com/videos/id-111320/",
+                "license": "Pixabay Content License",
+                "query": "horse face"
               }
             ]
           },
@@ -1055,18 +1055,6 @@
                 "query": "horse face"
               },
               {
-                "id": "pixabay-237537",
-                "url": "https://cdn.pixabay.com/video/2024/10/22/237537_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "horse, gray-horse, mammal, equine, feeding, halter, mane, tail, farm, rural, outdoor, dirt, trough, livestock, standing, side-view, tree, sunlight, calm, domesticated https://pixabay.com/videos/id-237537/",
-                "dur": 17,
-                "credit": "Engin_Akyurt",
-                "page": "https://pixabay.com/videos/id-237537/",
-                "license": "Pixabay Content License",
-                "query": "horse"
-              },
-              {
                 "id": "pixabay-62474",
                 "url": "https://cdn.pixabay.com/video/2021/01/20/62474-504238972_medium.mp4",
                 "w": 2560,
@@ -1077,6 +1065,18 @@
                 "page": "https://pixabay.com/videos/id-62474/",
                 "license": "Pixabay Content License",
                 "query": "horse"
+              },
+              {
+                "id": "pixabay-26296",
+                "url": "https://cdn.pixabay.com/video/2019/08/26/26296-357839005_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "horse, foal, herd, pasture, grassland, hill, mane, grazing, equine, mammal, animal, countryside, landscape, rural, green, blue-sky, rock, standing, cream-horse, brown-horse, outdoors https://pixabay.com/videos/id-26296/",
+                "dur": 18,
+                "credit": "adege",
+                "page": "https://pixabay.com/videos/id-26296/",
+                "license": "Pixabay Content License",
+                "query": "horse face"
               }
             ]
           },
@@ -1084,18 +1084,6 @@
             "text": "Next, an animal who had to solve a problem that humans were losing, fast.",
             "footage": "horse",
             "clips": [
-              {
-                "id": "pixabay-237537",
-                "url": "https://cdn.pixabay.com/video/2024/10/22/237537_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "horse, gray-horse, mammal, equine, feeding, halter, mane, tail, farm, rural, outdoor, dirt, trough, livestock, standing, side-view, tree, sunlight, calm, domesticated https://pixabay.com/videos/id-237537/",
-                "dur": 17,
-                "credit": "Engin_Akyurt",
-                "page": "https://pixabay.com/videos/id-237537/",
-                "license": "Pixabay Content License",
-                "query": "horse"
-              },
               {
                 "id": "pixabay-62474",
                 "url": "https://cdn.pixabay.com/video/2021/01/20/62474-504238972_medium.mp4",
@@ -1117,6 +1105,18 @@
                 "dur": 21,
                 "credit": "lizzyliz",
                 "page": "https://pixabay.com/videos/id-20510/",
+                "license": "Pixabay Content License",
+                "query": "horse"
+              },
+              {
+                "id": "pixabay-87666",
+                "url": "https://cdn.pixabay.com/video/2021/09/06/87666-602317730_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "horse, equine, animal, pair, paddock, pasture, grazing, standing, rear-view, tail, fence, countryside, forest, greenery, summer, nature, rural, livestock, brown, tranquil https://pixabay.com/videos/id-87666/",
+                "dur": 16,
+                "credit": "Pezibear",
+                "page": "https://pixabay.com/videos/id-87666/",
                 "license": "Pixabay Content License",
                 "query": "horse"
               }
@@ -1144,26 +1144,26 @@
                 "query": "whale underwater"
               },
               {
-                "id": "pixabay-391481",
-                "url": "https://cdn.pixabay.com/video/2026/11/25/391481_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "orca, killer whale, breach, sunset, ocean, splash, marine life, wildlife, nature, mammal, marine, jump, underwater, biodiversity, golden water, slow motion, scenic, animal, wild, sea https://pixabay.com/videos/id-391481/",
-                "dur": 7,
-                "credit": "MrTatheer",
-                "page": "https://pixabay.com/videos/id-391481/",
+                "id": "pixabay-386877",
+                "url": "https://cdn.pixabay.com/video/2026/11/04/386877_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "beluga, whale, nature, aquatic, animal, mammal, wildlife, marine, creature, fauna, sea, ocean, underwater, cute, educational https://pixabay.com/videos/id-386877/",
+                "dur": 5,
+                "credit": "flutie8211",
+                "page": "https://pixabay.com/videos/id-386877/",
                 "license": "Pixabay Content License",
                 "query": "whale underwater"
               },
               {
-                "id": "pixabay-134093",
-                "url": "https://cdn.pixabay.com/video/2022/10/09/134093-758552381_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "whale, ocean, travel, underwater https://pixabay.com/videos/id-134093/",
-                "dur": 14,
-                "credit": "ppoppy486",
-                "page": "https://pixabay.com/videos/id-134093/",
+                "id": "pixabay-147535",
+                "url": "https://cdn.pixabay.com/video/2023/01/22/147535-791696855_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "whale, cetacean, marine mammal, ocean, sea, wildlife, nature, wild animal, whale pod, surfacing, swimming, diving, whale spout, splash, ocean surface, blue water, open water, marine life, underwater, wildlife footage https://pixabay.com/videos/id-147535/",
+                "dur": 20,
+                "credit": "Makri27",
+                "page": "https://pixabay.com/videos/id-147535/",
                 "license": "Pixabay Content License",
                 "query": "whale underwater"
               }
@@ -1173,30 +1173,6 @@
             "text": "They are pygmy sperm whales, a mother and her calf.",
             "footage": "whale underwater",
             "clips": [
-              {
-                "id": "pixabay-391481",
-                "url": "https://cdn.pixabay.com/video/2026/11/25/391481_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "orca, killer whale, breach, sunset, ocean, splash, marine life, wildlife, nature, mammal, marine, jump, underwater, biodiversity, golden water, slow motion, scenic, animal, wild, sea https://pixabay.com/videos/id-391481/",
-                "dur": 7,
-                "credit": "MrTatheer",
-                "page": "https://pixabay.com/videos/id-391481/",
-                "license": "Pixabay Content License",
-                "query": "whale underwater"
-              },
-              {
-                "id": "pixabay-134093",
-                "url": "https://cdn.pixabay.com/video/2022/10/09/134093-758552381_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "whale, ocean, travel, underwater https://pixabay.com/videos/id-134093/",
-                "dur": 14,
-                "credit": "ppoppy486",
-                "page": "https://pixabay.com/videos/id-134093/",
-                "license": "Pixabay Content License",
-                "query": "whale underwater"
-              },
               {
                 "id": "pixabay-386877",
                 "url": "https://cdn.pixabay.com/video/2026/11/04/386877_medium.mp4",
@@ -1208,6 +1184,30 @@
                 "page": "https://pixabay.com/videos/id-386877/",
                 "license": "Pixabay Content License",
                 "query": "whale underwater"
+              },
+              {
+                "id": "pixabay-147535",
+                "url": "https://cdn.pixabay.com/video/2023/01/22/147535-791696855_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "whale, cetacean, marine mammal, ocean, sea, wildlife, nature, wild animal, whale pod, surfacing, swimming, diving, whale spout, splash, ocean surface, blue water, open water, marine life, underwater, wildlife footage https://pixabay.com/videos/id-147535/",
+                "dur": 20,
+                "credit": "Makri27",
+                "page": "https://pixabay.com/videos/id-147535/",
+                "license": "Pixabay Content License",
+                "query": "whale underwater"
+              },
+              {
+                "id": "pixabay-65562",
+                "url": "https://cdn.pixabay.com/video/2021/02/18/65562-515098354_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "ocean, wave, sea, seawater, turquoise, foam, surf, aerial, overhead, seascape, water, current, ripple, movement, blue, white, nature, texture, open-water, natural-pattern, turquoise-water https://pixabay.com/videos/id-65562/",
+                "dur": 24,
+                "credit": "missdeena",
+                "page": "https://pixabay.com/videos/id-65562/",
+                "license": "Pixabay Content License",
+                "query": "ocean waves"
               }
             ]
           },
@@ -1282,16 +1282,16 @@
                 "query": "ocean waves"
               },
               {
-                "id": "pixabay-134093",
-                "url": "https://cdn.pixabay.com/video/2022/10/09/134093-758552381_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "whale, ocean, travel, underwater https://pixabay.com/videos/id-134093/",
-                "dur": 14,
-                "credit": "ppoppy486",
-                "page": "https://pixabay.com/videos/id-134093/",
+                "id": "pixabay-22183",
+                "url": "https://cdn.pixabay.com/video/2019/03/21/22183-712840599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "waves, water, sea, ocean, landscape, nature, sunset, coast, peaceful, calm, scenic, horizon, seascape, tranquil, dusk, evening, twilight, shore, relaxation, serenity https://pixabay.com/videos/id-22183/",
+                "dur": 31,
+                "credit": "Artvan93",
+                "page": "https://pixabay.com/videos/id-22183/",
                 "license": "Pixabay Content License",
-                "query": "whale underwater"
+                "query": "ocean waves"
               }
             ]
           },
@@ -1312,6 +1312,18 @@
                 "query": "ocean waves"
               },
               {
+                "id": "pixabay-22183",
+                "url": "https://cdn.pixabay.com/video/2019/03/21/22183-712840599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "waves, water, sea, ocean, landscape, nature, sunset, coast, peaceful, calm, scenic, horizon, seascape, tranquil, dusk, evening, twilight, shore, relaxation, serenity https://pixabay.com/videos/id-22183/",
+                "dur": 31,
+                "credit": "Artvan93",
+                "page": "https://pixabay.com/videos/id-22183/",
+                "license": "Pixabay Content License",
+                "query": "ocean waves"
+              },
+              {
                 "id": "pixabay-65562",
                 "url": "https://cdn.pixabay.com/video/2021/02/18/65562-515098354_medium.mp4",
                 "w": 1280,
@@ -1322,18 +1334,6 @@
                 "page": "https://pixabay.com/videos/id-65562/",
                 "license": "Pixabay Content License",
                 "query": "ocean waves"
-              },
-              {
-                "id": "pixabay-134093",
-                "url": "https://cdn.pixabay.com/video/2022/10/09/134093-758552381_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "whale, ocean, travel, underwater https://pixabay.com/videos/id-134093/",
-                "dur": 14,
-                "credit": "ppoppy486",
-                "page": "https://pixabay.com/videos/id-134093/",
-                "license": "Pixabay Content License",
-                "query": "whale underwater"
               }
             ]
           },
@@ -1341,18 +1341,6 @@
             "text": "Then a fin appears in the water.",
             "footage": "dolphin swimming",
             "clips": [
-              {
-                "id": "pixabay-30968",
-                "url": "https://cdn.pixabay.com/video/2020/01/06/30968-384234019_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "aquarium, dolphin, marine-mammal, underwater, aquatic, exhibit, visitor, silhouette, photography, swimming, blue, glass, tank, wildlife, zoo, tourism, animal, water, observation, smartphone, viewing-window https://pixabay.com/videos/id-30968/",
-                "dur": 11,
-                "credit": "caelan",
-                "page": "https://pixabay.com/videos/id-30968/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              },
               {
                 "id": "pixabay-342166",
                 "url": "https://cdn.pixabay.com/video/2026/03/24/342166_small.mp4",
@@ -1366,16 +1354,28 @@
                 "query": "dolphin swimming"
               },
               {
-                "id": "pixabay-110314",
-                "url": "https://cdn.pixabay.com/video/2022/03/09/110314-688187570_medium.mp4",
+                "id": "pixabay-149766",
+                "url": "https://cdn.pixabay.com/video/2023/02/08/149766-797189113_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "orca, killer whale, whale, dolphin, cetacean, marine mammal, aquarium, pool, water, swimming, surfacing, open mouth, tooth, black, white, blue, aquatic animal, animal, close-up, captivity https://pixabay.com/videos/id-110314/",
-                "dur": 20,
-                "credit": "Eaktas06",
-                "page": "https://pixabay.com/videos/id-110314/",
+                "text": "dolphin, underwater, swimming, ocean, sea, marine mammal, wildlife, aquatic, blue, pod, flipper, tail, water, nature, marine life, underwater footage, movement, marine habitat, animal, underwater swimming, animal footage https://pixabay.com/videos/id-149766/",
+                "dur": 9,
+                "credit": "Relaxing_Guru",
+                "page": "https://pixabay.com/videos/id-149766/",
                 "license": "Pixabay Content License",
                 "query": "dolphin swimming"
+              },
+              {
+                "id": "pixabay-24902",
+                "url": "https://cdn.pixabay.com/video/2019/07/02/24902-346036445_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, swimming, marine mammal, ocean, open sea, marine life, wildlife, nature, seawater, blue water, water surface, wave, fin, surfacing, movement, natural habitat, aquatic, wilderness, calm, blue, ocean water https://pixabay.com/videos/id-24902/",
+                "dur": 8,
+                "credit": "kimberly8",
+                "page": "https://pixabay.com/videos/id-24902/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
               }
             ]
           },
@@ -1426,60 +1426,6 @@
             "footage": "dolphin swimming",
             "clips": [
               {
-                "id": "pixabay-342166",
-                "url": "https://cdn.pixabay.com/video/2026/03/24/342166_small.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dolphin, pod, swimming, surfacing, ocean, sea, open-water, marine-mammal, wildlife, splash, water, wave, sunlight, reflection, blue, boat, seascape, nature, underwater, wild https://pixabay.com/videos/id-342166/",
-                "dur": 29,
-                "credit": "PaulsAdventures",
-                "page": "https://pixabay.com/videos/id-342166/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              },
-              {
-                "id": "pixabay-110314",
-                "url": "https://cdn.pixabay.com/video/2022/03/09/110314-688187570_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "orca, killer whale, whale, dolphin, cetacean, marine mammal, aquarium, pool, water, swimming, surfacing, open mouth, tooth, black, white, blue, aquatic animal, animal, close-up, captivity https://pixabay.com/videos/id-110314/",
-                "dur": 20,
-                "credit": "Eaktas06",
-                "page": "https://pixabay.com/videos/id-110314/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              },
-              {
-                "id": "pixabay-149766",
-                "url": "https://cdn.pixabay.com/video/2023/02/08/149766-797189113_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dolphin, underwater, swimming, ocean, sea, marine mammal, wildlife, aquatic, blue, pod, flipper, tail, water, nature, marine life, underwater footage, movement, marine habitat, animal, underwater swimming, animal footage https://pixabay.com/videos/id-149766/",
-                "dur": 9,
-                "credit": "Relaxing_Guru",
-                "page": "https://pixabay.com/videos/id-149766/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              }
-            ]
-          },
-          {
-            "text": "And the whales, who would not follow anybody, follow him.",
-            "footage": "dolphin swimming",
-            "clips": [
-              {
-                "id": "pixabay-110314",
-                "url": "https://cdn.pixabay.com/video/2022/03/09/110314-688187570_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "orca, killer whale, whale, dolphin, cetacean, marine mammal, aquarium, pool, water, swimming, surfacing, open mouth, tooth, black, white, blue, aquatic animal, animal, close-up, captivity https://pixabay.com/videos/id-110314/",
-                "dur": 20,
-                "credit": "Eaktas06",
-                "page": "https://pixabay.com/videos/id-110314/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              },
-              {
                 "id": "pixabay-149766",
                 "url": "https://cdn.pixabay.com/video/2023/02/08/149766-797189113_medium.mp4",
                 "w": 1280,
@@ -1502,12 +1448,24 @@
                 "page": "https://pixabay.com/videos/id-342165/",
                 "license": "Pixabay Content License",
                 "query": "bottlenose dolphin"
+              },
+              {
+                "id": "pixabay-30966",
+                "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
+                "dur": 24,
+                "credit": "caelan",
+                "page": "https://pixabay.com/videos/id-30966/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
               }
             ]
           },
           {
-            "text": "He leads them along the sandbar, finds the channel, and takes them through it into open water.",
-            "footage": "bottlenose dolphin",
+            "text": "And the whales, who would not follow anybody, follow him.",
+            "footage": "dolphin swimming",
             "clips": [
               {
                 "id": "pixabay-342165",
@@ -1534,14 +1492,56 @@
                 "query": "bottlenose dolphin"
               },
               {
-                "id": "pixabay-149766",
-                "url": "https://cdn.pixabay.com/video/2023/02/08/149766-797189113_medium.mp4",
+                "id": "pixabay-342166",
+                "url": "https://cdn.pixabay.com/video/2026/03/24/342166_small.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "dolphin, underwater, swimming, ocean, sea, marine mammal, wildlife, aquatic, blue, pod, flipper, tail, water, nature, marine life, underwater footage, movement, marine habitat, animal, underwater swimming, animal footage https://pixabay.com/videos/id-149766/",
-                "dur": 9,
-                "credit": "Relaxing_Guru",
-                "page": "https://pixabay.com/videos/id-149766/",
+                "text": "dolphin, pod, swimming, surfacing, ocean, sea, open-water, marine-mammal, wildlife, splash, water, wave, sunlight, reflection, blue, boat, seascape, nature, underwater, wild https://pixabay.com/videos/id-342166/",
+                "dur": 29,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-342166/",
+                "license": "Pixabay Content License",
+                "query": "dolphin swimming"
+              }
+            ]
+          },
+          {
+            "text": "He leads them along the sandbar, finds the channel, and takes them through it into open water.",
+            "footage": "bottlenose dolphin",
+            "clips": [
+              {
+                "id": "pixabay-30966",
+                "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
+                "dur": 24,
+                "credit": "caelan",
+                "page": "https://pixabay.com/videos/id-30966/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
+              },
+              {
+                "id": "pixabay-24902",
+                "url": "https://cdn.pixabay.com/video/2019/07/02/24902-346036445_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, swimming, marine mammal, ocean, open sea, marine life, wildlife, nature, seawater, blue water, water surface, wave, fin, surfacing, movement, natural habitat, aquatic, wilderness, calm, blue, ocean water https://pixabay.com/videos/id-24902/",
+                "dur": 8,
+                "credit": "kimberly8",
+                "page": "https://pixabay.com/videos/id-24902/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
+              },
+              {
+                "id": "pixabay-342166",
+                "url": "https://cdn.pixabay.com/video/2026/03/24/342166_small.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, pod, swimming, surfacing, ocean, sea, open-water, marine-mammal, wildlife, splash, water, wave, sunlight, reflection, blue, boat, seascape, nature, underwater, wild https://pixabay.com/videos/id-342166/",
+                "dur": 29,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-342166/",
                 "license": "Pixabay Content License",
                 "query": "dolphin swimming"
               }
@@ -1552,26 +1552,14 @@
             "footage": "whale underwater",
             "clips": [
               {
-                "id": "pixabay-134093",
-                "url": "https://cdn.pixabay.com/video/2022/10/09/134093-758552381_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "whale, ocean, travel, underwater https://pixabay.com/videos/id-134093/",
-                "dur": 14,
-                "credit": "ppoppy486",
-                "page": "https://pixabay.com/videos/id-134093/",
-                "license": "Pixabay Content License",
-                "query": "whale underwater"
-              },
-              {
-                "id": "pixabay-386877",
-                "url": "https://cdn.pixabay.com/video/2026/11/04/386877_medium.mp4",
+                "id": "pixabay-147535",
+                "url": "https://cdn.pixabay.com/video/2023/01/22/147535-791696855_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "beluga, whale, nature, aquatic, animal, mammal, wildlife, marine, creature, fauna, sea, ocean, underwater, cute, educational https://pixabay.com/videos/id-386877/",
-                "dur": 5,
-                "credit": "flutie8211",
-                "page": "https://pixabay.com/videos/id-386877/",
+                "text": "whale, cetacean, marine mammal, ocean, sea, wildlife, nature, wild animal, whale pod, surfacing, swimming, diving, whale spout, splash, ocean surface, blue water, open water, marine life, underwater, wildlife footage https://pixabay.com/videos/id-147535/",
+                "dur": 20,
+                "credit": "Makri27",
+                "page": "https://pixabay.com/videos/id-147535/",
                 "license": "Pixabay Content License",
                 "query": "whale underwater"
               },
@@ -1586,6 +1574,18 @@
                 "page": "https://pixabay.com/videos/id-387962/",
                 "license": "Pixabay Content License",
                 "query": "whale underwater"
+              },
+              {
+                "id": "pixabay-386877",
+                "url": "https://cdn.pixabay.com/video/2026/11/04/386877_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "beluga, whale, nature, aquatic, animal, mammal, wildlife, marine, creature, fauna, sea, ocean, underwater, cute, educational https://pixabay.com/videos/id-386877/",
+                "dur": 5,
+                "credit": "flutie8211",
+                "page": "https://pixabay.com/videos/id-386877/",
+                "license": "Pixabay Content License",
+                "query": "whale underwater"
               }
             ]
           },
@@ -1594,58 +1594,16 @@
             "footage": "dolphin jumping",
             "clips": [
               {
-                "id": "pixabay-149766",
-                "url": "https://cdn.pixabay.com/video/2023/02/08/149766-797189113_medium.mp4",
+                "id": "pixabay-342166",
+                "url": "https://cdn.pixabay.com/video/2026/03/24/342166_small.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "dolphin, underwater, swimming, ocean, sea, marine mammal, wildlife, aquatic, blue, pod, flipper, tail, water, nature, marine life, underwater footage, movement, marine habitat, animal, underwater swimming, animal footage https://pixabay.com/videos/id-149766/",
-                "dur": 9,
-                "credit": "Relaxing_Guru",
-                "page": "https://pixabay.com/videos/id-149766/",
+                "text": "dolphin, pod, swimming, surfacing, ocean, sea, open-water, marine-mammal, wildlife, splash, water, wave, sunlight, reflection, blue, boat, seascape, nature, underwater, wild https://pixabay.com/videos/id-342166/",
+                "dur": 29,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-342166/",
                 "license": "Pixabay Content License",
                 "query": "dolphin swimming"
-              },
-              {
-                "id": "pixabay-30966",
-                "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
-                "dur": 24,
-                "credit": "caelan",
-                "page": "https://pixabay.com/videos/id-30966/",
-                "license": "Pixabay Content License",
-                "query": "bottlenose dolphin"
-              },
-              {
-                "id": "pixabay-30968",
-                "url": "https://cdn.pixabay.com/video/2020/01/06/30968-384234019_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "aquarium, dolphin, marine-mammal, underwater, aquatic, exhibit, visitor, silhouette, photography, swimming, blue, glass, tank, wildlife, zoo, tourism, animal, water, observation, smartphone, viewing-window https://pixabay.com/videos/id-30968/",
-                "dur": 11,
-                "credit": "caelan",
-                "page": "https://pixabay.com/videos/id-30968/",
-                "license": "Pixabay Content License",
-                "query": "dolphin swimming"
-              }
-            ]
-          },
-          {
-            "text": "Nobody asked him to help. Nobody can tell you for certain why he did.",
-            "footage": "bottlenose dolphin",
-            "clips": [
-              {
-                "id": "pixabay-30966",
-                "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
-                "dur": 24,
-                "credit": "caelan",
-                "page": "https://pixabay.com/videos/id-30966/",
-                "license": "Pixabay Content License",
-                "query": "bottlenose dolphin"
               },
               {
                 "id": "pixabay-24902",
@@ -1674,9 +1632,63 @@
             ]
           },
           {
+            "text": "Nobody asked him to help. Nobody can tell you for certain why he did.",
+            "footage": "bottlenose dolphin",
+            "clips": [
+              {
+                "id": "pixabay-24902",
+                "url": "https://cdn.pixabay.com/video/2019/07/02/24902-346036445_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, swimming, marine mammal, ocean, open sea, marine life, wildlife, nature, seawater, blue water, water surface, wave, fin, surfacing, movement, natural habitat, aquatic, wilderness, calm, blue, ocean water https://pixabay.com/videos/id-24902/",
+                "dur": 8,
+                "credit": "kimberly8",
+                "page": "https://pixabay.com/videos/id-24902/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
+              },
+              {
+                "id": "pixabay-342165",
+                "url": "https://cdn.pixabay.com/video/2026/03/24/342165_medium.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "ocean, sea, dolphin, boat, wake, wave, water, offshore, open-water, marine-life, wildlife, horizon, sunlight, blue, seascape, nature, boating, surface, movement, travel https://pixabay.com/videos/id-342165/",
+                "dur": 13,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-342165/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
+              },
+              {
+                "id": "pixabay-30966",
+                "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
+                "dur": 24,
+                "credit": "caelan",
+                "page": "https://pixabay.com/videos/id-30966/",
+                "license": "Pixabay Content License",
+                "query": "bottlenose dolphin"
+              }
+            ]
+          },
+          {
             "text": "From a hero in the water, to one stuck on board a ship.",
             "footage": "ocean waves",
             "clips": [
+              {
+                "id": "pixabay-22183",
+                "url": "https://cdn.pixabay.com/video/2019/03/21/22183-712840599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "waves, water, sea, ocean, landscape, nature, sunset, coast, peaceful, calm, scenic, horizon, seascape, tranquil, dusk, evening, twilight, shore, relaxation, serenity https://pixabay.com/videos/id-22183/",
+                "dur": 31,
+                "credit": "Artvan93",
+                "page": "https://pixabay.com/videos/id-22183/",
+                "license": "Pixabay Content License",
+                "query": "ocean waves"
+              },
               {
                 "id": "pixabay-65562",
                 "url": "https://cdn.pixabay.com/video/2021/02/18/65562-515098354_medium.mp4",
@@ -1698,18 +1710,6 @@
                 "dur": 23,
                 "credit": "Mario_Krimer",
                 "page": "https://pixabay.com/videos/id-233867/",
-                "license": "Pixabay Content License",
-                "query": "ocean waves"
-              },
-              {
-                "id": "pixabay-304019",
-                "url": "https://cdn.pixabay.com/video/2025/09/14/304019_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "sea, ocean, water, wave, ripple, water surface, beautiful wallpaper, dark blue, reflection, light reflection, moving water, seascape, aquatic, liquid, background, texture, pattern, calm, tranquil, nature, close-up https://pixabay.com/videos/id-304019/",
-                "dur": 16,
-                "credit": "Mario_Krimer",
-                "page": "https://pixabay.com/videos/id-304019/",
                 "license": "Pixabay Content License",
                 "query": "ocean waves"
               }
@@ -1767,14 +1767,26 @@
             "footage": "black white cat",
             "clips": [
               {
-                "id": "pixabay-51358",
-                "url": "https://cdn.pixabay.com/video/2020/10/02/51358-464389211_medium.mp4",
-                "w": 1080,
+                "id": "pixabay-34993",
+                "url": "https://cdn.pixabay.com/video/2020/04/04/34993-405620722_medium.mp4",
+                "w": 1280,
                 "h": 720,
-                "text": "cat, black cat, pumpkin, jack-o'-lantern, Halloween, autumn, tree stump, outdoors, nature, pet, animal, cute, spooky, orange, wood, sitting, looking, seasonal, decoration, bokeh, forest https://pixabay.com/videos/id-51358/",
-                "dur": 15,
-                "credit": "Prettysleepy",
-                "page": "https://pixabay.com/videos/id-51358/",
+                "text": "cat, domestic-cat, tuxedo-cat, gray-cat, pet, feline, play, playing, interaction, pawing, playful, hunting, stalking, lying, indoor, home, living-room, radiator, cabinet, furniture https://pixabay.com/videos/id-34993/",
+                "dur": 35,
+                "credit": "VegaPro_electrozapchasti",
+                "page": "https://pixabay.com/videos/id-34993/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-16975",
+                "url": "https://cdn.pixabay.com/video/2018/06/28/16975-277920455_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "black-and-white, cat, feline, roof, outdoor, animal, country, gato, natural, scenic, nature, rustic, architecture, domestic, photography, wildlife, texture, landscape, background, fur https://pixabay.com/videos/id-16975/",
+                "dur": 18,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-16975/",
                 "license": "Pixabay Content License",
                 "query": "black white cat"
               },
@@ -1789,18 +1801,6 @@
                 "page": "https://pixabay.com/videos/id-248575/",
                 "license": "Pixabay Content License",
                 "query": "cat face"
-              },
-              {
-                "id": "pixabay-94093",
-                "url": "https://cdn.pixabay.com/video/2021/10/31/94093-641767815_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "cat, domestic-cat, tabby, feline, pet, animal, face, close-up, profile, whisker, eye, green-eye, fur, curious, alert, window, window-blind, indoor, looking-out, natural-light https://pixabay.com/videos/id-94093/",
-                "dur": 28,
-                "credit": "moshehar",
-                "page": "https://pixabay.com/videos/id-94093/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
               }
             ]
           },
@@ -1809,38 +1809,38 @@
             "footage": "ship sea",
             "clips": [
               {
-                "id": "pixabay-4752",
-                "url": "https://cdn.pixabay.com/video/2016/08/22/4752-179739297_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cove, beach, coast, sand, ocean, sea, rock, rocky shore, ship, cargo ship, horizon, palm tree, shrub, coastal vegetation, sunny, summer, travel, secluded beach, blue water, shoreline https://pixabay.com/videos/id-4752/",
-                "dur": 35,
-                "credit": "Life-Of-Vids",
-                "page": "https://pixabay.com/videos/id-4752/",
-                "license": "Pixabay Content License",
-                "query": "ship sea"
-              },
-              {
-                "id": "pixabay-197281",
-                "url": "https://cdn.pixabay.com/video/2024/01/19/197281-904592608_medium.mp4",
+                "id": "pixabay-237249",
+                "url": "https://cdn.pixabay.com/video/2024/10/20/237249_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "port, harbor, Osaka Bay, Japan, aerial, timelapse, sunset, twilight, nightfall, city light, ship, cargo ship, sea, coastline, industrial, waterfront, terminal, cloud, landscape, illumination https://pixabay.com/videos/id-197281/",
-                "dur": 21,
-                "credit": "Kanenori",
-                "page": "https://pixabay.com/videos/id-197281/",
+                "text": "ship, vessel, sea, boat, ocean, water, port, transport, sunset, calm, silence, evening, bay, calmness, nature, landscape, drone, sky, horizon, tranquil https://pixabay.com/videos/id-237249/",
+                "dur": 18,
+                "credit": "Valentin_Aleksandrov",
+                "page": "https://pixabay.com/videos/id-237249/",
                 "license": "Pixabay Content License",
                 "query": "ship sea"
               },
               {
-                "id": "pixabay-1103",
-                "url": "https://cdn.pixabay.com/video/2015/10/19/1103-143052501_medium.mp4",
+                "id": "pixabay-159022",
+                "url": "https://cdn.pixabay.com/video/2023/04/15/159022-818026291_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "ocean, sea, ship, ferry, boat, wake, water, horizon, sky, cloud, blue, foam, travel, cruise, maritime, vessel, seascape, open water, movement, ship wake https://pixabay.com/videos/id-159022/",
+                "dur": 31,
+                "credit": "Jumalfi_vlogs",
+                "page": "https://pixabay.com/videos/id-159022/",
+                "license": "Pixabay Content License",
+                "query": "ship sea"
+              },
+              {
+                "id": "pixabay-132836",
+                "url": "https://cdn.pixabay.com/video/2022/09/28/132836-754950579_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "navigation buoy, harbor, marina, sailboat, yacht, cruise ship, passenger ship, water, sea, maritime, navigation, channel, marker, vessel, boat, floating, red, waterfront, sailing, ship, red buoy, harbor traffic https://pixabay.com/videos/id-1103/",
-                "dur": 54,
-                "credit": "Vimeo-Free-Videos",
-                "page": "https://pixabay.com/videos/id-1103/",
+                "text": "ship, ferry, ship at sea, ocean, sea, water, horizon, sky, blue, ripple, ship wake, smoke, funnel, vessel, marine transport, navigation, travel, nature, seascape, daylight, calm sea https://pixabay.com/videos/id-132836/",
+                "dur": 10,
+                "credit": "addejene",
+                "page": "https://pixabay.com/videos/id-132836/",
                 "license": "Pixabay Content License",
                 "query": "ship sea"
               }
@@ -1863,18 +1863,6 @@
                 "query": "cat lying"
               },
               {
-                "id": "pixabay-30197",
-                "url": "https://cdn.pixabay.com/video/2019/12/14/30197-380473758_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, tabby-cat, tuxedo-cat, domestic-cat, feline, pet, animal, mating, mating-behavior, courtship, reproduction, pair, stairwell, doorway, indoors, metal-gate, concrete-floor, sitting, lying, black, white, gray, striped https://pixabay.com/videos/id-30197/",
-                "dur": 54,
-                "credit": "sharaed",
-                "page": "https://pixabay.com/videos/id-30197/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
                 "id": "pixabay-33125",
                 "url": "https://cdn.pixabay.com/video/2020/03/01/33125-395456698_medium.mp4",
                 "w": 2560,
@@ -1885,6 +1873,18 @@
                 "page": "https://pixabay.com/videos/id-33125/",
                 "license": "Pixabay Content License",
                 "query": "cat lying"
+              },
+              {
+                "id": "pixabay-125769",
+                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
+                "dur": 8,
+                "credit": "blackmarketmusic",
+                "page": "https://pixabay.com/videos/id-125769/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
               }
             ]
           },
@@ -1893,38 +1893,38 @@
             "footage": "ship sea",
             "clips": [
               {
-                "id": "pixabay-197281",
-                "url": "https://cdn.pixabay.com/video/2024/01/19/197281-904592608_medium.mp4",
+                "id": "pixabay-159022",
+                "url": "https://cdn.pixabay.com/video/2023/04/15/159022-818026291_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "port, harbor, Osaka Bay, Japan, aerial, timelapse, sunset, twilight, nightfall, city light, ship, cargo ship, sea, coastline, industrial, waterfront, terminal, cloud, landscape, illumination https://pixabay.com/videos/id-197281/",
-                "dur": 21,
-                "credit": "Kanenori",
-                "page": "https://pixabay.com/videos/id-197281/",
+                "text": "ocean, sea, ship, ferry, boat, wake, water, horizon, sky, cloud, blue, foam, travel, cruise, maritime, vessel, seascape, open water, movement, ship wake https://pixabay.com/videos/id-159022/",
+                "dur": 31,
+                "credit": "Jumalfi_vlogs",
+                "page": "https://pixabay.com/videos/id-159022/",
                 "license": "Pixabay Content License",
                 "query": "ship sea"
               },
               {
-                "id": "pixabay-1103",
-                "url": "https://cdn.pixabay.com/video/2015/10/19/1103-143052501_medium.mp4",
+                "id": "pixabay-132836",
+                "url": "https://cdn.pixabay.com/video/2022/09/28/132836-754950579_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "navigation buoy, harbor, marina, sailboat, yacht, cruise ship, passenger ship, water, sea, maritime, navigation, channel, marker, vessel, boat, floating, red, waterfront, sailing, ship, red buoy, harbor traffic https://pixabay.com/videos/id-1103/",
-                "dur": 54,
-                "credit": "Vimeo-Free-Videos",
-                "page": "https://pixabay.com/videos/id-1103/",
+                "text": "ship, ferry, ship at sea, ocean, sea, water, horizon, sky, blue, ripple, ship wake, smoke, funnel, vessel, marine transport, navigation, travel, nature, seascape, daylight, calm sea https://pixabay.com/videos/id-132836/",
+                "dur": 10,
+                "credit": "addejene",
+                "page": "https://pixabay.com/videos/id-132836/",
                 "license": "Pixabay Content License",
                 "query": "ship sea"
               },
               {
-                "id": "pixabay-4752",
-                "url": "https://cdn.pixabay.com/video/2016/08/22/4752-179739297_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cove, beach, coast, sand, ocean, sea, rock, rocky shore, ship, cargo ship, horizon, palm tree, shrub, coastal vegetation, sunny, summer, travel, secluded beach, blue water, shoreline https://pixabay.com/videos/id-4752/",
-                "dur": 35,
-                "credit": "Life-Of-Vids",
-                "page": "https://pixabay.com/videos/id-4752/",
+                "id": "pixabay-237249",
+                "url": "https://cdn.pixabay.com/video/2024/10/20/237249_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "ship, vessel, sea, boat, ocean, water, port, transport, sunset, calm, silence, evening, bay, calmness, nature, landscape, drone, sky, horizon, tranquil https://pixabay.com/videos/id-237249/",
+                "dur": 18,
+                "credit": "Valentin_Aleksandrov",
+                "page": "https://pixabay.com/videos/id-237249/",
                 "license": "Pixabay Content License",
                 "query": "ship sea"
               }
@@ -1977,6 +1977,18 @@
             "footage": "black white cat",
             "clips": [
               {
+                "id": "pixabay-16975",
+                "url": "https://cdn.pixabay.com/video/2018/06/28/16975-277920455_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "black-and-white, cat, feline, roof, outdoor, animal, country, gato, natural, scenic, nature, rustic, architecture, domestic, photography, wildlife, texture, landscape, background, fur https://pixabay.com/videos/id-16975/",
+                "dur": 18,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-16975/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
                 "id": "pixabay-248575",
                 "url": "https://cdn.pixabay.com/video/2024/12/24/248575_medium.mp4",
                 "w": 1280,
@@ -1997,18 +2009,6 @@
                 "dur": 28,
                 "credit": "moshehar",
                 "page": "https://pixabay.com/videos/id-94093/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
-              },
-              {
-                "id": "pixabay-131163",
-                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
-                "dur": 17,
-                "credit": "Dx21",
-                "page": "https://pixabay.com/videos/id-131163/",
                 "license": "Pixabay Content License",
                 "query": "cat face"
               }
@@ -2031,6 +2031,18 @@
                 "query": "cat walking"
               },
               {
+                "id": "pixabay-248575",
+                "url": "https://cdn.pixabay.com/video/2024/12/24/248575_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "kitten, cat, feline, pet, gray fur, cute, fluffy, face, eye, whisker, ear, resting, lying, blink, close-up, basket, soft bedding, yarn, indoor, young animal https://pixabay.com/videos/id-248575/",
+                "dur": 22,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248575/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              },
+              {
                 "id": "pixabay-94093",
                 "url": "https://cdn.pixabay.com/video/2021/10/31/94093-641767815_medium.mp4",
                 "w": 2560,
@@ -2039,18 +2051,6 @@
                 "dur": 28,
                 "credit": "moshehar",
                 "page": "https://pixabay.com/videos/id-94093/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
-              },
-              {
-                "id": "pixabay-131163",
-                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
-                "dur": 17,
-                "credit": "Dx21",
-                "page": "https://pixabay.com/videos/id-131163/",
                 "license": "Pixabay Content License",
                 "query": "cat face"
               }
@@ -2061,6 +2061,132 @@
             "footage": "cat face",
             "clips": [
               {
+                "id": "pixabay-248575",
+                "url": "https://cdn.pixabay.com/video/2024/12/24/248575_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "kitten, cat, feline, pet, gray fur, cute, fluffy, face, eye, whisker, ear, resting, lying, blink, close-up, basket, soft bedding, yarn, indoor, young animal https://pixabay.com/videos/id-248575/",
+                "dur": 22,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248575/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              },
+              {
+                "id": "pixabay-94093",
+                "url": "https://cdn.pixabay.com/video/2021/10/31/94093-641767815_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic-cat, tabby, feline, pet, animal, face, close-up, profile, whisker, eye, green-eye, fur, curious, alert, window, window-blind, indoor, looking-out, natural-light https://pixabay.com/videos/id-94093/",
+                "dur": 28,
+                "credit": "moshehar",
+                "page": "https://pixabay.com/videos/id-94093/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              },
+              {
+                "id": "pixabay-131163",
+                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
+                "dur": 17,
+                "credit": "Dx21",
+                "page": "https://pixabay.com/videos/id-131163/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              }
+            ]
+          },
+          {
+            "text": "He went to visit the injured sailors, and he kept them company.",
+            "footage": "cat lying",
+            "clips": [
+              {
+                "id": "pixabay-33125",
+                "url": "https://cdn.pixabay.com/video/2020/03/01/33125-395456698_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "orange tabby, cat, pet, domestic, sleeping, nap, dozing, relaxed, lying, close-up, window, curtain, sunlight, indoors, cozy, fur, paw, home, warmth, feline https://pixabay.com/videos/id-33125/",
+                "dur": 30,
+                "credit": "asurawill",
+                "page": "https://pixabay.com/videos/id-33125/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              },
+              {
+                "id": "pixabay-125769",
+                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
+                "dur": 8,
+                "credit": "blackmarketmusic",
+                "page": "https://pixabay.com/videos/id-125769/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              },
+              {
+                "id": "pixabay-248834",
+                "url": "https://cdn.pixabay.com/video/2024/12/26/248834_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, mammal, domestic-animal, fur, sleeping, resting, relaxed, sleepy, close-up, face, eyes-closed, colorpoint, cream, gray, wooden-surface, indoor, peaceful, whisker https://pixabay.com/videos/id-248834/",
+                "dur": 18,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248834/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              }
+            ]
+          },
+          {
+            "text": "For men stuck on a river, far from home, a cat on the bed was a little piece of normal life.",
+            "footage": "cat lying",
+            "clips": [
+              {
+                "id": "pixabay-125769",
+                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
+                "dur": 8,
+                "credit": "blackmarketmusic",
+                "page": "https://pixabay.com/videos/id-125769/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              },
+              {
+                "id": "pixabay-248834",
+                "url": "https://cdn.pixabay.com/video/2024/12/26/248834_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, mammal, domestic-animal, fur, sleeping, resting, relaxed, sleepy, close-up, face, eyes-closed, colorpoint, cream, gray, wooden-surface, indoor, peaceful, whisker https://pixabay.com/videos/id-248834/",
+                "dur": 18,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248834/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              },
+              {
+                "id": "pixabay-94093",
+                "url": "https://cdn.pixabay.com/video/2021/10/31/94093-641767815_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic-cat, tabby, feline, pet, animal, face, close-up, profile, whisker, eye, green-eye, fur, curious, alert, window, window-blind, indoor, looking-out, natural-light https://pixabay.com/videos/id-94093/",
+                "dur": 28,
+                "credit": "moshehar",
+                "page": "https://pixabay.com/videos/id-94093/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              }
+            ]
+          },
+          {
+            "text": "Simon received the Dickin Medal for it. Dogs have won it. Horses have won it.",
+            "footage": "black white cat",
+            "clips": [
+              {
                 "id": "pixabay-94093",
                 "url": "https://cdn.pixabay.com/video/2021/10/31/94093-641767815_medium.mp4",
                 "w": 2560,
@@ -2085,142 +2211,16 @@
                 "query": "cat face"
               },
               {
-                "id": "pixabay-30197",
-                "url": "https://cdn.pixabay.com/video/2019/12/14/30197-380473758_medium.mp4",
+                "id": "pixabay-248834",
+                "url": "https://cdn.pixabay.com/video/2024/12/26/248834_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "cat, tabby-cat, tuxedo-cat, domestic-cat, feline, pet, animal, mating, mating-behavior, courtship, reproduction, pair, stairwell, doorway, indoors, metal-gate, concrete-floor, sitting, lying, black, white, gray, striped https://pixabay.com/videos/id-30197/",
-                "dur": 54,
-                "credit": "sharaed",
-                "page": "https://pixabay.com/videos/id-30197/",
+                "text": "cat, feline, pet, mammal, domestic-animal, fur, sleeping, resting, relaxed, sleepy, close-up, face, eyes-closed, colorpoint, cream, gray, wooden-surface, indoor, peaceful, whisker https://pixabay.com/videos/id-248834/",
+                "dur": 18,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248834/",
                 "license": "Pixabay Content License",
                 "query": "cat lying"
-              }
-            ]
-          },
-          {
-            "text": "He went to visit the injured sailors, and he kept them company.",
-            "footage": "cat lying",
-            "clips": [
-              {
-                "id": "pixabay-30197",
-                "url": "https://cdn.pixabay.com/video/2019/12/14/30197-380473758_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, tabby-cat, tuxedo-cat, domestic-cat, feline, pet, animal, mating, mating-behavior, courtship, reproduction, pair, stairwell, doorway, indoors, metal-gate, concrete-floor, sitting, lying, black, white, gray, striped https://pixabay.com/videos/id-30197/",
-                "dur": 54,
-                "credit": "sharaed",
-                "page": "https://pixabay.com/videos/id-30197/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
-                "id": "pixabay-33125",
-                "url": "https://cdn.pixabay.com/video/2020/03/01/33125-395456698_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "orange tabby, cat, pet, domestic, sleeping, nap, dozing, relaxed, lying, close-up, window, curtain, sunlight, indoors, cozy, fur, paw, home, warmth, feline https://pixabay.com/videos/id-33125/",
-                "dur": 30,
-                "credit": "asurawill",
-                "page": "https://pixabay.com/videos/id-33125/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
-                "id": "pixabay-125769",
-                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
-                "dur": 8,
-                "credit": "blackmarketmusic",
-                "page": "https://pixabay.com/videos/id-125769/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              }
-            ]
-          },
-          {
-            "text": "For men stuck on a river, far from home, a cat on the bed was a little piece of normal life.",
-            "footage": "cat lying",
-            "clips": [
-              {
-                "id": "pixabay-33125",
-                "url": "https://cdn.pixabay.com/video/2020/03/01/33125-395456698_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "orange tabby, cat, pet, domestic, sleeping, nap, dozing, relaxed, lying, close-up, window, curtain, sunlight, indoors, cozy, fur, paw, home, warmth, feline https://pixabay.com/videos/id-33125/",
-                "dur": 30,
-                "credit": "asurawill",
-                "page": "https://pixabay.com/videos/id-33125/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
-                "id": "pixabay-125769",
-                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
-                "dur": 8,
-                "credit": "blackmarketmusic",
-                "page": "https://pixabay.com/videos/id-125769/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
-                "id": "pixabay-131163",
-                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
-                "dur": 17,
-                "credit": "Dx21",
-                "page": "https://pixabay.com/videos/id-131163/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
-              }
-            ]
-          },
-          {
-            "text": "Simon received the Dickin Medal for it. Dogs have won it. Horses have won it.",
-            "footage": "black white cat",
-            "clips": [
-              {
-                "id": "pixabay-131163",
-                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
-                "dur": 17,
-                "credit": "Dx21",
-                "page": "https://pixabay.com/videos/id-131163/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
-              },
-              {
-                "id": "pixabay-125769",
-                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
-                "dur": 8,
-                "credit": "blackmarketmusic",
-                "page": "https://pixabay.com/videos/id-125769/",
-                "license": "Pixabay Content License",
-                "query": "cat lying"
-              },
-              {
-                "id": "pixabay-51358",
-                "url": "https://cdn.pixabay.com/video/2020/10/02/51358-464389211_medium.mp4",
-                "w": 1080,
-                "h": 720,
-                "text": "cat, black cat, pumpkin, jack-o'-lantern, Halloween, autumn, tree stump, outdoors, nature, pet, animal, cute, spooky, orange, wood, sitting, looking, seasonal, decoration, bokeh, forest https://pixabay.com/videos/id-51358/",
-                "dur": 15,
-                "credit": "Prettysleepy",
-                "page": "https://pixabay.com/videos/id-51358/",
-                "license": "Pixabay Content License",
-                "query": "black white cat"
               }
             ]
           },
@@ -2229,14 +2229,26 @@
             "footage": "cat face",
             "clips": [
               {
-                "id": "pixabay-125769",
-                "url": "https://cdn.pixabay.com/video/2022/07/27/125769-735656037_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "cat, domestic cat, tabby cat, windowsill, window, lying, relaxing, building facade, exterior, urban, home, pet, fur, brown, white, curtain, wall, looking, daylight, calm, outdoor view https://pixabay.com/videos/id-125769/",
-                "dur": 8,
-                "credit": "blackmarketmusic",
-                "page": "https://pixabay.com/videos/id-125769/",
+                "id": "pixabay-131163",
+                "url": "https://cdn.pixabay.com/video/2022/09/13/131163-749706772_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, black cat, feline, pet, domestic cat, resting, lying, grooming, licking, fur, paw, indoors, home, floor, looking, calm, animal, whisker, green eye, natural light, close-up, relaxation https://pixabay.com/videos/id-131163/",
+                "dur": 17,
+                "credit": "Dx21",
+                "page": "https://pixabay.com/videos/id-131163/",
+                "license": "Pixabay Content License",
+                "query": "cat face"
+              },
+              {
+                "id": "pixabay-248834",
+                "url": "https://cdn.pixabay.com/video/2024/12/26/248834_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, mammal, domestic-animal, fur, sleeping, resting, relaxed, sleepy, close-up, face, eyes-closed, colorpoint, cream, gray, wooden-surface, indoor, peaceful, whisker https://pixabay.com/videos/id-248834/",
+                "dur": 18,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248834/",
                 "license": "Pixabay Content License",
                 "query": "cat lying"
               },
@@ -2251,18 +2263,6 @@
                 "page": "https://pixabay.com/videos/id-45614/",
                 "license": "Pixabay Content License",
                 "query": "cat face"
-              },
-              {
-                "id": "pixabay-248575",
-                "url": "https://cdn.pixabay.com/video/2024/12/24/248575_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "kitten, cat, feline, pet, gray fur, cute, fluffy, face, eye, whisker, ear, resting, lying, blink, close-up, basket, soft bedding, yarn, indoor, young animal https://pixabay.com/videos/id-248575/",
-                "dur": 22,
-                "credit": "Islamicprince_77",
-                "page": "https://pixabay.com/videos/id-248575/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
               }
             ]
           },
@@ -2270,6 +2270,18 @@
             "text": "Our next hero did not save anybody. He just refused to be alone.",
             "footage": "cat walking",
             "clips": [
+              {
+                "id": "pixabay-248834",
+                "url": "https://cdn.pixabay.com/video/2024/12/26/248834_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, mammal, domestic-animal, fur, sleeping, resting, relaxed, sleepy, close-up, face, eyes-closed, colorpoint, cream, gray, wooden-surface, indoor, peaceful, whisker https://pixabay.com/videos/id-248834/",
+                "dur": 18,
+                "credit": "Islamicprince_77",
+                "page": "https://pixabay.com/videos/id-248834/",
+                "license": "Pixabay Content License",
+                "query": "cat lying"
+              },
               {
                 "id": "pixabay-278895",
                 "url": "https://cdn.pixabay.com/video/2025/05/14/278895_medium.mp4",
@@ -2293,18 +2305,6 @@
                 "page": "https://pixabay.com/videos/id-185937/",
                 "license": "Pixabay Content License",
                 "query": "cat walking"
-              },
-              {
-                "id": "pixabay-45614",
-                "url": "https://cdn.pixabay.com/video/2020/07/26/45614-443528234_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "cat, kitten, pet, animal, domestic cat, cat face, animal world, cute, view https://pixabay.com/videos/id-45614/",
-                "dur": 15,
-                "credit": "JeannieMiller",
-                "page": "https://pixabay.com/videos/id-45614/",
-                "license": "Pixabay Content License",
-                "query": "cat face"
               }
             ]
           }
@@ -2456,26 +2456,26 @@
                 "query": "giant tortoise"
               },
               {
-                "id": "pixabay-165177",
-                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "id": "pixabay-164820",
+                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
-                "dur": 16,
+                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
+                "dur": 10,
                 "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-165177/",
+                "page": "https://pixabay.com/videos/id-164820/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               },
               {
-                "id": "pixabay-211254",
-                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
-                "dur": 10,
-                "credit": "ashrafnaim",
-                "page": "https://pixabay.com/videos/id-211254/",
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2486,30 +2486,6 @@
             "footage": "giant tortoise",
             "clips": [
               {
-                "id": "pixabay-165177",
-                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
-                "dur": 16,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-165177/",
-                "license": "Pixabay Content License",
-                "query": "giant tortoise"
-              },
-              {
-                "id": "pixabay-211254",
-                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
-                "dur": 10,
-                "credit": "ashrafnaim",
-                "page": "https://pixabay.com/videos/id-211254/",
-                "license": "Pixabay Content License",
-                "query": "giant tortoise"
-              },
-              {
                 "id": "pixabay-164820",
                 "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
                 "w": 2560,
@@ -2518,6 +2494,30 @@
                 "dur": 10,
                 "credit": "19168820",
                 "page": "https://pixabay.com/videos/id-164820/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2570,38 +2570,38 @@
             "footage": "tortoise walking",
             "clips": [
               {
-                "id": "pixabay-211254",
-                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
-                "dur": 10,
-                "credit": "ashrafnaim",
-                "page": "https://pixabay.com/videos/id-211254/",
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               },
               {
-                "id": "pixabay-164820",
-                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
-                "dur": 10,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-164820/",
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               },
               {
-                "id": "pixabay-81165",
-                "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "tortoise, turtle, reptile, shell, carapace, animal, wildlife, wild animal, nature, fauna, close-up, head, eye, leg, scale, terrestrial, brown, gray, texture, shell pattern https://pixabay.com/videos/id-81165/",
-                "dur": 10,
-                "credit": "md579",
-                "page": "https://pixabay.com/videos/id-81165/",
+                "id": "pixabay-186188",
+                "url": "https://cdn.pixabay.com/video/2023/10/23/186188-877323682_small.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "tortoise, reptile, wildlife, forest, woodland, autumn, leaf-litter, walking, crawling, shell, tree-root, moss, fallen-leaf, forest-floor, nature, brown, terrestrial, close-up, tranquility, animal https://pixabay.com/videos/id-186188/",
+                "dur": 60,
+                "credit": "OneGod_TheFather",
+                "page": "https://pixabay.com/videos/id-186188/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2612,14 +2612,26 @@
             "footage": "giant tortoise",
             "clips": [
               {
-                "id": "pixabay-164820",
-                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
-                "dur": 10,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-164820/",
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-186188",
+                "url": "https://cdn.pixabay.com/video/2023/10/23/186188-877323682_small.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "tortoise, reptile, wildlife, forest, woodland, autumn, leaf-litter, walking, crawling, shell, tree-root, moss, fallen-leaf, forest-floor, nature, brown, terrestrial, close-up, tranquility, animal https://pixabay.com/videos/id-186188/",
+                "dur": 60,
+                "credit": "OneGod_TheFather",
+                "page": "https://pixabay.com/videos/id-186188/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               },
@@ -2632,18 +2644,6 @@
                 "dur": 10,
                 "credit": "md579",
                 "page": "https://pixabay.com/videos/id-81165/",
-                "license": "Pixabay Content License",
-                "query": "giant tortoise"
-              },
-              {
-                "id": "pixabay-165177",
-                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
-                "dur": 16,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-165177/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2696,6 +2696,18 @@
             "footage": "giant tortoise",
             "clips": [
               {
+                "id": "pixabay-186188",
+                "url": "https://cdn.pixabay.com/video/2023/10/23/186188-877323682_small.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "tortoise, reptile, wildlife, forest, woodland, autumn, leaf-litter, walking, crawling, shell, tree-root, moss, fallen-leaf, forest-floor, nature, brown, terrestrial, close-up, tranquility, animal https://pixabay.com/videos/id-186188/",
+                "dur": 60,
+                "credit": "OneGod_TheFather",
+                "page": "https://pixabay.com/videos/id-186188/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
                 "id": "pixabay-81165",
                 "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
                 "w": 2560,
@@ -2708,26 +2720,14 @@
                 "query": "giant tortoise"
               },
               {
-                "id": "pixabay-165177",
-                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "id": "pixabay-164820",
+                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
-                "dur": 16,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-165177/",
-                "license": "Pixabay Content License",
-                "query": "giant tortoise"
-              },
-              {
-                "id": "pixabay-211254",
-                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
+                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
                 "dur": 10,
-                "credit": "ashrafnaim",
-                "page": "https://pixabay.com/videos/id-211254/",
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-164820/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2762,16 +2762,16 @@
                 "query": "hippo water"
               },
               {
-                "id": "pixabay-109828",
-                "url": "https://cdn.pixabay.com/video/2022/03/06/109828-685694735_medium.mp4",
+                "id": "pixabay-215533",
+                "url": "https://cdn.pixabay.com/video/2024/06/06/215533_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "hippopotamus, hippo, fish, aquarium, underwater, swimming, freshwater, wildlife, mammal, aquatic, zoo, tank, colorful fish, school of fish, aquatic plant, green, close-up, habitat, water, animal https://pixabay.com/videos/id-109828/",
-                "dur": 34,
-                "credit": "Eaktas06",
-                "page": "https://pixabay.com/videos/id-109828/",
+                "text": "hippopotamus, hippo, zoo, wildlife, mammal, animal, feeding, chewing, eating, feeding mat, rubber mat, shallow water, mud, close-up, animal behavior, captive, herd, African wildlife, large animal, nature https://pixabay.com/videos/id-215533/",
+                "dur": 30,
+                "credit": "Joolsmagools",
+                "page": "https://pixabay.com/videos/id-215533/",
                 "license": "Pixabay Content License",
-                "query": "baby hippo"
+                "query": "hippo water"
               }
             ]
           },
@@ -2780,26 +2780,14 @@
             "footage": "tortoise walking",
             "clips": [
               {
-                "id": "pixabay-165177",
-                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "id": "pixabay-81165",
+                "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
-                "dur": 16,
-                "credit": "19168820",
-                "page": "https://pixabay.com/videos/id-165177/",
-                "license": "Pixabay Content License",
-                "query": "giant tortoise"
-              },
-              {
-                "id": "pixabay-211254",
-                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
+                "text": "tortoise, turtle, reptile, shell, carapace, animal, wildlife, wild animal, nature, fauna, close-up, head, eye, leg, scale, terrestrial, brown, gray, texture, shell pattern https://pixabay.com/videos/id-81165/",
                 "dur": 10,
-                "credit": "ashrafnaim",
-                "page": "https://pixabay.com/videos/id-211254/",
+                "credit": "md579",
+                "page": "https://pixabay.com/videos/id-81165/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               },
@@ -2812,6 +2800,18 @@
                 "dur": 10,
                 "credit": "19168820",
                 "page": "https://pixabay.com/videos/id-164820/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
                 "license": "Pixabay Content License",
                 "query": "giant tortoise"
               }
@@ -2880,17 +2880,6 @@
                 "query": "godwit"
               },
               {
-                "id": "commons-91077329",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 1920,
-                "h": 1080,
-                "dur": 58.184000000000005,
-                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
-                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
-                "license": "CC BY 4.0",
-                "query": "godwit"
-              },
-              {
                 "id": "commons-5057288",
                 "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
                 "w": 384,
@@ -2900,6 +2889,17 @@
                 "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
                 "license": "CC BY-SA 3.0",
                 "query": "godwit"
+              },
+              {
+                "id": "commons-4005999",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 30.68,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
               }
             ]
           },
@@ -2907,17 +2907,6 @@
             "text": "It was a bar-tailed godwit, about five months old, carrying a tiny satellite tag.",
             "footage": "godwit",
             "clips": [
-              {
-                "id": "commons-91077329",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 1920,
-                "h": 1080,
-                "dur": 58.184000000000005,
-                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
-                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
-                "license": "CC BY 4.0",
-                "query": "godwit"
-              },
               {
                 "id": "commons-5057288",
                 "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -2938,6 +2927,17 @@
                 "credit": "Aviceda",
                 "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
                 "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-33307059",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1023,
+                "h": 576,
+                "dur": 95.12,
+                "credit": "Marc Plomp",
+                "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
+                "license": "CC BY-SA 3.0 nl",
                 "query": "godwit"
               }
             ]
@@ -3031,17 +3031,6 @@
             "footage": "godwit",
             "clips": [
               {
-                "id": "commons-5057288",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 384,
-                "h": 288,
-                "dur": 70.44,
-                "credit": "Aviceda",
-                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
-                "license": "CC BY-SA 3.0",
-                "query": "godwit"
-              },
-              {
                 "id": "commons-4005999",
                 "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
                 "w": 384,
@@ -3061,6 +3050,17 @@
                 "credit": "Marc Plomp",
                 "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
                 "license": "CC BY-SA 3.0 nl",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178340668",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Waders-1013314%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 16.776,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Waders-1013314,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
                 "query": "godwit"
               }
             ]
@@ -3070,17 +3070,6 @@
             "footage": "godwit",
             "clips": [
               {
-                "id": "commons-4005999",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 384,
-                "h": 288,
-                "dur": 30.68,
-                "credit": "Aviceda",
-                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
-                "license": "CC BY-SA 3.0",
-                "query": "godwit"
-              },
-              {
                 "id": "commons-33307059",
                 "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
                 "w": 1023,
@@ -3092,13 +3081,24 @@
                 "query": "godwit"
               },
               {
-                "id": "commons-178465570",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Godwit-1013374%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "id": "commons-178340668",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Waders-1013314%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
                 "w": 1920,
                 "h": 1080,
-                "dur": 13.64,
+                "dur": 16.776,
                 "credit": "Maoileann",
-                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013374,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "page": "https://commons.wikimedia.org/wiki/File:Waders-1013314,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178339328",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Godwit-1013301%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.152,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013301,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
                 "license": "CC BY-SA 4.0",
                 "query": "godwit"
               }
@@ -3109,40 +3109,40 @@
             "footage": "flock of birds",
             "clips": [
               {
-                "id": "pixabay-142044",
-                "url": "https://cdn.pixabay.com/video/2022/12/07/142044-779071851_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "common crane, crane, bird, wildlife, migration, migratory bird, flight, takeoff, landing, foraging, farmland, field, grassland, autumn, nature, wetland, flock, France, Lac du Der, countryside https://pixabay.com/videos/id-142044/",
-                "dur": 46,
-                "credit": "shivainc",
-                "page": "https://pixabay.com/videos/id-142044/",
-                "license": "Pixabay Content License",
-                "query": "flock of birds"
-              },
-              {
-                "id": "pixabay-74856",
-                "url": "https://cdn.pixabay.com/video/2021/05/22/74856-553838485_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "bird, egret, heron, wading-bird, flock, flight, takeoff, river, stream, wetland, riverbank, water, reed, grass, rock, wildlife, nature, landscape, white, feeding https://pixabay.com/videos/id-74856/",
-                "dur": 27,
-                "credit": "KIMDAEJEUNG",
-                "page": "https://pixabay.com/videos/id-74856/",
-                "license": "Pixabay Content License",
-                "query": "flock of birds"
-              },
-              {
-                "id": "pixabay-209763",
-                "url": "https://cdn.pixabay.com/video/2024/04/28/209763_medium.mp4",
+                "id": "pixabay-202767",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202767-918932865_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "swan, waterfowl, duck, lake, swimming, flock, wildlife, bird, white plumage, blue water, freshwater, nature, ripples, floating, preening, feeding, peaceful, reflection, outdoor, birdwatching https://pixabay.com/videos/id-209763/",
-                "dur": 41,
+                "text": "gull, bird, waterbird, waterfowl, lake, water, flight, takeoff, flock, wildlife, nature, wing, feather, swimming, duck, bird flock, bird in flight, lake surface, ripples, blue water, outdoors https://pixabay.com/videos/id-202767/",
+                "dur": 24,
                 "credit": "NickyPe",
-                "page": "https://pixabay.com/videos/id-209763/",
+                "page": "https://pixabay.com/videos/id-202767/",
                 "license": "Pixabay Content License",
                 "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-280165",
+                "url": "https://cdn.pixabay.com/video/2025/05/19/280165_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gull, black-headed gull, bird, waterbird, seabird, wildlife, flock, water, lake, swimming, flight, takeoff, landing, wing, red leg, white plumage, gray water, reflection, nature, outdoors, water splash https://pixabay.com/videos/id-280165/",
+                "dur": 36,
+                "credit": "artosuraj",
+                "page": "https://pixabay.com/videos/id-280165/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-140118",
+                "url": "https://cdn.pixabay.com/video/2022/11/22/140118-774507981_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gull, seagull, bird, shorebird, beach, shoreline, coast, ocean, sea, wave, surf, sand, wet-sand, water, wildlife, nature, standing, profile, red-leg, gray-wing https://pixabay.com/videos/id-140118/",
+                "dur": 17,
+                "credit": "Natures_Embrace",
+                "page": "https://pixabay.com/videos/id-140118/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
               }
             ]
           },
@@ -3235,40 +3235,40 @@
             "footage": "flock of birds",
             "clips": [
               {
-                "id": "pixabay-74856",
-                "url": "https://cdn.pixabay.com/video/2021/05/22/74856-553838485_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "bird, egret, heron, wading-bird, flock, flight, takeoff, river, stream, wetland, riverbank, water, reed, grass, rock, wildlife, nature, landscape, white, feeding https://pixabay.com/videos/id-74856/",
-                "dur": 27,
-                "credit": "KIMDAEJEUNG",
-                "page": "https://pixabay.com/videos/id-74856/",
-                "license": "Pixabay Content License",
-                "query": "flock of birds"
-              },
-              {
-                "id": "pixabay-209763",
-                "url": "https://cdn.pixabay.com/video/2024/04/28/209763_medium.mp4",
+                "id": "pixabay-280165",
+                "url": "https://cdn.pixabay.com/video/2025/05/19/280165_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "swan, waterfowl, duck, lake, swimming, flock, wildlife, bird, white plumage, blue water, freshwater, nature, ripples, floating, preening, feeding, peaceful, reflection, outdoor, birdwatching https://pixabay.com/videos/id-209763/",
-                "dur": 41,
-                "credit": "NickyPe",
-                "page": "https://pixabay.com/videos/id-209763/",
+                "text": "gull, black-headed gull, bird, waterbird, seabird, wildlife, flock, water, lake, swimming, flight, takeoff, landing, wing, red leg, white plumage, gray water, reflection, nature, outdoors, water splash https://pixabay.com/videos/id-280165/",
+                "dur": 36,
+                "credit": "artosuraj",
+                "page": "https://pixabay.com/videos/id-280165/",
                 "license": "Pixabay Content License",
                 "query": "flock of birds"
               },
               {
-                "id": "pixabay-142044",
-                "url": "https://cdn.pixabay.com/video/2022/12/07/142044-779071851_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "common crane, crane, bird, wildlife, migration, migratory bird, flight, takeoff, landing, foraging, farmland, field, grassland, autumn, nature, wetland, flock, France, Lac du Der, countryside https://pixabay.com/videos/id-142044/",
-                "dur": 46,
-                "credit": "shivainc",
-                "page": "https://pixabay.com/videos/id-142044/",
+                "id": "pixabay-202767",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202767-918932865_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gull, bird, waterbird, waterfowl, lake, water, flight, takeoff, flock, wildlife, nature, wing, feather, swimming, duck, bird flock, bird in flight, lake surface, ripples, blue water, outdoors https://pixabay.com/videos/id-202767/",
+                "dur": 24,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-202767/",
                 "license": "Pixabay Content License",
                 "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-204565",
+                "url": "https://cdn.pixabay.com/video/2024/03/18/204565-924698132_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "ocean, waves, beach, aerial, water, foam, coastline, shore, surf, tide, nature, landscape, blue, sea, rocky, scenic, drone, peaceful, calm, serene https://pixabay.com/videos/id-204565/",
+                "dur": 33,
+                "credit": "MustaKor",
+                "page": "https://pixabay.com/videos/id-204565/",
+                "license": "Pixabay Content License",
+                "query": "ocean waves"
               }
             ]
           },
@@ -3319,14 +3319,25 @@
             "footage": "godwit",
             "clips": [
               {
-                "id": "commons-33307059",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 1023,
-                "h": 576,
-                "dur": 95.12,
-                "credit": "Marc Plomp",
-                "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
-                "license": "CC BY-SA 3.0 nl",
+                "id": "commons-178340668",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Waders-1013314%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 16.776,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Waders-1013314,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178339328",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Godwit-1013301%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.152,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013301,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
                 "query": "godwit"
               },
               {
@@ -3339,17 +3350,6 @@
                 "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013374,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
                 "license": "CC BY-SA 4.0",
                 "query": "godwit"
-              },
-              {
-                "id": "commons-91077329",
-                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-                "w": 1920,
-                "h": 1080,
-                "dur": 58.184000000000005,
-                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
-                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
-                "license": "CC BY 4.0",
-                "query": "godwit"
               }
             ]
           },
@@ -3358,40 +3358,40 @@
             "footage": "flock of birds",
             "clips": [
               {
-                "id": "pixabay-209763",
-                "url": "https://cdn.pixabay.com/video/2024/04/28/209763_medium.mp4",
+                "id": "pixabay-202767",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202767-918932865_medium.mp4",
                 "w": 1280,
                 "h": 720,
-                "text": "swan, waterfowl, duck, lake, swimming, flock, wildlife, bird, white plumage, blue water, freshwater, nature, ripples, floating, preening, feeding, peaceful, reflection, outdoor, birdwatching https://pixabay.com/videos/id-209763/",
-                "dur": 41,
+                "text": "gull, bird, waterbird, waterfowl, lake, water, flight, takeoff, flock, wildlife, nature, wing, feather, swimming, duck, bird flock, bird in flight, lake surface, ripples, blue water, outdoors https://pixabay.com/videos/id-202767/",
+                "dur": 24,
                 "credit": "NickyPe",
-                "page": "https://pixabay.com/videos/id-209763/",
+                "page": "https://pixabay.com/videos/id-202767/",
                 "license": "Pixabay Content License",
                 "query": "flock of birds"
               },
               {
-                "id": "pixabay-142044",
-                "url": "https://cdn.pixabay.com/video/2022/12/07/142044-779071851_medium.mp4",
-                "w": 2560,
-                "h": 1440,
-                "text": "common crane, crane, bird, wildlife, migration, migratory bird, flight, takeoff, landing, foraging, farmland, field, grassland, autumn, nature, wetland, flock, France, Lac du Der, countryside https://pixabay.com/videos/id-142044/",
-                "dur": 46,
-                "credit": "shivainc",
-                "page": "https://pixabay.com/videos/id-142044/",
+                "id": "pixabay-280165",
+                "url": "https://cdn.pixabay.com/video/2025/05/19/280165_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gull, black-headed gull, bird, waterbird, seabird, wildlife, flock, water, lake, swimming, flight, takeoff, landing, wing, red leg, white plumage, gray water, reflection, nature, outdoors, water splash https://pixabay.com/videos/id-280165/",
+                "dur": 36,
+                "credit": "artosuraj",
+                "page": "https://pixabay.com/videos/id-280165/",
                 "license": "Pixabay Content License",
                 "query": "flock of birds"
               },
               {
-                "id": "pixabay-74856",
-                "url": "https://cdn.pixabay.com/video/2021/05/22/74856-553838485_medium.mp4",
+                "id": "pixabay-204565",
+                "url": "https://cdn.pixabay.com/video/2024/03/18/204565-924698132_medium.mp4",
                 "w": 2560,
                 "h": 1440,
-                "text": "bird, egret, heron, wading-bird, flock, flight, takeoff, river, stream, wetland, riverbank, water, reed, grass, rock, wildlife, nature, landscape, white, feeding https://pixabay.com/videos/id-74856/",
-                "dur": 27,
-                "credit": "KIMDAEJEUNG",
-                "page": "https://pixabay.com/videos/id-74856/",
+                "text": "ocean, waves, beach, aerial, water, foam, coastline, shore, surf, tide, nature, landscape, blue, sea, rocky, scenic, drone, peaceful, calm, serene https://pixabay.com/videos/id-204565/",
+                "dur": 33,
+                "credit": "MustaKor",
+                "page": "https://pixabay.com/videos/id-204565/",
                 "license": "Pixabay Content License",
-                "query": "flock of birds"
+                "query": "ocean waves"
               }
             ]
           }
@@ -3501,14 +3501,14 @@
                 "query": "two elephants"
               },
               {
-                "id": "pixabay-16122",
-                "url": "https://cdn.pixabay.com/video/2018/05/10/16122-269128143_medium.mp4",
-                "w": 1920,
-                "h": 1080,
-                "text": "elephant, animal, mammal, wildlife, zoo, enclosure, trunk, tail, walking, turning, mud, stone, rock, gray, outdoor, rear-view, movement, captive-animal, large-animal, pachyderm https://pixabay.com/videos/id-16122/",
-                "dur": 19,
-                "credit": "needvid",
-                "page": "https://pixabay.com/videos/id-16122/",
+                "id": "pixabay-213782",
+                "url": "https://cdn.pixabay.com/video/2024/05/26/213782_medium.mp4",
+                "w": 720,
+                "h": 1280,
+                "text": "elephant, animal, mammal, zoo, enclosure, walking, pair, trunk, gray, grass, tree, nature, wildlife, outdoor, daylight, green, dirt-mound, habitat, fence, summer https://pixabay.com/videos/id-213782/",
+                "dur": 17,
+                "credit": "eulw1982",
+                "page": "https://pixabay.com/videos/id-213782/",
                 "license": "Pixabay Content License",
                 "query": "two elephants"
               },
@@ -3615,14 +3615,14 @@
             "footage": "two elephants",
             "clips": [
               {
-                "id": "pixabay-16122",
-                "url": "https://cdn.pixabay.com/video/2018/05/10/16122-269128143_medium.mp4",
-                "w": 1920,
-                "h": 1080,
-                "text": "elephant, animal, mammal, wildlife, zoo, enclosure, trunk, tail, walking, turning, mud, stone, rock, gray, outdoor, rear-view, movement, captive-animal, large-animal, pachyderm https://pixabay.com/videos/id-16122/",
-                "dur": 19,
-                "credit": "needvid",
-                "page": "https://pixabay.com/videos/id-16122/",
+                "id": "pixabay-213782",
+                "url": "https://cdn.pixabay.com/video/2024/05/26/213782_medium.mp4",
+                "w": 720,
+                "h": 1280,
+                "text": "elephant, animal, mammal, zoo, enclosure, walking, pair, trunk, gray, grass, tree, nature, wildlife, outdoor, daylight, green, dirt-mound, habitat, fence, summer https://pixabay.com/videos/id-213782/",
+                "dur": 17,
+                "credit": "eulw1982",
+                "page": "https://pixabay.com/videos/id-213782/",
                 "license": "Pixabay Content License",
                 "query": "two elephants"
               },
@@ -3723,16 +3723,16 @@
                 "query": "asian elephant"
               },
               {
-                "id": "pixabay-31773",
-                "url": "https://cdn.pixabay.com/video/2020/01/30/31773-394863011_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, African elephant, wildlife, savanna, grassland, safari, nature, wild animal, tusk, trunk, herd, walking, grazing, grass, acacia, tree, landscape, wilderness, Africa, mammal, outdoors, daylight, brown https://pixabay.com/videos/id-31773/",
-                "dur": 11,
-                "credit": "victoriabbosa",
-                "page": "https://pixabay.com/videos/id-31773/",
+                "id": "pixabay-147029",
+                "url": "https://cdn.pixabay.com/video/2023/01/18/147029-790648796_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "elephant, mammal, wildlife, zoo, enclosure, fence, trunk, large-animal, walking, gray, herbivore, captive, foliage, grass, tree, outdoor, nature, daylight, habitat, elephant-ear https://pixabay.com/videos/id-147029/",
+                "dur": 10,
+                "credit": "oleg_golovin",
+                "page": "https://pixabay.com/videos/id-147029/",
                 "license": "Pixabay Content License",
-                "query": "asian elephant"
+                "query": "elephant trunk"
               }
             ]
           },
@@ -3765,16 +3765,16 @@
                 "query": "elephant trunk"
               },
               {
-                "id": "pixabay-248835",
-                "url": "https://cdn.pixabay.com/video/2024/12/26/248835_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, trunk, bathing, tusks, wildlife, pachyderm, animal, wilderness, water, wild, travel, nature https://pixabay.com/videos/id-248835/",
-                "dur": 19,
-                "credit": "Islamicprince_77",
-                "page": "https://pixabay.com/videos/id-248835/",
+                "id": "pixabay-135035",
+                "url": "https://cdn.pixabay.com/video/2022/10/15/135035-760680005_medium.mp4",
+                "w": 720,
+                "h": 1280,
+                "text": "African elephant, elephant, wildlife, savanna, grassland, Kenya, Maasai Mara, safari, nature, mammal, herbivore, trunk, grazing, standing, wilderness, landscape, green, cloudy sky, animal, Africa https://pixabay.com/videos/id-135035/",
+                "dur": 6,
+                "credit": "ucuzucuyorum",
+                "page": "https://pixabay.com/videos/id-135035/",
                 "license": "Pixabay Content License",
-                "query": "elephant trunk"
+                "query": "asian elephant"
               }
             ]
           },
@@ -3795,28 +3795,28 @@
                 "query": "two elephants"
               },
               {
-                "id": "pixabay-16122",
-                "url": "https://cdn.pixabay.com/video/2018/05/10/16122-269128143_medium.mp4",
-                "w": 1920,
-                "h": 1080,
-                "text": "elephant, animal, mammal, wildlife, zoo, enclosure, trunk, tail, walking, turning, mud, stone, rock, gray, outdoor, rear-view, movement, captive-animal, large-animal, pachyderm https://pixabay.com/videos/id-16122/",
-                "dur": 19,
-                "credit": "needvid",
-                "page": "https://pixabay.com/videos/id-16122/",
+                "id": "pixabay-213782",
+                "url": "https://cdn.pixabay.com/video/2024/05/26/213782_medium.mp4",
+                "w": 720,
+                "h": 1280,
+                "text": "elephant, animal, mammal, zoo, enclosure, walking, pair, trunk, gray, grass, tree, nature, wildlife, outdoor, daylight, green, dirt-mound, habitat, fence, summer https://pixabay.com/videos/id-213782/",
+                "dur": 17,
+                "credit": "eulw1982",
+                "page": "https://pixabay.com/videos/id-213782/",
                 "license": "Pixabay Content License",
                 "query": "two elephants"
               },
               {
-                "id": "pixabay-135035",
-                "url": "https://cdn.pixabay.com/video/2022/10/15/135035-760680005_medium.mp4",
-                "w": 720,
-                "h": 1280,
-                "text": "African elephant, elephant, wildlife, savanna, grassland, Kenya, Maasai Mara, safari, nature, mammal, herbivore, trunk, grazing, standing, wilderness, landscape, green, cloudy sky, animal, Africa https://pixabay.com/videos/id-135035/",
-                "dur": 6,
-                "credit": "ucuzucuyorum",
-                "page": "https://pixabay.com/videos/id-135035/",
+                "id": "pixabay-218642",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218642_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "elephant, African elephant, mammal, wildlife, walking, Namibia, Etosha National Park, Africa, dry riverbed, rocky landscape, shrub, tree, trunk, tusk, nature, wilderness, safari, elephant walk, side view, desert, conservation https://pixabay.com/videos/id-218642/",
+                "dur": 11,
+                "credit": "BlenderTimer",
+                "page": "https://pixabay.com/videos/id-218642/",
                 "license": "Pixabay Content License",
-                "query": "asian elephant"
+                "query": "elephant trunk"
               }
             ]
           },
@@ -3825,16 +3825,28 @@
             "footage": "two elephants",
             "clips": [
               {
-                "id": "pixabay-16122",
-                "url": "https://cdn.pixabay.com/video/2018/05/10/16122-269128143_medium.mp4",
-                "w": 1920,
-                "h": 1080,
-                "text": "elephant, animal, mammal, wildlife, zoo, enclosure, trunk, tail, walking, turning, mud, stone, rock, gray, outdoor, rear-view, movement, captive-animal, large-animal, pachyderm https://pixabay.com/videos/id-16122/",
-                "dur": 19,
-                "credit": "needvid",
-                "page": "https://pixabay.com/videos/id-16122/",
+                "id": "pixabay-213782",
+                "url": "https://cdn.pixabay.com/video/2024/05/26/213782_medium.mp4",
+                "w": 720,
+                "h": 1280,
+                "text": "elephant, animal, mammal, zoo, enclosure, walking, pair, trunk, gray, grass, tree, nature, wildlife, outdoor, daylight, green, dirt-mound, habitat, fence, summer https://pixabay.com/videos/id-213782/",
+                "dur": 17,
+                "credit": "eulw1982",
+                "page": "https://pixabay.com/videos/id-213782/",
                 "license": "Pixabay Content License",
                 "query": "two elephants"
+              },
+              {
+                "id": "pixabay-218642",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218642_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "elephant, African elephant, mammal, wildlife, walking, Namibia, Etosha National Park, Africa, dry riverbed, rocky landscape, shrub, tree, trunk, tusk, nature, wilderness, safari, elephant walk, side view, desert, conservation https://pixabay.com/videos/id-218642/",
+                "dur": 11,
+                "credit": "BlenderTimer",
+                "page": "https://pixabay.com/videos/id-218642/",
+                "license": "Pixabay Content License",
+                "query": "elephant trunk"
               },
               {
                 "id": "pixabay-135035",
@@ -3845,18 +3857,6 @@
                 "dur": 6,
                 "credit": "ucuzucuyorum",
                 "page": "https://pixabay.com/videos/id-135035/",
-                "license": "Pixabay Content License",
-                "query": "asian elephant"
-              },
-              {
-                "id": "pixabay-31773",
-                "url": "https://cdn.pixabay.com/video/2020/01/30/31773-394863011_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, African elephant, wildlife, savanna, grassland, safari, nature, wild animal, tusk, trunk, herd, walking, grazing, grass, acacia, tree, landscape, wilderness, Africa, mammal, outdoors, daylight, brown https://pixabay.com/videos/id-31773/",
-                "dur": 11,
-                "credit": "victoriabbosa",
-                "page": "https://pixabay.com/videos/id-31773/",
                 "license": "Pixabay Content License",
                 "query": "asian elephant"
               }
@@ -3879,26 +3879,26 @@
                 "query": "elephant trunk"
               },
               {
-                "id": "pixabay-248835",
-                "url": "https://cdn.pixabay.com/video/2024/12/26/248835_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, trunk, bathing, tusks, wildlife, pachyderm, animal, wilderness, water, wild, travel, nature https://pixabay.com/videos/id-248835/",
-                "dur": 19,
-                "credit": "Islamicprince_77",
-                "page": "https://pixabay.com/videos/id-248835/",
-                "license": "Pixabay Content License",
-                "query": "elephant trunk"
-              },
-              {
-                "id": "pixabay-213782",
-                "url": "https://cdn.pixabay.com/video/2024/05/26/213782_medium.mp4",
+                "id": "pixabay-135035",
+                "url": "https://cdn.pixabay.com/video/2022/10/15/135035-760680005_medium.mp4",
                 "w": 720,
                 "h": 1280,
-                "text": "elephant, animal, mammal, zoo, enclosure, walking, pair, trunk, gray, grass, tree, nature, wildlife, outdoor, daylight, green, dirt-mound, habitat, fence, summer https://pixabay.com/videos/id-213782/",
-                "dur": 17,
-                "credit": "eulw1982",
-                "page": "https://pixabay.com/videos/id-213782/",
+                "text": "African elephant, elephant, wildlife, savanna, grassland, Kenya, Maasai Mara, safari, nature, mammal, herbivore, trunk, grazing, standing, wilderness, landscape, green, cloudy sky, animal, Africa https://pixabay.com/videos/id-135035/",
+                "dur": 6,
+                "credit": "ucuzucuyorum",
+                "page": "https://pixabay.com/videos/id-135035/",
+                "license": "Pixabay Content License",
+                "query": "asian elephant"
+              },
+              {
+                "id": "pixabay-6447",
+                "url": "https://cdn.pixabay.com/video/2016/11/16/6447-191882653_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "elephant, African elephant, wildlife, mammal, savanna, Africa, Tanzania, Serengeti, herd, walking, drinking, trunk, tusk, waterhole, wetland, grassland, wild animal, nature, habitat, safari, water, grass https://pixabay.com/videos/id-6447/",
+                "dur": 15,
+                "credit": "micegreens",
+                "page": "https://pixabay.com/videos/id-6447/",
                 "license": "Pixabay Content License",
                 "query": "elephant trunk"
               }
@@ -3921,28 +3921,28 @@
                 "query": "asian elephant"
               },
               {
-                "id": "pixabay-31773",
-                "url": "https://cdn.pixabay.com/video/2020/01/30/31773-394863011_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, African elephant, wildlife, savanna, grassland, safari, nature, wild animal, tusk, trunk, herd, walking, grazing, grass, acacia, tree, landscape, wilderness, Africa, mammal, outdoors, daylight, brown https://pixabay.com/videos/id-31773/",
-                "dur": 11,
-                "credit": "victoriabbosa",
-                "page": "https://pixabay.com/videos/id-31773/",
+                "id": "pixabay-123027",
+                "url": "https://cdn.pixabay.com/video/2022/07/03/123027-726548100_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "African elephant, elephant, trunk, tusk, feeding, grass, zoo, enclosure, wildlife, mammal, herbivore, captive, animal, tree stump, greenery, outdoor, large animal, woodland, reaching, bark https://pixabay.com/videos/id-123027/",
+                "dur": 22,
+                "credit": "jersnav",
+                "page": "https://pixabay.com/videos/id-123027/",
                 "license": "Pixabay Content License",
                 "query": "asian elephant"
               },
               {
-                "id": "pixabay-248835",
-                "url": "https://cdn.pixabay.com/video/2024/12/26/248835_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "elephant, trunk, bathing, tusks, wildlife, pachyderm, animal, wilderness, water, wild, travel, nature https://pixabay.com/videos/id-248835/",
-                "dur": 19,
-                "credit": "Islamicprince_77",
-                "page": "https://pixabay.com/videos/id-248835/",
+                "id": "pixabay-81782",
+                "url": "https://cdn.pixabay.com/video/2021/07/17/81782-577017347_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "elephant, pachyderm, tusks, mammal, wildlife, outdoor, conservation, safari, creature, national park, animal, wild animal, wilderness, nature, water, grassland, safari park, habitat, eco-friendly, environment https://pixabay.com/videos/id-81782/",
+                "dur": 7,
+                "credit": "juwelfahim48",
+                "page": "https://pixabay.com/videos/id-81782/",
                 "license": "Pixabay Content License",
-                "query": "elephant trunk"
+                "query": "asian elephant"
               }
             ]
           }
@@ -4220,18 +4220,6 @@
                 "query": "gorilla"
               },
               {
-                "id": "pixabay-4104",
-                "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
-                "w": 1280,
-                "h": 720,
-                "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
-                "dur": 16,
-                "credit": "chrisjmit",
-                "page": "https://pixabay.com/videos/id-4104/",
-                "license": "Pixabay Content License",
-                "query": "gorilla"
-              },
-              {
                 "id": "pixabay-164571",
                 "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
                 "w": 1280,
@@ -4242,6 +4230,18 @@
                 "page": "https://pixabay.com/videos/id-164571/",
                 "license": "Pixabay Content License",
                 "query": "gorilla mother"
+              },
+              {
+                "id": "pixabay-4104",
+                "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
+                "dur": 16,
+                "credit": "chrisjmit",
+                "page": "https://pixabay.com/videos/id-4104/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
               }
             ]
           },
@@ -4718,78 +4718,90 @@
         "query": "yorkshire terrier"
       },
       {
-        "id": "pixabay-26296",
-        "url": "https://cdn.pixabay.com/video/2019/08/26/26296-357839005_medium.mp4",
-        "w": 2560,
+        "id": "pixabay-122967",
+        "url": "https://cdn.pixabay.com/video/2022/07/03/122967-726547939_medium.mp4",
+        "w": 2732,
         "h": 1440,
-        "text": "horse, foal, herd, pasture, grassland, hill, mane, grazing, equine, mammal, animal, countryside, landscape, rural, green, blue-sky, rock, standing, cream-horse, brown-horse, outdoors https://pixabay.com/videos/id-26296/",
-        "dur": 18,
-        "credit": "adege",
-        "page": "https://pixabay.com/videos/id-26296/",
+        "text": "horse, white horse, equine, animal, livestock, halter, paddock, pasture, fence, farm, rural, mane, head, standing, looking, close-up, outdoor, overcast, autumn, calm https://pixabay.com/videos/id-122967/",
+        "dur": 14,
+        "credit": "Boal",
+        "page": "https://pixabay.com/videos/id-122967/",
         "license": "Pixabay Content License",
         "query": "horse face"
       },
       {
-        "id": "pixabay-387962",
-        "url": "https://cdn.pixabay.com/video/2026/11/09/387962_medium.mp4",
-        "w": 2560,
-        "h": 1440,
-        "text": "humpback, whale, breach, ocean, sea, marine, wildlife, nature, water, splash, aquatic, underwater, marine life, slow motion, blue, majestic, powerful, giant, natural wonder, humpback whale https://pixabay.com/videos/id-387962/",
-        "dur": 7,
-        "credit": "MrTatheer",
-        "page": "https://pixabay.com/videos/id-387962/",
-        "license": "Pixabay Content License",
-        "query": "whale underwater"
-      },
-      {
-        "id": "pixabay-45614",
-        "url": "https://cdn.pixabay.com/video/2020/07/26/45614-443528234_medium.mp4",
+        "id": "pixabay-30966",
+        "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
         "w": 1280,
         "h": 720,
-        "text": "cat, kitten, pet, animal, domestic cat, cat face, animal world, cute, view https://pixabay.com/videos/id-45614/",
-        "dur": 15,
-        "credit": "JeannieMiller",
-        "page": "https://pixabay.com/videos/id-45614/",
+        "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
+        "dur": 24,
+        "credit": "caelan",
+        "page": "https://pixabay.com/videos/id-30966/",
         "license": "Pixabay Content License",
-        "query": "cat face"
+        "query": "bottlenose dolphin"
+      },
+      {
+        "id": "pixabay-164569",
+        "url": "https://cdn.pixabay.com/video/2023/05/26/164569-830873616_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "gorilla, great ape, primate, mammal, wildlife, animal, feeding, eating, chewing, foraging, herbivore, vegetation, fern, forest, jungle, sitting, arm movement, black fur, close-up, nature https://pixabay.com/videos/id-164569/",
+        "dur": 16,
+        "credit": "Eaktas06",
+        "page": "https://pixabay.com/videos/id-164569/",
+        "license": "Pixabay Content License",
+        "query": "gorilla mother"
+      },
+      {
+        "id": "pixabay-388020",
+        "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+        "dur": 7,
+        "credit": "MrTatheer",
+        "page": "https://pixabay.com/videos/id-388020/",
+        "license": "Pixabay Content License",
+        "query": "gorilla"
       }
     ],
     "outro_clips": [
       {
-        "id": "pixabay-209763",
-        "url": "https://cdn.pixabay.com/video/2024/04/28/209763_medium.mp4",
-        "w": 1280,
-        "h": 720,
-        "text": "swan, waterfowl, duck, lake, swimming, flock, wildlife, bird, white plumage, blue water, freshwater, nature, ripples, floating, preening, feeding, peaceful, reflection, outdoor, birdwatching https://pixabay.com/videos/id-209763/",
-        "dur": 41,
-        "credit": "NickyPe",
-        "page": "https://pixabay.com/videos/id-209763/",
+        "id": "pixabay-131517",
+        "url": "https://cdn.pixabay.com/video/2022/09/16/131517-750742257_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "elephant, trunk, tusk, mammal, wildlife, animal, raised-trunk, enclosure, zoo, sand, barrier, dusty, gray, close-up, overhead-view, standing, alert, ear, wrinkled-skin, captivity https://pixabay.com/videos/id-131517/",
+        "dur": 8,
+        "credit": "oleg_golovin",
+        "page": "https://pixabay.com/videos/id-131517/",
         "license": "Pixabay Content License",
-        "query": "flock of birds"
+        "query": "asian elephant"
       },
       {
-        "id": "pixabay-16122",
-        "url": "https://cdn.pixabay.com/video/2018/05/10/16122-269128143_medium.mp4",
-        "w": 1920,
-        "h": 1080,
-        "text": "elephant, animal, mammal, wildlife, zoo, enclosure, trunk, tail, walking, turning, mud, stone, rock, gray, outdoor, rear-view, movement, captive-animal, large-animal, pachyderm https://pixabay.com/videos/id-16122/",
-        "dur": 19,
-        "credit": "needvid",
-        "page": "https://pixabay.com/videos/id-16122/",
-        "license": "Pixabay Content License",
-        "query": "two elephants"
-      },
-      {
-        "id": "pixabay-164571",
-        "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
+        "id": "pixabay-30966",
+        "url": "https://cdn.pixabay.com/video/2020/01/06/30966-384234013_medium.mp4",
         "w": 1280,
         "h": 720,
-        "text": "gorilla, monkey, primate, zoo, wildlife, animal, enclosure, sitting, back view, branch, stick, grass, log, forest, habitat, outdoor, greenery, captivity, mammal, nature, great ape https://pixabay.com/videos/id-164571/",
-        "dur": 10,
-        "credit": "Eaktas06",
-        "page": "https://pixabay.com/videos/id-164571/",
+        "text": "dolphin, aquarium, underwater, swimming, marine mammal, aquatic, animal, wildlife, blue water, water, pool, water surface, dorsal fin, tail, gliding, marine life, aquarium tank, bubble, nature, exhibit https://pixabay.com/videos/id-30966/",
+        "dur": 24,
+        "credit": "caelan",
+        "page": "https://pixabay.com/videos/id-30966/",
         "license": "Pixabay Content License",
-        "query": "gorilla mother"
+        "query": "bottlenose dolphin"
+      },
+      {
+        "id": "pixabay-4104",
+        "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
+        "dur": 16,
+        "credit": "chrisjmit",
+        "page": "https://pixabay.com/videos/id-4104/",
+        "license": "Pixabay Content License",
+        "query": "gorilla"
       }
     ]
   }

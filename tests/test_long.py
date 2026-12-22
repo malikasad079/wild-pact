@@ -198,6 +198,9 @@ def test_a_voice_that_drops_out_is_replaced_for_the_whole_video(tmp_path, monkey
     assert len(first) == 2 and len(used) == 2 and used[0] != used[1]
     render._voice_once(["Hi.", "Hi."], "en-US-AndrewNeural", tmp_path)
     assert len(used) == 2                                   # recorded once, reused after a break
+    monkeypatch.setattr(render, "LONG_PACE", 10)
+    render._voice_once(["Hi.", "Hi."], "en-US-AndrewNeural", tmp_path)
+    assert len(used) == 3                                   # another pace: recorded again
 
 
 def test_only_the_right_animal_gets_in():
@@ -207,6 +210,9 @@ def test_only_the_right_animal_gets_in():
     assert not ok({"text": "whale, diver, underwater"}, "whale underwater")
     assert ok({"text": "cat, kitten, pet"}, "cat lying") and ok({"text": "turtle, tortoise"}, "giant tortoise")
     assert ok({"text": "sea, coast"}, "ocean waves")
+    assert not ok({"text": "equestrian statue, horse"}, "horse hooves")
+    assert not ok({"text": "cat, pumpkin, Halloween"}, "black white cat")
+    assert not ok({"text": "orca, killer whale, dolphin"}, "dolphin swimming")
 
 
 def test_long_captions_leave_no_lone_last_word(tmp_path):

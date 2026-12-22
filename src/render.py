@@ -17,7 +17,7 @@ from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.soundtrack import mood_for
 from src.vision import shows_animal
-from src.voice import Line, narrate
+from src.voice import LONG_PACE, Line, narrate
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
@@ -416,8 +416,9 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
     """Narrate, and keep the result: a run that is cut off later does not have to voice 100 lines again."""
     saved = work / "lines.json"
     if saved.exists():
-        old = [Line(x["text"], Path(x["audio"]), x["dur"], [tuple(t) for t in x["words"]])
-               for x in json.loads(saved.read_text(encoding="utf-8"))]
+        data = json.loads(saved.read_text(encoding="utf-8"))
+        data = data if isinstance(data, dict) and data.get("pace") == LONG_PACE else {"lines": []}   # another pace: again
+        old = [Line(x["text"], Path(x["audio"]), x["dur"], [tuple(t) for t in x["words"]]) for x in data["lines"]]
         if [x.text for x in old] == texts and all(x.audio.exists() for x in old):
             print("[voice] narration already recorded")
             return old
@@ -431,8 +432,8 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
             print(f"[voice] {v} is not answering, recording the whole video with another voice")
     if not lines:
         raise last or RuntimeError("no voice")
-    saved.write_text(json.dumps([{"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words}
-                                 for x in lines]), encoding="utf-8")
+    saved.write_text(json.dumps({"pace": LONG_PACE, "lines": [
+        {"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words} for x in lines]}), encoding="utf-8")
     return lines
 
 
