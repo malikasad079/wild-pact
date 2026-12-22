@@ -107,12 +107,25 @@ def test_goat_kids_are_goats_but_children_stay_out():
     assert not relevant({"id": "pixabay-3", "text": "dog, kid, playing"}, "dog")
 
 
-def test_captions_in_a_row_are_not_a_script_and_a_clip_is_shown_once():
+def test_breed_story_waits_instead_of_showing_other_dogs(monkeypatch):
+    import pytest
+    from src.render import NoFootage
+    monkeypatch.setattr(match, "library", lambda q, portrait=True, story=False: _shots(3))
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: True)
+    script = {"kind": "true", "lines": [{"text": "Togo runs.", "footage": "husky"}]}
+    with pytest.raises(NoFootage):
+        match.align(script, strict=True)
+    match.align(script)                                                             # your own Studio script: never blocked
+    assert "moment" not in script["lines"][0]
+
+
+def test_captions_in_a_row_are_not_a_script_and_a_clip_is_shown_twice_at_most():
     assert len(funny._voice_problems([{"text": "He walks like a king."}, {"text": "He sits like a king."},
                                       {"text": "Then he sleeps as if nothing happened."}])) == 2
     shots = _shots(3)
-    shots[1]["clip"] = shots[0]["clip"]
-    assert match.shot_problems([{"shot": "S1", "text": "one"}, {"shot": "S2", "text": "two"}], shots)
+    shots[1]["clip"] = shots[2]["clip"] = shots[0]["clip"]
+    lines = [{"shot": f"S{i}", "text": "one"} for i in (1, 2, 3)]
+    assert match.shot_problems(lines, shots) and not match.shot_problems(lines[:2], shots)
 
 
 def test_scenery_is_only_a_place_without_an_animal():

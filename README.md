@@ -87,6 +87,8 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
   pass scores each line against its picture; lines that don't match are rewritten or cut.
 * **True stories and your own Studio scripts keep their words** (facts are never changed to fit a clip). Each line gets
   the moment that fits it best. If no free clip shows an action, a calm shot that doesn't contradict the line is used.
+* **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story about one breed
+  needs 5 clips of that breed. Otherwise the script waits in the queue and the next one goes out.
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.

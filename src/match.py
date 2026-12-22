@@ -35,7 +35,7 @@ from src.llm import LLMError, extract_json, generate_json
 SEEN_ACTIONS = DATA / "clip_actions.json"
 KEEP = 1500                     # remembered clips (oldest forgotten first)
 POOL = 14                       # clips watched for one Short
-POOL_SECONDS = 420
+POOL_SECONDS = 270
 FRESH_DAYS = 21
 MIN_SHOTS = 6                   # fewer different moments than this: not enough to write a script from
 MIN_MOMENT = 1.2
@@ -54,6 +54,9 @@ BREED = re.compile(r"\b(husky|akita|collie|terrier|yorkshire|shepherd|retriever|
 PLACES = {"snowstorm": "snowstorm", "snow": "snow forest", "ice": "sea ice", "ocean": "ocean waves", "sea": "ocean waves",
           "waves": "ocean waves", "mountains": "mountains snow", "mountain": "mountains snow", "station": "train station",
           "train": "train station", "river": "river forest", "reef": "coral reef", "savanna": "savanna sunset"}
+VEHICLE = re.compile(r"\b(train|car|cars|road|truck|bus|ship|boat|city|building|house)s?\b", re.I)
+MIN_BREED_CLIPS = 5             # a story about one breed needs this many different clips of it
+MIN_LIVELY = 3                  # a comedy where nothing happens is not funny: that animal waits for better clips
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
@@ -254,7 +257,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
                  and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
         rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
     if story and len({c["id"] for row in rows for _, c in row}) < size:       # rare animal: Wikimedia Commons as well
-        for q in queries[:3]:
+        for q in queries[:6]:
             rows.append([(q, c) for c in search_commons(q, portrait) if relevant(c, q) and right_animal(c, q)
                          and 3 <= (c["dur"] or 5) <= 120])
     print(f"[match] clips to choose from: {len({c['id'] for row in rows for _, c in row})}")
@@ -282,7 +285,8 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     for q in places:                               # a storm or a station is part of the story: one or two real views of it
         for clip in find_clips(PLACES[q], portrait, need=6, exclude=tried)[:4]:
             path = download(clip)
-            if path and clear_picture(path) and (moments := watch(clip, path, q)):
+            if path and clear_picture(path) and (moments := watch(clip, path, q)) and (
+                    q in ("train", "station") or not VEHICLE.search(moments[0]["action"])):
                 pool.append({**clip, "query": q, "moments": moments[:1]})
                 break
     shots = number(pool)
@@ -318,15 +322,17 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
             continue
         used.append(sid)
         s = by_id[sid]
-        room = max(9, round((s["end"] - s["start"]) * WORDS_PER_SECOND) + 4)
+        room = max(12, round((s["end"] - s["start"]) * WORDS_PER_SECOND) + 6)
         words = len(str(x.get("text", "")).split())
         if words > room:
             p.append(f"line {i} has {words} words but shot {sid} only lasts {s['end'] - s['start']:.0f} s: "
                      f"max {room} words or a longer shot")
+    if len(set(used)) < len(used):
+        p.append("use each shot once")
     clips = [by_id[s]["clip"]["id"] for s in used]
-    twice = sorted({s for s, c in zip(used, clips) if clips.count(c) > 1})
-    if twice:
-        p.append(f"{', '.join(twice)} come from the same clip: use one of them and other shots for the rest")
+    often = sorted({s for s, c in zip(used, clips) if clips.count(c) > 2})
+    if often:
+        p.append(f"{', '.join(often)} come from the same clip: use at most two of them")
     return p
 
 
@@ -391,7 +397,7 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
         rows = [r for r in d.get("lines") or [] if isinstance(r, dict) and str(r.get("shot")) in by_id]
         return [] if len(rows) >= 0.8 * len(lines) else [f"give all {len(lines)} lines a shot id from the list"]
     data, _ = generate_json("You are a careful video editor. Reply with JSON only.", user, 1800, validate=check)
-    given = 0
+    given, uses = 0, {s["id"]: 0 for s in shots}
     for r in data["lines"]:
         try:
             line, shot, score = lines[int(r["line"]) - 1], by_id[str(r["shot"])], float(r.get("score", 0))
@@ -399,24 +405,38 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
             continue
         if int(r["line"]) < 1 or line.get("moment") or score < least:
             continue                                          # a bad fit: that line is searched by name, as before
+        animals = [s for s in shots if not is_scenery(s["clip"].get("query", "animal"))]
+        if uses[shot["id"]] and shot not in animals and animals:               # a landscape is shown once
+            shot = min(animals, key=lambda s: uses[s["id"]])
+        uses[shot["id"]] += 1
         attach(line, shot, score)
         given += 1
     return given
 
 
-def align(script: dict) -> None:
-    """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best."""
+def align(script: dict, strict: bool = False) -> None:
+    """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best.
+    `strict` (daily videos): raises NoFootage when a story about one breed could only be told with other dogs."""
+    from src.render import NoFootage
     lines = script.get("lines") or []
+    breed = script.get("kind") != "funny" and BREED.search(" ".join(x.get("footage", "") for x in lines))
     if not lines or script.get("visual") == "illustrated" or any(x.get("moment") for x in lines):
         return
     try:
         shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
                         story=script.get("kind") != "funny")
         if shots:
+            if breed and len({s["clip"]["id"] for s in shots if not is_scenery(s["clip"].get("query", "x"))}) \
+                    < MIN_BREED_CLIPS:
+                shots = []
+        if shots:
             # a named breed: the right dog in a calm shot beats a perfect action by a poodle
-            breed = script.get("kind") != "funny" and BREED.search(" ".join(x["footage"] for x in lines))
             assign(lines, shots, reuse=len(shots) < len(lines) * 1.5, least=0 if breed else MIN_FIT)
             report(lines)
+        if breed and not shots and strict and can_see():
+            raise NoFootage(f"too few free clips of the right breed ({breed.group(0)}) for this story")
+    except NoFootage:
+        raise
     except Exception as exc:  # noqa: BLE001  (matching must never cost us the daily video)
         print(f"[match] skipped, clips are searched by name: {str(exc)[:200]}")
 

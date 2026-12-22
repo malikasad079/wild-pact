@@ -226,7 +226,9 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
     except Exception as exc:  # noqa: BLE001
         print(f"[funny] clips could not be watched: {str(exc)[:160]}")
         return None
-    if not shots:
+    lively = len({s["clip"]["id"] for s in shots if s["energy"] == "lively"})
+    if lively < match.MIN_LIVELY:
+        print(f"[funny] '{seed['id']}': only {lively} clips where something happens")
         return None
     by_id = {s["id"]: s for s in shots}
     best, notes = None, ""
@@ -258,7 +260,8 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
         notes = "\n\nAn editor compared your last draft with the pictures. Its lines were:\n" + "\n".join(
             f"{n}. ({x['shot']}) {x['text']}" for n, x in enumerate(data["lines"], 1)) + "\nThese do NOT match: " + "; ".join(
             f"line {n}: {why or 'the shot does not show it'}" for n, _, why in bad) + ". Rewrite those lines about what "            "their shot really shows, or choose another shot. Keep the lines that matched."
-        time.sleep(50)                                # the free writer counts tokens per minute
+        if i + 1 < rounds:
+            time.sleep(50)                            # the free writer counts tokens per minute
     if not best:
         return None
     lines = best[1]["lines"]
@@ -286,20 +289,23 @@ def write_funny_short(seed_id: str | None = None, rounds: int = 3) -> dict:
     """First uses the hand-written scripts in content/funny.json (one each), then has the LLM write new ones."""
     b = bank()
     done = _used_ready() | _recent()
+    # an animal whose free clips can really show a funny story; up to three are tried
+    ideas = [(pick_seed(r["id"]), r) for r in b["ready"] if (r["id"] == seed_id if seed_id else r["id"] not in done)]
+    ideas += [] if ideas and seed_id else [(pick_seed(seed_id), None) for _ in range(1 if seed_id else 3)]
+    for seed, idea in ideas[:3] if match.can_see() else []:
+        style = idea["style"] if idea else pick_style()
+        fitted = _from_shots(seed, style, idea)
+        if fitted:
+            return {**fitted, "format": "funny_ready_" + style} if idea else fitted
+        print(f"[funny] '{seed['id']}' cannot be shown well today")
     for r in b["ready"]:
         if (seed_id and r["id"] != seed_id) or (not seed_id and r["id"] in done):
             continue
         seed = pick_seed(r["id"])
         if not funny_problems(r, seed):
-            fitted = _from_shots(seed, r["style"], r)             # its jokes, told over shots that really show them
-            if fitted:
-                return {**fitted, "format": "funny_ready_" + r["style"]}
             print(f"[funny] hand-written script: {r['title']}")
             return _finish(r, seed, "funny_ready_" + r["style"], "hand-written")
     seed, style = pick_seed(seed_id), pick_style()
-    fitted = _from_shots(seed, style)
-    if fitted:
-        return fitted
     last: Exception | None = None
     for i in range(rounds):
         try:

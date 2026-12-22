@@ -55,7 +55,7 @@ concurrency:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 60     # two Shorts, ~8-14 min each (clips are watched first)
+    timeout-minutes: 75     # two Shorts, ~8-14 min each (clips are watched first)
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}

@@ -212,9 +212,11 @@ def teaser_after(path: Path | None) -> str:
     return ""
 
 
-def next_queued(funny: bool) -> tuple[dict, Path] | None:
+def next_queued(funny: bool, skip: set[str] = frozenset()) -> tuple[dict, Path] | None:
     """Hand-written scripts in studio/queue/ go out first, in file-name order (funny ones in the funny slot)."""
     for f in sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []:
+        if f.name in skip:
+            continue
         try:
             script = parse_script(f.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001  (a broken file must never stop the daily Short)

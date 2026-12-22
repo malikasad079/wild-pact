@@ -130,15 +130,20 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
         return 0
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         from src.studio import next_queued
-        queued = None if story else next_queued(funny=False)
-        if queued:                                   # hand-written Gen Z scripts in studio/queue/ go first
+        waiting: set[str] = set()
+        for _ in range(0 if story else 4):           # hand-written scripts in studio/queue/ go first
+            queued = next_queued(funny=False, skip=waiting)
+            if not queued:
+                break
             try:
                 return _finish_short(queued[0], slot, dry, render_short, queued[1])
-            except NoFootage as exc:                 # stays in the queue; today gets another story
-                print(f"[short] {exc}; telling another story today")
+            except NoFootage as exc:                 # stays in the queue; today gets the next one
+                print(f"[short] {queued[1].name}: {exc}; telling another story today")
+                waiting.add(queued[1].name)
         for attempt in range(3):
             try:
-                return _finish_short(_story_script(story if not attempt else None), slot, dry, render_short)
+                return _finish_short(_story_script(story if not attempt else None), slot, dry, render_short,
+                                     strict=attempt < 2)
             except NoFootage as exc:
                 print(f"[short] {exc}; trying another story")
                 if attempt == 2:
@@ -164,10 +169,10 @@ def _come_back(script: dict, queue_file) -> None:
         script["next_up"] = teaser_after(queue_file)
 
 
-def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None) -> int:
+def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None, strict: bool = True) -> int:
     from src.match import align
     _come_back(script, queue_file)
-    align(script)                       # funny scripts are already written from their shots; stories are matched here
+    align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))
