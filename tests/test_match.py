@@ -132,3 +132,15 @@ def test_scenery_is_only_a_place_without_an_animal():
     assert match.is_scenery("snowstorm") or "snowstorm" in match.PLACES
     assert not match.is_scenery("husky snow")
     assert all(match.is_scenery(p) for p in match.PLACES)
+
+
+def test_daily_limit_moves_on_at_once(monkeypatch):
+    from src import llm
+    slept, asked = [], []
+    monkeypatch.setattr(llm.time, "sleep", slept.append)
+
+    def used_up(s, u, n):
+        asked.append(1)
+        raise llm.LLMError("HTTP 429 tokens per day (TPD)")
+    monkeypatch.setattr(llm, "_providers", lambda: iter([("groq:a", used_up), ("cloudflare:b", lambda s, u, n: '{"a": 1}')]))
+    assert llm.generate_json("s", "u")[1] == "cloudflare:b" and len(asked) == 1 and not slept

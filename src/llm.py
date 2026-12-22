@@ -1,4 +1,4 @@
-"""Free LLM chain: Groq -> OpenRouter free -> Pollinations (keyed, then anonymous). No paid API."""
+"""Free LLM chain: Groq -> Cloudflare Workers AI -> Groq (small model) -> OpenRouter free -> Pollinations (keyed, then anonymous). No paid API."""
 from __future__ import annotations
 
 import json
@@ -57,9 +57,17 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
 def _providers():
     groq = os.getenv("GROQ_API_KEY")
     if groq:
-        for model in [m for m in (os.getenv("GROQ_MODEL"),) if m] + ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]:
+        for model in [m for m in (os.getenv("GROQ_MODEL"),) if m] + ["openai/gpt-oss-120b"]:
             yield f"groq:{model}", lambda s, u, n, m=model: _post(
                 "https://api.groq.com/openai/v1/chat/completions", groq, m, s, u, n, json_mode=True)
+    acc, tok = (os.getenv(k, "").strip() for k in ("CF_ACCOUNT_ID", "CF_API_TOKEN"))
+    if acc and tok:                                 # the same writer on Cloudflare's free allowance when Groq's day is used up
+        yield "cloudflare:gpt-oss-120b", lambda s, u, n: _post(
+            f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok,
+            "@cf/openai/gpt-oss-120b", s, u, n)
+    if groq:                                        # smaller and weaker: scripts and checks only as a later choice
+        yield "groq:openai/gpt-oss-20b", lambda s, u, n: _post(
+            "https://api.groq.com/openai/v1/chat/completions", groq, "openai/gpt-oss-20b", s, u, n, json_mode=True)
     orr = os.getenv("OPENROUTER_API_KEY")
     if orr:
         yield "openrouter", lambda s, u, n: _post(
@@ -98,7 +106,8 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
             except LLMError as exc:
                 msg = str(exc)
                 errors.append(f"{name}: {msg[:260]}")
-                if any(k in msg for k in ("429", "402", "503", "FREE_LIMIT", "at its limit")) and attempt < tries - 1:
+                if any(k in msg for k in ("429", "402", "503", "FREE_LIMIT", "at its limit")) and attempt < tries - 1 \
+                        and "per day" not in msg:       # waiting a minute does not bring back a daily limit
                     time.sleep(50)
                     continue
                 break

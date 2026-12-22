@@ -25,6 +25,7 @@ from src.script import GENZ, SYSTEM, USED, pick_voice, text_problems
 FUNNY = ROOT / "content" / "funny.json"
 LEARNED = DATA / "learned.json"
 WORDS = (60, 85)                   # ~22-30 s: comedy is fast, short Shorts get replayed
+SEARCH_SECONDS = 720               # no new animal is tried after this: the daily run has a time limit
 MIN_WORDS, MAX_WORDS = 55, 95
 PET_DAYS = ("Monday", "Wednesday", "Friday")
 PET_QUESTIONS = [
@@ -292,7 +293,10 @@ def write_funny_short(seed_id: str | None = None, rounds: int = 3) -> dict:
     # an animal whose free clips can really show a funny story; up to three are tried
     ideas = [(pick_seed(r["id"]), r) for r in b["ready"] if (r["id"] == seed_id if seed_id else r["id"] not in done)]
     ideas += [] if ideas and seed_id else [(pick_seed(seed_id), None) for _ in range(1 if seed_id else 3)]
+    end = time.time() + SEARCH_SECONDS
     for seed, idea in ideas[:3] if match.can_see() else []:
+        if time.time() > end:
+            break
         style = idea["style"] if idea else pick_style()
         fitted = _from_shots(seed, style, idea)
         if fitted:

@@ -393,9 +393,14 @@ Rules:
   0 = contradicts it.
 
 JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines)} lines)"""
+    most = -(-len(lines) // len(shots)) + 1
+
     def check(d: dict) -> list[str]:
         rows = [r for r in d.get("lines") or [] if isinstance(r, dict) and str(r.get("shot")) in by_id]
-        return [] if len(rows) >= 0.8 * len(lines) else [f"give all {len(lines)} lines a shot id from the list"]
+        if len(rows) < 0.8 * len(lines):
+            return [f"give all {len(lines)} lines a shot id from the list"]
+        used = [str(r["shot"]) for r in rows]
+        return [] if max(map(used.count, used)) <= most else [f"no shot more than {most} times: spread the lines over the shots"]
     data, _ = generate_json("You are a careful video editor. Reply with JSON only.", user, 1800, validate=check)
     given, uses = 0, {s["id"]: 0 for s in shots}
     for r in data["lines"]:
