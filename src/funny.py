@@ -183,6 +183,10 @@ Rules:
 - 5-8 lines, {WORDS[0]}-{WORDS[1]} words in total. Each line fits its shot: about 2.5 words per second of the shot.
 - "shot": the id of that line's shot. Use each shot once. Choose lively shots first; put them in an order that builds
   one small story, with the biggest laugh near the end.
+- It must sound like one person talking, not a list of captions: full sentences that follow on from each other
+  ("Then", "And him?", "Meanwhile"), said the way a comedian would say them. The viewer already sees the picture, so
+  don't describe it, react to it. Bad: "Stick in mouth, this goat is the original lawn mower!" Good: "He found a stick.
+  He has told nobody else about the stick. This is now his whole career." No dashes, few exclamation marks.
 - Line 1 is the hook (max 10 words) on the most surprising lively shot: a punchline that stops a scroller.
   Never "Did you know", "Meet", "Here's".
 - The shots may show different animals of the same kind: write "this goat" / "goats" so it stays true.
@@ -236,8 +240,15 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
         notes = "\n\nAn editor compared your last draft with the pictures. Its lines were:\n" + "\n".join(
             f"{n}. ({x['shot']}) {x['text']}" for n, x in enumerate(data["lines"], 1)) + "\nThese do NOT match: " + "; ".join(
             f"line {n}: {why or 'the shot does not show it'}" for n, _, why in bad) + ". Rewrite those lines about what "            "their shot really shows, or choose another shot. Keep the lines that matched."
-        time.sleep(15)
-    if not best or best[0] > 1:                       # still wrong in several places: better the old way than a mismatch
+        time.sleep(50)                                # the free writer counts tokens per minute
+    if not best:
+        return None
+    lines = best[1]["lines"]
+    good = [x for x in lines if x["moment"].get("score", 10) >= match.PASS_SCORE]
+    if len(good) < len(lines) and len(good) >= 5 and sum(len(x["text"].split()) for x in good) >= 45:
+        print(f"[funny] cut {len(lines) - len(good)} line(s) their shot does not show")
+        lines = best[1]["lines"] = good
+    elif best[0] > 1:                                 # wrong in several places: better the old way than a mismatch
         return None
     match.report(best[1]["lines"])
     return _finish(best[1], seed, "funny_" + style, best[2])

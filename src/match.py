@@ -44,8 +44,10 @@ GROQ_MODEL = "qwen/qwen3.8-27b"
 CF_BEST, CF_CHEAP = "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it"
 MAX_CF_BEST = 25                # clips per run: keeps the shared free allowance for the other channels and checks
 ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra searches: things worth narrating
-ACTION_TAG = re.compile(r"\b(climb|jump|run|play|eat|feed|drink|swim|div|fly|balanc|scratch|groom|yawn|stretch|roll|"
-                        r"chas|leap|walk|sniff|dig|shak|splash|fight|headbutt|nibbl|chew|sleep|hunt|carry)\w*", re.I)
+LIVELY = re.compile(r"\b(climb|jump|run|gallop|play|balanc|scratch|roll|chas|leap|dig|shak|splash|fight|headbutt|hunt|"
+                    r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt)\w*", re.I)
+MILD = re.compile(r"\b(eat|feed|drink|walk|groom|nibbl|chew|graz|lick|cuddl|nurs)\w*", re.I)
+PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
 _used = {CF_BEST: 0}
@@ -174,8 +176,17 @@ def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[d
 # ---------------------------------------------------------------- the shots we really have
 def number(clips: list[dict]) -> list[dict]:
     """[{'id': 'S1', 'clip', 'start', 'end', 'action', 'energy'}] from watched clips (clip['moments'])."""
-    shots = [{"clip": {k: v for k, v in c.items() if k != "moments"}, **m} for c in clips for m in c.get("moments") or []]
+    calm = {"lively": 0, "slow": 1}
+    shots = []
+    for c in clips:
+        best = sorted(c.get("moments") or [], key=lambda m: (calm.get(m["energy"], 2), m["start"] - m["end"]))[:PER_CLIP]
+        shots += [{"clip": {k: v for k, v in c.items() if k != "moments"}, **m}
+                  for m in sorted(best, key=lambda m: m["start"])]
     return [{"id": f"S{i}", **s} for i, s in enumerate(shots, 1)]
+
+
+def action_rank(text: str) -> int:
+    return 0 if LIVELY.search(text) else 1 if MILD.search(text) else 2
 
 
 def library(queries: list[str], portrait: bool = True, size: int = POOL) -> list[dict]:
@@ -193,28 +204,28 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL) -> list
     noun = _noun(queries[0])
     extra = [f"{noun} {a}" for a in ACTIONS] if noun else []
     pool: list[dict] = []
-    tried: set[str] = set()
+    tried: set[str] = set()                                   # two searches often find the same clip
     end = time.time() + POOL_SECONDS
-    share = max(3, -(-size // max(1, len(queries))))
-    for q in [*queries, *(x for x in extra if x not in queries)]:
+    rows = []
+    for q in dict.fromkeys([*queries, *extra]):
+        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)]
+        rows.append([(q, c) for c in sorted(clips, key=lambda c: action_rank(c.get("text", "")))])
+    # one from every search in turn, clips tagged with an action first
+    order = [row[i] for i in range(max(map(len, rows), default=0)) for row in rows if i < len(row)]
+    for q, clip in sorted(order, key=lambda qc: action_rank(qc[1].get("text", ""))):
         if len(pool) >= size or time.time() > end:
             break
-        found = 0
-        clips = [c for c in find_clips(q, portrait, need=40, exclude=set(tried)) if right_animal(c, q)]
-        clips.sort(key=lambda c: not ACTION_TAG.search(c.get("text", "")))          # tagged with an action: first
-        for clip in clips:
-            if len(pool) >= size or found >= share or time.time() > end:
-                break
-            tried.add(clip["id"])
-            path = download(clip)
-            if not path or not clear_picture(path) or not _good_clip(path, q):
-                continue
-            moments = watch(clip, path, q)
-            if moments is None:
-                return []
-            if moments:
-                pool.append({**clip, "query": q, "moments": moments})
-                found += 1
+        if clip["id"] in tried:
+            continue
+        tried.add(clip["id"])
+        path = download(clip)
+        if not path or not clear_picture(path) or not _good_clip(path, q):
+            continue
+        moments = watch(clip, path, q)
+        if moments is None:
+            return []
+        if moments:
+            pool.append({**clip, "query": q, "moments": moments})
     shots = number(pool)
     print(f"[match] watched {len(pool)} clips, {len(shots)} moments:")
     for s in shots:
