@@ -49,7 +49,7 @@ permissions:
   models: read        # free GitHub Models LLM via GITHUB_TOKEN
 
 concurrency:
-  group: wild-pact-short
+  group: wild-pact-short${{ inputs.dry_run && '-test' || '' }}   # test renders never hold up the daily upload
   cancel-in-progress: false
 
 jobs:

@@ -33,7 +33,7 @@ permissions:
   models: read
 
 concurrency:
-  group: wild-pact-short        # shares the data/ files and the footage budget with the daily Shorts
+  group: wild-pact-short${{ inputs.upload != true && '-test' || '' }}   # uploads share data/ with the daily Shorts; previews don't
   cancel-in-progress: false
 
 jobs:
