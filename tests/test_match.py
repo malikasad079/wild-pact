@@ -50,9 +50,9 @@ def test_align_gives_lines_their_moment_and_never_raises(monkeypatch):
 
 def test_funny_script_is_rewritten_until_the_pictures_match(monkeypatch):
     seed = funny.pick_seed("goat-parkour")
-    text = "This goat climbs another rock and looks extremely proud of himself today"
     draft = {"title": "This Goat Climbs Every Rock He Sees 😂", "hook_text": "GOAT GYM", "description": "Funny goat.",
-             "lines": [{"shot": f"S{i}", "text": text if i > 1 else "This goat climbs everything."} for i in range(1, 7)]}
+             "lines": [{"shot": f"S{i}", "text": f"{w} goat climbs another rock and looks extremely proud of himself today"
+                        if i > 1 else "This goat climbs everything."} for i, w in enumerate("a Our That This One Every".split(), 1)]}
     calls, scores = [], iter([[(2, 3.0, "no rock")] + [(i, 9.0, "") for i in (3, 4)], [(i, 9.0, "") for i in range(1, 7)]])
 
     def write(system, user, n, validate=None):
@@ -105,3 +105,17 @@ def test_goat_kids_are_goats_but_children_stay_out():
     assert relevant({"id": "pixabay-1", "text": "goat, kid, young goat, climbing, rock"}, "goat climbing")
     assert not relevant({"id": "pixabay-2", "text": "goat, kid, girl, petting"}, "goat")
     assert not relevant({"id": "pixabay-3", "text": "dog, kid, playing"}, "dog")
+
+
+def test_captions_in_a_row_are_not_a_script_and_a_clip_is_shown_once():
+    assert len(funny._voice_problems([{"text": "He walks like a king."}, {"text": "He sits like a king."},
+                                      {"text": "Then he sleeps as if nothing happened."}])) == 2
+    shots = _shots(3)
+    shots[1]["clip"] = shots[0]["clip"]
+    assert match.shot_problems([{"shot": "S1", "text": "one"}, {"shot": "S2", "text": "two"}], shots)
+
+
+def test_scenery_is_only_a_place_without_an_animal():
+    assert match.is_scenery("snowstorm") or "snowstorm" in match.PLACES
+    assert not match.is_scenery("husky snow")
+    assert all(match.is_scenery(p) for p in match.PLACES)

@@ -181,12 +181,13 @@ show (no jump, rock or fence unless the shot has it). Opinions, thoughts and com
 
 Rules:
 - 5-8 lines, {WORDS[0]}-{WORDS[1]} words in total. Each line fits its shot: about 2.5 words per second of the shot.
-- "shot": the id of that line's shot. Use each shot once. Choose lively shots first; put them in an order that builds
+- "shot": the id of that line's shot. Every line gets a different clip. Choose lively shots first; put them in an order that builds
   one small story, with the biggest laugh near the end.
 - It must sound like one person talking, not a list of captions: full sentences that follow on from each other
   ("Then", "And him?", "Meanwhile"), said the way a comedian would say them. The viewer already sees the picture, so
   don't describe it, react to it. Bad: "Stick in mouth, this goat is the original lawn mower!" Good: "He found a stick.
-  He has told nobody else about the stick. This is now his whole career." No dashes, few exclamation marks.
+  He has told nobody else about the stick. This is now his whole career." No dashes, few exclamation marks. At most two comparisons ("like", "as if") in the
+  whole script, and never start two lines in a row with the same word.
 - Line 1 is the hook (max 10 words) on the most surprising lively shot: a punchline that stops a scroller.
   Never "Did you know", "Meet", "Here's".
 - The shots may show different animals of the same kind: write "this goat" / "goats" so it stays true.
@@ -202,6 +203,19 @@ Rules:
 JSON shape:
 {{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"shot": "S1", "text": "..."}}], "question": "...",
   "description": "...", "hashtags": ["#funnyanimals", "#..", "#.."], "tags": ["..."]}}"""
+
+
+def _voice_problems(lines: list[dict]) -> list[str]:
+    """A list of captions is not comedy: catch the pattern the free writer falls into."""
+    texts = [str(x.get("text", "")) for x in lines]
+    first = [re.sub(r"\W+$", "", (t.split() or [""])[0].lower()) for t in texts]
+    p = []
+    if any(a == b for a, b in zip(first, first[1:])):
+        p.append("two lines in a row start with the same word: vary them and let each line follow on from the last")
+    if sum(len(re.findall(r"\b(?:like an?|as if|as though)\b", t, re.I)) for t in texts) > 2:
+        p.append("too many comparisons with 'like' or 'as if': use at most two, tell what the goat thinks or wants instead"
+                 .replace("the goat", "the animal"))
+    return p
 
 
 def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 3) -> dict | None:
@@ -220,7 +234,8 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
         try:
             data, provider = generate_json(
                 FUNNY_SYSTEM, _shots_prompt(seed, style, styles, shots, idea) + notes, 2000,
-                validate=lambda d: funny_problems(d, seed, True) + match.shot_problems(d.get("lines") or [], shots))
+                validate=lambda d: funny_problems(d, seed, True) + match.shot_problems(d.get("lines") or [], shots)
+                + _voice_problems(d.get("lines") or []))
         except Exception as exc:  # noqa: BLE001
             print(f"[funny] draft {i + 1} from the shots failed: {str(exc)[:300]}")
             if best:

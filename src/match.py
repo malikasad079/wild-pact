@@ -36,6 +36,7 @@ SEEN_ACTIONS = DATA / "clip_actions.json"
 KEEP = 1500                     # remembered clips (oldest forgotten first)
 POOL = 14                       # clips watched for one Short
 POOL_SECONDS = 420
+FRESH_DAYS = 21
 MIN_SHOTS = 6                   # fewer different moments than this: not enough to write a script from
 MIN_MOMENT = 1.2
 WORDS_PER_SECOND = 2.7
@@ -49,6 +50,10 @@ LIVELY = re.compile(r"\b(climb|jump|run|gallop|play|balanc|scratch|roll|chas|lea
                     r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt)\w*", re.I)
 MILD = re.compile(r"\b(eat|feed|drink|walk|groom|nibbl|chew|graz|lick|cuddl|nurs)\w*", re.I)
 BREED = re.compile(r"\b(husky|akita|collie|terrier|yorkshire|shepherd|retriever|labrador|poodle|corgi|beagle|bulldog)", re.I)
+# story places worth showing by themselves -> what to search for (a place alone never fills more than two lines)
+PLACES = {"snowstorm": "snowstorm", "snow": "snow forest", "ice": "sea ice", "ocean": "ocean waves", "sea": "ocean waves",
+          "waves": "ocean waves", "mountains": "mountains snow", "mountain": "mountains snow", "station": "train station",
+          "train": "train station", "river": "river forest", "reef": "coral reef", "savanna": "savanna sunset"}
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
@@ -72,7 +77,12 @@ def sheet(path: Path) -> tuple[bytes, list[tuple[float, float]]]:
     return r.stdout, [(i * step, (i + 1) * step) for i in range(count)]
 
 
-def _question(query: str, count: int) -> str:
+def _question(query: str, count: int, scenery: bool = False) -> str:
+    if scenery:
+        return f"""These {count} numbered frames come from ONE video clip, in time order. We searched for: {query}.
+Describe what a viewer sees, for a narrator. Reply with JSON only:
+{{"animal": "none, or the animal seen", "people": true or false,
+ "moments": [{{"from": 1, "to": {count}, "action": "8-18 words: the place, the weather, what moves", "energy": "still | slow | lively"}}]}}"""
     return f"""These {count} numbered frames come from ONE video clip, in time order (1 is the start). We searched for: {query}.
 Say what the animal visibly DOES, so a narrator can describe it. Compare neighbouring frames to see movement.
 Group frames with the same action. Be literal and exact: only what the pictures prove, no guesses about what happens
@@ -114,6 +124,11 @@ def can_see(allow_groq: bool = True) -> bool:
     return any(m not in _off for m, _, _ in _eyes(allow_groq))
 
 
+def is_scenery(query: str) -> bool:
+    from src.footage import HABITAT
+    return all(w in HABITAT for w in query.lower().split())
+
+
 def _where(x) -> dict:
     try:
         a, b = sorted(min(100.0, max(0.0, float(v))) / 100 for v in x)
@@ -143,8 +158,10 @@ def parse_moments(data: dict, spans: list[tuple[float, float]]) -> list[dict]:
 
 def look(path: Path, query: str, model: str, url: str, key: str) -> list[dict]:
     jpg, spans = sheet(path)
-    data = extract_json(_chat(url, key, model, _question(query, len(spans)), jpg))
-    if data.get("people") is True or str(data.get("animal", "")).strip().lower() in ("none", ""):
+    scenery = is_scenery(query)
+    data = extract_json(_chat(url, key, model, _question(query, len(spans), scenery), jpg))
+    animal = str(data.get("animal", "")).strip().lower() not in ("none", "")
+    if data.get("people") is True or animal == scenery:
         return []
     return parse_moments(data, spans)
 
@@ -211,18 +228,23 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     _libs[key] = []
     if not can_see():
         return []
-    from src.footage import download, find_clips
+    from src.footage import _seen, download, find_clips, relevant, search_commons
     from src.longform import _noun, clear_picture, right_animal
     from src.render import _good_clip
     noun = _noun(queries[0])
     extra = [f"{noun} {a}" for a in ACTIONS] if noun and not story else []
     breeds = {b.lower() for b in BREED.findall(" ".join(queries))} if story else set()
 
+    fresh = time.time() - FRESH_DAYS * 86400
+    lately = {cid for cid, t in _seen().items() if t > fresh}
+
     def rank(q: str, clip: dict) -> tuple:
         text = clip.get("text", "").lower()
         missing = sum(w.rstrip("s") not in text for w in q.lower().split())
         lively = action_rank(text)
-        return (missing, lively) if story else (lively, missing)
+        old = 5 if clip["id"] in lately else 0                # shown in the last weeks: only when little else is left
+        return (missing + old, lively) if story else (lively + old, missing)
+    places = [w for w in dict.fromkeys(" ".join(queries).lower().split()) if w in PLACES][:2] if story else []
     pool: list[dict] = []
     tried: set[str] = set()                                   # two searches often find the same clip
     end = time.time() + POOL_SECONDS
@@ -231,6 +253,11 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
         clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)
                  and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
         rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
+    if story and len({c["id"] for row in rows for _, c in row}) < size:       # rare animal: Wikimedia Commons as well
+        for q in queries[:3]:
+            rows.append([(q, c) for c in search_commons(q, portrait) if relevant(c, q) and right_animal(c, q)
+                         and 3 <= (c["dur"] or 5) <= 120])
+    print(f"[match] clips to choose from: {len({c['id'] for row in rows for _, c in row})}")
     # one from every search in turn, the most fitting first
     order = [row[i] for i in range(max(map(len, rows), default=0)) for row in rows if i < len(row)]
     for q, clip in sorted(order, key=lambda qc: rank(*qc)[0]):
@@ -252,6 +279,12 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
             moments = [m for m in moments if m.get("at") and m["energy"] == "lively"]
         if moments:
             pool.append({**clip, "query": q, "moments": moments})
+    for q in places:                               # a storm or a station is part of the story: one or two real views of it
+        for clip in find_clips(PLACES[q], portrait, need=6, exclude=tried)[:4]:
+            path = download(clip)
+            if path and clear_picture(path) and (moments := watch(clip, path, q)):
+                pool.append({**clip, "query": q, "moments": moments[:1]})
+                break
     shots = number(pool)
     print(f"[match] watched {len(pool)} clips, {len(shots)} moments:")
     for s in shots:
@@ -261,7 +294,9 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
 
 
 def listing(shots: list[dict]) -> str:
-    return "\n".join(f"{s['id']} ({s['end'] - s['start']:.0f} s, {s['energy'] or 'slow'}): {s['action']}" for s in shots)
+    clips = list(dict.fromkeys(s["clip"]["id"] for s in shots))
+    return "\n".join(f"{s['id']} (clip {clips.index(s['clip']['id']) + 1}, {s['end'] - s['start']:.0f} s, "
+                     f"{s['energy'] or 'slow'}): {s['action']}" for s in shots)
 
 
 def attach(line: dict, shot: dict, score: float | None = None) -> None:
@@ -288,9 +323,10 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
         if words > room:
             p.append(f"line {i} has {words} words but shot {sid} only lasts {s['end'] - s['start']:.0f} s: "
                      f"max {room} words or a longer shot")
-    twice = sorted({s for s in used if used.count(s) > 1})
+    clips = [by_id[s]["clip"]["id"] for s in used]
+    twice = sorted({s for s, c in zip(used, clips) if clips.count(c) > 1})
     if twice:
-        p.append(f"use each shot once: {', '.join(twice)} is used twice")
+        p.append(f"{', '.join(twice)} come from the same clip: use one of them and other shots for the rest")
     return p
 
 
@@ -328,7 +364,7 @@ def report(lines: list[dict]) -> None:
 
 
 # ---------------------------------------------------------------- finished scripts
-def assign(lines: list[dict], shots: list[dict], reuse: bool = False) -> int:
+def assign(lines: list[dict], shots: list[dict], reuse: bool = False, least: float = MIN_FIT) -> int:
     """The best moment for every line of a script whose words must stay as they are. Returns how many were given one."""
     by_id = {s["id"]: s for s in shots}
     text = "\n".join(f"{i}. {x['text']}  (picture asked for: {x.get('footage', '-')})" for i, x in enumerate(lines, 1))
@@ -344,6 +380,7 @@ Rules:
 - If a shot shows the action, object or place the line talks about, take that one.
 - If none does, take a calm shot whose mood fits and that does NOT contradict the line (never a sleeping animal while
   the voice says it runs, never an animal eating while the voice says it waits).
+- A shot of a place without an animal is for a line about that place or its weather, once.
 - The setting must fit the story: no beach, bed or toy in a snow story, no other breed, no puppy for an old dog.
 - {'Prefer a different shot for every line; reuse one only when nothing else fits.' if reuse else 'Use every shot at most once while there are enough shots.'}
 - "score": 10 = the shot shows exactly what is said, 6 = fits the mood and setting, 3 = wrong setting,
@@ -360,7 +397,7 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
             line, shot, score = lines[int(r["line"]) - 1], by_id[str(r["shot"])], float(r.get("score", 0))
         except (KeyError, IndexError, TypeError, ValueError):
             continue
-        if int(r["line"]) < 1 or line.get("moment") or score < MIN_FIT:
+        if int(r["line"]) < 1 or line.get("moment") or score < least:
             continue                                          # a bad fit: that line is searched by name, as before
         attach(line, shot, score)
         given += 1
@@ -376,7 +413,9 @@ def align(script: dict) -> None:
         shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
                         story=script.get("kind") != "funny")
         if shots:
-            assign(lines, shots, reuse=len(shots) < len(lines) * 1.5)
+            # a named breed: the right dog in a calm shot beats a perfect action by a poodle
+            breed = script.get("kind") != "funny" and BREED.search(" ".join(x["footage"] for x in lines))
+            assign(lines, shots, reuse=len(shots) < len(lines) * 1.5, least=0 if breed else MIN_FIT)
             report(lines)
     except Exception as exc:  # noqa: BLE001  (matching must never cost us the daily video)
         print(f"[match] skipped, clips are searched by name: {str(exc)[:200]}")
