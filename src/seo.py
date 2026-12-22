@@ -127,7 +127,7 @@ def research(script: dict) -> dict:
             score = (match * 2 + (10 - pos) / 10 - rank * 0.15 + (0.3 if 2 <= len(words) <= 4 else 0)
                      + 0.25 * (n_markets[phrase] - 1))   # searched in many countries = global keyword
             found[phrase] = max(found.get(phrase, 0), score)
-    bad = re.compile(r"\b(movie|full|film|trailer|song|lyrics|game|minecraft|roblox|cartoon|drawing|ai|"
+    bad = re.compile(r"\b(movie|full|film|trailer|song|lyrics|game|gorilla tag|horror|scary|minecraft|roblox|cartoon|drawing|ai|"
                      r"real or fake|died|death|dead|kill|attack|blood)\b")
     ranked = [k for k, _ in sorted(found.items(), key=lambda kv: -kv[1]) if not bad.search(k)]
     primary = next((k for k in ranked if len(k.split()) >= 2 and k in found and any(

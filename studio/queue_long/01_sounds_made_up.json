@@ -511,5 +511,178 @@
   "dolphin",
   "elephant",
   "horse"
- ]
+ ],
+ "seo": {
+  "primary": "true animal stories",
+  "keywords": [
+   "true animal stories",
+   "real animal stories",
+   "true animal hero stories",
+   "true animal rescue stories",
+   "true animal bond stories"
+  ],
+  "title": "8 True Animal Stories That Sound Completely Made Up",
+  "lead": "8 true animal stories that sound completely made up, from a four-pound war dog to the gorilla who protected a little boy.",
+  "tags": [
+   "true animal stories",
+   "real animal stories",
+   "true animal hero stories",
+   "true animal rescue stories",
+   "binti jua gorilla",
+   "smoky the war dog",
+   "clever hans horse",
+   "moko the dolphin",
+   "simon the cat",
+   "owen and mzee",
+   "shirley and jenny elephants",
+   "animals",
+   "wildlife",
+   "true story"
+  ],
+  "hashtags": [
+   "#animals",
+   "#truestory",
+   "#wildlife"
+  ],
+  "localizations": {
+   "es": {
+    "title": "8 historias reales de animales que parecen inventadas",
+    "description": "Un perro que hizo lo que ningún soldado podía, un delfín que guio a dos ballenas y una gorila que protegió a un niño. Todo ocurrió de verdad.",
+    "keyword": "historias reales de animales"
+   },
+   "pt": {
+    "title": "8 histórias reais de animais que parecem inventadas",
+    "description": "Uma cadela que fez o que nenhum soldado conseguia, um golfinho que guiou duas baleias e uma gorila que protegeu um menino. Tudo aconteceu de verdade.",
+    "keyword": "histórias reais de animais"
+   },
+   "hi": {
+    "title": "जानवरों की 8 सच्ची कहानियाँ जिन पर यकीन करना मुश्किल है",
+    "description": "एक कुतिया जिसने वह किया जो कोई सैनिक नहीं कर सका, दो व्हेलों को रास्ता दिखाने वाली डॉल्फ़िन और एक बच्चे को बचाने वाली गोरिल्ला। सब कुछ सच में हुआ।",
+    "keyword": "जानवरों की सच्ची कहानियां"
+   },
+   "ar": {
+    "title": "8 قصص حقيقية عن الحيوانات تبدو وكأنها من الخيال",
+    "description": "كلبة فعلت ما لم يستطع أي جندي فعله، ودلفين قاد حوتين إلى بر الأمان، وغوريلا حمت طفلاً صغيراً. كل هذا حدث فعلاً.",
+    "keyword": "قصص حيوانات حقيقية"
+   },
+   "id": {
+    "title": "8 Kisah Nyata Hewan yang Terdengar Seperti Karangan",
+    "description": "Anjing yang melakukan tugas yang tak bisa dilakukan tentara, lumba-lumba yang menuntun dua paus, dan gorila yang melindungi seorang anak. Semuanya benar-benar terjadi.",
+    "keyword": "kisah nyata hewan"
+   },
+   "fr": {
+    "title": "8 histoires vraies d'animaux qui semblent inventées",
+    "description": "Une chienne qui a fait ce qu'aucun soldat ne pouvait faire, un dauphin qui a guidé deux baleines, une gorille qui a protégé un petit garçon. Tout est vraiment arrivé.",
+    "keyword": "histoires vraies d'animaux"
+   },
+   "de": {
+    "title": "8 wahre Tiergeschichten, die wie erfunden klingen",
+    "description": "Eine Hündin, die schaffte, was kein Soldat konnte, ein Delfin, der zwei Wale rettete, und ein Gorillaweibchen, das einen Jungen beschützte. Alles ist wirklich passiert.",
+    "keyword": "wahre tiergeschichten"
+   },
+   "ru": {
+    "title": "8 реальных историй о животных, в которые трудно поверить",
+    "description": "Собака, которая сделала то, чего не мог ни один солдат, дельфин, который вывел двух китов в море, и горилла, защитившая мальчика. Всё это было на самом деле.",
+    "keyword": "реальные истории о животных"
+   },
+   "ja": {
+    "title": "作り話みたいな動物の実話8選",
+    "description": "兵士にもできなかった仕事をした小さな犬、2頭のクジラを導いたイルカ、男の子を守ったゴリラ。すべて本当にあった話です。",
+    "keyword": "動物 実話"
+   },
+   "tr": {
+    "title": "Uydurma Gibi Gelen 8 Gerçek Hayvan Hikayesi",
+    "description": "Hiçbir askerin yapamadığını yapan köpek, iki balinaya yol gösteren yunus ve küçük bir çocuğu koruyan goril. Hepsi gerçekten yaşandı.",
+    "keyword": "gerçek hayvan hikayeleri"
+   },
+   "vi": {
+    "title": "8 câu chuyện có thật về động vật nghe như bịa",
+    "description": "Chú chó làm được việc không người lính nào làm nổi, cá heo dẫn đường cho hai con cá voi và khỉ đột bảo vệ một cậu bé. Tất cả đều có thật.",
+    "keyword": "chuyện có thật về động vật"
+   },
+   "ko": {
+    "title": "지어낸 것 같은 동물 실화 8가지",
+    "description": "어떤 군인도 못 한 일을 해낸 작은 개, 고래 두 마리를 이끈 돌고래, 어린아이를 지킨 고릴라. 모두 실제로 있었던 일입니다.",
+    "keyword": "동물 실화"
+   },
+   "it": {
+    "title": "8 storie vere di animali che sembrano inventate",
+    "description": "Una cagnolina che fece ciò che nessun soldato poteva fare, un delfino che guidò due balene e una gorilla che protesse un bambino. È successo davvero.",
+    "keyword": "storie vere di animali"
+   },
+   "th": {
+    "title": "8 เรื่องจริงของสัตว์ที่ฟังดูเหมือนแต่งขึ้น",
+    "description": "สุนัขที่ทำงานซึ่งไม่มีทหารคนไหนทำได้ โลมาที่นำทางวาฬสองตัว และกอริลลาที่ปกป้องเด็กน้อย ทั้งหมดเกิดขึ้นจริง",
+    "keyword": "เรื่องจริงของสัตว์"
+   },
+   "ur": {
+    "title": "جانوروں کی 8 سچی کہانیاں جو من گھڑت لگتی ہیں",
+    "description": "ایک کتیا جس نے وہ کام کیا جو کوئی فوجی نہ کر سکا، دو وہیلوں کو راستہ دکھانے والی ڈولفن اور ایک بچے کی حفاظت کرنے والی گوریلا۔ یہ سب واقعی ہوا۔",
+    "keyword": "جانوروں کی سچی کہانیاں"
+   },
+   "bn": {
+    "title": "প্রাণীদের ৮টি সত্যি গল্প যা বানানো মনে হয়",
+    "description": "যে কুকুর এমন কাজ করেছিল যা কোনো সৈন্য পারেনি, যে ডলফিন দুটি তিমিকে পথ দেখিয়েছিল, আর যে গরিলা একটি শিশুকে রক্ষা করেছিল। সবই সত্যি ঘটেছিল।",
+    "keyword": "প্রাণীদের সত্যি গল্প"
+   },
+   "fil": {
+    "title": "8 Totoong Kuwento ng Hayop na Parang Gawa-gawa Lang",
+    "description": "Asong gumawa ng trabahong hindi kaya ng sinumang sundalo, lumba-lumbang gumabay sa dalawang balyena, at gorilyang nagprotekta sa isang bata. Totoong nangyari ang lahat.",
+    "keyword": "totoong kuwento ng hayop"
+   }
+  },
+  "local_keywords": {
+   "es": [
+    "historias reales de animales"
+   ],
+   "pt": [
+    "histórias reais de animais"
+   ],
+   "hi": [
+    "जानवरों की सच्ची कहानियां"
+   ],
+   "ar": [
+    "قصص حيوانات حقيقية"
+   ],
+   "id": [
+    "kisah nyata hewan"
+   ],
+   "fr": [
+    "histoires vraies d'animaux"
+   ],
+   "de": [
+    "wahre tiergeschichten"
+   ],
+   "ru": [
+    "реальные истории о животных"
+   ],
+   "ja": [
+    "動物 実話"
+   ],
+   "tr": [
+    "gerçek hayvan hikayeleri"
+   ],
+   "vi": [
+    "chuyện có thật về động vật"
+   ],
+   "ko": [
+    "동물 실화"
+   ],
+   "it": [
+    "storie vere di animali"
+   ],
+   "th": [
+    "เรื่องจริงของสัตว์"
+   ],
+   "ur": [
+    "جانوروں کی سچی کہانیاں"
+   ],
+   "bn": [
+    "প্রাণীদের সত্যি গল্প"
+   ],
+   "fil": [
+    "totoong kuwento ng hayop"
+   ]
+  }
+ }
 }

@@ -218,6 +218,48 @@ JSON shape: {{"title": "...", "intro": "...", "outro": "...", "description": "..
 
 
 # ---------------------------------------------------------------- clips
+# The library's tags are loose: "black white cat" returned tigers and a puma, "giant tortoise" a giant panda.
+LOOKALIKES = {
+    "cat": r"tigers?|lions?|lioness|pumas?|cougars?|leopards?|jaguars?|servals?|lynx|cheetahs?|panthers?|wild ?cats?|big cats?|predators?",
+    "dog": r"wolf|wolves|fox(?:es)?|seals?|prairie", "horse": r"zebras?|seahorses?|donkeys?", "tortoise": r"sea turtles?|pandas?",
+    "whale": r"div(?:er|ers|ing)|scuba", "dolphin": r"div(?:er|ers|ing)|scuba|shows?|dolphinarium|circus",
+    "bear": r"pandas?|teddy", "elephant": r"seals?",
+}
+
+
+def _noun(query: str) -> str | None:
+    """The animal a search is about: "black white cat" -> cat, "hippo water" -> hippo. None if it names none."""
+    from src.studio import _animal_in
+    found = _animal_in(query)
+    return found.split()[-1] if found else None
+
+
+def right_animal(clip: dict, query: str) -> bool:
+    """The clip's own tags must name this animal, and not one that is only similar."""
+    noun = _noun(query)
+    if not noun:
+        return True                                        # a landscape, or a bird the list does not know
+    text = str(clip.get("text", "")).lower().replace("-", " ")
+    names = {"tortoise": "tortoise|turtle", "hippo": "hippo|hippopotamus"}.get(noun, noun)
+    return bool(re.search(rf"\b(?:{names})(?:e?s)?\b", text)) and not (
+        noun in LOOKALIKES and re.search(rf"\b(?:{LOOKALIKES[noun]})\b", text))
+
+
+def clear_picture(path: Path) -> bool:
+    """False for footage that is nearly black or one flat grey (murky water): nothing to see on a phone."""
+    import subprocess
+    import numpy as np
+    from src.common import duration, ffmpeg
+    total = max(1.0, duration(path))
+    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-i", str(path), "-vf", f"fps={8 / total:.4f},scale=64:36",
+                        "-frames:v", "8", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+    frames = np.frombuffer(r.stdout[:len(r.stdout) // 2304 * 2304], np.uint8).reshape(-1, 2304).astype(float)
+    if not len(frames):
+        return True
+    good = (frames.mean(1) > 45) & (frames.std(1) > 14)
+    return bool(good.mean() >= 0.85)
+
+
 def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dict]:
     """Real clips for one chapter, each downloaded once here to prove it works and shows the animal."""
     from src.footage import HABITAT, download, find_clips
@@ -225,10 +267,11 @@ def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dic
     pool: list[dict] = []
     bad: set[str] = set()
     queries = list(dict.fromkeys(queries))
+    nouns = [n for n in dict.fromkeys(_noun(q) for q in queries) if n and n not in queries]
     share = max(3, -(-size // max(1, len(queries))) + 1)       # every phrase gets clips before one takes them all
     end = time.time() + POOL_SECONDS
     for final in (False, True):
-        for q in queries:
+        for q in queries + (nouns if final else []):         # not enough: search the plain animal name too
             if time.time() > end and len(pool) >= MIN_CLIPS:
                 break
             scenery = all(w in HABITAT for w in q.lower().split())
@@ -236,11 +279,13 @@ def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dic
             found = sum(c["query"] == q for c in pool)
             if len(pool) >= size or found >= limit:
                 continue
-            for clip in find_clips(q, False, need=size + 6, exclude=taken | bad | {c["id"] for c in pool}):
+            for clip in find_clips(q, False, need=60, exclude=taken | bad | {c["id"] for c in pool}):
+                if not right_animal(clip, q):
+                    continue
                 if len(pool) >= size or found >= limit or (time.time() > end and len(pool) >= MIN_CLIPS):
                     break
                 path = download(clip)
-                if path and (scenery or _good_clip(path, q)):
+                if path and clear_picture(path) and (scenery or _good_clip(path, q)):
                     pool.append({**clip, "query": q})
                     found += 1
                 else:

@@ -175,5 +175,44 @@ def test_planner_stops_when_the_shared_free_quota_is_used(monkeypatch):
 def test_a_hand_written_chapter_only_gets_its_own_animals(monkeypatch, tmp_path):
     asked = []
     monkeypatch.setattr(longform, "clip_pool", lambda q, t: asked.append(set(q)) or [{"id": f"{len(asked)}{i}"} for i in range(9)])
+    lines = [{"text": "a b c", "footage": "dog"}], [{"text": "a b c", "footage": "gorilla"}]
+    script = {"title": "T", "type": "long", "footage_seed": ["gorilla"], "chapters": [{"heading": "", "lines": x} for x in lines]}
+    longform.save_json(tmp_path / "01.json", script)
+    monkeypatch.setattr(longform, "QUEUE", tmp_path)
     assert longform._queued_script()
     assert "gorilla" not in asked[0] and "gorilla" in asked[-1]
+
+
+def test_a_voice_that_drops_out_is_replaced_for_the_whole_video(tmp_path, monkeypatch):
+    from src import render
+    used = []
+
+    def fake(texts, voice, folder, patient=False):
+        used.append(voice)
+        if len(used) == 1:
+            raise RuntimeError("no voice for line 12")
+        (tmp_path / "a.wav").write_bytes(b"x")
+        return [render.Line(t, tmp_path / "a.wav", 1.0, [(0, 1, "Hi")]) for t in texts]
+    monkeypatch.setattr(render, "narrate", fake)
+    first = render._voice_once(["Hi.", "Hi."], "en-US-AndrewNeural", tmp_path)
+    assert len(first) == 2 and len(used) == 2 and used[0] != used[1]
+    render._voice_once(["Hi.", "Hi."], "en-US-AndrewNeural", tmp_path)
+    assert len(used) == 2                                   # recorded once, reused after a break
+
+
+def test_only_the_right_animal_gets_in():
+    ok = longform.right_animal
+    assert not ok({"text": "tiger, big cat, zoo"}, "black white cat")
+    assert not ok({"text": "giant panda, bamboo"}, "giant tortoise")
+    assert not ok({"text": "whale, diver, underwater"}, "whale underwater")
+    assert ok({"text": "cat, kitten, pet"}, "cat lying") and ok({"text": "turtle, tortoise"}, "giant tortoise")
+    assert ok({"text": "sea, coast"}, "ocean waves")
+
+
+def test_long_captions_leave_no_lone_last_word(tmp_path):
+    from src.render import Line, captions_ass
+    text = "One two three four five six seven. Yes it is."
+    words = [(i * .3, i * .3 + .2, w) for i, w in enumerate(text.split())]
+    captions_ass([Line(text, tmp_path, 4.0, words)], [0.0], 1920, 1080, tmp_path / "c.ass", short=False)
+    caps = [l.split(",,0,0,0,,")[1] for l in (tmp_path / "c.ass").read_text().splitlines() if l.startswith("Dialogue")]
+    assert caps == ["One two three four", "five six seven.", "Yes it is."]

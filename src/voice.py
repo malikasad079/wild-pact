@@ -6,6 +6,7 @@ footage cut for that line matches its exact length. Rate/pitch vary a little per
 from __future__ import annotations
 
 import asyncio
+import json
 import random
 import re
 from dataclasses import dataclass, field
@@ -48,7 +49,7 @@ def _edge_retry(text: str, voice: str, out: Path, rate: str, pitch: str, patient
     so one hiccup no longer leaves seconds of silence that the quality check rejects."""
     import time
     last: Exception | None = None
-    for wait in (0, 3, 8, 20, *((45, 90, 180) if patient else ())):     # one lost line would waste a long render
+    for wait in (0, 3, 8, 20, *((40, 60) if patient else ())):     # one lost line would waste a long render
         time.sleep(wait)
         try:
             return _edge(text, voice, out, rate, pitch)
@@ -128,9 +129,9 @@ def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
 def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None = None,
             patient: bool = False) -> list[Line]:
     """Voice every line; if max_total is given and the read runs long, re-voice a little faster (max +22%)."""
-    rate_pct = random.choice([8, 10, 12])                       # Shorts pacing: brisk, no dead air
+    rate_pct = -2 if patient else random.choice([8, 10, 12])                       # Shorts pacing: brisk, no dead air
     while True:
-        out = _narrate(lines, voice, workdir, f"+{rate_pct}%", patient)
+        out = _narrate(lines, voice, workdir, f"{rate_pct:+d}%", patient)
         total = sum(x.dur for x in out) + 0.1 * len(out)
         if not max_total or total <= max_total or rate_pct >= 22:
             return out
@@ -140,10 +141,16 @@ def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None
 
 def _narrate(lines: list[str], voice: str, workdir: Path, rate: str, patient: bool = False) -> list[Line]:
     workdir.mkdir(parents=True, exist_ok=True)
-    pitch = random.choice(["-2Hz", "-1Hz", "+0Hz"])
+    pitch = "-1Hz" if patient else random.choice(["-2Hz", "-1Hz", "+0Hz"])
     result: list[Line] = []
     for i, text in enumerate(lines):
         out = workdir / f"line{i:02d}.mp3"
+        done, key = out.with_suffix(".json"), [text, voice, rate]
+        if patient and done.exists():              # long videos: lines recorded before a break are kept
+            old = json.loads(done.read_text(encoding="utf-8"))
+            if old["key"] == key and Path(old["audio"]).exists():
+                result.append(Line(text, Path(old["audio"]), old["dur"], [tuple(w) for w in old["words"]]))
+                continue
         words: list = []
         try:
             words = _edge_retry(_tts_text(text), voice, out, rate, pitch, patient)
@@ -165,4 +172,7 @@ def _narrate(lines: list[str], voice: str, workdir: Path, rate: str, patient: bo
         if words:                                  # never let captions run past the trimmed audio
             words = [(a, min(b, d), w) for a, b, w in words if a < d]
         result.append(Line(text, out, d, words or _even_words(text, d)))
+        if patient:
+            done.write_text(json.dumps({"key": key, "audio": str(out), "dur": d, "words": result[-1].words}),
+                            encoding="utf-8")
     return result
