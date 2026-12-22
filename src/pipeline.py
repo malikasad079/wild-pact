@@ -62,6 +62,12 @@ def next_funny_slot() -> datetime:
     return _slot(2, hhmm)
 
 
+def funny_day(slot: datetime) -> bool:
+    """Funny Shorts go out on schedule.funnyDays only (no list = every day)."""
+    days = CONFIG["schedule"].get("funnyDays")
+    return not days or slot.strftime("%A") in days
+
+
 def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -117,7 +123,7 @@ def _story_script(story_id: str | None) -> dict:
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
              classic: bool = False) -> int:
-    from src.render import render_short
+    from src.render import NoFootage, render_short
     slot = next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
@@ -125,9 +131,17 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
         from src.studio import next_queued
         queued = None if story else next_queued(funny=False)
         if queued:                                   # hand-written Gen Z scripts in studio/queue/ go first
-            return _finish_short(queued[0], slot, dry, render_short, queued[1])
-        script = _story_script(story)
-        return _finish_short(script, slot, dry, render_short)
+            try:
+                return _finish_short(queued[0], slot, dry, render_short, queued[1])
+            except NoFootage as exc:                 # stays in the queue; today gets another story
+                print(f"[short] {exc}; telling another story today")
+        for attempt in range(3):
+            try:
+                return _finish_short(_story_script(story if not attempt else None), slot, dry, render_short)
+            except NoFootage as exc:
+                print(f"[short] {exc}; trying another story")
+                if attempt == 2:
+                    raise
     chosen, extra = None, ""
     if topic:   # "kind|topic|footage1,footage2,footage3[|format]" from a manual run
         parts = topic.split("|")
@@ -138,7 +152,19 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
     return _finish_short(script, slot, dry, render_short)
 
 
+def _come_back(script: dict, queue_file) -> None:
+    """Reasons to return: a numbered series, and the real next story teased on screen and in the description."""
+    from src.common import DATA, load_json
+    from src.studio import teaser_after
+    if script.get("kind") in ("pet", "trained"):
+        done = [u for u in load_json(DATA / "used_topics.json", []) if u.get("kind") in ("pet", "trained")]
+        script["episode"] = len(done) + 1
+    if script.get("kind") != "funny":
+        script["next_up"] = teaser_after(queue_file)
+
+
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None) -> int:
+    _come_back(script, queue_file)
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))
@@ -171,15 +197,26 @@ def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
     from src.funny import pet_question, pet_question_day, write_funny_short
     from src.render import render_short
     slot = next_funny_slot()
+    if not dry and not force and not seed and not funny_day(slot):
+        print(f"[short] no funny Short planned for {slot:%A}")
+        return 0
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
     from src.studio import next_queued
-    queued = None if seed else next_queued(funny=True)
-    script = queued[0] if queued else write_funny_short(seed)
-    if pet_question_day(slot):          # Mon / Wed / Fri: ask viewers about their own pets
-        script["pet_question"] = pet_question(slot)
-        script["question"] = script["pet_question"]
-    return _finish_short(script, slot, dry, render_short, queued[1] if queued else None)
+    from src.render import NoFootage
+    for attempt in range(3):
+        queued = None if seed or attempt else next_queued(funny=True)
+        script = queued[0] if queued else write_funny_short(seed if not attempt else None)
+        if pet_question_day(slot):          # Mon / Wed / Fri: ask viewers about their own pets
+            script["pet_question"] = pet_question(slot)
+            script["question"] = script["pet_question"]
+        try:
+            return _finish_short(script, slot, dry, render_short, queued[1] if queued else None)
+        except NoFootage as exc:            # not enough clips of this animal: another animal, not a wrong picture
+            print(f"[short] {exc}; trying another animal")
+            if attempt == 2:
+                raise
+    return 1
 
 
 def do_long(dry: bool, theme: str | None) -> int:

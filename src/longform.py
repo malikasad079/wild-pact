@@ -35,6 +35,7 @@ CHAPTERS = 7
 CHAPTER_WORDS = (150, 230)
 MIN_CLIPS = 6                      # a chapter with fewer real clips than this would look repetitive
 POOL = 14
+POOL_SECONDS = 240                 # stop looking for more clips of one chapter after this, once it has enough
 MIN_ACCURACY, MIN_ARC = 9, 7
 LLM_PAUSE = 25                     # seconds between calls: the free tier counts tokens per minute
 
@@ -212,30 +213,33 @@ JSON shape: {{"title": "...", "intro": "...", "outro": "...", "description": "..
 def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dict]:
     """Real clips for one chapter, each downloaded once here to prove it works and shows the animal."""
     from src.footage import HABITAT, download, find_clips
-    from src.vision import shows_animal
+    from src.render import _good_clip
     pool: list[dict] = []
     bad: set[str] = set()
     queries = list(dict.fromkeys(queries))
     share = max(3, -(-size // max(1, len(queries))) + 1)       # every phrase gets clips before one takes them all
+    end = time.time() + POOL_SECONDS
     for final in (False, True):
         for q in queries:
+            if time.time() > end and len(pool) >= MIN_CLIPS:
+                break
             scenery = all(w in HABITAT for w in q.lower().split())
             limit = 3 if scenery else size if final else share                # viewers came for the animal
             found = sum(c["query"] == q for c in pool)
             if len(pool) >= size or found >= limit:
                 continue
             for clip in find_clips(q, False, need=size + 6, exclude=taken | bad | {c["id"] for c in pool}):
-                if len(pool) >= size or found >= limit:
+                if len(pool) >= size or found >= limit or (time.time() > end and len(pool) >= MIN_CLIPS):
                     break
                 path = download(clip)
-                if path and (scenery or shows_animal(path, q)):
+                if path and (scenery or _good_clip(path, q)):
                     pool.append({**clip, "query": q})
                     found += 1
                 else:
                     bad.add(clip["id"])
                 if path:
                     path.unlink(missing_ok=True)
-    print(f"[plan] {len(pool)} checked clips for {queries}")
+    print(f"[plan] {len(pool)} checked clips for {queries} in {time.time() - end + POOL_SECONDS:.0f}s", flush=True)
     return pool
 
 

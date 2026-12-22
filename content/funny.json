@@ -12,8 +12,8 @@
     "group_chat": "The animal narrating its day like texts to the group chat: 'not me...', 'be so fr', 'the way I...', plot twists, read out loud.",
     "side_quest": "The animal's day as a video game: side quests, NPCs, boss fights, speedrun attempts, achievement unlocked."
   },
-  "_style_boost": "Gen Z styles are picked twice as often until the weekly review has learned real weights for them.",
-  "style_boost": {"genz_narrator": 2.0, "pov": 2.0, "group_chat": 2.0, "side_quest": 2.0},
+  "_style_boost": "Starting weights until the weekly review has learned real ones. The slang-heavy style is rare: most viewers are over 25.",
+  "style_boost": {"genz_narrator": 0.2, "group_chat": 0.6, "pov": 1.5},
   "seeds": [
     {"id": "goat-parkour", "premise": "Goats climbing and jumping on everything for no reason", "quirks": ["Goats are natural climbers and can balance on very narrow ledges", "Young goats jump and twist in the air when they play, called pronking or kidding around"], "footage": ["goat", "baby goat", "goat jumping"]},
     {"id": "cat-knocks-things", "premise": "Cats staring at you and pushing things off tables", "quirks": ["Cats paw at objects to test them, a hunting instinct", "Cats often slow-blink at people they trust"], "footage": ["cat", "kitten", "cat playing"]},

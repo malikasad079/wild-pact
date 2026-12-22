@@ -1,5 +1,6 @@
 story: emperor-dad
 title: This Penguin Dad Doesn't Eat for 2 Months. For One Egg. 🐧
+teaser: The dad who skips food for 2 months
 hook: DAD OF THE YEAR
 animal: emperor penguin
 kind: journey
@@ -14,6 +15,6 @@ Mom lays one egg, passes it to dad, then walks to the sea to feed.
 Now it's his job. He balances it on his feet, under a warm fold of skin. [emperor penguin]
 For about two months, he eats nothing.
 Temperatures can fall below minus 40.
-So the dads huddle in thousands, and take turns in the warm middle. Group project, but everyone actually helps. [penguin huddle]
+So the dads huddle in thousands, and take turns in the warm middle. Nobody gets to stay there. Everybody gets a turn. [penguin huddle]
 When the chick hatches, he can even feed it from his throat until mom gets back.
 Dad of the year. Every year.

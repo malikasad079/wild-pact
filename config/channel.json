@@ -18,7 +18,13 @@
     ],
     "longPublishUtc": "15:00",
     "funnyPublishUtc": "16:00",
-    "_funnyNote": "Funny animal Short, every day at 16:00 UTC (11 AM New York, 4 PM London, 9 PM Pakistan), 5 h before the story Short so the two never compete. Uploaded the day before, so a late GitHub run never misses it."
+    "funnyDays": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "_weeklyPlan": "Per week: 2 long videos (Sun, Tue), 7 story Shorts, 3 funny Shorts. Only long videos earn the watch hours monetization needs, so they come first. Add Thursday to longDays (and a Wednesday PC task) once 4 long videos in a row have published cleanly. Remove funnyDays to go back to a funny Short every day.",
+    "_funnyNote": "Funny animal Short, on funnyDays at 16:00 UTC (11 AM New York, 4 PM London, 9 PM Pakistan), 5 h before the story Short so the two never compete. Uploaded the day before, so a late GitHub run never misses it."
   },
   "music": {
     "_note": "Original score composed by src/soundtrack.py for every video (no stock tracks, no copyright claims). level = music volume under the voice (it also ducks while words are spoken). Set enabled false to go back to nature sound only.",
@@ -76,11 +82,14 @@
     "localize": ["es", "pt", "hi", "ar", "id", "fr", "de", "ru", "ja", "tr", "vi", "ko", "it", "th", "ur", "bn", "fil"],
     "captions": "long"
   },
+  "geniusSeries": "Genius animals",
   "shortMode": "story",
   "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
   "playlists": {
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
+    "pet": "Genius Pets & Trained Animals 🧠",
+    "trained": "Genius Pets & Trained Animals 🧠",
     "long": "True Animal Stories (Full Episodes)",
     "funny": "Funny Animals 😂"
   },

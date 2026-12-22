@@ -16,6 +16,7 @@ import re
 import time
 from datetime import datetime, timezone
 
+from src import demand
 from src.common import CONFIG, DATA, ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
 from src.script import GENZ, SYSTEM, USED, insights_brief, pick_voice, text_problems
@@ -26,6 +27,7 @@ BEATS = ["hook", "setup", "struggle", "turn", "payoff"]
 STORY_WORDS = (85, 110)            # ~34-42 s: room for an arc, still inside the length that worked for us
 STORY_MIN, STORY_MAX = 78, 120
 PASS = {"hook": 8, "arc": 8, "emotion": 7, "accuracy": 8}
+REAL = ("true", "trained", "pet")     # kinds that may only use the facts they are given
 ILLUSTRATIVE = "Illustrative footage"
 
 STORY_SYSTEM = SYSTEM + (
@@ -50,11 +52,13 @@ def pick_story(kind: str | None = None, story_id: str | None = None) -> dict:
     used = load_json(USED, [])
     recent = {u.get("topic") for u in used[-60:]}
     weights = {**bank.get("kinds", {}), **load_json(DATA / "learned.json", {}).get("story_weights", {})}
+    have = {s["kind"] for s in pool}
+    weights = {k: w for k, w in weights.items() if k in have}
     if not kind:
         kind = random.choices(list(weights), weights=list(weights.values()))[0]
     fresh = [s for s in pool if s["kind"] == kind and s["id"] not in recent] or \
             [s for s in pool if s["id"] not in recent] or pool
-    return random.choice(fresh)
+    return demand.choose(fresh)
 
 
 def _story_problems(d: dict) -> list[str]:
@@ -116,7 +120,7 @@ def footage_problems(d: dict, seeds: list[str]) -> list[str]:
 
 
 def _prompt(story: dict, extra: str) -> str:
-    true = story["kind"] == "true"
+    true = story["kind"] in REAL
     facts = "\n".join(f"- {f}" for f in story["facts"])
     return f"""Write a YouTube Short that tells ONE animal story (34-42 seconds read aloud).
 Story: {story['title_seed']}
@@ -159,6 +163,7 @@ Story structure (label each line with "beat"):
 - "question": one opinion question for the pinned comment.
 - Description: 2-3 sentences rich in words people search (animal, name, place, "true story"), then a line with 3 hashtags.
 - 12-18 lowercase tags mixing broad (animal stories, true story, wildlife) and exact searches.
+{demand.brief(story)}
 {insights_brief()}
 {extra}
 
@@ -185,8 +190,8 @@ def critique(story: dict, d: dict) -> dict:
     """Second LLM pass: score the draft like a strict YouTube editor. Returns scores + fixes."""
     text = "\n".join(f"[{x.get('beat')}] {x.get('text')}" for x in d.get("lines", []))
     user = f"""Score this YouTube Short script as a strict editor for a channel that needs millions of views and must
-stay monetized. Be harsh: 10 = best Short you've seen this year. Judge it as a 19-year-old scrolling TikTok and
-Shorts would: score low anything that sounds like a TV documentary, a school video or a story they've seen before.
+stay monetized. Be harsh: 10 = best Short you've seen this year. Judge it as busy viewers from 16 to 75 scrolling on
+a phone would: score low anything slow, slangy, generic or a story they've seen before.
 Title: {d.get('title')}
 On-screen hook: {d.get('hook_text')}
 Script:
@@ -194,8 +199,8 @@ Script:
 
 Facts the writer was given:
 {chr(10).join('- ' + f for f in story['facts'])}
-{"This is a TRUE story about a real animal: any name, number, date, quote or event not in these facts is invented."
- if story['kind'] == 'true' else
+{"These are REAL, documented events or findings: any name, number, date, quote or event not in these facts is invented."
+ if story['kind'] in REAL else
  "This is a species story: well-known general facts about the species are fine; flag only specific numbers, names or events that are not in the facts and are not well established."}
 
 Alternative hooks the writer considered: {d.get('hook_options') or []}
@@ -211,7 +216,7 @@ Return JSON: {{"hook": 1-10 (would a scrolling viewer stop in 1 second?),
  "policy_risks": ["anything risking YouTube limited ads or removal: gore, animal cruelty shown as entertainment,
                   staged rescue, misleading claims, shock bait. Empty if none."],
  "fixes": ["up to 4 concrete rewrite instructions that would raise the lowest scores, including how to make it
-            feel fresher and more Gen Z if it reads generic"]}}"""
+            feel fresher and more mind-blowing if it reads generic"]}}"""
     try:
         res, _ = generate_json("You are a strict YouTube Shorts editor. Reply with JSON only.", user, 1200,
                                validate=lambda r: [] if all(k in r for k in ("hook", "arc", "accuracy")) else
@@ -257,7 +262,7 @@ def _numbers(text: str) -> set[float]:
 
 def number_problems(d: dict, story: dict) -> list[str]:
     """A true story may only use numbers that are in its facts ("half-a-thousand miles" for 2,500 got through)."""
-    if story.get("kind") != "true":
+    if story.get("kind") not in REAL:
         return []
     allowed = _numbers(" ".join(story["facts"]))
     allowed |= {v * 1000 for v in allowed} | {v / 1000 for v in allowed}   # "2.5 thousand" style rewrites
@@ -288,9 +293,15 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     story = story or pick_story()
     best, best_review, notes = None, None, ""
     for r in range(rounds):
-        data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
-                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
-                                       + on_story_problems(d, story) + number_problems(d, story))
+        try:
+            data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
+                                           validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
+                                           + on_story_problems(d, story) + number_problems(d, story))
+        except LLMError as exc:                    # free tier busy: a clean earlier draft beats no video today
+            if best is None or best_review.get("invented"):
+                raise
+            print(f"[story] no better draft available ({str(exc)[:90]}); using the best one so far")
+            break
         time.sleep(15 if r else 0)                     # free LLM tier: tokens per minute, let it breathe
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
@@ -316,7 +327,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     data, provider = best
     if best_review.get("policy_risks"):
         raise LLMError(f"story '{story['id']}' still has policy risks after {rounds} drafts: {best_review['policy_risks']}")
-    true = story["kind"] == "true"
+    true = story["kind"] in REAL
     data.update({"kind": story["kind"], "topic": story["id"], "format": "story_" + story["kind"],
                  "voice": pick_voice(), "footage_seed": story["footage"], "provider": provider, "type": "short",
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
@@ -345,7 +356,7 @@ def write_story_long() -> dict:
     """9-11 minute video: 5-7 true stories, strongest last, each its own chapter."""
     bank = _bank()["stories"]
     used = {u.get("theme") for u in load_json(USED, [])[-10:]}
-    picks = random.sample([s for s in bank if s["kind"] == "true"], k=6)
+    picks = random.sample([s for s in bank if s["kind"] in REAL], k=6)
     picks += random.sample([s for s in bank if s["kind"] == "journey"], k=1)
     blocks = "\n\n".join(f"STORY {i + 1}: {s['title_seed']} | footage: {', '.join(s['footage'])}\n"
                          + "\n".join("  - " + f for f in s["facts"]) for i, s in enumerate(picks))

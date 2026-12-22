@@ -77,16 +77,16 @@ def pick_format() -> str:
     return random.choices(options, weights=[best.get(f, 1.0) for f in options])[0]
 
 
-# Owner's rule (Dec 2026): every script must feel viral to Gen Z (16-28) and be a fresh, unique idea.
+# Audience (Dec 2026, from YouTube Studio): most viewers are 25-65+, only ~5% are under 25, so scripts keep the
+# scroll-stopping energy but drop the slang that shuts older viewers out. GENZ keeps its name for the importers.
 GENZ = (
-    " AUDIENCE: Gen Z (16-28) scrolling at full speed. Write like the best creators they actually watch, not like a "
-    "TV narrator: a scroll-stopping first line (a POV, a 'wait for it', a wild true number, a bold take), relatable "
-    "framing from their own life (school, jobs, friends, group chats, situationships, Monday mornings), fast "
-    "sentences, real emotion said plainly. Internet-native phrasing is welcome but natural and rare (at most two "
-    "phrases per Short, e.g. 'main character energy', 'the audacity', 'core memory', 'no because why'), never "
-    "forced, never outdated memes, never 'fellow kids' cringe, no swearing. Every video needs ONE unique angle "
-    "nobody else has used for this animal: a surprising comparison, an unexpected point of view or a twist, "
-    "never the generic version of the story. Facts stay 100% true."
+    " AUDIENCE: animal lovers of every age, from 16 to 75, scrolling fast on a phone. Every line must be understood "
+    "instantly by a teenager AND a grandparent: no slang, no memes, no internet jargon. Open on the most mind-blowing "
+    "true detail (a wild number, an impossible-sounding fact, a moment that makes them say 'no way'), then make them "
+    "need the answer. Fast short sentences, warm humour, real emotion said plainly, comparisons from everyday life "
+    "(family, work, kids, your own dog on the sofa). Every video needs ONE unique angle nobody else has used for this "
+    "animal: a surprising comparison, an unexpected point of view or a twist, never the generic version. Leave the "
+    "viewer with something they will want to tell somebody today. Facts stay 100% true."
 )
 
 

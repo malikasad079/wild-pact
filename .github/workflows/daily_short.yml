@@ -1,6 +1,6 @@
 name: Wild Pact daily Short
 
-# Two Shorts a day: the story Short (below) and, in the same run, tomorrow's funny animal Short
+# A story Short every day (below) and, in the same run, tomorrow's funny animal Short on schedule.funnyDays
 # (publishAt 16:00 UTC = 11 AM New York, 4 PM London). One workflow so the two never race on data/ commits.
 # The story Short: one a day. It is uploaded as private with publishAt = 21:00 UTC (4 PM New York, 9 PM London;
 # Fridays 22:00 UTC), the peak Shorts window, so YouTube releases it on time even if GitHub runs late.
@@ -49,7 +49,7 @@ permissions:
   models: read        # free GitHub Models LLM via GITHUB_TOKEN
 
 concurrency:
-  group: wild-pact-short
+  group: wild-pact-short${{ inputs.dry_run && '-test' || '' }}   # test renders never hold up the daily upload
   cancel-in-progress: false
 
 jobs:

@@ -17,6 +17,7 @@ import re
 import time
 from datetime import datetime, timezone
 
+from src import demand
 from src.common import DATA, ROOT, load_json, slugify
 from src.llm import generate_json
 from src.script import GENZ, SYSTEM, USED, pick_voice, text_problems
@@ -63,7 +64,7 @@ def pick_seed(seed_id: str | None = None) -> dict:
         if hit:
             return hit[0]
     recent = _recent()
-    return random.choice([s for s in seeds if s["id"] not in recent] or seeds)
+    return demand.choose([s for s in seeds if s["id"] not in recent] or seeds)
 
 
 def pick_style() -> str:
@@ -71,7 +72,7 @@ def pick_style() -> str:
     used = [u.get("format", "").replace("funny_", "") for u in load_json(USED, []) if u.get("kind") == "funny"][-2:]
     options = [s for s in styles if s not in used] or styles
     learned = load_json(LEARNED, {}).get("funny_weights", {})
-    boost = bank().get("style_boost", {})          # Gen Z styles first, until real results say otherwise
+    boost = bank().get("style_boost", {})          # starting weights, until real results say otherwise
     return random.choices(options, weights=[learned.get("funny_" + s, boost.get(s, 1.0)) for s in options])[0]
 
 
@@ -131,6 +132,8 @@ True quirks the jokes can land on (use at least one, do not invent science):
 {chr(10).join('- ' + q for q in seed['quirks'])}
 Footage available (real stock clips found by search): {', '.join(seed['footage'])}
 Comedy style: {style} - {styles[style]}
+
+{demand.brief(seed)}
 
 Rules:
 - Line 1 is the hook (max 10 words): the funniest line or a punchline that makes a scroller stop, e.g.
