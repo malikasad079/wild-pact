@@ -114,8 +114,9 @@ def _story_script(story_id: str | None) -> dict:
             if _has_footage(story):
                 break
             story = pick_story()
+    from src.match import guide
     try:
-        return write_story_short(story)
+        return write_story_short(story, extra=guide(story["footage"]) if C.get("storyVisual") == "footage" else "")
     except LLMError as exc:          # a risky or unwritable story: try a different one before giving up
         print(f"[short] story '{story['id']}' rejected ({exc}); trying another")
         return write_story_short(pick_story())
@@ -164,7 +165,9 @@ def _come_back(script: dict, queue_file) -> None:
 
 
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None) -> int:
+    from src.match import align
     _come_back(script, queue_file)
+    align(script)                       # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))

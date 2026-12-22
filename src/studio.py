@@ -252,6 +252,9 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None) -> d
     print(f"[studio] {script['title']} ({script['type']}, voice {script['voice']}, mood {mood_for(script)})")
     for x in script.get("lines") or [x for c in script["chapters"] for x in c["lines"]]:
         print(f"   {x['text']}  [{x['footage']}]")
+    if script["type"] != "long":
+        from src.match import align
+        align(script)
     res = render_long(script) if script["type"] == "long" else render_short(script)
     print(f"[studio] rendered {res['video']} ({res['duration']:.1f}s)")
     save_json(Path(res["video"]).with_suffix(".json"), script)

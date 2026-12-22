@@ -1,0 +1,56 @@
+name: match probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-y1bx4l]
+    paths: [.github/workflows/match_probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -r requirements.txt
+      - run: |
+          mkdir -p prev
+          python - <<'PY'
+          import time, urllib.error
+          from src import match
+          from src.footage import find_clips, download
+          from src.longform import right_animal
+          clips = [c for c in find_clips("goat", True, need=60) if right_animal(c, "goat")]
+          clips.sort(key=lambda c: not match.ACTION_TAG.search(c["text"]))
+          n = 0
+          for c in clips:
+              if n >= 6: break
+              p = download(c)
+              if not p: continue
+              jpg, spans = match.sheet(p)
+              open(f"prev/{n}_{c['id']}.jpg", "wb").write(jpg)
+              print("==", n, c["id"], c["text"][:80])
+              for m, url, key in match._eyes():
+                  if m == match.GROQ_MODEL and n > 3: continue
+                  t = time.time()
+                  try:
+                      raw = match._chat(url, key, m, match._question("goat", len(spans)), jpg)
+                      print("  ", m, f"{time.time()-t:.1f}s", " ".join(raw.split())[:900])
+                  except urllib.error.HTTPError as e:
+                      print("  ", m, e.code, e.read()[:300])
+                  except Exception as e:
+                      print("  ", m, repr(e)[:300])
+              n += 1
+          PY
+          git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
+          git commit -qm "probe" && git push -qf origin previews

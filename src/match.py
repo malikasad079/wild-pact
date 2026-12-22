@@ -1,0 +1,345 @@
+"""Make the animal do what the voice says: watch every clip first, then join lines to real moments. 100% free.
+
+Search tags name the animal, hardly ever what it does, so "speedrun up the rock" used to play over a goat's nose.
+Now, before a video is cut:
+  1. library()  downloads a pool of clips of the animal, and a free vision model looks at numbered frames of each one
+                and writes down every action with its seconds: "S4: a kid goat climbs onto a mossy boulder, 3.2 s".
+  2. funny scripts are WRITTEN from that list (src/funny.py), so no line describes something we cannot show.
+     Stories may only use their true facts, so they get the list as a guide and are then matched by align().
+  3. align()    gives every line of a finished script (stories, your own Studio scripts) its best moment.
+  4. judge()    an independent look at the pairs: lines the shot contradicts are sent back to be rewritten.
+The renderer then starts the shot at that very second (line["moment"]).
+
+Vision models, first one that answers: Cloudflare Workers AI (free 10,000 neurons a day), then Groq's free tier.
+What was seen is remembered in data/clip_actions.json, so no clip is ever looked at twice.
+Fails open: no key, no quota or too few clips -> the old search by animal name is used and the video still goes out.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import subprocess
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from src.common import DATA, duration, ffmpeg, load_json, save_json
+from src.llm import LLMError, extract_json, generate_json
+
+SEEN_ACTIONS = DATA / "clip_actions.json"
+KEEP = 1500                     # remembered clips (oldest forgotten first)
+POOL = 14                       # clips watched for one Short
+POOL_SECONDS = 420
+MIN_SHOTS = 6                   # fewer different moments than this: not enough to write a script from
+MIN_MOMENT = 1.2
+WORDS_PER_SECOND = 2.7
+PASS_SCORE = 6                  # judge(): below this the picture does not show what the line says
+CF_MODELS = ("@cf/google/gemma-4-26b-a4b-it", "@cf/mistralai/mistral-small-3.1-24b-instruct")
+GROQ_MODEL = "qwen/qwen3.8-27b"
+ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra searches: things worth narrating
+ACTION_TAG = re.compile(r"\b(climb|jump|run|play|eat|feed|drink|swim|div|fly|balanc|scratch|groom|yawn|stretch|roll|"
+                        r"chas|leap|walk|sniff|dig|shak|splash|fight|headbutt|nibbl|chew|sleep|hunt|carry)\w*", re.I)
+_off: dict[str, str] = {}
+_libs: dict[tuple, list[dict]] = {}
+
+
+# ---------------------------------------------------------------- looking at a clip
+def sheet(path: Path) -> tuple[bytes, list[tuple[float, float]]]:
+    """One picture with 6 or 9 numbered frames in time order, and the seconds each frame stands for."""
+    total = max(0.5, duration(path) or 4.0)
+    count = 6 if total <= 15 else 9
+    cell = "scale=448:320:force_original_aspect_ratio=decrease,pad=448:320:(ow-iw)/2:(oh-ih)/2"
+    number = ("drawtext=text='%{eif\\:n+1\\:d}':x=8:y=6:fontsize=44:fontcolor=yellow:borderw=4:bordercolor=black"
+              ":font='DejaVu Sans'")
+    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-i", str(path), "-vf",
+                        f"fps={count / total:.5f},{cell},{number},tile=3x{count // 3}", "-frames:v", "1",
+                        "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"], capture_output=True)
+    if r.returncode or not r.stdout:
+        raise RuntimeError(f"no frames from {path.name}: {r.stderr[-200:]!r}")
+    step = total / count
+    return r.stdout, [(i * step, (i + 1) * step) for i in range(count)]
+
+
+def _question(query: str, count: int) -> str:
+    return f"""These {count} numbered frames come from ONE video clip, in time order (1 is the start). We searched for: {query}.
+Say what the animal visibly DOES, so a narrator can describe it. Compare neighbouring frames to see movement.
+Group frames with the same action. Be literal and exact: only what the pictures prove, no guesses about what happens
+between frames. If it just stands, lies or looks around, say so. Name the object it uses (rock, tree, fence, food, water).
+
+Reply with JSON only:
+{{"animal": "species seen, or none", "people": true or false,
+ "moments": [{{"from": 1, "to": 2, "action": "8-18 words: which animal, what it does, where",
+   "energy": "still | slow | lively"}}]}}"""
+
+
+def _chat(url: str, key: str, model: str, text: str, jpg: bytes) -> str:
+    body = {"model": model, "temperature": 0.1, "max_tokens": 900, "messages": [{"role": "user", "content": [
+        {"type": "text", "text": text},
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpg).decode()}}]}]}
+    if "qwen" in model:
+        body["reasoning_effort"] = "none"
+    if "gemma" in model:
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "WildPactBot/1.0"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return str(json.loads(r.read().decode())["choices"][0]["message"]["content"])
+
+
+def _eyes(allow_groq: bool = True):
+    acc, tok, groq = (os.getenv(k, "").strip() for k in ("CF_ACCOUNT_ID", "CF_API_TOKEN", "GROQ_API_KEY"))
+    if acc and tok:
+        for m in CF_MODELS:
+            yield m, f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok
+    if groq and allow_groq:
+        yield GROQ_MODEL, "https://api.groq.com/openai/v1/chat/completions", groq
+
+
+def can_see(allow_groq: bool = True) -> bool:
+    return any(m not in _off for m, _, _ in _eyes(allow_groq))
+
+
+def parse_moments(data: dict, spans: list[tuple[float, float]]) -> list[dict]:
+    """The model's frame numbers -> seconds; anything malformed is left out."""
+    out = []
+    for m in data.get("moments") or []:
+        try:
+            a, b = sorted((int(m["from"]), int(m["to"])))
+            action = " ".join(str(m["action"]).split())
+        except (KeyError, TypeError, ValueError):
+            continue
+        a, b = max(1, a), min(len(spans), b)
+        if a > b or len(action.split()) < 3:
+            continue
+        start, end = spans[a - 1][0], spans[b - 1][1]
+        if end - start >= MIN_MOMENT:
+            out.append({"start": round(start, 2), "end": round(end, 2), "action": action[:200],
+                        "energy": str(m.get("energy", ""))[:10]})
+    return out
+
+
+def look(path: Path, query: str, model: str, url: str, key: str) -> list[dict]:
+    jpg, spans = sheet(path)
+    data = extract_json(_chat(url, key, model, _question(query, len(spans)), jpg))
+    if data.get("people") is True or str(data.get("animal", "")).strip().lower() in ("none", ""):
+        return []
+    return parse_moments(data, spans)
+
+
+def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[dict] | None:
+    """Every action in the clip with its seconds; [] = nothing usable in it; None = nobody could look."""
+    memory = load_json(SEEN_ACTIONS, {})
+    if clip["id"] in memory:
+        return memory[clip["id"]]["moments"]
+    for model, url, key in _eyes(allow_groq):
+        if model in _off:
+            continue
+        for attempt in range(2):
+            try:
+                moments = look(path, query, model, url, key)
+            except urllib.error.HTTPError as exc:
+                detail = exc.read()[:200]
+                if exc.code == 429 and not attempt and model == GROQ_MODEL:
+                    time.sleep(25)                            # its limit is per minute; the day limit fails again below
+                    continue
+                print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
+                _off[model] = str(exc.code)
+                break
+            except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)
+                if attempt:
+                    print(f"[match] {model} could not describe {clip['id']}: {str(exc)[:120]}")
+                continue
+            memory[clip["id"]] = {"t": int(time.time()), "by": model.split("/")[-1], "moments": moments}
+            keep = sorted(memory.items(), key=lambda kv: -kv[1]["t"])[:KEEP]
+            save_json(SEEN_ACTIONS, dict(keep))
+            return moments
+    return None
+
+
+# ---------------------------------------------------------------- the shots we really have
+def number(clips: list[dict]) -> list[dict]:
+    """[{'id': 'S1', 'clip', 'start', 'end', 'action', 'energy'}] from watched clips (clip['moments'])."""
+    shots = [{"clip": {k: v for k, v in c.items() if k != "moments"}, **m} for c in clips for m in c.get("moments") or []]
+    return [{"id": f"S{i}", **s} for i, s in enumerate(shots, 1)]
+
+
+def library(queries: list[str], portrait: bool = True, size: int = POOL) -> list[dict]:
+    """Watched shots of this animal. Empty when nobody can look or there is too little footage."""
+    queries = list(dict.fromkeys(queries))
+    key = (tuple(queries), portrait)
+    if key in _libs:
+        return _libs[key]
+    _libs[key] = []
+    if not can_see():
+        return []
+    from src.footage import download, find_clips
+    from src.longform import _noun, clear_picture, right_animal
+    from src.render import _good_clip
+    noun = _noun(queries[0])
+    extra = [f"{noun} {a}" for a in ACTIONS] if noun else []
+    pool: list[dict] = []
+    tried: set[str] = set()
+    end = time.time() + POOL_SECONDS
+    share = max(3, -(-size // max(1, len(queries))))
+    for q in [*queries, *(x for x in extra if x not in queries)]:
+        if len(pool) >= size or time.time() > end:
+            break
+        found = 0
+        clips = [c for c in find_clips(q, portrait, need=40, exclude=set(tried)) if right_animal(c, q)]
+        clips.sort(key=lambda c: not ACTION_TAG.search(c.get("text", "")))          # tagged with an action: first
+        for clip in clips:
+            if len(pool) >= size or found >= share or time.time() > end:
+                break
+            tried.add(clip["id"])
+            path = download(clip)
+            if not path or not clear_picture(path) or not _good_clip(path, q):
+                continue
+            moments = watch(clip, path, q)
+            if moments is None:
+                return []
+            if moments:
+                pool.append({**clip, "query": q, "moments": moments})
+                found += 1
+    shots = number(pool)
+    print(f"[match] watched {len(pool)} clips, {len(shots)} moments:")
+    for s in shots:
+        print(f"   {s['id']} {s['clip']['id']} {s['start']:.1f}-{s['end']:.1f}s [{s['energy']}] {s['action']}")
+    _libs[key] = shots if len(shots) >= MIN_SHOTS else []
+    return _libs[key]
+
+
+def listing(shots: list[dict]) -> str:
+    return "\n".join(f"{s['id']} ({s['end'] - s['start']:.0f} s, {s['energy'] or 'slow'}): {s['action']}" for s in shots)
+
+
+def attach(line: dict, shot: dict, score: float | None = None) -> None:
+    line["footage"] = shot["clip"].get("query") or line.get("footage", "")
+    line["moment"] = {"clip": shot["clip"], "start": shot["start"], "end": shot["end"], "action": shot["action"],
+                      **({"score": score} if score is not None else {})}
+
+
+# ---------------------------------------------------------------- checks
+def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
+    """Rules for a script written from the shot list: real shot ids, each used once, and it fits the shot's length."""
+    by_id = {s["id"]: s for s in shots}
+    p, used = [], []
+    for i, x in enumerate(lines, 1):
+        sid = str(x.get("shot", "")).strip()
+        if sid not in by_id:
+            p.append(f"line {i}: 'shot' must be one id from the list")
+            continue
+        used.append(sid)
+        s = by_id[sid]
+        room = max(9, round((s["end"] - s["start"]) * WORDS_PER_SECOND) + 4)
+        words = len(str(x.get("text", "")).split())
+        if words > room:
+            p.append(f"line {i} has {words} words but shot {sid} only lasts {s['end'] - s['start']:.0f} s: "
+                     f"max {room} words or a longer shot")
+    twice = sorted({s for s in used if used.count(s) > 1})
+    if twice:
+        p.append(f"use each shot once: {', '.join(twice)} is used twice")
+    return p
+
+
+def judge(lines: list[dict]) -> list[tuple[int, float, str]] | None:
+    """(line number, score 0-10, what is wrong) for every line; None when the checker is not available."""
+    pairs = "\n".join(f"{i}. VOICE: {x['text']}\n   PICTURE: {x['moment']['action']}"
+                      for i, x in enumerate(lines, 1) if x.get("moment"))
+    user = f"""For each pair, does the picture show what the voice says at that moment?
+10 = the picture shows exactly that. 7 = the voice adds a joke or a thought, and the picture fits it.
+4 = the voice names an action or object the picture does not show. 0 = the picture shows the opposite.
+Jokes, opinions and feelings are fine; claimed ACTIONS, PLACES, OBJECTS and other animals must be visible.
+
+{pairs}
+
+JSON: {{"pairs": [{{"line": 1, "score": 0-10, "wrong": "what the picture does not show, or empty"}}]}}"""
+    try:
+        data, _ = generate_json("You check that a video's pictures match its voice-over. Reply with JSON only.", user, 1200,
+                                validate=lambda d: [] if isinstance(d.get("pairs"), list) else ["include pairs"])
+    except LLMError as exc:
+        print(f"[match] checker unavailable: {str(exc)[:120]}")
+        return None
+    out = []
+    for r in data["pairs"]:
+        try:
+            out.append((int(r["line"]), float(r["score"]), str(r.get("wrong") or "")))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out or None
+
+
+def report(lines: list[dict]) -> None:
+    for x in lines:
+        m = x.get("moment")
+        print(f"[match] {'%4s' % m.get('score', '-') if m else ' no '} | {x['text']}  <-  {m['action'] if m else 'searched by name'}")
+
+
+# ---------------------------------------------------------------- finished scripts
+def assign(lines: list[dict], shots: list[dict], reuse: bool = False) -> int:
+    """The best moment for every line of a script whose words must stay as they are. Returns how many were given one."""
+    by_id = {s["id"]: s for s in shots}
+    text = "\n".join(f"{i}. {x['text']}" for i, x in enumerate(lines, 1))
+    user = f"""Edit a video: choose the picture for every line of this finished narration.
+
+NARRATION
+{text}
+
+SHOTS WE HAVE
+{listing(shots)}
+
+Rules:
+- If a shot shows the action, object or place the line talks about, take that one.
+- If none does, take a calm shot whose mood fits and that does NOT contradict the line (never a sleeping animal while
+  the voice says it runs, never an animal eating while the voice says it waits).
+- {'Prefer a different shot for every line; reuse one only when nothing else fits.' if reuse else 'Use every shot at most once while there are enough shots.'}
+- "score": 10 = the shot shows exactly what is said, 6 = fits, 0 = contradicts it.
+
+JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines)} lines)"""
+    def check(d: dict) -> list[str]:
+        rows = [r for r in d.get("lines") or [] if isinstance(r, dict) and str(r.get("shot")) in by_id]
+        return [] if len(rows) >= 0.8 * len(lines) else [f"give all {len(lines)} lines a shot id from the list"]
+    data, _ = generate_json("You are a careful video editor. Reply with JSON only.", user, 1800, validate=check)
+    given = 0
+    for r in data["lines"]:
+        try:
+            line, shot, score = lines[int(r["line"]) - 1], by_id[str(r["shot"])], float(r.get("score", 0))
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+        if int(r["line"]) < 1 or line.get("moment"):
+            continue
+        attach(line, shot, score)
+        given += 1
+    return given
+
+
+def align(script: dict) -> None:
+    """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best."""
+    lines = script.get("lines") or []
+    if not lines or script.get("visual") == "illustrated" or any(x.get("moment") for x in lines):
+        return
+    try:
+        shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)])
+        if shots:
+            assign(lines, shots, reuse=len(shots) < len(lines) * 1.5)
+            report(lines)
+    except Exception as exc:  # noqa: BLE001  (matching must never cost us the daily video)
+        print(f"[match] skipped, clips are searched by name: {str(exc)[:200]}")
+
+
+def guide(queries: list[str]) -> str:
+    """For the story writer: what we can show. The facts still rule; this only steers how a fact is told."""
+    try:
+        shots = library(queries)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[match] no shot list for the writer: {str(exc)[:160]}")
+        return ""
+    if not shots:
+        return ""
+    return f"""
+The real shots we have of this species:
+{listing(shots)}
+Where the facts allow it, tell each line so that one of these shots shows it (its action, place or mood). Do not add
+an action to the story just because a shot has it: the facts come first."""

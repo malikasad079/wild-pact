@@ -1,0 +1,70 @@
+from src import framing, funny, match
+
+
+def _shots(n=8, length=4.0):
+    return [{"id": f"S{i}", "clip": {"id": f"c{i}", "query": "goat"}, "start": 2.0, "end": 2.0 + length,
+             "action": f"a goat climbs onto rock number {i}", "energy": "lively"} for i in range(1, n + 1)]
+
+
+def test_frame_numbers_become_seconds_and_nonsense_is_dropped():
+    spans = [(i * 2.0, i * 2.0 + 2) for i in range(6)]
+    got = match.parse_moments({"moments": [
+        {"from": 2, "to": 3, "action": "a goat jumps over a log", "energy": "lively"},
+        {"from": 9, "to": 12, "action": "frames that do not exist"}, {"from": "x", "to": 1, "action": "bad"},
+        {"from": 5, "to": 99, "action": "a goat eats dry leaves"}]}, spans)
+    assert [(m["start"], m["end"]) for m in got] == [(2.0, 6.0), (8.0, 12.0)]
+
+
+def test_script_must_use_real_shots_once_and_fit_their_length():
+    shots = _shots(3)
+    ok = [{"shot": "S1", "text": "This goat climbs."}, {"shot": "S2", "text": "So does this one."}]
+    assert not match.shot_problems(ok, shots)
+    bad = match.shot_problems([{"shot": "S1", "text": "word " * 30}, {"shot": "S1", "text": "again"},
+                               {"shot": "S9", "text": "none"}], shots)
+    assert len(bad) == 3
+
+
+def test_shot_starts_inside_the_moment():
+    pts = [(t + 0.25, (0.4, 0.3, 0.6, 0.9), 0.95 if t < 4 else 0.5) for t in [i * 0.5 for i in range(40)]]
+    track = {"dur": 20.0, "w": 1920, "h": 1080, "points": pts}
+    assert framing.plan(track, 3.0, 1080, 1920)["start"] < 4                       # the clearest view...
+    assert 12 <= framing.plan(track, 3.0, 1080, 1920, None, (12.0, 16.0))["start"] <= 13   # ...but the action wins
+    assert framing.plan(track, 3.0, 1080, 1920, None, (12.0, 13.5))["start"] == 12
+
+
+def test_align_gives_lines_their_moment_and_never_raises(monkeypatch):
+    monkeypatch.setattr(match, "library", lambda q, portrait=True: _shots())
+    monkeypatch.setattr(match, "generate_json", lambda *a, **k: (
+        {"lines": [{"line": 1, "shot": "S3", "score": 9}, {"line": 2, "shot": "S4", "score": 6}]}, "x"))
+    script = {"lines": [{"text": "He climbs.", "footage": "goat"}, {"text": "Again.", "footage": "goat"}]}
+    match.align(script)
+    assert [x["moment"]["clip"]["id"] for x in script["lines"]] == ["c3", "c4"]
+
+    def boom(*a, **k):
+        raise RuntimeError("quota")
+    monkeypatch.setattr(match, "generate_json", boom)
+    script = {"lines": [{"text": "He climbs.", "footage": "goat"}]}
+    match.align(script)
+    assert "moment" not in script["lines"][0]
+
+
+def test_funny_script_is_rewritten_until_the_pictures_match(monkeypatch):
+    seed = funny.pick_seed("goat-parkour")
+    text = "This goat climbs another rock and looks extremely proud of himself today"
+    draft = {"title": "This Goat Climbs Every Rock He Sees 😂", "hook_text": "GOAT GYM", "description": "Funny goat.",
+             "lines": [{"shot": f"S{i}", "text": text if i > 1 else "This goat climbs everything."} for i in range(1, 7)]}
+    calls, scores = [], iter([[(2, 3.0, "no rock")] + [(i, 9.0, "") for i in (3, 4)], [(i, 9.0, "") for i in range(1, 7)]])
+
+    def write(system, user, n, validate=None):
+        import copy
+        d = copy.deepcopy(draft)
+        assert not validate(d), validate(d)
+        calls.append(user)
+        return d, "x"
+    monkeypatch.setattr(funny, "generate_json", write)
+    monkeypatch.setattr(funny.time, "sleep", lambda s: None)
+    monkeypatch.setattr(match, "library", lambda q: _shots(length=6.0))
+    monkeypatch.setattr(match, "judge", lambda lines: next(scores))
+    d = funny._from_shots(seed, "roast")
+    assert len(calls) == 2 and "no rock" in calls[1]
+    assert all(x["moment"]["start"] == 2.0 for x in d["lines"]) and d["kind"] == "funny"

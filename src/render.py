@@ -28,11 +28,12 @@ class NoFootage(RuntimeError):
     """The free libraries have no usable clip of this animal: make another video, never show a wrong animal."""
 
 
-def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "") -> None:
+def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
+          window: tuple[float, float] | None = None) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid)
+    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid, window)
     avoid.append(p["start"])
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
          "-filter_complex", framing.filters(p, dur, w, h, GRADE), "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -49,6 +50,11 @@ def _ambience(src: Path, dur: float, out: Path) -> bool:
         return True
     except RuntimeError:
         return False
+
+
+def _silence(dur: float, out: Path) -> None:
+    run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+         "-t", f"{dur:.3f}", str(out)])
 
 
 def _good_clip(path: Path, query: str) -> bool:
@@ -70,8 +76,10 @@ def _too_dark(shot: Path) -> bool:
 
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
                 shot_len: float, workdir: Path, gap: float = 0.10,
-                chosen: list[list[dict]] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
-    """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then."""
+                chosen: list[list[dict]] | None = None,
+                moments: list[dict | None] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+    """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
+    `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py)."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
@@ -81,6 +89,22 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
+        moment = moments[idx] if moments else None
+        path = download(moment["clip"]) if moment else None
+        if path:                                               # one unbroken shot of the action, for the whole line
+            clip, out = moment["clip"], workdir / f"shot{n:03d}.mp4"
+            _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]))
+            if not _too_dark(out):
+                a = workdir / f"amb{n:03d}.wav"
+                _ambience(path, span, a) or _silence(span, a)
+                shots.append(out)
+                ambi.append(a)
+                shot_queries.append(query)
+                used_ids.add(clip["id"])
+                if clip not in credits:
+                    credits.append(clip)
+                n += 1
+                continue
         ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
         key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces]
         made = [workdir / f"shot{n + p:03d}.json" for p in range(pieces)]
@@ -143,12 +167,13 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             out = workdir / f"shot{n:03d}.mp4"
             clip, path = ready[p % len(ready)]
             _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []),
-                  clip.get("query", query) if ready_made else query)
+                  clip.get("query", query) if ready_made else query, clip.get("window"))
             for other in [c for c in ready_made if c["id"] != clip["id"]] if ready_made and _too_dark(out) else []:
                 other_path = download(other)                   # one black shot would fail the whole long video
                 if other_path:
                     clip, path = other, other_path
-                    _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query))
+                    _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query),
+                          clip.get("window"))
                     if not _too_dark(out):
                         break
             used_ids.add(clip["id"])
@@ -160,8 +185,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if _ambience(path, piece_dur, a):
                 ambi.append(a)
             else:
-                run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-                     "-t", f"{piece_dur:.3f}", str(a)])
+                _silence(piece_dur, a)
                 ambi.append(a)
             if ready_made:
                 (workdir / f"shot{n:03d}.json").write_text(json.dumps(
@@ -471,7 +495,8 @@ def render_short(script: dict) -> dict:
             script["illustrative"] = script.get("kind") in ("true", "pet", "trained")
     if script.get("visual") != "illustrated":
         shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
-                                           script.get("shot_len", 1.8), work, gap=0.06)
+                                           script.get("shot_len", 1.8), work, gap=0.06,
+                                           moments=[x.get("moment") for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),

@@ -17,7 +17,7 @@ import re
 import time
 from datetime import datetime, timezone
 
-from src import demand
+from src import demand, match
 from src.common import DATA, ROOT, load_json, slugify
 from src.llm import generate_json
 from src.script import GENZ, SYSTEM, USED, pick_voice, text_problems
@@ -84,7 +84,7 @@ def pet_question(when: datetime) -> str:
     return PET_QUESTIONS[when.timetuple().tm_yday % len(PET_QUESTIONS)]
 
 
-def funny_problems(d: dict, seed: dict) -> list[str]:
+def funny_problems(d: dict, seed: dict, from_shots: bool = False) -> list[str]:
     from src.footage import GENERIC
     p: list[str] = []
     lines = d.get("lines") or []
@@ -110,7 +110,7 @@ def funny_problems(d: dict, seed: dict) -> list[str]:
     seeds = {w.rstrip("s") for f in seed["footage"] for w in f.lower().split() if w not in GENERIC}
     off = [str(x.get("footage", "")) for x in lines
            if not any(w.rstrip("s") in seeds for w in str(x.get("footage", "")).lower().split())]
-    if off:
+    if off and not from_shots:
         p.append(f"footage phrases {off} will find no clips: every footage phrase must contain one of "
                  f"{', '.join(sorted(seeds))}")
     narration = " ".join(str(x.get("text", "")) for x in lines)
@@ -160,6 +160,89 @@ JSON shape:
   "description": "...", "hashtags": ["#funnyanimals", "#..", "#.."], "tags": ["..."]}}"""
 
 
+def _shots_prompt(seed: dict, style: str, styles: dict, shots: list[dict], idea: dict | None) -> str:
+    """The clips come first here: every line is a joke about something the viewer sees at that very moment."""
+    keep = ("\nA script idea for this animal. Keep its best jokes ONLY where a shot really shows them, replace the rest:\n"
+            + "\n".join(f"  {x['text']}" for x in idea["lines"]) + "\n") if idea else ""
+    return f"""Write a FUNNY YouTube Short voice-over (22-30 seconds read aloud) for real footage that is already filmed.
+Animal moment: {seed['premise']}
+True quirks the jokes can land on (use at least one, do not invent science):
+{chr(10).join('- ' + q for q in seed['quirks'])}
+Comedy style: {style} - {styles[style]}
+{keep}
+THE SHOTS WE HAVE (id, length, what the animal really does in it):
+{match.listing(shots)}
+
+{demand.brief(seed)}
+
+Most important rule: the voice and the picture must match. For every line first choose a shot, then write a joke about
+exactly what the animal does in THAT shot. Never name an action, object, place or other animal that its shot does not
+show (no jump, rock or fence unless the shot has it). Opinions, thoughts and comparisons are free.
+
+Rules:
+- 5-8 lines, {WORDS[0]}-{WORDS[1]} words in total. Each line fits its shot: about 2.5 words per second of the shot.
+- "shot": the id of that line's shot. Use each shot once. Choose lively shots first; put them in an order that builds
+  one small story, with the biggest laugh near the end.
+- Line 1 is the hook (max 10 words) on the most surprising lively shot: a punchline that stops a scroller.
+  Never "Did you know", "Meet", "Here's".
+- The shots may show different animals of the same kind: write "this goat" / "goats" so it stays true.
+- The last line flows straight back into line 1 so the Short loops.
+- Warm humour: the animal is the hero. Nothing about animals being scared, hurt, stressed, pranked or in danger.
+- "hook_text": 2-5 punchy words shown huge on screen for 2 seconds (not the hook words).
+- Title: 25-60 characters, funny and honest: only promise what the shots show. The animal early, 1-2 emojis at the end.
+- "question": one playful question for the comments, with an emoji.
+- Description: 2-3 fun sentences rich in words people search (funny + animal name + behaviour). No hashtags in it.
+- "hashtags": 3, starting with #funnyanimals. 12-16 lowercase tags (funny animals, funny <animal>, cute <animal>...).
+- No like/subscribe requests in the narration. Never use the words educational, study, lesson.
+
+JSON shape:
+{{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"shot": "S1", "text": "..."}}], "question": "...",
+  "description": "...", "hashtags": ["#funnyanimals", "#..", "#.."], "tags": ["..."]}}"""
+
+
+def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 3) -> dict | None:
+    """Watch the clips, write the jokes from them, have every line checked against its shot. None = not possible today."""
+    styles = bank()["styles"]
+    try:
+        shots = match.library([*seed["footage"]])
+    except Exception as exc:  # noqa: BLE001
+        print(f"[funny] clips could not be watched: {str(exc)[:160]}")
+        return None
+    if not shots:
+        return None
+    by_id = {s["id"]: s for s in shots}
+    best, notes = None, ""
+    for i in range(rounds):
+        try:
+            data, provider = generate_json(
+                FUNNY_SYSTEM, _shots_prompt(seed, style, styles, shots, idea) + notes, 2000,
+                validate=lambda d: funny_problems(d, seed, True) + match.shot_problems(d.get("lines") or [], shots))
+        except Exception as exc:  # noqa: BLE001
+            print(f"[funny] draft {i + 1} from the shots failed: {str(exc)[:300]}")
+            break
+        for x in data["lines"]:
+            match.attach(x, by_id[str(x["shot"]).strip()])
+        verdict = match.judge(data["lines"])
+        for n, score, _ in verdict or []:
+            if 1 <= n <= len(data["lines"]):
+                data["lines"][n - 1]["moment"]["score"] = score
+        bad = [(n, s, why) for n, s, why in verdict or [] if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])]
+        print(f"[funny] draft {i + 1}: {data['title']} | {len(data['lines']) - len(bad)} of {len(data['lines'])} "
+              "lines match their shot")
+        if best is None or len(bad) < best[0]:
+            best = (len(bad), data, provider)
+        if not bad:
+            break
+        notes = "\n\nAn editor compared your last draft with the pictures. Its lines were:\n" + "\n".join(
+            f"{n}. ({x['shot']}) {x['text']}" for n, x in enumerate(data["lines"], 1)) + "\nThese do NOT match: " + "; ".join(
+            f"line {n}: {why or 'the shot does not show it'}" for n, _, why in bad) + ". Rewrite those lines about what "            "their shot really shows, or choose another shot. Keep the lines that matched."
+        time.sleep(15)
+    if not best or best[0] > 1:                       # still wrong in several places: better the old way than a mismatch
+        return None
+    match.report(best[1]["lines"])
+    return _finish(best[1], seed, "funny_" + style, best[2])
+
+
 def _finish(data: dict, seed: dict, fmt: str, provider: str) -> dict:
     data = dict(data)
     data.update({"kind": "funny", "topic": seed["id"], "format": fmt, "voice": pick_voice(),
@@ -179,9 +262,15 @@ def write_funny_short(seed_id: str | None = None, rounds: int = 3) -> dict:
             continue
         seed = pick_seed(r["id"])
         if not funny_problems(r, seed):
+            fitted = _from_shots(seed, r["style"], r)             # its jokes, told over shots that really show them
+            if fitted:
+                return {**fitted, "format": "funny_ready_" + r["style"]}
             print(f"[funny] hand-written script: {r['title']}")
             return _finish(r, seed, "funny_ready_" + r["style"], "hand-written")
     seed, style = pick_seed(seed_id), pick_style()
+    fitted = _from_shots(seed, style)
+    if fitted:
+        return fitted
     last: Exception | None = None
     for i in range(rounds):
         try:

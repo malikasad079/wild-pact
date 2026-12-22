@@ -197,14 +197,20 @@ def usable(track: dict, query: str) -> bool:
     return len(seen) >= max(2, 0.25 * len(track["points"]))
 
 
-def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None) -> dict:
+def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None,
+         window: tuple[float, float] | None = None) -> dict:
     """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
-    (source pixels; the crop moves from the first to the second position during the shot)."""
+    (source pixels; the crop moves from the first to the second position during the shot).
+    `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them."""
     sw, sh, total = track["w"], track["h"], track["dur"]
     pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
     last = max(0.0, total - dur - 0.1)
     starts = sorted({0.0, last, *(min(last, max(0.0, t - 0.2)) for t, _, _ in pts)})
-    best, best_score = (0.0, pts), -1.0
+    if window:
+        lo = min(last, max(0.0, window[0]))
+        hi = min(last, max(lo, window[1] - dur))
+        starts = sorted({lo, hi, *(s for s in starts if lo <= s <= hi)})
+    best, best_score = (starts[0], pts), -1.0
     for s in starts:
         win = [p for p in pts if s - 0.3 <= p[0] <= s + dur + 0.3] or [min(pts, key=lambda p: abs(p[0] - s))]
         score = sum(c * min(1.0, 0.4 + b[3] - b[1]) for _, b, c in win) / len(win)
