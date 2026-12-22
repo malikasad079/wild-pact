@@ -127,3 +127,19 @@ def test_seen_clip_of_the_right_animal_is_reused_when_new_ones_run_out(monkeypat
     monkeypatch.setattr(footage, "search_pixabay", lambda q, p: [])
     assert [c["id"] for c in footage.find_clips("goat", True, need=3)] == ["p-2", "p-1", "p-0"]
     assert [c["id"] for c in footage.find_clips("goat", True, need=3, exclude={"p-2"})] == ["p-1", "p-0"]
+
+
+def test_a_clean_draft_survives_a_busy_writer(monkeypatch):
+    draft = {"title": "A Slow Blink Is a Smile", "lines": [{"text": "Your cat smiled.", "footage": "cat"}]}
+    replies = iter([(draft, "t")])
+
+    def gen(*a, **k):
+        try:
+            return next(replies)
+        except StopIteration:
+            raise story.LLMError("429")
+    monkeypatch.setattr(story, "generate_json", gen)
+    monkeypatch.setattr(story, "critique", lambda s, d: {"hook": 7, "arc": 7, "emotion": 7, "title": 7, "accuracy": 10})
+    monkeypatch.setattr(story.demand, "suggest", lambda *a: [])
+    out = story.write_story_short(story.pick_story(story_id="cat-slow-blink"))
+    assert out["title"] == draft["title"] and out["illustrative"]

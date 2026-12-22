@@ -293,9 +293,15 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     story = story or pick_story()
     best, best_review, notes = None, None, ""
     for r in range(rounds):
-        data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
-                                       validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
-                                       + on_story_problems(d, story) + number_problems(d, story))
+        try:
+            data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
+                                           validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
+                                           + on_story_problems(d, story) + number_problems(d, story))
+        except LLMError as exc:                    # free tier busy: a clean earlier draft beats no video today
+            if best is None or best_review.get("invented"):
+                raise
+            print(f"[story] no better draft available ({str(exc)[:90]}); using the best one so far")
+            break
         time.sleep(15 if r else 0)                     # free LLM tier: tokens per minute, let it breathe
         review = critique(story, data)
         hook = str(review.get("best_hook") or "").strip()
