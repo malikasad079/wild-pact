@@ -152,3 +152,10 @@ def test_unknown_animal_gets_a_wide_view_when_the_guesses_disagree():
     p = framing.plan(track, 3.0, 1080, 1920, None, (0.0, 8.0), [0.55, 0.85])          # the model says: right
     assert p["fit"] and all(x <= 0.25 * 1920 and x + p["cw"] >= 0.75 * 1920 for x, _ in p["path"])
     assert not framing.plan(track, 3.0, 1080, 1920, None, (0.0, 8.0), [0.1, 0.32])["fit"]
+
+
+def test_search_by_name_never_shows_people_or_another_animal():
+    from src.footage import relevant
+    from src.longform import right_animal
+    assert not relevant({"id": "pixabay-9", "text": "gorilla row, kettlebell, fitness, strength"}, "gorilla")
+    assert not right_animal({"id": "pixabay-8", "text": "giraffe, zoo"}, "gorilla")

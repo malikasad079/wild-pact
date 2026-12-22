@@ -125,6 +125,7 @@ jobs:
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
             ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 "prev/$n.jpg"
             ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k "prev/$n.mp3"     # to check the music mix
+            ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart "prev/$n.mp4"
             [ -f "output/shorts/$n.json" ] && cp "output/shorts/$n.json" "prev/$n.json"
           done
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"

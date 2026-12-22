@@ -158,7 +158,7 @@ def search_commons(query: str, portrait: bool) -> list[dict]:
 
 
 PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|child|children|kid|kids|family|father|mother|"
-                    r"dad|mom|human|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
+                    r"dad|mom|human|fitness|workout|gym|athlete|exercise|kettlebell|dumbbell|bodybuilder|muscular|barbell|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
 
 
 GENERIC = {"baby", "young", "wild", "mother", "closeup", "close", "up", "running", "walking", "flying", "swimming",

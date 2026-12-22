@@ -73,6 +73,12 @@ def _good_clip(path: Path, query: str) -> bool:
     return False
 
 
+def _worth_showing(clip: dict, path: Path, query: str) -> bool:
+    """A clip found by name only: its tags must name this animal, and it must not be nearly black."""
+    from src.longform import clear_picture, right_animal
+    return (clip["id"].startswith("commons-") or right_animal(clip, query)) and clear_picture(path)
+
+
 def _too_dark(shot: Path) -> bool:
     import subprocess
     r = subprocess.run([ffmpeg(), "-i", str(shot), "-vf", "blackdetect=d=0.4:pix_th=0.08", "-an", "-f", "null", "-"],
@@ -154,7 +160,8 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if not path:
                 used_ids.add(clip["id"])                       # too big or gone: don't ask again
             # a planned clip is checked against its own search (the intro shows several animals in one line)
-            if path and not _good_clip(path, clip.get("query", query) if ready_made else query):
+            if path and not (_good_clip(path, clip.get("query", query) if ready_made else query)
+                             and (ready_made or _worth_showing(clip, path, query))):
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
                 spare = spare or (clip, path)
                 continue
