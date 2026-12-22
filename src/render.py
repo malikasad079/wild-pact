@@ -52,7 +52,9 @@ def _ambience(src: Path, dur: float, out: Path) -> bool:
 
 
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
-                shot_len: float, workdir: Path, gap: float = 0.10) -> tuple[list[Path], list[Path], list[dict]]:
+                shot_len: float, workdir: Path, gap: float = 0.10,
+                chosen: list[list[dict]] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+    """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     n = 0
@@ -60,8 +62,9 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
-        clips = find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
-        for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
+        ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
+        clips = ready_made or find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
+        for fallback in [*seed_words, "wildlife"] if not ready_made else []:          # never stop a video for one missing shot
             if len(clips) >= pieces + 2:
                 break
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
@@ -72,7 +75,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if len(ready) >= pieces:
                 break
             path = download(clip)
-            if path and not shows_animal(path, query):                # loose stock tags: harbours, empty forests...
+            if path and not ready_made and not shows_animal(path, query):                # loose stock tags: harbours, empty forests...
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
                 rejected.append((clip, path))
                 continue
@@ -383,7 +386,9 @@ def render_long(script: dict) -> dict:
     queries.append(queries[-1])
     lines = narrate(texts, script["voice"], work / "voice")
     seeds = [q.split()[0] for q in queries]
-    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25)
+    chosen = [script.get("intro_clips") or [], *(x.get("clips") or [] for c in script["chapters"] for x in c["lines"]),
+              script.get("outro_clips") or []]
+    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25, chosen=chosen)
     t, cards, chapters = 0.0, [], []
     for i, ln in enumerate(lines):
         if i in chapter_at_line:

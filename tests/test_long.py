@@ -1,0 +1,142 @@
+from datetime import datetime, timezone
+
+import pytest
+
+from src import long_job, longform
+
+
+def _t(s):
+    return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+
+
+def test_free_slot_skips_days_that_have_a_long_video():
+    sat = _t("2026-12-26T19:30:00")
+    assert long_job.free_slot(sat, []) == _t("2026-12-27T15:00:00")
+    assert long_job.free_slot(sat, ["2026-12-27T15:00:00Z"]) == _t("2026-12-29T15:00:00")
+    # too close to the release: take the next one
+    assert long_job.free_slot(_t("2026-12-27T14:45:00"), []) == _t("2026-12-29T15:00:00")
+
+
+def test_shorts_on_the_same_day_do_not_block_the_long_video(monkeypatch):
+    from src import upload
+    seen = {}
+
+    def fake(hours, max_seconds, min_seconds=0):
+        seen["min"] = min_seconds
+        return []
+    monkeypatch.setattr(upload, "published_since", fake)
+    long_job.free_slot()
+    assert seen["min"] > 180
+
+
+def test_every_line_gets_clips_and_no_shot_repeats_back_to_back():
+    pool = [{"id": f"c{i}", "query": "akita dog"} for i in range(6)]
+    lines = [{"text": "x", "footage": "akita dog"} for _ in range(12)]
+    longform.assign_clips(lines, pool)
+    firsts = [x["clips"][0]["id"] for x in lines]
+    assert all(len(x["clips"]) == 3 for x in lines)
+    assert all(a != b for a, b in zip(firsts, firsts[1:]))
+    assert max(firsts.count(c["id"]) for c in pool) == 2
+
+
+@pytest.fixture
+def job(tmp_path, monkeypatch):
+    from src import footage, render, script, upload
+    work, out, plan_dir = tmp_path / "work", tmp_path / "output", tmp_path / "plans"
+    for d in (work / "clips", out / "long", plan_dir):
+        d.mkdir(parents=True)
+    monkeypatch.setattr(long_job, "WORK", work)
+    monkeypatch.setattr(long_job, "OUT", out)
+    monkeypatch.setattr(long_job, "DATA", tmp_path / "data")
+    monkeypatch.setattr(long_job, "STATE", work / "long_job.json")
+    monkeypatch.setattr(long_job, "FAILS", work / "long_fails.json")
+    monkeypatch.setattr(footage, "CLIPS", work / "clips")
+    monkeypatch.setattr(long_job, "plans", lambda: sorted(plan_dir.glob("*.json")))
+    monkeypatch.setattr(long_job, "free_slot", lambda *a: datetime.now(timezone.utc))
+    monkeypatch.setattr(script, "remember", lambda s, v: None)
+    monkeypatch.setattr(upload, "description", lambda *a: "d")
+    clip = {"id": "pixabay-1"}
+    long_job.save_json(plan_dir / "a.json", {"script": {"title": "T", "slug": "t", "chapters": [
+        {"heading": "H", "lines": [{"text": "x", "footage": "dog", "clips": [clip]}]}]}})
+    calls = {"render": 0, "upload": 0}
+
+    def fake_render(s):
+        calls["render"] += 1
+        (work / "t").mkdir(exist_ok=True)
+        (work / "t" / "shot.mp4").write_bytes(b"x" * 10)
+        (work / "clips" / "pixabay-1.mp4").write_bytes(b"x" * 10)
+        video = out / "long" / "t.mp4"
+        video.write_bytes(b"v")
+        return {"video": video, "credits": [clip], "duration": 500.0, "chapters": [], "captions": [], "thumbnail": None}
+
+    def fake_upload(*a, on_uploaded=None, **k):
+        calls["upload"] += 1
+        on_uploaded("VID")
+        return "VID"
+    monkeypatch.setattr(render, "render_long", fake_render)
+    monkeypatch.setattr(upload, "upload", fake_upload)
+    keep = [out / "long" / "my_own_studio_video.mp4", work / "clips" / "pixabay-999.mp4"]
+    for f in keep:
+        f.write_bytes(b"mine")
+    return calls, work, out, plan_dir, keep
+
+
+def test_cleans_only_its_own_files_after_youtube_confirms(job, monkeypatch):
+    from src import upload
+    calls, work, out, plan_dir, keep = job
+    monkeypatch.setattr(upload, "video_status", lambda v: "processed")
+    assert long_job.run() == 0
+    assert not (work / "t").exists() and not (out / "long" / "t.mp4").exists()
+    assert not (work / "clips" / "pixabay-1.mp4").exists() and not long_job.STATE.exists()
+    assert not list(plan_dir.glob("*.json"))
+    assert all(f.exists() for f in keep)
+
+
+def test_nothing_is_deleted_until_confirmed_and_never_uploaded_twice(job, monkeypatch):
+    from src import upload
+    calls, work, out, plan_dir, keep = job
+    monkeypatch.setattr(upload, "video_status", lambda v: "rejected")
+    with pytest.raises(RuntimeError):
+        long_job.run()
+    assert (out / "long" / "t.mp4").exists() and (work / "t").exists()
+    with pytest.raises(RuntimeError):
+        long_job.run()
+    assert calls == {"render": 1, "upload": 1}
+
+
+def test_failed_upload_keeps_the_render_for_the_next_try(job, monkeypatch):
+    from src import upload
+    calls, work, out, plan_dir, keep = job
+    good = upload.upload
+
+    def down(*a, **k):
+        raise OSError("no internet")
+    monkeypatch.setattr(upload, "upload", down)
+    with pytest.raises(OSError):
+        long_job.run()
+    assert (out / "long" / "t.mp4").exists()
+    monkeypatch.setattr(upload, "upload", good)
+    monkeypatch.setattr(upload, "video_status", lambda v: "processed")
+    assert long_job.run() == 0
+    assert calls == {"render": 1, "upload": 1}
+
+
+def test_clean_up_never_leaves_work_and_output(job, tmp_path):
+    outside = tmp_path / "branding.png"
+    outside.write_bytes(b"x")
+    long_job.clean_up({"files": [str(outside), str(tmp_path), str(long_job.WORK)]})
+    assert outside.exists() and long_job.WORK.exists()
+
+
+def test_broken_plan_is_set_aside_after_three_failures(job, monkeypatch):
+    from src import render
+    calls, work, out, plan_dir, keep = job
+
+    def boom(s):
+        raise RuntimeError("quality check failed")
+    monkeypatch.setattr(render, "render_long", boom)
+    for _ in range(3):
+        with pytest.raises(RuntimeError):
+            long_job.run()
+    assert not list(plan_dir.glob("*.json"))
+    assert (long_job.DATA / "long_plans_failed" / "a.json").exists()

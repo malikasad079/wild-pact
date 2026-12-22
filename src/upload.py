@@ -112,7 +112,7 @@ def title_for(script: dict) -> str:
 
 
 def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy: str = "public",
-           thumb: Path | None = None, captions: list | None = None) -> str:
+           thumb: Path | None = None, captions: list | None = None, on_uploaded=None) -> str:
     from googleapiclient.http import MediaFileUpload
     from src import seo
     seo.prepare(script)
@@ -140,6 +140,8 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         if status:
             print(f"upload {int(status.progress() * 100)}%")
     vid = resp["id"]
+    if on_uploaded:
+        on_uploaded(vid)
     print(f"Uploaded {vid}: {title} (publishAt={publish_at or privacy}, tags {len(body['snippet']['tags'])}, "
           f"languages {len(locs) + 1})")
     if thumb and Path(thumb).exists():
@@ -222,14 +224,20 @@ def add_to_playlist(yt, vid: str, script: dict, pid: str | None = None) -> None:
         print(f"playlist skipped: {exc}")
 
 
-def published_since(hours: float, max_seconds: int) -> list[dict]:
-    """Our uploads (incl. scheduled) whose publish time is today/within `hours`, shorter than max_seconds."""
+def video_status(video_id: str) -> str:
+    """uploaded | processed | failed | rejected | deleted, or 'missing' if YouTube does not know the video."""
+    items = client().videos().list(part="status", id=video_id).execute().get("items", [])
+    return items[0]["status"]["uploadStatus"] if items else "missing"
+
+
+def published_since(hours: float, max_seconds: int, min_seconds: int = 0) -> list[dict]:
+    """Our uploads (incl. scheduled) published today/within `hours`, between min_seconds and max_seconds long."""
     import re
     from datetime import datetime, timedelta, timezone
     yt = client()
     up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"][
         "relatedPlaylists"]["uploads"]
-    items = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=15).execute().get("items", [])
+    items = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute().get("items", [])
     ids = [i["contentDetails"]["videoId"] for i in items]
     if not ids:
         return []
@@ -240,7 +248,7 @@ def published_since(hours: float, max_seconds: int) -> list[dict]:
         t = datetime.fromisoformat(when.replace("Z", "+00:00"))
         m = re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"]["duration"])
         secs = sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 10 ** 6
-        if secs <= max_seconds and (t.date() == now.date() or abs((t - now).total_seconds()) < hours * 3600):
+        if min_seconds <= secs <= max_seconds and (t.date() == now.date() or abs((t - now).total_seconds()) < hours * 3600):
             out.append({"id": v["id"], "title": v["snippet"]["title"], "when": when})
     return out
 

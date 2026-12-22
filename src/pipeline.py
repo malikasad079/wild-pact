@@ -183,15 +183,12 @@ def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
 
 
 def do_long(dry: bool, theme: str | None) -> int:
+    if not theme:                       # normal run: a plan made on GitHub (src/longform.py), rendered here
+        from src.long_job import run
+        return run(dry)
     from src.render import render_long
     slot = next_long_slot()
-    if not dry and already_scheduled(slot, 10 ** 6):
-        return 0
-    if theme or CONFIG.get("shortMode", "story") != "story":
-        script = write_long(theme)
-    else:
-        from src.story import write_story_long
-        script = write_story_long()
+    script = write_long(theme)
     print(f"[long] {script['title']} -> {slot}")
     res = render_long(script)
     print(f"[long] rendered {res['video']} ({res['duration'] / 60:.1f} min)")
@@ -245,7 +242,8 @@ def main() -> int:
                 return do_funny(a.dry_run, a.force, a.seed)
             return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:
-            if not a.dry_run:          # uploaded (or failed): leave no clips, renders or temp files behind
+            if not a.dry_run and not a.long:   # long videos clean up themselves, only after YouTube confirms
+                # uploaded (or failed): leave no clips, renders or temp files behind
                 free_space()
     if a.weekly:
         from src.weekly import run
