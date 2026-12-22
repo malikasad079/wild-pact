@@ -1,5 +1,6 @@
 story: shirley-jenny
 title: Two Elephants Recognized Each Other After 22 Years Apart 🐘
+teaser: Two elephants meet after 22 years
 hook: 22 YEARS LATER
 animal: elephant
 kind: true
@@ -15,4 +16,4 @@ In 1999, Jenny was living at The Elephant Sanctuary in Tennessee. Then Shirley a
 The second they met, they roared. They trumpeted. They pressed their trunks together through the bars. [two elephants]
 Keepers said they had never seen a reaction like it.
 From that day, the two were inseparable, until Jenny died in 2006. [asian elephant]
-Elephants never forget is not a saying. It's a receipt.
+They say elephants never forget. These two proved it.

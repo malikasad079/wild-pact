@@ -199,7 +199,10 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
         found = [c for c in found if c["id"] not in seen and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
         random.shuffle(found)
         # prefer clips already in the right orientation and at least 720p
-        found.sort(key=lambda c: (((c["h"] > c["w"]) != portrait), min(c["w"], c["h"]) < 720))
+        # best match first ("border collie" before just "collie"), then the right orientation
+        words = [w.rstrip("s") for w in q.lower().split()]
+        found.sort(key=lambda c: (-sum(w in c.get("text", "").lower() for w in words),
+                                  (c["h"] > c["w"]) != portrait, min(c["w"], c["h"]) < 720))
         if found:
             return found[:need]
     return []

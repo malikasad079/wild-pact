@@ -1,5 +1,6 @@
 story: capitan
 title: His Dog Found His Grave. Nobody Knows How. 🐕
+teaser: The dog who found a grave on his own
 hook: 11 YEARS AT ONE GRAVE
 animal: german shepherd
 kind: true

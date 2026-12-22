@@ -1,5 +1,6 @@
 story: togo
 title: The Real Hero Dog Everyone Forgot 🐺❄️
+teaser: The real hero dog history forgot
 hook: THE REAL HERO
 animal: husky
 kind: true

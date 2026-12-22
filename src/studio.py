@@ -46,7 +46,7 @@ from pathlib import Path
 from src.common import CONFIG, ROOT, WORK, save_json, slugify
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
-           "type", "thumbnail", "footage"}
+           "type", "thumbnail", "footage", "teaser"}
 FOOTAGE_TAG = re.compile(r"\s*[\[{]\s*(?:footage\s*:\s*)?([^\]}]+?)\s*[\]}]\s*$", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 ANIMALS = sorted({
@@ -62,7 +62,7 @@ ANIMALS = sorted({
     "pigeon", "polar bear", "porcupine", "puffin", "puma", "rabbit", "raccoon", "rat", "raven", "rhino", "salmon",
     "seal", "sea lion", "shark", "sheep", "sloth", "snake", "sparrow", "spider", "squirrel", "stork", "swan",
     "tiger", "tortoise", "turtle", "vulture", "walrus", "warthog", "whale", "wildebeest", "wolf", "wolves", "zebra",
-    "hen", "rooster", "calf", "cub", "foal", "lamb", "husky", "akita", "retriever", "labrador", "shepherd",
+    "goldfish", "fish", "bumblebee", "collie", "terrier", "poodle", "hen", "rooster", "calf", "cub", "foal", "lamb", "husky", "akita", "retriever", "labrador", "shepherd",
 }, key=len, reverse=True)
 ANIMAL_RE = re.compile(r"\b(" + "|".join(re.escape(a) for a in ANIMALS) + r")(?:e?s)?\b", re.I)
 
@@ -129,6 +129,8 @@ def parse_script(text: str, long: bool = False) -> dict:
             line = line[:tag.start()].strip()
         for k, sent in enumerate(_scenes(line, short)):
             named = _animal_in(sent)
+            if named == "dog" and re.search(r"collie|terrier|akita|husky|shepherd|retriever|labrador|poodle", last_animal):
+                named = None                                           # "the dog" is still the collie
             if named and named.split()[-1] != last_animal.split()[-1]:
                 last_animal = named                                    # the story moved to another animal
             q = query if k == 0 and query else last_animal             # a [tag] is for its own line only
@@ -151,6 +153,7 @@ def parse_script(text: str, long: bool = False) -> dict:
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "hashtags": [h if h.startswith("#") else f"#{h}" for h in re.split(r"[,\s]+", meta.get("hashtags", "")) if h],
         "question": meta.get("question") or None,
+        "teaser": meta.get("teaser") or None,
         "description": meta.get("description") or "",
         "footage_seed": list(dict.fromkeys([seed_animal, *(x["footage"] for x in all_lines)]))[:4],
     }
@@ -177,9 +180,10 @@ def _finish(data: dict) -> dict:
     data.setdefault("slug", slugify(data["title"]))
     data.setdefault("footage_seed", list(dict.fromkeys(x["footage"] for x in lines))[:4] or ["wildlife"])
     kind = data.get("kind")
-    data.setdefault("format", {"funny": "funny_studio", "true": "story_true", "journey": "story_journey"}
+    data.setdefault("format", {"funny": "funny_studio", "true": "story_true", "journey": "story_journey", "pet": "story_pet",
+                                "trained": "story_trained"}
                     .get(kind or "", "studio"))
-    if kind == "true":
+    if kind in ("true", "pet", "trained"):
         data.setdefault("illustrative", True)            # free clips can't show that exact animal: say so
     if not data.get("description"):
         data["description"] = " ".join(x["text"] for x in lines[:3])[:600]
@@ -195,6 +199,17 @@ def _finish(data: dict) -> dict:
 
 QUEUE = ROOT / "studio" / "queue"
 DONE = ROOT / "studio" / "done"
+
+
+def teaser_after(path: Path | None) -> str:
+    """On-screen "next video" line: the teaser of the story that goes out after `path` ("" if none is queued)."""
+    for f in sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []:
+        if path and f.name <= path.name:
+            continue
+        m = re.search(r"^teaser:\s*(.+)$", f.read_text(encoding="utf-8"), re.M)
+        if m and not re.search(r"^kind:\s*funny", f.read_text(encoding="utf-8"), re.M):
+            return m.group(1).strip()[:60]
+    return ""
 
 
 def next_queued(funny: bool) -> tuple[dict, Path] | None:

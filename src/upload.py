@@ -71,7 +71,8 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
                   + ("The story itself is true." if script.get("kind") == "true" else
                      "Based on the real life of this species."), ""]
     elif script.get("illustrative"):
-        parts += ["True story. The clips are real wildlife footage of the same species used to illustrate it, "
+        parts += [("Real research, really published. " if script.get("kind") == "pet" else "True story. ")
+                  + "The clips are real footage of the same species used to illustrate it, "
                   "not film of the actual animal.", ""]
     elif str(script.get("format", "")).startswith("story"):
         parts += ["A real species' real life journey, told as one animal's story with real wildlife footage.", ""]
@@ -85,6 +86,8 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += [script["pet_question"], ""]
     elif script.get("question"):
         parts += [f"💬 {script['question']}", ""]
+    if script.get("next_up"):
+        parts += [f"⏭ Next story: {script['next_up']}", ""]
     if playlist_for(script):
         parts.append(PLAYLIST_LINE)          # filled with the real playlist link at upload time
     handle = str(CONFIG.get("handle", "")).lstrip("@")

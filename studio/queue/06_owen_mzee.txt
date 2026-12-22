@@ -1,12 +1,13 @@
 story: owen-mzee
 title: A Baby Hippo Chose a 130-Year-Old Tortoise as His Best Friend 🦛🐢
-hook: BESTIES. NO NOTES.
+teaser: A baby hippo and his 130-year-old friend
+hook: BEST FRIENDS?!
 animal: hippo
 kind: true
 mood: emotional
 tags: owen and mzee, hippo and tortoise, unlikely animal friends, baby hippo, giant tortoise, true animal story
 hashtags: #hippo, #animalfriends, #truestory
-question: Who's the Mzee in your friend group? 🐢
+question: Who is your most unlikely friend? 🐢
 footage: baby hippo
 
 A baby hippo lost everything, and picked a 130-year-old tortoise as his new best friend. [baby hippo]
@@ -15,6 +16,6 @@ Villagers and rangers bring him ashore and name him Owen.
 He's taken to Haller Park, in Mombasa. Alone. [baby hippo]
 Then he meets Mzee, an Aldabra giant tortoise, thought to be about 130 years old. [giant tortoise]
 Owen follows Mzee everywhere. They eat together, sleep together, swim together.
-A baby and a grandpa from different species. Zero things in common. [hippo water]
+A baby and a grandpa from different species. Nothing in common. [hippo water]
 It became one of the most famous friendships in the world.
 Proof your best friend doesn't have to look anything like you.

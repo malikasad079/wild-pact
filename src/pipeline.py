@@ -138,7 +138,19 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
     return _finish_short(script, slot, dry, render_short)
 
 
+def _come_back(script: dict, queue_file) -> None:
+    """Reasons to return: a numbered series, and the real next story teased on screen and in the description."""
+    from src.common import DATA, load_json
+    from src.studio import teaser_after
+    if script.get("kind") in ("pet", "trained"):
+        done = [u for u in load_json(DATA / "used_topics.json", []) if u.get("kind") in ("pet", "trained")]
+        script["episode"] = len(done) + 1
+    if script.get("kind") != "funny":
+        script["next_up"] = teaser_after(queue_file)
+
+
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None) -> int:
+    _come_back(script, queue_file)
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))

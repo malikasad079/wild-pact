@@ -63,7 +63,7 @@ def test_story_bank_and_pick():
     ids = [s["id"] for s in bank["stories"]]
     assert len(ids) == len(set(ids))
     for s in bank["stories"]:
-        assert s["kind"] in ("true", "journey") and len(s["facts"]) >= 4 and len(s["footage"]) == 3
+        assert s["kind"] in ("true", "journey", "pet", "trained") and len(s["facts"]) >= 4 and len(s["footage"]) == 3
         assert not script.text_problems(" ".join(s["facts"] + [s["title_seed"]])), s["id"]
     assert story.pick_story(story_id="hachiko")["id"] == "hachiko"
     assert story.pick_story()["facts"]

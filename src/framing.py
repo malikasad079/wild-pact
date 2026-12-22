@@ -1,0 +1,254 @@
+"""Auto-framing: find the animal in every clip and keep it in the picture (free, runs on the CPU, no key).
+
+Stock clips are mostly 16:9. The old renderer cut a narrow 9:16 window out of them at a random place, so Shorts
+showed half a head, a pair of legs, or only grass. Now every clip is scanned with YOLOX-s (Apache-2.0, 36 MB,
+downloaded once into .cache/models):
+  * the shot starts at a moment where the animal is really there, and the crop follows it;
+  * an animal too wide for the 9:16 window is shown whole on a blurred background instead of being cut in half;
+  * a clip of an animal the detector knows (dog, cat, horse, goat, bird, elephant...) with nobody in it is dropped.
+Animals the detector does not know (dolphin, crab, bee...) are framed on the sharpest part of the picture, which is
+where a camera operator focuses.
+
+Fails open: without onnxruntime or the model, the sharpness method is used and no clip is dropped.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import subprocess
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+from src.common import CACHE, duration, ffmpeg
+
+MODEL_URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx"
+MODEL_SHA = "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
+SIZE = 640
+ANIMAL_CLASSES = list(range(14, 24))       # COCO: bird cat dog horse sheep cow elephant bear zebra giraffe
+MIN_CONF = 0.30
+MAX_SAMPLES = 24
+# animals the detector recognises (goats come out as sheep / cow / dog, foxes and wolves as dog: any animal counts)
+KNOWN = re.compile(r"\b(dogs?|pupp(y|ies)|collies?|akitas?|husk(y|ies)|terriers?|shepherds?|retrievers?|labradors?|"
+                   r"poodles?|corgis?|cats?|kittens?|horses?|foals?|goats?|sheep|lambs?|cows?|cal(f|ves)|bulls?|"
+                   r"elephants?|bears?|zebras?|giraffes?|birds?|parrots?|pigeons?|ducks?|duckling|geese|goose|"
+                   r"penguins?|owls?|eagles?|albatross|crows?|wol(f|ves)|fox(es)?|chickens?|swans?|flamingos?)\b", re.I)
+MARINE = re.compile(r"\b(whales?|orcas?|dolphins?|seals?|sea lions?|sharks?|underwater)\b", re.I)
+Box = tuple[float, float, float, float]    # x0, y0, x1, y1 as fractions of the frame
+
+_state: dict = {"session": None, "tried": False}
+_tracks: dict[str, dict] = {}
+
+
+def _session():
+    if _state["tried"]:
+        return _state["session"]
+    _state["tried"] = True
+    try:
+        import onnxruntime as ort
+        path = CACHE / "models" / "yolox_s.onnx"
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with urllib.request.urlopen(MODEL_URL, timeout=120) as r:
+                blob = r.read()
+            if hashlib.sha256(blob).hexdigest() != MODEL_SHA:
+                raise RuntimeError("model checksum mismatch")
+            tmp = path.with_suffix(".part")
+            tmp.write_bytes(blob)
+            tmp.replace(path)
+        _state["session"] = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    except Exception as exc:  # noqa: BLE001  (framing must never stop a video)
+        print(f"[framing] detector off, using the sharpest area instead: {str(exc)[:140]}")
+    return _state["session"]
+
+
+def expects_animal(query: str) -> bool:
+    """The search names an animal the detector knows, so a clip without one is a bad clip."""
+    return bool(KNOWN.search(query)) and not MARINE.search(query)
+
+
+def _frames(path: Path, count: int, total: float) -> np.ndarray:
+    """`count` evenly spaced RGB frames, letterboxed top-left into SIZE x SIZE, plus the used width/height."""
+    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-i", str(path), "-vf",
+                        f"fps={count / total:.5f},scale={SIZE}:{SIZE}:force_original_aspect_ratio=decrease,"
+                        f"pad={SIZE}:{SIZE}:0:0:color=0x727272", "-frames:v", str(count),
+                        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    n = len(r.stdout) // (SIZE * SIZE * 3)
+    return np.frombuffer(r.stdout[:n * SIZE * SIZE * 3], np.uint8).reshape(n, SIZE, SIZE, 3)
+
+
+def dimensions(path: Path) -> tuple[int, int]:
+    r = subprocess.run([ffmpeg(), "-i", str(path), "-map", "0:v:0", "-frames:v", "1", "-f", "null", "-"],
+                       capture_output=True, text=True, errors="replace")
+    # the output stream line is after autorotation, so a phone clip reports its real upright size
+    m = re.findall(r"Video:.*?\b(\d{2,5})x(\d{2,5})\b", r.stderr)
+    return (int(m[-1][0]), int(m[-1][1])) if m else (1920, 1080)
+
+
+_GRID = None
+
+
+def _grid() -> tuple[np.ndarray, np.ndarray]:
+    global _GRID
+    if _GRID is None:
+        cells, strides = [], []
+        for s in (8, 16, 32):
+            n = SIZE // s
+            ys, xs = np.mgrid[0:n, 0:n]
+            cells.append(np.stack([xs, ys], -1).reshape(-1, 2))
+            strides.append(np.full((n * n, 1), s))
+        _GRID = np.concatenate(cells).astype(np.float32), np.concatenate(strides).astype(np.float32)
+    return _GRID
+
+
+def _detect(frame: np.ndarray, uw: int, uh: int) -> tuple[Box, float] | None:
+    """Best animal in one letterboxed frame, as fractions of the real picture."""
+    ses = _session()
+    if ses is None:
+        return None
+    x = frame[:, :, ::-1].astype(np.float32).transpose(2, 0, 1)[None]
+    out = ses.run(None, {ses.get_inputs()[0].name: x})[0][0]
+    score = out[:, 4] * out[:, 5:][:, ANIMAL_CLASSES].max(1)
+    hits = np.nonzero(score >= MIN_CONF)[0]
+    if not len(hits):
+        return None
+    grid, stride = _grid()
+    ctr = (out[hits, :2] + grid[hits]) * stride[hits]
+    wh = np.exp(out[hits, 2:4]) * stride[hits]
+    area = np.clip(wh[:, 0] * wh[:, 1] / (uw * uh), 0, 1)
+    best = int(np.argmax(score[hits] * np.sqrt(area)))       # the main animal: big and certain
+    (cx, cy), (bw, bh) = ctr[best], wh[best]
+    box = (max(0.0, (cx - bw / 2) / uw), max(0.0, (cy - bh / 2) / uh),
+           min(1.0, (cx + bw / 2) / uw), min(1.0, (cy + bh / 2) / uh))
+    return tuple(float(v) for v in box), float(score[hits][best])
+
+
+def _focus(frame: np.ndarray, uw: int, uh: int) -> Box:
+    """The sharpest region: detail minus the blurred background (used for animals the detector doesn't know)."""
+    g = frame[:uh, :uw].astype(np.float32).mean(2)
+    lap = np.abs(4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:])
+    lap = np.clip(lap - np.percentile(lap, 70), 0, None)
+    total = lap.sum()
+    if total <= 0:
+        return 0.3, 0.2, 0.7, 0.8
+    cols, rows = np.cumsum(lap.sum(0)) / total, np.cumsum(lap.sum(1)) / total
+    x0, x1 = np.searchsorted(cols, [0.2, 0.8]) / len(cols)
+    y0, y1 = np.searchsorted(rows, [0.2, 0.8]) / len(rows)
+    return float(x0), float(y0), float(x1), float(y1)
+
+
+def analyse(path: Path) -> dict:
+    """{'dur', 'w', 'h', 'points': [(t, box, confidence)]}; confidence 0 = no animal seen, box from sharpness."""
+    key = str(path)
+    if key in _tracks:
+        return _tracks[key]
+    total = max(0.5, duration(path) or 4.0)
+    w, h = dimensions(path)
+    k = SIZE / max(w, h)
+    uw, uh = min(SIZE, max(8, round(w * k))), min(SIZE, max(8, round(h * k)))
+    count = int(min(MAX_SAMPLES, max(4, total * 2)))
+    points = []
+    for i, frame in enumerate(_frames(path, count, total)):
+        hit = _detect(frame, uw, uh)
+        box, conf = hit if hit else (_focus(frame, uw, uh), 0.0)
+        points.append(((i + 0.5) * total / count, box, conf))
+    _tracks[key] = {"dur": total, "w": w, "h": h, "points": points}
+    return _tracks[key]
+
+
+def quality(track: dict) -> float:
+    """0..1: how often the animal is visible, how sure we are, and how big it is."""
+    pts = track["points"]
+    if not pts:
+        return 0.0
+    vals = [c * min(1.0, 0.4 + (b[3] - b[1])) for _, b, c in pts if c]
+    return sum(vals) / len(pts)
+
+
+def usable(track: dict, query: str) -> bool:
+    """False for a clip that should show a known animal but (nearly) never does."""
+    if _session() is None or not expects_animal(query) or not track["points"]:
+        return True
+    seen = [c for _, _, c in track["points"] if c]
+    return len(seen) >= max(2, 0.25 * len(track["points"]))
+
+
+def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None) -> dict:
+    """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
+    (source pixels; the crop moves from the first to the second position during the shot)."""
+    sw, sh, total = track["w"], track["h"], track["dur"]
+    pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
+    last = max(0.0, total - dur - 0.1)
+    starts = sorted({0.0, last, *(min(last, max(0.0, t - 0.2)) for t, _, _ in pts)})
+    best, best_score = (0.0, pts), -1.0
+    for s in starts:
+        win = [p for p in pts if s - 0.3 <= p[0] <= s + dur + 0.3] or [min(pts, key=lambda p: abs(p[0] - s))]
+        score = sum(c * min(1.0, 0.4 + b[3] - b[1]) for _, b, c in win) / len(win)
+        near = min((abs(s - a) for a in avoid or []), default=99.0)
+        score -= 0.25 * max(0.0, 1 - near / max(dur, 0.1))        # a clip used twice shows two different moments
+        if score > best_score + 1e-6:
+            best, best_score = (s, win), score
+    start, win = best
+    seen = [p for p in win if p[2]] or win
+    mid = start + dur / 2
+    first = [p for p in seen if p[0] <= mid] or seen
+    second = [p for p in seen if p[0] > mid] or seen
+
+    def centre(ps):
+        return (float(np.mean([(p[1][0] + p[1][2]) / 2 for p in ps])) * sw,
+                float(np.mean([(p[1][1] + p[1][3]) / 2 for p in ps])) * sh)
+    bw = float(np.median([p[1][2] - p[1][0] for p in seen])) * sw
+    bh = float(np.median([p[1][3] - p[1][1] for p in seen])) * sh
+    found = any(p[2] for p in seen)
+    # largest window with the output's shape, then up to 15% closer when the animal is small in it
+    cw, ch = min(sw, sh * w / h), min(sh, sw * h / w)
+    tight = max(bw / cw, bh / ch)
+    zoom = min(1.15, max(1.0, 0.8 / tight)) if found and tight > 0 else 1.06
+    cw, ch = cw / zoom, ch / zoom
+    fit = found and h > w and bw > cw * 1.12
+    if fit:                                      # too wide for 9:16: show it whole over a blurred background
+        cw, ch = min(sw, bw * 1.08, sh * w / h * 2.4), float(sh)
+    # the camera follows the animal, with a small drift so a still subject never looks like a photo
+    (ax, ay), (bx, by) = centre(first), centre(second)
+    drift = 0.0 if fit else cw * 0.03
+    if bx < ax:
+        drift = -drift
+    limit = cw * 0.35                            # never whip-pan: cap how far the window travels in one shot
+    mx, dx = (ax + bx) / 2, max(-limit, min(limit, bx - ax)) / 2
+    path = []
+    for cx, cy in ((mx - dx - drift, ay), (mx + dx + drift, by)):
+        path.append((min(max(0.0, cx - cw / 2), sw - cw), min(max(0.0, cy - ch / 2), sh - ch)))
+    return {"start": round(start, 2), "cw": cw, "ch": ch, "path": path, "fit": fit, "seen": found}
+
+
+def filters(p: dict, dur: float, w: int, h: int, grade: str) -> str:
+    """The ffmpeg filter chain for a plan (ends in fps, grade, format)."""
+    cw, ch = int(p["cw"]) // 2 * 2, int(p["ch"]) // 2 * 2
+    (x0, y0), (x1, y1) = p["path"]
+    k = f"min(t/{dur:.3f},1)"
+    crop = f"crop={cw}:{ch}:x='{x0:.1f}+({x1 - x0:.1f})*{k}':y='{y0:.1f}+({y1 - y0:.1f})*{k}'"
+    end = f"fps=30,{grade},setsar=1,format=yuv420p"
+    if not p["fit"]:
+        return f"{crop},scale={w}:{h}:flags=lanczos,{end}"
+    fh = min(h, round(w * ch / cw)) // 2 * 2
+    # wide blur done small, then scaled up: same look, a fraction of the work
+    return (f"split[a][b];[b]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
+            f"boxblur=12:2,eq=brightness=-0.12,scale={w}:{h}[bg];[a]{crop},scale={w}:{fh}:flags=lanczos[fg];"
+            f"[bg][fg]overlay=0:(H-h)*0.42,{end}")
+
+
+def report(shots: list[Path], queries: list[str]) -> tuple[int, int]:
+    """Check the finished shots: (shots with the animal visible, shots that should show one)."""
+    if _session() is None:
+        return 0, 0
+    good = want = 0
+    for shot, q in zip(shots, queries):
+        if not expects_animal(q):
+            continue
+        want += 1
+        pts = analyse(shot)["points"]
+        good += sum(1 for _, _, c in pts if c) * 2 >= len(pts)
+    if want:
+        print(f"[framing] animal clearly in frame in {good} of {want} shots")
+    return good, want

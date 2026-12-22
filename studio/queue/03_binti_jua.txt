@@ -1,5 +1,6 @@
 story: binti-jua
 title: A Boy Fell Into the Gorilla Enclosure. She Walked Over. 🦍
+teaser: The gorilla who picked up a lost boy
 hook: NOBODY BREATHED
 animal: gorilla
 kind: true

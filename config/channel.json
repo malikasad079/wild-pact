@@ -76,11 +76,14 @@
     "localize": ["es", "pt", "hi", "ar", "id", "fr", "de", "ru", "ja", "tr", "vi", "ko", "it", "th", "ur", "bn", "fil"],
     "captions": "long"
   },
+  "geniusSeries": "Genius animals",
   "shortMode": "story",
   "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
   "playlists": {
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
+    "pet": "Genius Pets & Trained Animals 🧠",
+    "trained": "Genius Pets & Trained Animals 🧠",
     "long": "True Animal Stories (Full Episodes)",
     "funny": "Funny Animals 😂"
   },

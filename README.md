@@ -57,11 +57,24 @@ What it adds over the old renderer, modelled on the top editors:
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
-## Gen Z voice (owner's rule, Dec 2026)
-Every script must feel viral to Gen Z (16-28) and have a unique angle: `GENZ` in `src/script.py` is added to every
-writer (stories, funny, classic, long) and the story editor scores drafts as a 19-year-old would. Funny Shorts gained
-4 Gen Z styles (`genz_narrator`, `pov`, `group_chat`, `side_quest`), picked twice as often until the weekly review
-learns which styles actually win. Facts stay 100% true.
+## Written for every age (since 22 Dec 2026)
+YouTube Studio showed most viewers are 25-65+ and only about 5% are under 25, so scripts keep the scroll-stopping
+hooks but drop slang: every line must land with a teenager and a grandparent (`GENZ` in `src/script.py`).
+
+## The animal stays in the picture (`src/framing.py`)
+Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
+The 9:16 crop starts when the animal is there and follows it; an animal too wide for the frame is shown whole over a
+blurred background; clips where the animal is hardly visible are dropped. The first shot is the clearest one found.
+The log ends with `[framing] animal clearly in frame in N of M shots`. Without the detector, the sharpest area is used.
+
+## Genius Pets & Trained Animals, search-led topics, reasons to come back
+* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit between the other
+  scripts in `studio/queue/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
+* `src/demand.py` checks YouTube's search autocomplete: ideas people search for are picked more often, the writer gets
+  the real searches, and the weekly review turns the questions people ask about pets into new stories.
+* The series is numbered on screen ("Genius animals #3"), has its own playlist, and every story ends by naming the
+  next one on screen and in the description (`teaser:` line in the script file).
+* The weekly review ignores "rescued / abandoned animal" ideas: YouTube does not pay for that kind of video.
 
 ## YouTube SEO on every upload (since Dec 2026)
 
