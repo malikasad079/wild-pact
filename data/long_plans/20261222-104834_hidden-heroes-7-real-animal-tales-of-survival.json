@@ -1,0 +1,3744 @@
+{
+  "created": "2026-12-22T10:48:02.413347+00:00",
+  "script": {
+    "title": "Hidden Heroes: 7 Real Animal Tales of Survival",
+    "intro": "A lone Japanese macaque darts through a snow‑blanketed valley, eyes fixed on a steaming hot spring that could change the fate of its whole troop. The breath‑catching rush of that moment leads into a collie's grueling trek back home, a wartime cat’s daring rescue, and a gorilla’s unexpected guardianship. Each story shows how a single act can ripple through a species.",
+    "outro": "Which animal’s courage blew your mind? Subscribe for more true wild moments that stick with you.",
+    "description": "Watch the snow‑monkey’s daring dash to a hot spring, a collie’s epic homecoming, an albatross’s final flight, the last giant tortoise’s silent march, a ship’s cat saving lives, a godwit’s Pacific sprint, and a gorilla’s gentle rescue. Real footage, real survival, real inspiration. No narration, just nature’s own drama.",
+    "tags": [
+      "snow monkey",
+      "Japanese macaque",
+      "collie return",
+      "Bobbie collie",
+      "albatross flight",
+      "Wisdom albatross",
+      "giant tortoise",
+      "Lonesome George",
+      "war cat",
+      "Simon cat",
+      "godwit migration",
+      "Pacific sprint",
+      "gorilla rescue",
+      "Binti Jua",
+      "wildlife true stories",
+      "nature perseverance",
+      "animal heroes",
+      "survival instincts",
+      "real wildlife footage",
+      "viral animal moments"
+    ],
+    "thumbnail_text": "Animal Heroes",
+    "question": "Which animal’s courage blew your mind?",
+    "type": "long",
+    "format": "story_long",
+    "illustrative": true,
+    "provider": "groq:openai/gpt-oss-120b",
+    "theme": "Hidden Heroes: 7 Real Animal Tales of Survival",
+    "stories": [
+      "jigokudani",
+      "bobbie",
+      "wisdom",
+      "lonesome-george",
+      "simon-cat",
+      "godwit-b6",
+      "binti-jua"
+    ],
+    "chapters": [
+      {
+        "heading": "Snow Monkey Spa Saga",
+        "story": "jigokudani",
+        "provider": "groq:openai/gpt-oss-20b",
+        "lines": [
+          {
+            "text": "A lone Japanese macaque darts across a snow‑covered valley, eyes bright, heart racing toward the steaming promise ahead.",
+            "footage": "japanese macaque running",
+            "clips": [
+              {
+                "id": "pixabay-2323",
+                "url": "https://cdn.pixabay.com/video/2016/02/29/2323-157269658_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Barbary macaque, macaque, primate, monkey, mammal, wildlife, animal, wild animal, outdoor, grass, ground, sitting, resting, movement, fur, brown, habitat, nature, social behavior, group https://pixabay.com/videos/id-2323/",
+                "dur": 13,
+                "credit": "InspiredImages",
+                "page": "https://pixabay.com/videos/id-2323/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              },
+              {
+                "id": "pixabay-123768",
+                "url": "https://cdn.pixabay.com/video/2022/07/11/123768-729019620_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Barbary macaque, macaque, monkey, primate, mammal, animal, wildlife, tree, branch, sitting, resting, looking, fur, forest, green foliage, nature, arboreal, close-up, animal behavior, male, green https://pixabay.com/videos/id-123768/",
+                "dur": 13,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-123768/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              },
+              {
+                "id": "pixabay-175910",
+                "url": "https://cdn.pixabay.com/video/2023/08/13/175910-854230265_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "rhesus macaque, macaque, monkey, primate, wildlife, mammal, troop, foraging, walking, hillside, woodland, dry grass, fallen leaf, tree, nature, habitat, outdoor, brown fur, dry foliage, animal behavior, wild https://pixabay.com/videos/id-175910/",
+                "dur": 20,
+                "credit": "sjahanmi",
+                "page": "https://pixabay.com/videos/id-175910/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              }
+            ]
+          },
+          {
+            "text": "The air shivers; the troop watches from a rocky ledge, curiosity mixing with the chill of winter’s grip.",
+            "footage": "japanese macaque watching",
+            "clips": [
+              {
+                "id": "pixabay-123768",
+                "url": "https://cdn.pixabay.com/video/2022/07/11/123768-729019620_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Barbary macaque, macaque, monkey, primate, mammal, animal, wildlife, tree, branch, sitting, resting, looking, fur, forest, green foliage, nature, arboreal, close-up, animal behavior, male, green https://pixabay.com/videos/id-123768/",
+                "dur": 13,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-123768/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              },
+              {
+                "id": "pixabay-175910",
+                "url": "https://cdn.pixabay.com/video/2023/08/13/175910-854230265_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "rhesus macaque, macaque, monkey, primate, wildlife, mammal, troop, foraging, walking, hillside, woodland, dry grass, fallen leaf, tree, nature, habitat, outdoor, brown fur, dry foliage, animal behavior, wild https://pixabay.com/videos/id-175910/",
+                "dur": 20,
+                "credit": "sjahanmi",
+                "page": "https://pixabay.com/videos/id-175910/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              },
+              {
+                "id": "pixabay-218734",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218734_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, monkey, hot spring, onsen, bathing, winter, snow, wildlife, nature, animal, water, thermal water, rock pool, group, red face, fur, Japan, cold weather, winter landscape, relaxation, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218734/",
+                "dur": 13,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218734/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "One daring female slips into the hot spring, her paws trembling as the water rushes over her fur.",
+            "footage": "japanese macaque dipping",
+            "clips": [
+              {
+                "id": "pixabay-175910",
+                "url": "https://cdn.pixabay.com/video/2023/08/13/175910-854230265_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "rhesus macaque, macaque, monkey, primate, wildlife, mammal, troop, foraging, walking, hillside, woodland, dry grass, fallen leaf, tree, nature, habitat, outdoor, brown fur, dry foliage, animal behavior, wild https://pixabay.com/videos/id-175910/",
+                "dur": 20,
+                "credit": "sjahanmi",
+                "page": "https://pixabay.com/videos/id-175910/",
+                "license": "Pixabay Content License",
+                "query": "japanese macaque"
+              },
+              {
+                "id": "pixabay-218734",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218734_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, monkey, hot spring, onsen, bathing, winter, snow, wildlife, nature, animal, water, thermal water, rock pool, group, red face, fur, Japan, cold weather, winter landscape, relaxation, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218734/",
+                "dur": 13,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218734/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-180691",
+                "url": "https://cdn.pixabay.com/video/2023/09/15/180691-864967723_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "monkey, orangutan, eat, plants, nature, animal https://pixabay.com/videos/id-180691/",
+                "dur": 11,
+                "credit": "tahagem_nin",
+                "page": "https://pixabay.com/videos/id-180691/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "She sighs—relief so obvious it could be seen in the steam curling around her shoulders.",
+            "footage": "japanese macaque sighing",
+            "clips": [
+              {
+                "id": "pixabay-218734",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218734_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, monkey, hot spring, onsen, bathing, winter, snow, wildlife, nature, animal, water, thermal water, rock pool, group, red face, fur, Japan, cold weather, winter landscape, relaxation, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218734/",
+                "dur": 13,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218734/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-180691",
+                "url": "https://cdn.pixabay.com/video/2023/09/15/180691-864967723_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "monkey, orangutan, eat, plants, nature, animal https://pixabay.com/videos/id-180691/",
+                "dur": 11,
+                "credit": "tahagem_nin",
+                "page": "https://pixabay.com/videos/id-180691/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-108836",
+                "url": "https://cdn.pixabay.com/video/2022/02/25/108836-682116127_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Barbary macaque, macaque, monkey, primate, grooming, cuddling, huddling, snow, winter, cold, fur, wildlife, animal behavior, affection, social bond, pair, sitting, zoo, enclosure, brown fur https://pixabay.com/videos/id-108836/",
+                "dur": 14,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-108836/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "The troop pauses, then one by one, they follow, their bodies folding into the warm liquid like folded blankets.",
+            "footage": "japanese macaque joining",
+            "clips": [
+              {
+                "id": "pixabay-180691",
+                "url": "https://cdn.pixabay.com/video/2023/09/15/180691-864967723_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "monkey, orangutan, eat, plants, nature, animal https://pixabay.com/videos/id-180691/",
+                "dur": 11,
+                "credit": "tahagem_nin",
+                "page": "https://pixabay.com/videos/id-180691/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-108836",
+                "url": "https://cdn.pixabay.com/video/2022/02/25/108836-682116127_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Barbary macaque, macaque, monkey, primate, grooming, cuddling, huddling, snow, winter, cold, fur, wildlife, animal behavior, affection, social bond, pair, sitting, zoo, enclosure, brown fur https://pixabay.com/videos/id-108836/",
+                "dur": 14,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-108836/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218733",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218733_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, animal, wildlife, hot spring, onsen, bathing, swimming, water, winter, snow, cold, fur, nature, group, relaxation, outdoor, forest, thermal bath https://pixabay.com/videos/id-218733/",
+                "dur": 16,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218733/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "The hot spring swells with laughter—no, with the quiet hum of bodies melting against the cold air.",
+            "footage": "japanese macaque humming",
+            "clips": [
+              {
+                "id": "pixabay-108836",
+                "url": "https://cdn.pixabay.com/video/2022/02/25/108836-682116127_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Barbary macaque, macaque, monkey, primate, grooming, cuddling, huddling, snow, winter, cold, fur, wildlife, animal behavior, affection, social bond, pair, sitting, zoo, enclosure, brown fur https://pixabay.com/videos/id-108836/",
+                "dur": 14,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-108836/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218733",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218733_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, animal, wildlife, hot spring, onsen, bathing, swimming, water, winter, snow, cold, fur, nature, group, relaxation, outdoor, forest, thermal bath https://pixabay.com/videos/id-218733/",
+                "dur": 16,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218733/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218731",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218731_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, hot spring, onsen, bathing, grooming, wildlife, animal, nature, winter, snow, water, steam, thermal pool, relaxation, social behavior, fur, warm water https://pixabay.com/videos/id-218731/",
+                "dur": 7,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218731/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "Researchers later noted the troop’s cortisol drops, a clear sign winter’s stress is easing in that mineral oasis.",
+            "footage": "japanese macaque studying",
+            "clips": [
+              {
+                "id": "pixabay-218733",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218733_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, animal, wildlife, hot spring, onsen, bathing, swimming, water, winter, snow, cold, fur, nature, group, relaxation, outdoor, forest, thermal bath https://pixabay.com/videos/id-218733/",
+                "dur": 16,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218733/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218731",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218731_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, hot spring, onsen, bathing, grooming, wildlife, animal, nature, winter, snow, water, steam, thermal pool, relaxation, social behavior, fur, warm water https://pixabay.com/videos/id-218731/",
+                "dur": 7,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218731/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-391482",
+                "url": "https://cdn.pixabay.com/video/2026/11/25/391482_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "snow, monkey, macaque, hot-spring, Japan, winter, steam, primate, wildlife, nature, onsen, bathing, Nagano, landscape, wild, relaxation, natural, scenic, animals, snowflakes https://pixabay.com/videos/id-391482/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-391482/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "Today, tourists crowd the valley, phones flashing, hoping to catch the same scene that once changed a species’ routine.",
+            "footage": "japanese macaque watching",
+            "clips": [
+              {
+                "id": "pixabay-218731",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218731_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, hot spring, onsen, bathing, grooming, wildlife, animal, nature, winter, snow, water, steam, thermal pool, relaxation, social behavior, fur, warm water https://pixabay.com/videos/id-218731/",
+                "dur": 7,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218731/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-391482",
+                "url": "https://cdn.pixabay.com/video/2026/11/25/391482_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "snow, monkey, macaque, hot-spring, Japan, winter, steam, primate, wildlife, nature, onsen, bathing, Nagano, landscape, wild, relaxation, natural, scenic, animals, snowflakes https://pixabay.com/videos/id-391482/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-391482/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218735",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218735_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, wildlife, animal, hot spring, onsen, bathing, grooming, fur, water, rock, winter, nature, group, relaxation, thermal bath, close-up, Japanese wildlife, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218735/",
+                "dur": 11,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218735/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "Each visitor’s breath fogs the air, mirroring the monkeys’ own shared warmth against the wintry sky.",
+            "footage": "japanese macaque breathing",
+            "clips": [
+              {
+                "id": "pixabay-391482",
+                "url": "https://cdn.pixabay.com/video/2026/11/25/391482_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "snow, monkey, macaque, hot-spring, Japan, winter, steam, primate, wildlife, nature, onsen, bathing, Nagano, landscape, wild, relaxation, natural, scenic, animals, snowflakes https://pixabay.com/videos/id-391482/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-391482/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-218735",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218735_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, wildlife, animal, hot spring, onsen, bathing, grooming, fur, water, rock, winter, nature, group, relaxation, thermal bath, close-up, Japanese wildlife, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218735/",
+                "dur": 11,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218735/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-94455",
+                "url": "https://cdn.pixabay.com/video/2021/11/03/94455-643067825_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "capuchin monkey, monkey, primate, mammal, wildlife, animal, tree, tree trunk, climbing, peeking, hiding, curious, brown fur, tail, zoo, enclosure, animal behavior, tropical animal, side view, disappearing behind tree https://pixabay.com/videos/id-94455/",
+                "dur": 13,
+                "credit": "RoyBuri",
+                "page": "https://pixabay.com/videos/id-94455/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          },
+          {
+            "text": "The snow monkeys, now legends, remind us that sometimes the simplest act can rewrite survival for a whole group.",
+            "footage": "japanese macaque resting",
+            "clips": [
+              {
+                "id": "pixabay-218735",
+                "url": "https://cdn.pixabay.com/video/2024/06/29/218735_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "Japanese macaque, snow monkey, macaque, primate, wildlife, animal, hot spring, onsen, bathing, grooming, fur, water, rock, winter, nature, group, relaxation, thermal bath, close-up, Japanese wildlife, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218735/",
+                "dur": 11,
+                "credit": "NguyenGianga2",
+                "page": "https://pixabay.com/videos/id-218735/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-94455",
+                "url": "https://cdn.pixabay.com/video/2021/11/03/94455-643067825_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "capuchin monkey, monkey, primate, mammal, wildlife, animal, tree, tree trunk, climbing, peeking, hiding, curious, brown fur, tail, zoo, enclosure, animal behavior, tropical animal, side view, disappearing behind tree https://pixabay.com/videos/id-94455/",
+                "dur": 13,
+                "credit": "RoyBuri",
+                "page": "https://pixabay.com/videos/id-94455/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              },
+              {
+                "id": "pixabay-5272",
+                "url": "https://cdn.pixabay.com/video/2016/09/14/5272-182817516_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "golden snub-nosed monkey, monkey, primate, mammal, wildlife, zoo, captive animal, endangered species, rare species, China, snow, winter, tree branch, pair, grooming, sitting, orange fur, animal behavior, conservation, snub-nosed https://pixabay.com/videos/id-5272/",
+                "dur": 44,
+                "credit": "waiguobox",
+                "page": "https://pixabay.com/videos/id-5272/",
+                "license": "Pixabay Content License",
+                "query": "snow monkey"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Bobbie the Collie’s Epic Return",
+        "story": "bobbie",
+        "provider": "groq:openai/gpt-oss-120b",
+        "lines": [
+          {
+            "text": "A lone collie appears at a doorstep, eyes tired, paws trembling from miles.",
+            "footage": "collie dog",
+            "clips": [
+              {
+                "id": "pixabay-116943",
+                "url": "https://cdn.pixabay.com/video/2022/05/14/116943-709867290_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "sheep, flock, herd, livestock, farm animal, herding dog, border collie, animal, dog, herding, grazing, pet, walking, pasture, meadow, woodland, rural, wool, lamb, black-and-white, countryside, daylight, white https://pixabay.com/videos/id-116943/",
+                "dur": 21,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-116943/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-111925",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111925-692613245_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black, walking, leash, lakeshore, animal, lake, path, dry grass, reed, leafless tree, landscape, nature, outdoors, countryside, autumn, overcast, pet, looking back, tranquil, rural https://pixabay.com/videos/id-111925/",
+                "dur": 35,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111925/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "His family in Silverton watches, disbelief mixing with a rush of hope.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-111925",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111925-692613245_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black, walking, leash, lakeshore, animal, lake, path, dry grass, reed, leafless tree, landscape, nature, outdoors, countryside, autumn, overcast, pet, looking back, tranquil, rural https://pixabay.com/videos/id-111925/",
+                "dur": 35,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111925/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-111922",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111922-692613239_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black-dog, canine, pet, leash, walking, forest, woodland, pine-tree, trail, path, animal, sandy-path, nature, outdoors, countryside, park, tree, grass, calm, companionship https://pixabay.com/videos/id-111922/",
+                "dur": 32,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111922/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "Just months before, they’d left Indiana, assuming the road trip ended without him.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-111922",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111922-692613239_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black-dog, canine, pet, leash, walking, forest, woodland, pine-tree, trail, path, animal, sandy-path, nature, outdoors, countryside, park, tree, grass, calm, companionship https://pixabay.com/videos/id-111922/",
+                "dur": 32,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111922/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              }
+            ]
+          },
+          {
+            "text": "Winter winds had blown across plains, yet the dog kept moving forward.",
+            "footage": "collie dog",
+            "clips": [
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-205455",
+                "url": "https://cdn.pixabay.com/video/2024/03/24/205455-926967218_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, winter, valley, aerial, drone, fog, cloud, river, village, alpine, peak, landscape, nature, rock, snow-covered, flight, sunlight, panorama, cold https://pixabay.com/videos/id-205455/",
+                "dur": 24,
+                "credit": "Asif_khanAK",
+                "page": "https://pixabay.com/videos/id-205455/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              }
+            ]
+          },
+          {
+            "text": "Strangers fed him scraps, each kindness a breadcrumb on his 2,500‑mile map.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-205455",
+                "url": "https://cdn.pixabay.com/video/2024/03/24/205455-926967218_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, winter, valley, aerial, drone, fog, cloud, river, village, alpine, peak, landscape, nature, rock, snow-covered, flight, sunlight, panorama, cold https://pixabay.com/videos/id-205455/",
+                "dur": 24,
+                "credit": "Asif_khanAK",
+                "page": "https://pixabay.com/videos/id-205455/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              },
+              {
+                "id": "pixabay-171110",
+                "url": "https://cdn.pixabay.com/video/2023/07/11/171110-844787885_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, cloud, summit, ridge, landscape, nature, wilderness, alpine, high-altitude, mist, fog, blue sky, cloudscape, cloud-motion, snow-covered, rock, scenic, Japan https://pixabay.com/videos/id-171110/",
+                "dur": 20,
+                "credit": "Kanenori",
+                "page": "https://pixabay.com/videos/id-171110/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              }
+            ]
+          },
+          {
+            "text": "He crossed frozen rivers, the cold biting his thin coat, never turning back.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-205455",
+                "url": "https://cdn.pixabay.com/video/2024/03/24/205455-926967218_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, winter, valley, aerial, drone, fog, cloud, river, village, alpine, peak, landscape, nature, rock, snow-covered, flight, sunlight, panorama, cold https://pixabay.com/videos/id-205455/",
+                "dur": 24,
+                "credit": "Asif_khanAK",
+                "page": "https://pixabay.com/videos/id-205455/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              },
+              {
+                "id": "pixabay-171110",
+                "url": "https://cdn.pixabay.com/video/2023/07/11/171110-844787885_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, cloud, summit, ridge, landscape, nature, wilderness, alpine, high-altitude, mist, fog, blue sky, cloudscape, cloud-motion, snow-covered, rock, scenic, Japan https://pixabay.com/videos/id-171110/",
+                "dur": 20,
+                "credit": "Kanenori",
+                "page": "https://pixabay.com/videos/id-171110/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              },
+              {
+                "id": "pixabay-111925",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111925-692613245_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black, walking, leash, lakeshore, animal, lake, path, dry grass, reed, leafless tree, landscape, nature, outdoors, countryside, autumn, overcast, pet, looking back, tranquil, rural https://pixabay.com/videos/id-111925/",
+                "dur": 35,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111925/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "The Rocky peaks rose like walls, but the collie’s resolve cut through the snow.",
+            "footage": "mountains snow",
+            "clips": [
+              {
+                "id": "pixabay-171110",
+                "url": "https://cdn.pixabay.com/video/2023/07/11/171110-844787885_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, cloud, summit, ridge, landscape, nature, wilderness, alpine, high-altitude, mist, fog, blue sky, cloudscape, cloud-motion, snow-covered, rock, scenic, Japan https://pixabay.com/videos/id-171110/",
+                "dur": 20,
+                "credit": "Kanenori",
+                "page": "https://pixabay.com/videos/id-171110/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              },
+              {
+                "id": "pixabay-116943",
+                "url": "https://cdn.pixabay.com/video/2022/05/14/116943-709867290_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "sheep, flock, herd, livestock, farm animal, herding dog, border collie, animal, dog, herding, grazing, pet, walking, pasture, meadow, woodland, rural, wool, lamb, black-and-white, countryside, daylight, white https://pixabay.com/videos/id-116943/",
+                "dur": 21,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-116943/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              }
+            ]
+          },
+          {
+            "text": "Night fell in the mountains; the dog pressed on, guided by instinct alone.",
+            "footage": "collie dog",
+            "clips": [
+              {
+                "id": "pixabay-116943",
+                "url": "https://cdn.pixabay.com/video/2022/05/14/116943-709867290_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "sheep, flock, herd, livestock, farm animal, herding dog, border collie, animal, dog, herding, grazing, pet, walking, pasture, meadow, woodland, rural, wool, lamb, black-and-white, countryside, daylight, white https://pixabay.com/videos/id-116943/",
+                "dur": 21,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-116943/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-111925",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111925-692613245_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black, walking, leash, lakeshore, animal, lake, path, dry grass, reed, leafless tree, landscape, nature, outdoors, countryside, autumn, overcast, pet, looking back, tranquil, rural https://pixabay.com/videos/id-111925/",
+                "dur": 35,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111925/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "Every step grew heavier, yet his mind clung to the scent of home.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-111925",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111925-692613245_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black, walking, leash, lakeshore, animal, lake, path, dry grass, reed, leafless tree, landscape, nature, outdoors, countryside, autumn, overcast, pet, looking back, tranquil, rural https://pixabay.com/videos/id-111925/",
+                "dur": 35,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111925/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-111922",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111922-692613239_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black-dog, canine, pet, leash, walking, forest, woodland, pine-tree, trail, path, animal, sandy-path, nature, outdoors, countryside, park, tree, grass, calm, companionship https://pixabay.com/videos/id-111922/",
+                "dur": 32,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111922/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "At last, familiar pine shadows greeted him, the house lights flickering warm.",
+            "footage": "collie dog",
+            "clips": [
+              {
+                "id": "pixabay-7259",
+                "url": "https://cdn.pixabay.com/video/2017/01/12/7259-199191191_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "border collie, dog, pet, play, run, park, grass, field, outdoor, canine, sheepdog, purebred, mammal, group, black-and-white, brown-and-white, tree, woodland, energetic, off-leash https://pixabay.com/videos/id-7259/",
+                "dur": 14,
+                "credit": "Coverr-Free-Footage",
+                "page": "https://pixabay.com/videos/id-7259/",
+                "license": "Pixabay Content License",
+                "query": "collie dog"
+              },
+              {
+                "id": "pixabay-111922",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111922-692613239_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black-dog, canine, pet, leash, walking, forest, woodland, pine-tree, trail, path, animal, sandy-path, nature, outdoors, countryside, park, tree, grass, calm, companionship https://pixabay.com/videos/id-111922/",
+                "dur": 32,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111922/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              }
+            ]
+          },
+          {
+            "text": "Tears fell as the family embraced the survivor, gratitude filling the air.",
+            "footage": "dog walking",
+            "clips": [
+              {
+                "id": "pixabay-111922",
+                "url": "https://cdn.pixabay.com/video/2022/03/25/111922-692613239_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, black-dog, canine, pet, leash, walking, forest, woodland, pine-tree, trail, path, animal, sandy-path, nature, outdoors, countryside, park, tree, grass, calm, companionship https://pixabay.com/videos/id-111922/",
+                "dur": 32,
+                "credit": "Matthias_Groeneveld",
+                "page": "https://pixabay.com/videos/id-111922/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-205455",
+                "url": "https://cdn.pixabay.com/video/2024/03/24/205455-926967218_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, winter, valley, aerial, drone, fog, cloud, river, village, alpine, peak, landscape, nature, rock, snow-covered, flight, sunlight, panorama, cold https://pixabay.com/videos/id-205455/",
+                "dur": 24,
+                "credit": "Asif_khanAK",
+                "page": "https://pixabay.com/videos/id-205455/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              }
+            ]
+          },
+          {
+            "text": "Silverton now celebrates his journey each year, a mural reminding us all.",
+            "footage": "collie dog",
+            "clips": [
+              {
+                "id": "pixabay-98821",
+                "url": "https://cdn.pixabay.com/video/2021/11/24/98821-650523129_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "dog, spaniel, pet, canine, walking, sniffing, meadow, field, grass, autumn, nature, outdoors, forest, foliage, golden-hour, low-angle, scent-tracking, animal, black-and-white, long-haired https://pixabay.com/videos/id-98821/",
+                "dur": 9,
+                "credit": "jeffreygustin77",
+                "page": "https://pixabay.com/videos/id-98821/",
+                "license": "Pixabay Content License",
+                "query": "dog walking"
+              },
+              {
+                "id": "pixabay-205455",
+                "url": "https://cdn.pixabay.com/video/2024/03/24/205455-926967218_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, winter, valley, aerial, drone, fog, cloud, river, village, alpine, peak, landscape, nature, rock, snow-covered, flight, sunlight, panorama, cold https://pixabay.com/videos/id-205455/",
+                "dur": 24,
+                "credit": "Asif_khanAK",
+                "page": "https://pixabay.com/videos/id-205455/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              },
+              {
+                "id": "pixabay-171110",
+                "url": "https://cdn.pixabay.com/video/2023/07/11/171110-844787885_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "mountain, mountain range, snow, cloud, summit, ridge, landscape, nature, wilderness, alpine, high-altitude, mist, fog, blue sky, cloudscape, cloud-motion, snow-covered, rock, scenic, Japan https://pixabay.com/videos/id-171110/",
+                "dur": 20,
+                "credit": "Kanenori",
+                "page": "https://pixabay.com/videos/id-171110/",
+                "license": "Pixabay Content License",
+                "query": "mountains snow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Wisdom’s Final Flight",
+        "story": "wisdom",
+        "provider": "groq:openai/gpt-oss-20b",
+        "lines": [
+          {
+            "text": "Albatross glides over Midway Atoll, her wings cutting the morning mist like a silent promise.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-44864640",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Food_fight_albatross_style.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 31.723,
+                "credit": "Kristina D.C. Hoeppner",
+                "page": "https://commons.wikimedia.org/wiki/File:Food_fight_albatross_style.webm",
+                "license": "CC BY-SA 2.0",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-190256471",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Laysan_albatross_nests_on_Midway_Atoll_NWR_%2855226395261%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 29.629,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_nests_on_Midway_Atoll_NWR_(55226395261).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-43104482",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baby_Atlantic_yellow-nosed_albatross_%28Thalassarche_chlororhynchos%29_clacking.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 11.055,
+                "credit": "Brian Gratwicke",
+                "page": "https://commons.wikimedia.org/wiki/File:Baby_Atlantic_yellow-nosed_albatross_(Thalassarche_chlororhynchos)_clacking.webm",
+                "license": "CC BY 2.0",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "The oldest wild bird in the world, Wisdom, has a band that glints like a storybook scar.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-190256471",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Laysan_albatross_nests_on_Midway_Atoll_NWR_%2855226395261%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 29.629,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_nests_on_Midway_Atoll_NWR_(55226395261).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-43104482",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baby_Atlantic_yellow-nosed_albatross_%28Thalassarche_chlororhynchos%29_clacking.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 11.055,
+                "credit": "Brian Gratwicke",
+                "page": "https://commons.wikimedia.org/wiki/File:Baby_Atlantic_yellow-nosed_albatross_(Thalassarche_chlororhynchos)_clacking.webm",
+                "license": "CC BY 2.0",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165980680",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/20160209_Midway_Wisdom_and_Kukini_VNR_%2824373271914%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 76.866,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:20160209_Midway_Wisdom_and_Kukini_VNR_(24373271914).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "Scientists first found her band in 1956, and she was already soaring, an elder among the sea.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-43104482",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baby_Atlantic_yellow-nosed_albatross_%28Thalassarche_chlororhynchos%29_clacking.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 11.055,
+                "credit": "Brian Gratwicke",
+                "page": "https://commons.wikimedia.org/wiki/File:Baby_Atlantic_yellow-nosed_albatross_(Thalassarche_chlororhynchos)_clacking.webm",
+                "license": "CC BY 2.0",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165980680",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/20160209_Midway_Wisdom_and_Kukini_VNR_%2824373271914%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 76.866,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:20160209_Midway_Wisdom_and_Kukini_VNR_(24373271914).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165979969",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wisdom%27s_Mate_Sits_on_Their_Egg_%2827428759349%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 960,
+                "dur": 25.325,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(27428759349).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "For over seventy years, she has returned to the same nest, raising dozens of chicks as a quiet legacy.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-165980680",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/20160209_Midway_Wisdom_and_Kukini_VNR_%2824373271914%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 720,
+                "dur": 76.866,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:20160209_Midway_Wisdom_and_Kukini_VNR_(24373271914).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165979969",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wisdom%27s_Mate_Sits_on_Their_Egg_%2827428759349%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 960,
+                "dur": 25.325,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(27428759349).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165980312",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wisdom%27s_Mate_Sits_on_Their_Egg_%2839203999041%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 46.88,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(39203999041).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "Each year, she patrols the horizon, gliding for hours without flapping, a master of wind and time.",
+            "footage": "seabird flying",
+            "clips": [
+              {
+                "id": "commons-165979969",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wisdom%27s_Mate_Sits_on_Their_Egg_%2827428759349%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1280,
+                "h": 960,
+                "dur": 25.325,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(27428759349).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-165980312",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wisdom%27s_Mate_Sits_on_Their_Egg_%2839203999041%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 46.88,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(39203999041).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-182246272",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Short-tailed_albatross_on_Midway_Atoll_NWR_%2855051233567%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 25.926000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Short-tailed_albatross_on_Midway_Atoll_NWR_(55051233567).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "Late 2024, she laid another egg, her feathers trembling with the weight of a new life.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-165980312",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wisdom%27s_Mate_Sits_on_Their_Egg_%2839203999041%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 46.88,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Wisdom%27s_Mate_Sits_on_Their_Egg_(39203999041).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-182246272",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Short-tailed_albatross_on_Midway_Atoll_NWR_%2855051233567%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 25.926000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Short-tailed_albatross_on_Midway_Atoll_NWR_(55051233567).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-183223541",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Albatross_courtship_dance_at_Midway_Atoll_NWR_%2855078275671%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 26.993000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Albatross_courtship_dance_at_Midway_Atoll_NWR_(55078275671).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "The ocean waves whisper under her wings, echoing the rhythm of her endless journey across the Pacific.",
+            "footage": "ocean waves",
+            "clips": [
+              {
+                "id": "commons-182246272",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Short-tailed_albatross_on_Midway_Atoll_NWR_%2855051233567%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 25.926000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Short-tailed_albatross_on_Midway_Atoll_NWR_(55051233567).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-183223541",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Albatross_courtship_dance_at_Midway_Atoll_NWR_%2855078275671%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 26.993000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Albatross_courtship_dance_at_Midway_Atoll_NWR_(55078275671).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-127589522",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Laysan_Albatross_Mating_Dance_2016.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 52.581,
+                "credit": "U.S. Fish &amp; Wildlife Service",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_Albatross_Mating_Dance_2016.webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "Her flight is a slow-motion ballet, a testament that age does not dim the spirit of the wild.",
+            "footage": "seabird flying",
+            "clips": [
+              {
+                "id": "commons-183223541",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Albatross_courtship_dance_at_Midway_Atoll_NWR_%2855078275671%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 26.993000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Albatross_courtship_dance_at_Midway_Atoll_NWR_(55078275671).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-127589522",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Laysan_Albatross_Mating_Dance_2016.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 52.581,
+                "credit": "U.S. Fish &amp; Wildlife Service",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_Albatross_Mating_Dance_2016.webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-193686589",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Black-footed_albatross_feeding_%2855329262558%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 34.501,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-footed_albatross_feeding_(55329262558).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "With every flapless glide, Wisdom carries the memory of generations, a living bridge over the sea.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-127589522",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Laysan_Albatross_Mating_Dance_2016.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 52.581,
+                "credit": "U.S. Fish &amp; Wildlife Service",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_Albatross_Mating_Dance_2016.webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-193686589",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Black-footed_albatross_feeding_%2855329262558%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 34.501,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-footed_albatross_feeding_(55329262558).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-174823830",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Laysan_albatross_takes_off_%2854765778696%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.956,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_takes_off_(54765778696).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "She faces storms and calm alike, her determination a quiet roar that rivals the ocean’s own thunder.",
+            "footage": "ocean waves",
+            "clips": [
+              {
+                "id": "commons-193686589",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Black-footed_albatross_feeding_%2855329262558%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 34.501,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-footed_albatross_feeding_(55329262558).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-174823830",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Laysan_albatross_takes_off_%2854765778696%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.956,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_takes_off_(54765778696).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-197619862",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Laysan_albatross_chick_%2855118807842%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.455000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_chick_(55118807842).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "When the hatchling’s first cry breaks the hush, Wisdom’s heart beats a steady drum of hope.",
+            "footage": "albatross",
+            "clips": [
+              {
+                "id": "commons-174823830",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Laysan_albatross_takes_off_%2854765778696%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.956,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_takes_off_(54765778696).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-197619862",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Laysan_albatross_chick_%2855118807842%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.455000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_chick_(55118807842).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-36323220",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Black-footed_albatrosses_%28Phoebastria_nigripes%29_in_courtship.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 83.59400000000001,
+                "credit": "U.S. Fish and Wildlife Service, National Conservation Traini",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-footed_albatrosses_(Phoebastria_nigripes)_in_courtship.webm",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          },
+          {
+            "text": "Her journey continues, a living legend that reminds us even the oldest can still rise and soar anew.",
+            "footage": "seabird flying",
+            "clips": [
+              {
+                "id": "commons-197619862",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Laysan_albatross_chick_%2855118807842%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.455000000000002,
+                "credit": "USFWS Pacific",
+                "page": "https://commons.wikimedia.org/wiki/File:Laysan_albatross_chick_(55118807842).webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-36323220",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Black-footed_albatrosses_%28Phoebastria_nigripes%29_in_courtship.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 83.59400000000001,
+                "credit": "U.S. Fish and Wildlife Service, National Conservation Traini",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-footed_albatrosses_(Phoebastria_nigripes)_in_courtship.webm",
+                "license": "Public domain",
+                "query": "albatross"
+              },
+              {
+                "id": "commons-6489406",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Courtship_Dance_of_Laysan_Albatrosses_Phoebastria_immutabilis_at_Midway_Atoll.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 480,
+                "h": 320,
+                "dur": 21.816,
+                "credit": "Brocken Inaglory",
+                "page": "https://commons.wikimedia.org/wiki/File:Courtship_Dance_of_Laysan_Albatrosses_Phoebastria_immutabilis_at_Midway_Atoll.ogv",
+                "license": "Public domain",
+                "query": "albatross"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Lonesome George, the Last Giant Tortoise",
+        "story": "lonesome-george",
+        "provider": "groq:openai/gpt-oss-120b",
+        "lines": [
+          {
+            "text": "A lone silhouette shuffles across volcanic rock, the weight of extinction in every step",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
+                "license": "Pixabay Content License",
+                "query": "tortoise walking"
+              },
+              {
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-136771",
+                "url": "https://cdn.pixabay.com/video/2022/10/27/136771-764934451_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "panda, giant panda, rare animals, national treasure, china national treasure, cute, zoo, animal, world heritage, natural https://pixabay.com/videos/id-136771/",
+                "dur": 67,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-136771/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "He is the only Pinta giant tortoise left, discovered on a remote Galapagos island in 1971",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-136771",
+                "url": "https://cdn.pixabay.com/video/2022/10/27/136771-764934451_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "panda, giant panda, rare animals, national treasure, china national treasure, cute, zoo, animal, world heritage, natural https://pixabay.com/videos/id-136771/",
+                "dur": 67,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-136771/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-244754",
+                "url": "https://cdn.pixabay.com/video/2024/12/03/244754_medium.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "turtle, ocean, underwater, snorkeling, marine-life, Curacao, sea-turtle, wildlife, nature, aquatic, blue, serene, tortoise, coral, sea-bed, marine-ecosystem, clear-water, Caribbean, seascape, travel https://pixabay.com/videos/id-244754/",
+                "dur": 30,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-244754/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "Scientists whisk him to Santa Cruz, hoping the world’s eyes will finally see his plight",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-136771",
+                "url": "https://cdn.pixabay.com/video/2022/10/27/136771-764934451_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "panda, giant panda, rare animals, national treasure, china national treasure, cute, zoo, animal, world heritage, natural https://pixabay.com/videos/id-136771/",
+                "dur": 67,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-136771/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-244754",
+                "url": "https://cdn.pixabay.com/video/2024/12/03/244754_medium.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "turtle, ocean, underwater, snorkeling, marine-life, Curacao, sea-turtle, wildlife, nature, aquatic, blue, serene, tortoise, coral, sea-bed, marine-ecosystem, clear-water, Caribbean, seascape, travel https://pixabay.com/videos/id-244754/",
+                "dur": 30,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-244754/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-137015",
+                "url": "https://cdn.pixabay.com/video/2022/10/29/137015-765458070_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "giant panda, panda, bamboo, eating, chewing, feeding, mammal, wildlife, zoo, enclosure, endangered species, black and white, sitting, animal, cute, captivity, bamboo shoot, rock, habitat, close-up https://pixabay.com/videos/id-137015/",
+                "dur": 38,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-137015/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "Every day he ambles past the research station, a living reminder of a vanished lineage",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-244754",
+                "url": "https://cdn.pixabay.com/video/2024/12/03/244754_medium.mp4",
+                "w": 1920,
+                "h": 1080,
+                "text": "turtle, ocean, underwater, snorkeling, marine-life, Curacao, sea-turtle, wildlife, nature, aquatic, blue, serene, tortoise, coral, sea-bed, marine-ecosystem, clear-water, Caribbean, seascape, travel https://pixabay.com/videos/id-244754/",
+                "dur": 30,
+                "credit": "PaulsAdventures",
+                "page": "https://pixabay.com/videos/id-244754/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-137015",
+                "url": "https://cdn.pixabay.com/video/2022/10/29/137015-765458070_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "giant panda, panda, bamboo, eating, chewing, feeding, mammal, wildlife, zoo, enclosure, endangered species, black and white, sitting, animal, cute, captivity, bamboo shoot, rock, habitat, close-up https://pixabay.com/videos/id-137015/",
+                "dur": 38,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-137015/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-79866",
+                "url": "https://cdn.pixabay.com/video/2021/07/02/79866-570708318_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "eagle, giant-sea-eagle, bird, white-tailed-eagle, raptor, bird-of-prey, feathers, plumage, tree, perched, animal, zoo, nature, wildlife, avian, branch, outdoors, forest, beak, talons https://pixabay.com/videos/id-79866/",
+                "dur": 24,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79866/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "Teams scour continents, searching for a mate, but the Pinta gene remains silent",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-137015",
+                "url": "https://cdn.pixabay.com/video/2022/10/29/137015-765458070_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "giant panda, panda, bamboo, eating, chewing, feeding, mammal, wildlife, zoo, enclosure, endangered species, black and white, sitting, animal, cute, captivity, bamboo shoot, rock, habitat, close-up https://pixabay.com/videos/id-137015/",
+                "dur": 38,
+                "credit": "素君",
+                "page": "https://pixabay.com/videos/id-137015/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-79866",
+                "url": "https://cdn.pixabay.com/video/2021/07/02/79866-570708318_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "eagle, giant-sea-eagle, bird, white-tailed-eagle, raptor, bird-of-prey, feathers, plumage, tree, perched, animal, zoo, nature, wildlife, avian, branch, outdoors, forest, beak, talons https://pixabay.com/videos/id-79866/",
+                "dur": 24,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79866/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-81165",
+                "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, reptile, shell, carapace, animal, wildlife, wild animal, nature, fauna, close-up, head, eye, leg, scale, terrestrial, brown, gray, texture, shell pattern https://pixabay.com/videos/id-81165/",
+                "dur": 10,
+                "credit": "md579",
+                "page": "https://pixabay.com/videos/id-81165/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "The tension builds as seasons turn, each sunrise a question: will anyone save him?",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-79866",
+                "url": "https://cdn.pixabay.com/video/2021/07/02/79866-570708318_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "eagle, giant-sea-eagle, bird, white-tailed-eagle, raptor, bird-of-prey, feathers, plumage, tree, perched, animal, zoo, nature, wildlife, avian, branch, outdoors, forest, beak, talons https://pixabay.com/videos/id-79866/",
+                "dur": 24,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79866/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-81165",
+                "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, reptile, shell, carapace, animal, wildlife, wild animal, nature, fauna, close-up, head, eye, leg, scale, terrestrial, brown, gray, texture, shell pattern https://pixabay.com/videos/id-81165/",
+                "dur": 10,
+                "credit": "md579",
+                "page": "https://pixabay.com/videos/id-81165/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-165177",
+                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
+                "dur": 16,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-165177/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "Visitors gather, phones raised, feeling the ache of a species reduced to one heartbeat",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-81165",
+                "url": "https://cdn.pixabay.com/video/2021/07/12/81165-574760028_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, reptile, shell, carapace, animal, wildlife, wild animal, nature, fauna, close-up, head, eye, leg, scale, terrestrial, brown, gray, texture, shell pattern https://pixabay.com/videos/id-81165/",
+                "dur": 10,
+                "credit": "md579",
+                "page": "https://pixabay.com/videos/id-81165/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-165177",
+                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
+                "dur": 16,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-165177/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-206772",
+                "url": "https://cdn.pixabay.com/video/2024/04/03/206772_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "giant-gourami, fish, freshwater, aquarium, underwater, swimming, aquatic-animal, scale, fin, gill, close-up, tropical-fish, fish-tank, aquatic-plant, rock, silver, large, movement, wildlife, nature https://pixabay.com/videos/id-206772/",
+                "dur": 28,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-206772/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "He ages gracefully, over a century of quiet resilience under the Galapagos sun",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-165177",
+                "url": "https://cdn.pixabay.com/video/2023/05/30/165177-832090906_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, turtle, mating, copulation, reptile, shell, carapace, wildlife, animal, nature, breeding, reproduction, terrestrial, male, female, outdoor, soil, grass, close-up, behavior https://pixabay.com/videos/id-165177/",
+                "dur": 16,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-165177/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-206772",
+                "url": "https://cdn.pixabay.com/video/2024/04/03/206772_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "giant-gourami, fish, freshwater, aquarium, underwater, swimming, aquatic-animal, scale, fin, gill, close-up, tropical-fish, fish-tank, aquatic-plant, rock, silver, large, movement, wildlife, nature https://pixabay.com/videos/id-206772/",
+                "dur": 28,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-206772/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-211254",
+                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
+                "dur": 10,
+                "credit": "ashrafnaim",
+                "page": "https://pixabay.com/videos/id-211254/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "June arrives, the air still, and the gentle giant’s breath finally fades",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-206772",
+                "url": "https://cdn.pixabay.com/video/2024/04/03/206772_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "giant-gourami, fish, freshwater, aquarium, underwater, swimming, aquatic-animal, scale, fin, gill, close-up, tropical-fish, fish-tank, aquatic-plant, rock, silver, large, movement, wildlife, nature https://pixabay.com/videos/id-206772/",
+                "dur": 28,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-206772/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-211254",
+                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
+                "dur": 10,
+                "credit": "ashrafnaim",
+                "page": "https://pixabay.com/videos/id-211254/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-164820",
+                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
+                "dur": 10,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-164820/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "The world sighs, his shell now a symbol, urging us to protect what’s left",
+            "footage": "giant tortoise",
+            "clips": [
+              {
+                "id": "pixabay-211254",
+                "url": "https://cdn.pixabay.com/video/2024/05/09/211254_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "turtle, tortoise, reptile, sanctuary, animal, creature, nature, Kuala Berang, Malaysia, Terengganu https://pixabay.com/videos/id-211254/",
+                "dur": 10,
+                "credit": "ashrafnaim",
+                "page": "https://pixabay.com/videos/id-211254/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-164820",
+                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
+                "dur": 10,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-164820/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-202732",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202732-918944196_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "redwood, sequoia, tree, trunk, bark, forest, woodland, grove, evergreen, giant, ancient, nature, wilderness, sunlight, shadow, texture, close-up, vertical, calm, old-growth https://pixabay.com/videos/id-202732/",
+                "dur": 14,
+                "credit": "JoshuaWoroniecki",
+                "page": "https://pixabay.com/videos/id-202732/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          },
+          {
+            "text": "His story loops back to us, a call to act before the next legend disappears",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-164820",
+                "url": "https://cdn.pixabay.com/video/2023/05/28/164820-831084971_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, shell, eye, head, close-up, wildlife, animal, grass, nature, wrinkled, scaly, brown, terrestrial, herbivore, sunlight, outdoors, texture, face https://pixabay.com/videos/id-164820/",
+                "dur": 10,
+                "credit": "19168820",
+                "page": "https://pixabay.com/videos/id-164820/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-202732",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202732-918944196_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "redwood, sequoia, tree, trunk, bark, forest, woodland, grove, evergreen, giant, ancient, nature, wilderness, sunlight, shadow, texture, close-up, vertical, calm, old-growth https://pixabay.com/videos/id-202732/",
+                "dur": 14,
+                "credit": "JoshuaWoroniecki",
+                "page": "https://pixabay.com/videos/id-202732/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
+                "license": "Pixabay Content License",
+                "query": "tortoise walking"
+              }
+            ]
+          },
+          {
+            "text": "In the silence of the islands, his memory walks on, urging every heart forward",
+            "footage": "tortoise walking",
+            "clips": [
+              {
+                "id": "pixabay-202732",
+                "url": "https://cdn.pixabay.com/video/2024/03/03/202732-918944196_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "redwood, sequoia, tree, trunk, bark, forest, woodland, grove, evergreen, giant, ancient, nature, wilderness, sunlight, shadow, texture, close-up, vertical, calm, old-growth https://pixabay.com/videos/id-202732/",
+                "dur": 14,
+                "credit": "JoshuaWoroniecki",
+                "page": "https://pixabay.com/videos/id-202732/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              },
+              {
+                "id": "pixabay-90154",
+                "url": "https://cdn.pixabay.com/video/2021/09/29/90154-620258531_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "tortoise, reptile, animal, shell, walking, crawling, grass, lawn, terrestrial, wildlife, nature, slow movement, close-up, outdoors, brown, green, sunlight, locomotion, leg, head, shell pattern https://pixabay.com/videos/id-90154/",
+                "dur": 29,
+                "credit": "JulioFeliz",
+                "page": "https://pixabay.com/videos/id-90154/",
+                "license": "Pixabay Content License",
+                "query": "tortoise walking"
+              },
+              {
+                "id": "pixabay-15728",
+                "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+                "dur": 25,
+                "credit": "needvid",
+                "page": "https://pixabay.com/videos/id-15728/",
+                "license": "Pixabay Content License",
+                "query": "giant tortoise"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Simon, the Medal‑Worthy Cat",
+        "story": "simon-cat",
+        "provider": "groq:openai/gpt-oss-20b",
+        "lines": [
+          {
+            "text": "In 1949, a black and white cat named Simon prowled the decks of HMS Amethyst, a warship caught on a river.",
+            "footage": "black cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-168345",
+                "url": "https://cdn.pixabay.com/video/2023/06/22/168345-838892846_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, feline, veterinarian, veterinary-care, stethoscope, examination, checkup, health, pet, clinic, animal, domestic-cat, black-and-white, short-haired, listening, auscultation, care, medical, vet, white-background https://pixabay.com/videos/id-168345/",
+                "dur": 7,
+                "credit": "Amorn_mimi",
+                "page": "https://pixabay.com/videos/id-168345/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-16975",
+                "url": "https://cdn.pixabay.com/video/2018/06/28/16975-277920455_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "black-and-white, cat, feline, roof, outdoor, animal, country, gato, natural, scenic, nature, rustic, architecture, domestic, photography, wildlife, texture, landscape, background, fur https://pixabay.com/videos/id-16975/",
+                "dur": 18,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-16975/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-168347",
+                "url": "https://cdn.pixabay.com/video/2023/06/22/168347-838892852_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, feline, pet, white cat, black patch, tablet, tablet computer, screen, technology, watching, looking, curiosity, indoor, home, animal, fur, sitting, digital device, tablet stand https://pixabay.com/videos/id-168347/",
+                "dur": 11,
+                "credit": "Amorn_mimi",
+                "page": "https://pixabay.com/videos/id-168347/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              }
+            ]
+          },
+          {
+            "text": "When the ship was struck by shells, Simon slipped, landing on a broken rail, his paws bleeding but his eyes still sharp.",
+            "footage": "black cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-16975",
+                "url": "https://cdn.pixabay.com/video/2018/06/28/16975-277920455_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "black-and-white, cat, feline, roof, outdoor, animal, country, gato, natural, scenic, nature, rustic, architecture, domestic, photography, wildlife, texture, landscape, background, fur https://pixabay.com/videos/id-16975/",
+                "dur": 18,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-16975/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-168347",
+                "url": "https://cdn.pixabay.com/video/2023/06/22/168347-838892852_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, feline, pet, white cat, black patch, tablet, tablet computer, screen, technology, watching, looking, curiosity, indoor, home, animal, fur, sitting, digital device, tablet stand https://pixabay.com/videos/id-168347/",
+                "dur": 11,
+                "credit": "Amorn_mimi",
+                "page": "https://pixabay.com/videos/id-168347/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-141714",
+                "url": "https://cdn.pixabay.com/video/2022/12/05/141714-778335070_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, feline, pet, black cat, white cat, tabby, domestic cat, cuddle, grooming, snuggling, affection, companionship, resting, indoor, blanket, animal, window, collar, blue, cozy, reflection https://pixabay.com/videos/id-141714/",
+                "dur": 28,
+                "credit": "JawadAliKhan",
+                "page": "https://pixabay.com/videos/id-141714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              }
+            ]
+          },
+          {
+            "text": "While the crew fought for survival, Simon became a silent guardian, hunting rats that stole their rations, keeping the crew fed.",
+            "footage": "cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-18610",
+                "url": "https://cdn.pixabay.com/video/2018/10/08/18610-294031879_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "lighthouse, ship, sea https://pixabay.com/videos/id-18610/",
+                "dur": 10,
+                "credit": "bellergy",
+                "page": "https://pixabay.com/videos/id-18610/",
+                "license": "Pixabay Content License",
+                "query": "ship sea"
+              },
+              {
+                "id": "pixabay-168347",
+                "url": "https://cdn.pixabay.com/video/2023/06/22/168347-838892852_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, feline, pet, white cat, black patch, tablet, tablet computer, screen, technology, watching, looking, curiosity, indoor, home, animal, fur, sitting, digital device, tablet stand https://pixabay.com/videos/id-168347/",
+                "dur": 11,
+                "credit": "Amorn_mimi",
+                "page": "https://pixabay.com/videos/id-168347/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-141714",
+                "url": "https://cdn.pixabay.com/video/2022/12/05/141714-778335070_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, feline, pet, black cat, white cat, tabby, domestic cat, cuddle, grooming, snuggling, affection, companionship, resting, indoor, blanket, animal, window, collar, blue, cozy, reflection https://pixabay.com/videos/id-141714/",
+                "dur": 28,
+                "credit": "JawadAliKhan",
+                "page": "https://pixabay.com/videos/id-141714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              }
+            ]
+          },
+          {
+            "text": "His paws left tiny footprints on the ship’s floor, a reminder that even in chaos, a cat’s presence can calm a storm.",
+            "footage": "cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-168347",
+                "url": "https://cdn.pixabay.com/video/2023/06/22/168347-838892852_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, domestic cat, feline, pet, white cat, black patch, tablet, tablet computer, screen, technology, watching, looking, curiosity, indoor, home, animal, fur, sitting, digital device, tablet stand https://pixabay.com/videos/id-168347/",
+                "dur": 11,
+                "credit": "Amorn_mimi",
+                "page": "https://pixabay.com/videos/id-168347/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-141714",
+                "url": "https://cdn.pixabay.com/video/2022/12/05/141714-778335070_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, feline, pet, black cat, white cat, tabby, domestic cat, cuddle, grooming, snuggling, affection, companionship, resting, indoor, blanket, animal, window, collar, blue, cozy, reflection https://pixabay.com/videos/id-141714/",
+                "dur": 28,
+                "credit": "JawadAliKhan",
+                "page": "https://pixabay.com/videos/id-141714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-236714",
+                "url": "https://cdn.pixabay.com/video/2024/10/17/236714_medium.mp4",
+                "w": 1440,
+                "h": 2560,
+                "text": "cat, calico cat, domestic cat, feline, animal, mammal, lounging, resting, pet, looking around, stone ledge, stone wall, rustic wall, courtyard, outdoors, tricolor fur, white fur, orange fur, black fur, tail, greenery https://pixabay.com/videos/id-236714/",
+                "dur": 17,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-236714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              }
+            ]
+          },
+          {
+            "text": "During night raids, injured sailors would call out, and Simon would saunter up, nuzzle their wounds, and bring quiet smiles.",
+            "footage": "white cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-141714",
+                "url": "https://cdn.pixabay.com/video/2022/12/05/141714-778335070_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "cat, feline, pet, black cat, white cat, tabby, domestic cat, cuddle, grooming, snuggling, affection, companionship, resting, indoor, blanket, animal, window, collar, blue, cozy, reflection https://pixabay.com/videos/id-141714/",
+                "dur": 28,
+                "credit": "JawadAliKhan",
+                "page": "https://pixabay.com/videos/id-141714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-236714",
+                "url": "https://cdn.pixabay.com/video/2024/10/17/236714_medium.mp4",
+                "w": 1440,
+                "h": 2560,
+                "text": "cat, calico cat, domestic cat, feline, animal, mammal, lounging, resting, pet, looking around, stone ledge, stone wall, rustic wall, courtyard, outdoors, tricolor fur, white fur, orange fur, black fur, tail, greenery https://pixabay.com/videos/id-236714/",
+                "dur": 17,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-236714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-149552",
+                "url": "https://cdn.pixabay.com/video/2023/02/06/149552-796360086_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, domestic cat, long-haired cat, fluffy, cream-colored, pet, feline, resting, sleepy, lying down, indoor, home, whiskers, paw, fur, scratching mat, wooden furniture, close-up, relaxed, animal, cute https://pixabay.com/videos/id-149552/",
+                "dur": 40,
+                "credit": "kieutruongphoto",
+                "page": "https://pixabay.com/videos/id-149552/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          },
+          {
+            "text": "The crew whispered that the cat’s bravery matched the ship’s resolve, a living symbol of resilience amid river currents.",
+            "footage": "black cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-236714",
+                "url": "https://cdn.pixabay.com/video/2024/10/17/236714_medium.mp4",
+                "w": 1440,
+                "h": 2560,
+                "text": "cat, calico cat, domestic cat, feline, animal, mammal, lounging, resting, pet, looking around, stone ledge, stone wall, rustic wall, courtyard, outdoors, tricolor fur, white fur, orange fur, black fur, tail, greenery https://pixabay.com/videos/id-236714/",
+                "dur": 17,
+                "credit": "Engin_Akyurt",
+                "page": "https://pixabay.com/videos/id-236714/",
+                "license": "Pixabay Content License",
+                "query": "black white cat"
+              },
+              {
+                "id": "pixabay-149552",
+                "url": "https://cdn.pixabay.com/video/2023/02/06/149552-796360086_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, domestic cat, long-haired cat, fluffy, cream-colored, pet, feline, resting, sleepy, lying down, indoor, home, whiskers, paw, fur, scratching mat, wooden furniture, close-up, relaxed, animal, cute https://pixabay.com/videos/id-149552/",
+                "dur": 40,
+                "credit": "kieutruongphoto",
+                "page": "https://pixabay.com/videos/id-149552/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-130139",
+                "url": "https://cdn.pixabay.com/video/2022/09/03/130139-746386404_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, black cat, fatigue, rest, sleep, animal https://pixabay.com/videos/id-130139/",
+                "dur": 22,
+                "credit": "Dx21",
+                "page": "https://pixabay.com/videos/id-130139/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          },
+          {
+            "text": "After months of confinement, the war ended, and Simon’s heroic acts were not forgotten by his mates.",
+            "footage": "cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-149552",
+                "url": "https://cdn.pixabay.com/video/2023/02/06/149552-796360086_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, domestic cat, long-haired cat, fluffy, cream-colored, pet, feline, resting, sleepy, lying down, indoor, home, whiskers, paw, fur, scratching mat, wooden furniture, close-up, relaxed, animal, cute https://pixabay.com/videos/id-149552/",
+                "dur": 40,
+                "credit": "kieutruongphoto",
+                "page": "https://pixabay.com/videos/id-149552/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-130139",
+                "url": "https://cdn.pixabay.com/video/2022/09/03/130139-746386404_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, black cat, fatigue, rest, sleep, animal https://pixabay.com/videos/id-130139/",
+                "dur": 22,
+                "credit": "Dx21",
+                "page": "https://pixabay.com/videos/id-130139/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-39010",
+                "url": "https://cdn.pixabay.com/video/2020/05/13/39010-420224640_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, white cat, domestic cat, pet, feline, resting, nap, lying down, animal, blanket, gray blanket, indoors, home, cozy, calm, close-up, soft fur, whisker, companion animal, mammal, relaxation https://pixabay.com/videos/id-39010/",
+                "dur": 11,
+                "credit": "yeracastelan",
+                "page": "https://pixabay.com/videos/id-39010/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          },
+          {
+            "text": "The British military awarded Simon the Dickin Medal, the animal equivalent of the Victoria Cross, a rare honor.",
+            "footage": "black cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-130139",
+                "url": "https://cdn.pixabay.com/video/2022/09/03/130139-746386404_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, pet, black cat, fatigue, rest, sleep, animal https://pixabay.com/videos/id-130139/",
+                "dur": 22,
+                "credit": "Dx21",
+                "page": "https://pixabay.com/videos/id-130139/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-39010",
+                "url": "https://cdn.pixabay.com/video/2020/05/13/39010-420224640_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, white cat, domestic cat, pet, feline, resting, nap, lying down, animal, blanket, gray blanket, indoors, home, cozy, calm, close-up, soft fur, whisker, companion animal, mammal, relaxation https://pixabay.com/videos/id-39010/",
+                "dur": 11,
+                "credit": "yeracastelan",
+                "page": "https://pixabay.com/videos/id-39010/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-130424",
+                "url": "https://cdn.pixabay.com/video/2022/09/06/130424-746934892_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, ginger cat, tabby cat, feline, whisker, eye, animal, mammal, pet, domestic cat, lying, resting, sleepy, blink, close-up, orange, white, fur, paw, indoor https://pixabay.com/videos/id-130424/",
+                "dur": 8,
+                "credit": "MabelAmber",
+                "page": "https://pixabay.com/videos/id-130424/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          },
+          {
+            "text": "No other feline has received the medal, making Simon a living legend on the Yangtze’s banks and beyond.",
+            "footage": "cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-39010",
+                "url": "https://cdn.pixabay.com/video/2020/05/13/39010-420224640_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, white cat, domestic cat, pet, feline, resting, nap, lying down, animal, blanket, gray blanket, indoors, home, cozy, calm, close-up, soft fur, whisker, companion animal, mammal, relaxation https://pixabay.com/videos/id-39010/",
+                "dur": 11,
+                "credit": "yeracastelan",
+                "page": "https://pixabay.com/videos/id-39010/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-130424",
+                "url": "https://cdn.pixabay.com/video/2022/09/06/130424-746934892_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, ginger cat, tabby cat, feline, whisker, eye, animal, mammal, pet, domestic cat, lying, resting, sleepy, blink, close-up, orange, white, fur, paw, indoor https://pixabay.com/videos/id-130424/",
+                "dur": 8,
+                "credit": "MabelAmber",
+                "page": "https://pixabay.com/videos/id-130424/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-180693",
+                "url": "https://cdn.pixabay.com/video/2023/09/15/180693-864967735_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, face, yawn, animal, asleep, pet, cute https://pixabay.com/videos/id-180693/",
+                "dur": 50,
+                "credit": "tahagem_nin",
+                "page": "https://pixabay.com/videos/id-180693/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          },
+          {
+            "text": "Even today, the story of Simon reminds us that courage can come from the smallest, furriest of allies.",
+            "footage": "white cat ship sea",
+            "clips": [
+              {
+                "id": "pixabay-130424",
+                "url": "https://cdn.pixabay.com/video/2022/09/06/130424-746934892_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, ginger cat, tabby cat, feline, whisker, eye, animal, mammal, pet, domestic cat, lying, resting, sleepy, blink, close-up, orange, white, fur, paw, indoor https://pixabay.com/videos/id-130424/",
+                "dur": 8,
+                "credit": "MabelAmber",
+                "page": "https://pixabay.com/videos/id-130424/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-180693",
+                "url": "https://cdn.pixabay.com/video/2023/09/15/180693-864967735_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, face, yawn, animal, asleep, pet, cute https://pixabay.com/videos/id-180693/",
+                "dur": 50,
+                "credit": "tahagem_nin",
+                "page": "https://pixabay.com/videos/id-180693/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              },
+              {
+                "id": "pixabay-95540",
+                "url": "https://cdn.pixabay.com/video/2021/11/12/95540-645704525_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "cat, feline, tabby, domestic cat, sleeping, nap, resting, relaxed, pet, animal, whisker, paw, fur, stripe, gray, brown, wooden desk, laptop, indoors, cozy, close-up https://pixabay.com/videos/id-95540/",
+                "dur": 8,
+                "credit": "dasmintu8617537726",
+                "page": "https://pixabay.com/videos/id-95540/",
+                "license": "Pixabay Content License",
+                "query": "cat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Godwit’s Epic Pacific Sprint",
+        "story": "godwit-b6",
+        "provider": "groq:openai/gpt-oss-120b",
+        "lines": [
+          {
+            "text": "The horizon blurs as a lone godwit cuts through endless ocean sky, heart pounding",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-178340668",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Waders-1013314%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 16.776,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Waders-1013314,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178465570",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Godwit-1013374%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 13.64,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013374,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-91077329",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 58.184000000000005,
+                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
+                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
+                "license": "CC BY 4.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "Five‑month‑old, barely larger than a sparrow, carries a tiny satellite tag humming silently",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-178465570",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Godwit-1013374%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 13.64,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013374,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-91077329",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 58.184000000000005,
+                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
+                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
+                "license": "CC BY 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178339328",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Godwit-1013301%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.152,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013301,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "It left Alaska’s chilly coast, trading familiar waves for a relentless blue void",
+            "footage": "shorebird flying",
+            "clips": [
+              {
+                "id": "pixabay-140118",
+                "url": "https://cdn.pixabay.com/video/2022/11/22/140118-774507981_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gull, seagull, bird, shorebird, beach, shoreline, coast, ocean, sea, wave, surf, sand, wet-sand, water, wildlife, nature, standing, profile, red-leg, gray-wing https://pixabay.com/videos/id-140118/",
+                "dur": 17,
+                "credit": "Natures_Embrace",
+                "page": "https://pixabay.com/videos/id-140118/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              },
+              {
+                "id": "pixabay-13281",
+                "url": "https://cdn.pixabay.com/video/2017/12/08/13281-246909894_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "bird, shorebird, wader, small-bird, wetland, shallow-water, puddle, marsh, grass, reflection, wildlife, nature, wading, standing, beak, plumage, Colombia, green, brown, waterbird https://pixabay.com/videos/id-13281/",
+                "dur": 24,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-13281/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              },
+              {
+                "id": "pixabay-207283",
+                "url": "https://cdn.pixabay.com/video/2024/04/08/207283_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "seagull, bird, seabird, wildlife, rock, coast, sky, blue, perching, standing, head-turn, plumage, white, gray, beak, feather, nature, outdoor, shorebird, sunlight https://pixabay.com/videos/id-207283/",
+                "dur": 34,
+                "credit": "TonyDias7",
+                "page": "https://pixabay.com/videos/id-207283/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              }
+            ]
+          },
+          {
+            "text": "Every wingbeat burns stored fat, the bird’s belly expanding with double its weight",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-91077329",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Langstreckenrekord_im_Vogelflug_%28CC_BY_4.0%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 58.184000000000005,
+                "credit": "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch, Kay Siering/ Oli",
+                "page": "https://commons.wikimedia.org/wiki/File:Langstreckenrekord_im_Vogelflug_(CC_BY_4.0).webm",
+                "license": "CC BY 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-178339328",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Godwit-1013301%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.152,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013301,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-5057288",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 70.44,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "Organs shrink like a backpack, making room for fuel that will last weeks",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-178339328",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Godwit-1013301%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1920,
+                "h": 1080,
+                "dur": 22.152,
+                "credit": "Maoileann",
+                "page": "https://commons.wikimedia.org/wiki/File:Godwit-1013301,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+                "license": "CC BY-SA 4.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-5057288",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 70.44,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-4005999",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 30.68,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "Storm clouds gather, wind howls, yet the bird steadies, eyes fixed on an invisible line",
+            "footage": "flock of birds",
+            "clips": [
+              {
+                "id": "pixabay-135781",
+                "url": "https://cdn.pixabay.com/video/2022/10/20/135781-765445500_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "Agapornis fischeri, lovebird, parrot, bird, flock, foraging, ground, forest floor, fallen branch, green, orange, red, wildlife, nature, feeding, tropical, colorful, beak, white eye-ring, bird behavior https://pixabay.com/videos/id-135781/",
+                "dur": 22,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-135781/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-244370",
+                "url": "https://cdn.pixabay.com/video/2024/12/02/244370_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "rock pigeon, pigeon, bird, flock, wildlife, iridescent, feather, waterfront, shoreline, water, stone, walking, standing, urban wildlife, gray, purple, red foot, close-up, daylight, natural behavior https://pixabay.com/videos/id-244370/",
+                "dur": 21,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-244370/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-169027",
+                "url": "https://cdn.pixabay.com/video/2023/06/27/169027-840229965_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "pigeon, bird, perched, feather, wing, wing flapping, takeoff, wooden railing, wildlife, urban bird, gray plumage, black pigeon, gray pigeon, red foot, bird behavior, nature, close-up, bokeh, motion, flock, sunlight, profile, outdoors https://pixabay.com/videos/id-169027/",
+                "dur": 17,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-169027/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              }
+            ]
+          },
+          {
+            "text": "Mid‑flight, exhaustion whispers, but the instinct to reach the far shore overpowers doubt",
+            "footage": "shorebird flying",
+            "clips": [
+              {
+                "id": "pixabay-13281",
+                "url": "https://cdn.pixabay.com/video/2017/12/08/13281-246909894_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "bird, shorebird, wader, small-bird, wetland, shallow-water, puddle, marsh, grass, reflection, wildlife, nature, wading, standing, beak, plumage, Colombia, green, brown, waterbird https://pixabay.com/videos/id-13281/",
+                "dur": 24,
+                "credit": "TRAPHITHO",
+                "page": "https://pixabay.com/videos/id-13281/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              },
+              {
+                "id": "pixabay-207283",
+                "url": "https://cdn.pixabay.com/video/2024/04/08/207283_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "seagull, bird, seabird, wildlife, rock, coast, sky, blue, perching, standing, head-turn, plumage, white, gray, beak, feather, nature, outdoor, shorebird, sunlight https://pixabay.com/videos/id-207283/",
+                "dur": 34,
+                "credit": "TonyDias7",
+                "page": "https://pixabay.com/videos/id-207283/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              },
+              {
+                "id": "commons-5057288",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 70.44,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "Days melt; the sun rises and sets over a water world without pause",
+            "footage": "shorebird flying",
+            "clips": [
+              {
+                "id": "pixabay-207283",
+                "url": "https://cdn.pixabay.com/video/2024/04/08/207283_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "seagull, bird, seabird, wildlife, rock, coast, sky, blue, perching, standing, head-turn, plumage, white, gray, beak, feather, nature, outdoor, shorebird, sunlight https://pixabay.com/videos/id-207283/",
+                "dur": 34,
+                "credit": "TonyDias7",
+                "page": "https://pixabay.com/videos/id-207283/",
+                "license": "Pixabay Content License",
+                "query": "shorebird flying"
+              },
+              {
+                "id": "commons-5057288",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 70.44,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-4005999",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 30.68,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "No food, no drink—just the rhythm of breath and beating wings",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-5057288",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bar-tailed_Godwit95.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 70.44,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit95.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-4005999",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 30.68,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-33307059",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1023,
+                "h": 576,
+                "dur": 95.12,
+                "credit": "Marc Plomp",
+                "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
+                "license": "CC BY-SA 3.0 nl",
+                "query": "godwit"
+              }
+            ]
+          },
+          {
+            "text": "At the eleventh sunrise, a faint silhouette of Tasmania appears on the horizon",
+            "footage": "flock of birds",
+            "clips": [
+              {
+                "id": "pixabay-244370",
+                "url": "https://cdn.pixabay.com/video/2024/12/02/244370_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "rock pigeon, pigeon, bird, flock, wildlife, iridescent, feather, waterfront, shoreline, water, stone, walking, standing, urban wildlife, gray, purple, red foot, close-up, daylight, natural behavior https://pixabay.com/videos/id-244370/",
+                "dur": 21,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-244370/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-169027",
+                "url": "https://cdn.pixabay.com/video/2023/06/27/169027-840229965_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "pigeon, bird, perched, feather, wing, wing flapping, takeoff, wooden railing, wildlife, urban bird, gray plumage, black pigeon, gray pigeon, red foot, bird behavior, nature, close-up, bokeh, motion, flock, sunlight, profile, outdoors https://pixabay.com/videos/id-169027/",
+                "dur": 17,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-169027/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-177475",
+                "url": "https://cdn.pixabay.com/video/2023/08/24/177475-857714983_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "duck, bird, waterfowl, flock, pond, water, swimming, wildlife, feather, orange bill, black head, gray plumage, white plumage, ripple, nature, aquatic bird, calm, reflection, floating, birdwatching https://pixabay.com/videos/id-177475/",
+                "dur": 25,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-177475/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              }
+            ]
+          },
+          {
+            "text": "The godwit descends, landing hard yet triumphant, a record etched in wind",
+            "footage": "godwit",
+            "clips": [
+              {
+                "id": "commons-4005999",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Black-tailed_Godwit.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 384,
+                "h": 288,
+                "dur": 30.68,
+                "credit": "Aviceda",
+                "page": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit.ogv",
+                "license": "CC BY-SA 3.0",
+                "query": "godwit"
+              },
+              {
+                "id": "commons-33307059",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1023,
+                "h": 576,
+                "dur": 95.12,
+                "credit": "Marc Plomp",
+                "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
+                "license": "CC BY-SA 3.0 nl",
+                "query": "godwit"
+              },
+              {
+                "id": "pixabay-169027",
+                "url": "https://cdn.pixabay.com/video/2023/06/27/169027-840229965_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "pigeon, bird, perched, feather, wing, wing flapping, takeoff, wooden railing, wildlife, urban bird, gray plumage, black pigeon, gray pigeon, red foot, bird behavior, nature, close-up, bokeh, motion, flock, sunlight, profile, outdoors https://pixabay.com/videos/id-169027/",
+                "dur": 17,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-169027/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              }
+            ]
+          },
+          {
+            "text": "Its journey becomes a reminder: even the smallest can chase the biggest horizons",
+            "footage": "shorebird flying",
+            "clips": [
+              {
+                "id": "commons-33307059",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Grutto_in_knotwilg-4961704.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+                "w": 1023,
+                "h": 576,
+                "dur": 95.12,
+                "credit": "Marc Plomp",
+                "page": "https://commons.wikimedia.org/wiki/File:Grutto_in_knotwilg-4961704.webm",
+                "license": "CC BY-SA 3.0 nl",
+                "query": "godwit"
+              },
+              {
+                "id": "pixabay-169027",
+                "url": "https://cdn.pixabay.com/video/2023/06/27/169027-840229965_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "pigeon, bird, perched, feather, wing, wing flapping, takeoff, wooden railing, wildlife, urban bird, gray plumage, black pigeon, gray pigeon, red foot, bird behavior, nature, close-up, bokeh, motion, flock, sunlight, profile, outdoors https://pixabay.com/videos/id-169027/",
+                "dur": 17,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-169027/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              },
+              {
+                "id": "pixabay-177475",
+                "url": "https://cdn.pixabay.com/video/2023/08/24/177475-857714983_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "duck, bird, waterfowl, flock, pond, water, swimming, wildlife, feather, orange bill, black head, gray plumage, white plumage, ripple, nature, aquatic bird, calm, reflection, floating, birdwatching https://pixabay.com/videos/id-177475/",
+                "dur": 25,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-177475/",
+                "license": "Pixabay Content License",
+                "query": "flock of birds"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Binti Jua’s Heroic Carry",
+        "story": "binti-jua",
+        "provider": "groq:openai/gpt-oss-120b",
+        "lines": [
+          {
+            "text": "A three‑year‑old tumbles 18 feet into a gorilla enclosure, panic erupts instantly.",
+            "footage": "gorilla",
+            "clips": [
+              {
+                "id": "pixabay-215372",
+                "url": "https://cdn.pixabay.com/video/2024/06/05/215372_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, feeding, eating, chewing, leaf, branch, stem, foliage, plant, close-up, face, black-fur, herbivore, vegetation, animal, nature https://pixabay.com/videos/id-215372/",
+                "dur": 22,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-215372/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-388020",
+                "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-388020/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-220678",
+                "url": "https://cdn.pixabay.com/video/2024/07/11/220678_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great-ape, mammal, animal, zoo, enclosure, captive, feeding, eating, vegetable, leafy-green, herbivore, black-fur, standing, indoors, wildlife, animal-behavior, straw, close-up https://pixabay.com/videos/id-220678/",
+                "dur": 7,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-220678/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "The crowd freezes as a low‑rumble of startled primates fills the air.",
+            "footage": "gorilla",
+            "clips": [
+              {
+                "id": "pixabay-388020",
+                "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-388020/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-220678",
+                "url": "https://cdn.pixabay.com/video/2024/07/11/220678_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great-ape, mammal, animal, zoo, enclosure, captive, feeding, eating, vegetable, leafy-green, herbivore, black-fur, standing, indoors, wildlife, animal-behavior, straw, close-up https://pixabay.com/videos/id-220678/",
+                "dur": 7,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-220678/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164519",
+                "url": "https://cdn.pixabay.com/video/2023/05/25/164519-830865503_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, wild animal, animal https://pixabay.com/videos/id-164519/",
+                "dur": 19,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164519/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "Binti Jua, a gentle female, steps forward, her baby Koola perched on her back.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-220678",
+                "url": "https://cdn.pixabay.com/video/2024/07/11/220678_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great-ape, mammal, animal, zoo, enclosure, captive, feeding, eating, vegetable, leafy-green, herbivore, black-fur, standing, indoors, wildlife, animal-behavior, straw, close-up https://pixabay.com/videos/id-220678/",
+                "dur": 7,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-220678/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164519",
+                "url": "https://cdn.pixabay.com/video/2023/05/25/164519-830865503_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, wild animal, animal https://pixabay.com/videos/id-164519/",
+                "dur": 19,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164519/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-199413",
+                "url": "https://cdn.pixabay.com/video/2024/02/05/199413-910162399_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great ape, silverback, mammal, wildlife, animal, sitting, resting, wooden platform, zoo, enclosure, forest, tree, foliage, green, sunlight, nature, rear view, captive animal https://pixabay.com/videos/id-199413/",
+                "dur": 9,
+                "credit": "FADE88",
+                "page": "https://pixabay.com/videos/id-199413/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "She pauses, eyes locking on the tiny human, a silent decision forming.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-164519",
+                "url": "https://cdn.pixabay.com/video/2023/05/25/164519-830865503_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, wild animal, animal https://pixabay.com/videos/id-164519/",
+                "dur": 19,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164519/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-199413",
+                "url": "https://cdn.pixabay.com/video/2024/02/05/199413-910162399_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great ape, silverback, mammal, wildlife, animal, sitting, resting, wooden platform, zoo, enclosure, forest, tree, foliage, green, sunlight, nature, rear view, captive animal https://pixabay.com/videos/id-199413/",
+                "dur": 9,
+                "credit": "FADE88",
+                "page": "https://pixabay.com/videos/id-199413/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164569",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164569-830873616_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, great ape, primate, mammal, wildlife, animal, feeding, eating, chewing, foraging, herbivore, vegetation, fern, forest, jungle, sitting, arm movement, black fur, close-up, nature https://pixabay.com/videos/id-164569/",
+                "dur": 16,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164569/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "With practiced calm, she scoops the boy into her chest, cradling him like her own.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-199413",
+                "url": "https://cdn.pixabay.com/video/2024/02/05/199413-910162399_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great ape, silverback, mammal, wildlife, animal, sitting, resting, wooden platform, zoo, enclosure, forest, tree, foliage, green, sunlight, nature, rear view, captive animal https://pixabay.com/videos/id-199413/",
+                "dur": 9,
+                "credit": "FADE88",
+                "page": "https://pixabay.com/videos/id-199413/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164569",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164569-830873616_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, great ape, primate, mammal, wildlife, animal, feeding, eating, chewing, foraging, herbivore, vegetation, fern, forest, jungle, sitting, arm movement, black fur, close-up, nature https://pixabay.com/videos/id-164569/",
+                "dur": 16,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164569/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164571",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, primate, zoo, wildlife, animal, enclosure, sitting, back view, branch, stick, grass, log, forest, habitat, outdoor, greenery, captivity, mammal, nature, great ape https://pixabay.com/videos/id-164571/",
+                "dur": 10,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164571/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "The surrounding gorillas hesitate, respecting her authority, creating a protective bubble.",
+            "footage": "gorilla",
+            "clips": [
+              {
+                "id": "pixabay-164569",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164569-830873616_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, great ape, primate, mammal, wildlife, animal, feeding, eating, chewing, foraging, herbivore, vegetation, fern, forest, jungle, sitting, arm movement, black fur, close-up, nature https://pixabay.com/videos/id-164569/",
+                "dur": 16,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164569/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164571",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, primate, zoo, wildlife, animal, enclosure, sitting, back view, branch, stick, grass, log, forest, habitat, outdoor, greenery, captivity, mammal, nature, great ape https://pixabay.com/videos/id-164571/",
+                "dur": 10,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164571/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-4104",
+                "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
+                "dur": 16,
+                "credit": "chrisjmit",
+                "page": "https://pixabay.com/videos/id-4104/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "Binti lifts her massive frame, each step deliberate, the enclosure walls closing in.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-164571",
+                "url": "https://cdn.pixabay.com/video/2023/05/26/164571-830873620_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, primate, zoo, wildlife, animal, enclosure, sitting, back view, branch, stick, grass, log, forest, habitat, outdoor, greenery, captivity, mammal, nature, great ape https://pixabay.com/videos/id-164571/",
+                "dur": 10,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164571/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-4104",
+                "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
+                "dur": 16,
+                "credit": "chrisjmit",
+                "page": "https://pixabay.com/videos/id-4104/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-216419",
+                "url": "https://cdn.pixabay.com/video/2024/06/12/216419_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, silverback, great ape, primate, zoo, wildlife, animal behavior, conservation, paper sack, animal enrichment, shelter, straw, log, grass, knuckle-walking, male gorilla, captivity, habitat, movement, wooden structure https://pixabay.com/videos/id-216419/",
+                "dur": 38,
+                "credit": "Joolsmagools",
+                "page": "https://pixabay.com/videos/id-216419/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "She carries the child toward the keeper’s door, tension rising with every footfall.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-4104",
+                "url": "https://cdn.pixabay.com/video/2016/07/31/4104-177052267_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, zoo, animal, enclosure, habitat, grass, tree, tree trunk, log, sitting, resting, greenery, foliage, outdoor, captivity, calm https://pixabay.com/videos/id-4104/",
+                "dur": 16,
+                "credit": "chrisjmit",
+                "page": "https://pixabay.com/videos/id-4104/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-216419",
+                "url": "https://cdn.pixabay.com/video/2024/06/12/216419_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, silverback, great ape, primate, zoo, wildlife, animal behavior, conservation, paper sack, animal enrichment, shelter, straw, log, grass, knuckle-walking, male gorilla, captivity, habitat, movement, wooden structure https://pixabay.com/videos/id-216419/",
+                "dur": 38,
+                "credit": "Joolsmagools",
+                "page": "https://pixabay.com/videos/id-216419/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-85379",
+                "url": "https://cdn.pixabay.com/video/2021/08/17/85379-588675425_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback gorilla, ape, primate, mammal, animal, zoo, wildlife, sitting, looking, head-turning, fur, gray fur, black fur, powerful, calm, tree, log, close-up, enclosure, side profile https://pixabay.com/videos/id-85379/",
+                "dur": 23,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-85379/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "Staff scramble, hands outstretched, the gap narrowing between human and ape.",
+            "footage": "gorilla",
+            "clips": [
+              {
+                "id": "pixabay-216419",
+                "url": "https://cdn.pixabay.com/video/2024/06/12/216419_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, silverback, great ape, primate, zoo, wildlife, animal behavior, conservation, paper sack, animal enrichment, shelter, straw, log, grass, knuckle-walking, male gorilla, captivity, habitat, movement, wooden structure https://pixabay.com/videos/id-216419/",
+                "dur": 38,
+                "credit": "Joolsmagools",
+                "page": "https://pixabay.com/videos/id-216419/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-85379",
+                "url": "https://cdn.pixabay.com/video/2021/08/17/85379-588675425_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback gorilla, ape, primate, mammal, animal, zoo, wildlife, sitting, looking, head-turning, fur, gray fur, black fur, powerful, calm, tree, log, close-up, enclosure, side profile https://pixabay.com/videos/id-85379/",
+                "dur": 23,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-85379/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-79747",
+                "url": "https://cdn.pixabay.com/video/2021/07/01/79747-570129564_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, great ape, primate, mammal, animal, wildlife, zoo, Zoo Schmiding, feeding, leaf, foliage, herbivore, forest, greenery, enclosure, branch, sitting, eating, black fur https://pixabay.com/videos/id-79747/",
+                "dur": 20,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79747/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "At the threshold, Binti gently lowers the boy, allowing rescue hands to grasp.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-85379",
+                "url": "https://cdn.pixabay.com/video/2021/08/17/85379-588675425_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback gorilla, ape, primate, mammal, animal, zoo, wildlife, sitting, looking, head-turning, fur, gray fur, black fur, powerful, calm, tree, log, close-up, enclosure, side profile https://pixabay.com/videos/id-85379/",
+                "dur": 23,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-85379/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-79747",
+                "url": "https://cdn.pixabay.com/video/2021/07/01/79747-570129564_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, great ape, primate, mammal, animal, wildlife, zoo, Zoo Schmiding, feeding, leaf, foliage, herbivore, forest, greenery, enclosure, branch, sitting, eating, black fur https://pixabay.com/videos/id-79747/",
+                "dur": 20,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79747/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-215372",
+                "url": "https://cdn.pixabay.com/video/2024/06/05/215372_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, feeding, eating, chewing, leaf, branch, stem, foliage, plant, close-up, face, black-fur, herbivore, vegetation, animal, nature https://pixabay.com/videos/id-215372/",
+                "dur": 22,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-215372/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "The crowd exhales, relief flooding the zoo, while Binti watches, calm and steady.",
+            "footage": "gorilla",
+            "clips": [
+              {
+                "id": "pixabay-79747",
+                "url": "https://cdn.pixabay.com/video/2021/07/01/79747-570129564_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, great ape, primate, mammal, animal, wildlife, zoo, Zoo Schmiding, feeding, leaf, foliage, herbivore, forest, greenery, enclosure, branch, sitting, eating, black fur https://pixabay.com/videos/id-79747/",
+                "dur": 20,
+                "credit": "NickyPe",
+                "page": "https://pixabay.com/videos/id-79747/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-215372",
+                "url": "https://cdn.pixabay.com/video/2024/06/05/215372_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, feeding, eating, chewing, leaf, branch, stem, foliage, plant, close-up, face, black-fur, herbivore, vegetation, animal, nature https://pixabay.com/videos/id-215372/",
+                "dur": 22,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-215372/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-388020",
+                "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-388020/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "Later, the boy heals, his memory of a gorilla’s gentle grip remains vivid.",
+            "footage": "gorilla baby",
+            "clips": [
+              {
+                "id": "pixabay-215372",
+                "url": "https://cdn.pixabay.com/video/2024/06/05/215372_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, ape, primate, mammal, wildlife, feeding, eating, chewing, leaf, branch, stem, foliage, plant, close-up, face, black-fur, herbivore, vegetation, animal, nature https://pixabay.com/videos/id-215372/",
+                "dur": 22,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-215372/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-388020",
+                "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-388020/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-220678",
+                "url": "https://cdn.pixabay.com/video/2024/07/11/220678_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great-ape, mammal, animal, zoo, enclosure, captive, feeding, eating, vegetable, leafy-green, herbivore, black-fur, standing, indoors, wildlife, animal-behavior, straw, close-up https://pixabay.com/videos/id-220678/",
+                "dur": 7,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-220678/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          },
+          {
+            "text": "Binti’s instinct, nurtured by caretakers, turned a disaster into a core memory.",
+            "footage": "gorilla mother",
+            "clips": [
+              {
+                "id": "pixabay-388020",
+                "url": "https://cdn.pixabay.com/video/2026/11/09/388020_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, silverback, rainforest, mist, rain, primate, close-up, wildlife, jungle, nature, ape, forest, wild, endangered, strong, wet, rainy, habitat, photorealistic, detailed https://pixabay.com/videos/id-388020/",
+                "dur": 7,
+                "credit": "MrTatheer",
+                "page": "https://pixabay.com/videos/id-388020/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-220678",
+                "url": "https://cdn.pixabay.com/video/2024/07/11/220678_medium.mp4",
+                "w": 2560,
+                "h": 1440,
+                "text": "gorilla, primate, great-ape, mammal, animal, zoo, enclosure, captive, feeding, eating, vegetable, leafy-green, herbivore, black-fur, standing, indoors, wildlife, animal-behavior, straw, close-up https://pixabay.com/videos/id-220678/",
+                "dur": 7,
+                "credit": "Simonus18",
+                "page": "https://pixabay.com/videos/id-220678/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              },
+              {
+                "id": "pixabay-164519",
+                "url": "https://cdn.pixabay.com/video/2023/05/25/164519-830865503_medium.mp4",
+                "w": 1280,
+                "h": 720,
+                "text": "gorilla, monkey, wild animal, animal https://pixabay.com/videos/id-164519/",
+                "dur": 19,
+                "credit": "Eaktas06",
+                "page": "https://pixabay.com/videos/id-164519/",
+                "license": "Pixabay Content License",
+                "query": "gorilla"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "intro_footage": "japanese macaque running",
+    "voice": "en-US-BrianNeural",
+    "footage_seed": [
+      "snow monkey",
+      "japanese macaque",
+      "hot spring"
+    ],
+    "slug": "hidden-heroes-7-real-animal-tales-of-survival",
+    "created": "2026-12-22T10:48:02.413347+00:00",
+    "intro_clips": [
+      {
+        "id": "pixabay-218734",
+        "url": "https://cdn.pixabay.com/video/2024/06/29/218734_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "Japanese macaque, snow monkey, macaque, monkey, hot spring, onsen, bathing, winter, snow, wildlife, nature, animal, water, thermal water, rock pool, group, red face, fur, Japan, cold weather, winter landscape, relaxation, Nagano, Japan, Yamanouchi https://pixabay.com/videos/id-218734/",
+        "dur": 13,
+        "credit": "NguyenGianga2",
+        "page": "https://pixabay.com/videos/id-218734/",
+        "license": "Pixabay Content License",
+        "query": "snow monkey"
+      },
+      {
+        "id": "pixabay-116943",
+        "url": "https://cdn.pixabay.com/video/2022/05/14/116943-709867290_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "sheep, flock, herd, livestock, farm animal, herding dog, border collie, animal, dog, herding, grazing, pet, walking, pasture, meadow, woodland, rural, wool, lamb, black-and-white, countryside, daylight, white https://pixabay.com/videos/id-116943/",
+        "dur": 21,
+        "credit": "Matthias_Groeneveld",
+        "page": "https://pixabay.com/videos/id-116943/",
+        "license": "Pixabay Content License",
+        "query": "collie dog"
+      },
+      {
+        "id": "commons-44864640",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Food_fight_albatross_style.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "w": 1280,
+        "h": 720,
+        "dur": 31.723,
+        "credit": "Kristina D.C. Hoeppner",
+        "page": "https://commons.wikimedia.org/wiki/File:Food_fight_albatross_style.webm",
+        "license": "CC BY-SA 2.0",
+        "query": "albatross"
+      },
+      {
+        "id": "pixabay-15728",
+        "url": "https://cdn.pixabay.com/video/2018/04/21/15728-266043599_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "Aldabra giant tortoise, giant tortoise, tortoise, reptile, wildlife, animal, carapace, shell, crawling, feeding, grass, zoo, enclosure, tropical plant, sunlight, slow movement, Seychelles, island, herbivore, conservation https://pixabay.com/videos/id-15728/",
+        "dur": 25,
+        "credit": "needvid",
+        "page": "https://pixabay.com/videos/id-15728/",
+        "license": "Pixabay Content License",
+        "query": "giant tortoise"
+      }
+    ],
+    "outro_clips": [
+      {
+        "id": "pixabay-18610",
+        "url": "https://cdn.pixabay.com/video/2018/10/08/18610-294031879_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "lighthouse, ship, sea https://pixabay.com/videos/id-18610/",
+        "dur": 10,
+        "credit": "bellergy",
+        "page": "https://pixabay.com/videos/id-18610/",
+        "license": "Pixabay Content License",
+        "query": "ship sea"
+      },
+      {
+        "id": "pixabay-177475",
+        "url": "https://cdn.pixabay.com/video/2023/08/24/177475-857714983_medium.mp4",
+        "w": 1280,
+        "h": 720,
+        "text": "duck, bird, waterfowl, flock, pond, water, swimming, wildlife, feather, orange bill, black head, gray plumage, white plumage, ripple, nature, aquatic bird, calm, reflection, floating, birdwatching https://pixabay.com/videos/id-177475/",
+        "dur": 25,
+        "credit": "NickyPe",
+        "page": "https://pixabay.com/videos/id-177475/",
+        "license": "Pixabay Content License",
+        "query": "flock of birds"
+      },
+      {
+        "id": "pixabay-79747",
+        "url": "https://cdn.pixabay.com/video/2021/07/01/79747-570129564_medium.mp4",
+        "w": 2560,
+        "h": 1440,
+        "text": "gorilla, silverback, great ape, primate, mammal, animal, wildlife, zoo, Zoo Schmiding, feeding, leaf, foliage, herbivore, forest, greenery, enclosure, branch, sitting, eating, black fur https://pixabay.com/videos/id-79747/",
+        "dur": 20,
+        "credit": "NickyPe",
+        "page": "https://pixabay.com/videos/id-79747/",
+        "license": "Pixabay Content License",
+        "query": "gorilla"
+      }
+    ],
+    "seo": {
+      "primary": "snow monkey",
+      "keywords": [
+        "snow monkey",
+        "snow monkey hot spring",
+        "snow monkey adopt me",
+        "snow monkey documentary",
+        "snow monkeys",
+        "snow monkey asmr",
+        "snow monkeys japan",
+        "snow monkeys documentary",
+        "snow monkey national geographic",
+        "snow monkey bbc",
+        "snow monkeys and hot springs japan",
+        "snow monkey marcin",
+        "snow monkeys in texas",
+        "snow monkeys hot springs",
+        "snow monkey japan",
+        "snow monkey park",
+        "snow monkey guitar",
+        "snow monkeys nagano",
+        "snow monkey 4k",
+        "snow monkey sound"
+      ],
+      "title": "Snow Monkey Hot Spring Hero & 6 More Real Animal Survival Stories",
+      "lead": "Watch a snow monkey brave a freezing valley to reach a hot spring and discover six more true wildlife survival tales.",
+      "tags": [
+        "snow monkey",
+        "snow monkey hot spring",
+        "snow monkey documentary",
+        "snow monkeys",
+        "snow monkeys documentary",
+        "snow monkey national geographic",
+        "snow monkeys japan",
+        "snow monkeys and hot springs japan",
+        "japanese macaque",
+        "collie return",
+        "albatross flight",
+        "giant tortoise",
+        "war cat",
+        "godwit migration",
+        "gorilla rescue",
+        "wildlife",
+        "true stories",
+        "animal heroes",
+        "survival"
+      ],
+      "hashtags": [
+        "#snowmonkey",
+        "#wildlife",
+        "#survival"
+      ],
+      "localizations": {
+        "es": {
+          "title": "Mono de nieve y 6 historias reales de supervivencia animal",
+          "description": "Mira al mono de nieve cruzar un valle helado hacia una fuente termal y descubre seis relatos reales de animales que luchan por sobrevivir. Imágenes reales, sin narración, solo la naturaleza.",
+          "keyword": "mono nieve"
+        },
+        "pt": {
+          "title": "Macaco da neve e 6 histórias reais de sobrevivência animal",
+          "description": "Veja o macaco da neve enfrentar um vale gelado para alcançar uma fonte quente e descubra seis histórias reais de animais que lutam para sobreviver. Filmagens reais, sem narração, só a natureza.",
+          "keyword": "macaco neve"
+        },
+        "hi": {
+          "title": "बर्फ़ीला बंदर और 6 वास्तविक जीवित रहने की कहानियाँ",
+          "description": "देखिए बर्फ़ीले बंदर का ठंडे घाटी में गर्म झरने की ओर साहसिक सफ़र और जानिए छह वास्तविक जानवरों की जीवित रहने की कहानियाँ। वास्तविक फुटेज, बिना वॉयस‑ओवर, केवल प्रकृति।",
+          "keyword": "बर्फ़ीला बंदर"
+        },
+        "ar": {
+          "title": "قرد الثلج و 6 قصص حقيقية لبقاء الحيوانات",
+          "description": "شاهد قرد الثلج يجرؤ على وادي بارد للوصول إلى الينبوع الساخن واكتشف ست قصص حقيقية لبقاء حيوانات أخرى. لقطات حقيقية بدون تعليق، فقط طبيعة صافية.",
+          "keyword": "قرد الثلج"
+        },
+        "id": {
+          "title": "Monyet Salju & 6 Cerita Nyata Survival Hewan",
+          "description": "Saksikan monyet salju menembus lembah beku menuju mata air panas, lalu temukan enam kisah nyata hewan yang bertahan hidup. Rekaman asli, tanpa narasi, hanya alam.",
+          "keyword": "monyet salju"
+        },
+        "fr": {
+          "title": "Singe des neiges et 6 récits réels de survie animale",
+          "description": "Regardez le singe des neiges braver une vallée glacée pour atteindre une source chaude et découvrez six autres histoires vraies d'animaux qui survivent. Images réelles, sans voix off, juste la nature.",
+          "keyword": "singe neige"
+        },
+        "de": {
+          "title": "Schneekröte & 6 wahre Tier-Überlebensgeschichten",
+          "description": "Sieh zu, wie die Schneekröte ein eisiges Tal zur heißen Quelle überquert und entdecke sechs weitere wahre Geschichten von Tieren im Überlebenskampf. Echtaufnahmen, ohne Kommentar, nur Natur.",
+          "keyword": "schneekröte"
+        },
+        "ru": {
+          "title": "Снежная обезьяна и 6 реальных историй выживания животных",
+          "description": "Смотрите, как снежная обезьяна преодолевает ледяную долину к горячему источнику, и откройте шесть истинных рассказов о выживании животных. Реальные кадры, без озвучки, только природа.",
+          "keyword": "снежная обезьяна"
+        },
+        "ja": {
+          "title": "雪サルと6つの実話 動物サバイバルストーリー",
+          "description": "雪サルが凍える谷を抜け温泉へ向かう様子と、他6つの動物の実際の生存物語をご覧ください。ナレーションなしの自然映像です。",
+          "keyword": "雪サル"
+        },
+        "tr": {
+          "title": "Kar Maymunu ve 6 Gerçek Hayvan Hayatta Kalma Hikayesi",
+          "description": "Kar maymununun buzlu bir vadiden sıcak bir kaynağa yolculuğunu izleyin ve altı gerçek hayvan hayatta kalma öyküsünü keşfedin. Gerçek görüntüler, anlatım yok, sadece doğa.",
+          "keyword": "kar maymunu"
+        },
+        "vi": {
+          "title": "Khỉ Tuyết & 6 Câu Chuyện Sinh Tồn Thực Tế",
+          "description": "Xem khỉ tuyết dũng cảm vượt thung lũng băng giá tới su nóng và khám phá sáu câu chuyện thực tế về sinh tồn của các loài động vật. Cảnh quay thật, không lời thuyết minh, chỉ thiên nhiên.",
+          "keyword": "khỉ tuyết"
+        },
+        "ko": {
+          "title": "눈원숭이와 6가지 실제 동물 생존 이야기",
+          "description": "눈원숭이가 얼음 골짜기를 넘어 온천에 도달하는 모습을 보고, 여섯 가지 실제 동물 생존 이야기를 만나보세요. 내레이션 없이 실제 영상만 제공됩니다.",
+          "keyword": "눈원숭이"
+        },
+        "it": {
+          "title": "Scimmia delle Nevi e 6 Storie Vere di Sopravvivenza Animale",
+          "description": "Guarda la scimmia delle nevi affrontare una valle gelida per raggiungere una sorgente calda e scopri sei altre vere storie di animali che sopravvivono. Riprese reali, senza voce, solo natura.",
+          "keyword": "scimmia nevi"
+        },
+        "th": {
+          "title": "ลิงหิมะและ 6 เรื่องราวการอยู่รอดของสัตว์จริง",
+          "description": "ชมลิงหิมะที่กล้าผ่านหุบเขาเยือกแข็งไปสู่บ่อน้ำร้อนและค้นหาเรื่องราวการอยู่รอดของสัตว์อีกหกเรื่องจริง. ภาพจริง ไม่มีบรรยาย, เพียงธรรมชาติ",
+          "keyword": "ลิงหิมะ"
+        },
+        "ur": {
+          "title": "برفی بندر اور 6 حقیقی جانوروں کی بقا کی کہانیاں",
+          "description": "دیکھیں برفی بندر کیسے سرد وادی عبور کر کے گرم چشمے تک پہنچتا ہے اور چھ مزید حقیقی جانوروں کی بقا کی کہانیاں دریافت کریں۔ حقیقی فوٹیج، بغیر بیان کے، صرف قدرت۔",
+          "keyword": "برفی بندر"
+        },
+        "bn": {
+          "title": "হিমশীতল বানর ও ৬টি বাস্তব প্রাণীর বেঁচে থাকার গল্প",
+          "description": "দেখুন হিমশীতল বানর কীভাবে ঠাণ্ডা উপত্যকা পেরিয়ে গরম উষ্ণ ঝর্ণায় পৌঁছায় এবং আর ছয়টি বাস্তব প্রাণীর বেঁচে থাকার গল্প জানুন। বাস্তব ভিডিও, বর্ণনা ছাড়া, কেবল প্রকৃতি।",
+          "keyword": "হিমশীতল বানর"
+        },
+        "fil": {
+          "title": "Snow Monkey at 6 Talang Pagsalba ng Hayop",
+          "description": "Panoorin ang snow monkey na tumatawid sa nagyeyelong lambak papuntang hot spring at alamin ang anim pang totoong kwento ng hayop na nakaligtas. Totoong video, walang pagsasalaysay, likas na kalikasan.",
+          "keyword": "snow monkey"
+        }
+      },
+      "local_keywords": {
+        "es": [
+          "mono nieve",
+          "mono de nieve a crochet"
+        ],
+        "pt": [
+          "macaco neve",
+          "macaco da neve"
+        ],
+        "hi": [
+          "बर्फ़ीला बंदर",
+          "बंदर ने",
+          "बंदर मराठी"
+        ],
+        "ar": [
+          "قرد الثلج"
+        ],
+        "id": [
+          "monyet salju",
+          "monyet salju di jepang"
+        ],
+        "fr": [
+          "singe neige"
+        ],
+        "de": [
+          "schneekröte"
+        ],
+        "ru": [
+          "снежная обезьяна"
+        ],
+        "ja": [
+          "雪サル"
+        ],
+        "tr": [
+          "kar maymunu",
+          "kara maymunlar"
+        ],
+        "vi": [
+          "khỉ tuyết",
+          "khỉ tuyết tắm suối nước nóng"
+        ],
+        "ko": [
+          "눈원숭이",
+          "입양하세요 눈원숭이"
+        ],
+        "it": [
+          "scimmia nevi"
+        ],
+        "th": [
+          "ลิงหิมะ",
+          "ลิงหิมะพันคุง"
+        ],
+        "ur": [
+          "برفی بندر"
+        ],
+        "bn": [
+          "হিমশীতল বানর",
+          "বানর ও কুমির",
+          "বানর ও কুমিরের গল্প"
+        ],
+        "fil": [
+          "snow monkey",
+          "snow monkey asmr"
+        ]
+      }
+    }
+  }
+}
