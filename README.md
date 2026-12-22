@@ -93,6 +93,12 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
 
+## No breaks in the picture (`src/smooth.py`, since 22 Dec 2026)
+Every clip is scanned once for frozen seconds, black moments and hidden cuts, and shots are placed between them, in
+Shorts and long videos. A clip a little too short is slowed down instead of starting again, the same clip never plays
+twice in a row when another fits, the camera drift moves in half-pixel steps, and every shot has an exact frame count
+so cuts stay on the voice.
+
 ## The animal stays in the picture (`src/framing.py`)
 Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
 The 9:16 crop starts when the animal is there and follows it; an animal far too wide for the frame gets a wider

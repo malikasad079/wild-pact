@@ -15,6 +15,7 @@ from pathlib import Path
 from src import framing
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
+from src.smooth import FPS, SLOWEST, breaks
 from src.soundtrack import mood_for
 from src.vision import shows_animal
 from src.voice import LONG_PACE, Line, narrate
@@ -29,14 +30,18 @@ class NoFootage(RuntimeError):
 
 
 def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
-          window: tuple[float, float] | None = None, at: list[float] | None = None) -> None:
+          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
-    loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid, window, at)
+    frames = frames or round(dur * FPS)
+    slow = min(SLOWEST, max(1.0, (dur + 0.15) / max(0.5, total)))       # a little too short: slower, not twice
+    real = dur / slow
+    loop = ["-stream_loop", "-1"] if total < real + 0.1 else []
+    p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src))
     avoid.append(p["start"])
-    run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
-         "-filter_complex", framing.filters(p, dur, w, h, GRADE), "-an", "-c:v", "libx264", "-preset", "veryfast",
+    chain = (f"setpts={slow:.4f}*(PTS-STARTPTS)," if slow > 1 else "") + framing.filters(p, dur, w, h, GRADE)
+    run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src),
+         "-filter_complex", f"{chain},tpad=stop_mode=clone:stop_duration=1", "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "18", str(out)])
 
 
@@ -84,17 +89,25 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
     shot_queries: list[str] = []
-    n = 0
+    n, clock = 0, 0.0
+
+    def frames(sec: float) -> int:
+        """Exact frame count up to the shot's end on the video's clock, so cuts never drift away from the voice."""
+        nonlocal clock
+        first = round(clock * FPS)
+        clock += sec
+        return round(clock * FPS) - first
     for idx, (line, query) in enumerate(zip(lines, queries)):
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
         moment = moments[idx] if moments else None
         path = download(moment["clip"]) if moment else None
+        began = clock
         if path:                                               # one unbroken shot of the action, for the whole line
             clip, out = moment["clip"], workdir / f"shot{n:03d}.mp4"
             _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
-                  moment.get("at"))
+                  moment.get("at"), frames(span))
             if not _too_dark(out):
                 a = workdir / f"amb{n:03d}.wav"
                 _ambience(path, span, a) or _silence(span, a)
@@ -106,6 +119,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                     credits.append(clip)
                 n += 1
                 continue
+            clock = began
         ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
         key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces]
         made = [workdir / f"shot{n + p:03d}.json" for p in range(pieces)]
@@ -121,6 +135,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                     if o["clip"] not in credits:
                         credits.append(o["clip"])
                     n += 1
+                clock += span
                 continue
         clips = ready_made or find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
         for fallback in seed_words if not ready_made else []:  # other footage of this story; never random wildlife
@@ -165,16 +180,18 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         if idx == 0 and not ready_made:                        # open on the clearest, biggest view of the animal
             ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1], query)))
         for p in range(pieces):
+            count = frames(piece_dur)
             out = workdir / f"shot{n:03d}.mp4"
             clip, path = ready[p % len(ready)]
             _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []),
-                  clip.get("query", query) if ready_made else query, clip.get("window"), clip.get("at"))
-            for other in [c for c in ready_made if c["id"] != clip["id"]] if ready_made and _too_dark(out) else []:
+                  clip.get("query", query) if ready_made else query, clip.get("window"), clip.get("at"), count)
+            others = ready_made or [c for c, _ in ready]
+            for other in [c for c in others if c["id"] != clip["id"]] if _too_dark(out) else []:
                 other_path = download(other)                   # one black shot would fail the whole long video
                 if other_path:
                     clip, path = other, other_path
                     _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query),
-                          clip.get("window"), clip.get("at"))
+                          clip.get("window"), clip.get("at"), count)
                     if not _too_dark(out):
                         break
             used_ids.add(clip["id"])

@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from src.common import CACHE, duration, ffmpeg
+from src.smooth import clean, clean_starts
 
 MODEL_URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx"
 MODEL_SHA = "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
@@ -198,7 +199,8 @@ def usable(track: dict, query: str) -> bool:
 
 
 def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None,
-         window: tuple[float, float] | None = None, at: list[float] | None = None) -> dict:
+         window: tuple[float, float] | None = None, at: list[float] | None = None,
+         breaks: list[tuple[float, float]] | None = None) -> dict:
     """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
     (source pixels; the crop moves from the first to the second position during the shot).
     `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them.
@@ -218,6 +220,10 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
         lo = min(last, max(0.0, window[0]))
         hi = min(last, max(lo, window[1] - dur))
         starts = sorted({lo, hi, *(s for s in starts if lo <= s <= hi)})
+    if breaks:                                   # never across a freeze, a black moment or a hidden cut in the clip
+        lo, hi = starts[0], starts[-1]
+        near = [s for s in {*starts, *clean_starts(total, dur, breaks)} if clean(s, dur, breaks)]
+        starts = sorted(s for s in near if lo <= s <= hi) or sorted(near, key=lambda s: abs(s - lo))[:1] or starts
     best, best_score = (starts[0], pts), -1.0
     for s in starts:
         win = [p for p in pts if s - 0.3 <= p[0] <= s + dur + 0.3] or [min(pts, key=lambda p: abs(p[0] - s))]
@@ -267,14 +273,24 @@ def filters(p: dict, dur: float, w: int, h: int, grade: str) -> str:
     cw, ch = int(p["cw"]) // 2 * 2, int(p["ch"]) // 2 * 2
     (x0, y0), (x1, y1) = p["path"]
     k = f"min(t/{dur:.3f},1)"
-    crop = f"crop={cw}:{ch}:x='{x0:.1f}+({x1 - x0:.1f})*{k}':y='{y0:.1f}+({y1 - y0:.1f})*{k}'"
+    # The camera glides in steps smaller than one OUTPUT pixel: cut the area it travels, enlarge that, then crop the moving
+    # window (cropping first moved two source pixels at a time, which showed as a jerky picture).
+    def glide(tw: int, th: int) -> str:
+        left, top = int(min(x0, x1)) // 2 * 2, int(min(y0, y1)) // 2 * 2
+        aw = -int(-(max(x0, x1) + cw - left)) // 2 * 2 + 2
+        ah = -int(-(max(y0, y1) + ch - top)) // 2 * 2 + 2
+        s, t = 2 * tw / cw, th / ch                # twice as wide while it moves: half-pixel steps sideways
+        return (f"crop='min({aw},iw-{left})':'min({ah},ih-{top})':{left}:{top},format=yuv444p,"
+                f"scale='max({2 * tw},round(iw*{s:.6f}))':'max({th},round(ih*{t:.6f}))':flags=lanczos,"
+                f"crop={2 * tw}:{th}:x='{(x0 - left) * s:.2f}+({(x1 - x0) * s:.2f})*{k}'"
+                f":y='{(y0 - top) * t:.2f}+({(y1 - y0) * t:.2f})*{k}',scale={tw}:{th}:flags=area")
     end = f"fps=30,{grade},setsar=1,format=yuv420p"
     if not p["fit"]:
-        return f"{crop},scale={w}:{h}:flags=lanczos,{end}"
+        return f"fps=30,{glide(w, h)},{end}"
     fh = min(h, round(w * ch / cw)) // 2 * 2
     # wide blur done small, then scaled up: same look, a fraction of the work
-    return (f"split[a][b];[b]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
-            f"boxblur=12:2,eq=brightness=-0.12,scale={w}:{h}[bg];[a]{crop},scale={w}:{fh}:flags=lanczos[fg];"
+    return (f"fps=30,split[a][b];[b]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
+            f"boxblur=12:2,eq=brightness=-0.12,scale={w}:{h}[bg];[a]{glide(w, fh)}[fg];"
             f"[bg][fg]overlay=0:(H-h)*0.42,{end}")
 
 

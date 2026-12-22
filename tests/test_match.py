@@ -21,7 +21,7 @@ def test_script_must_use_real_shots_once_and_fit_their_length():
     assert not match.shot_problems(ok, shots)
     bad = match.shot_problems([{"shot": "S1", "text": "word " * 30}, {"shot": "S1", "text": "again"},
                                {"shot": "S9", "text": "none"}], shots)
-    assert len(bad) == 3
+    assert len(bad) == 4
 
 
 def test_shot_starts_inside_the_moment():
@@ -125,7 +125,7 @@ def test_captions_in_a_row_are_not_a_script_and_a_clip_is_shown_twice_at_most():
     shots = _shots(3)
     shots[1]["clip"] = shots[2]["clip"] = shots[0]["clip"]
     lines = [{"shot": f"S{i}", "text": "one"} for i in (1, 2, 3)]
-    assert match.shot_problems(lines, shots) and not match.shot_problems(lines[:2], shots)
+    assert match.shot_problems(lines, shots) and "jump" in match.shot_problems(lines[:2], shots)[0]
 
 
 def test_scenery_is_only_a_place_without_an_animal():

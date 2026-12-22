@@ -44,7 +44,7 @@ MIN_FIT = 5                     # assign(): a finished line only gets a watched 
 PASS_SCORE = 6                  # judge(): below this the picture does not show what the line says
 GROQ_MODEL = "qwen/qwen3.8-27b"
 CF_BEST, CF_CHEAP = "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it"
-MAX_CF_BEST = 25                # clips per run: keeps the shared free allowance for the other channels and checks
+MAX_CF_BEST = 10                # clips per run: keeps the shared free allowance for the other channels and checks
 ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra searches: things worth narrating
 LIVELY = re.compile(r"\b(climb|jump|run|gallop|play|balanc|scratch|roll|chas|leap|dig|shak|splash|fight|headbutt|hunt|"
                     r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt)\w*", re.I)
@@ -333,6 +333,8 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
     often = sorted({s for s, c in zip(used, clips) if clips.count(c) > 2})
     if often:
         p.append(f"{', '.join(often)} come from the same clip: use at most two of them")
+    if any(a == b for a, b in zip(clips, clips[1:])):
+        p.append("two lines in a row use the same clip, which looks like a jump: put another shot between them")
     return p
 
 
@@ -413,6 +415,12 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
         animals = [s for s in shots if not is_scenery(s["clip"].get("query", "animal"))]
         if uses[shot["id"]] and shot not in animals and animals:               # a landscape is shown once
             shot = min(animals, key=lambda s: uses[s["id"]])
+        before = lines[int(r["line"]) - 2].get("moment") if int(r["line"]) > 1 else None
+        if before and before["clip"]["id"] == shot["clip"]["id"]:              # the same clip twice in a row looks like a jump
+            others = [s for s in animals if s["clip"]["id"] != shot["clip"]["id"] and s["energy"] == shot["energy"]
+                      and not uses[s["id"]]]
+            if others:
+                shot = others[0]
         uses[shot["id"]] += 1
         attach(line, shot, score)
         given += 1
