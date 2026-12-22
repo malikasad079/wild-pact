@@ -68,3 +68,23 @@ def test_funny_script_is_rewritten_until_the_pictures_match(monkeypatch):
     d = funny._from_shots(seed, "roast")
     assert len(calls) == 2 and "no rock" in calls[1]
     assert all(x["moment"]["start"] == 2.0 for x in d["lines"]) and d["kind"] == "funny"
+
+
+def test_busy_model_hands_the_clip_to_the_next_one_and_is_asked_again(monkeypatch, tmp_path):
+    import io
+    import urllib.error
+    monkeypatch.setattr(match, "SEEN_ACTIONS", tmp_path / "seen.json")
+    monkeypatch.setattr(match, "_off", {})
+    for k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+        monkeypatch.setenv(k, "k")
+    asked = []
+
+    def look(path, query, model, url, key):
+        asked.append(model)
+        if model == match.GROQ_MODEL:
+            raise urllib.error.HTTPError(url, 429, "", {}, io.BytesIO(b"tokens per minute (ITPM)"))
+        return [{"start": 0.0, "end": 3.0, "action": "a goat climbs", "energy": "lively"}]
+    monkeypatch.setattr(match, "look", look)
+    assert match.watch({"id": "a"}, tmp_path, "goat") == match.watch({"id": "a"}, tmp_path, "goat")   # remembered
+    assert match.watch({"id": "b"}, tmp_path, "goat")
+    assert asked == [match.GROQ_MODEL, match.CF_BEST] * 2

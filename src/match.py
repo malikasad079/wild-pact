@@ -10,7 +10,10 @@ Now, before a video is cut:
   4. judge()    an independent look at the pairs: lines the shot contradicts are sent back to be rewritten.
 The renderer then starts the shot at that very second (line["moment"]).
 
-Vision models, first one that answers: Cloudflare Workers AI (free 10,000 neurons a day), then Groq's free tier.
+Vision models, tested on our own goat clips on 22 Dec 2026: Qwen 3.8 described the actions best. Groq serves it free
+(about 3 clips a minute, 100 a day, apart from the script writer's quota); while Groq is busy the same model on
+Cloudflare Workers AI takes over (about 120 of the free 10,000 neurons per clip, capped per run), then the much
+cheaper Gemma 4.
 What was seen is remembered in data/clip_actions.json, so no clip is ever looked at twice.
 Fails open: no key, no quota or too few clips -> the old search by animal name is used and the video still goes out.
 """
@@ -37,13 +40,15 @@ MIN_SHOTS = 6                   # fewer different moments than this: not enough 
 MIN_MOMENT = 1.2
 WORDS_PER_SECOND = 2.7
 PASS_SCORE = 6                  # judge(): below this the picture does not show what the line says
-CF_MODELS = ("@cf/google/gemma-4-26b-a4b-it", "@cf/mistralai/mistral-small-3.1-24b-instruct")
 GROQ_MODEL = "qwen/qwen3.8-27b"
+CF_BEST, CF_CHEAP = "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it"
+MAX_CF_BEST = 25                # clips per run: keeps the shared free allowance for the other channels and checks
 ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra searches: things worth narrating
 ACTION_TAG = re.compile(r"\b(climb|jump|run|play|eat|feed|drink|swim|div|fly|balanc|scratch|groom|yawn|stretch|roll|"
                         r"chas|leap|walk|sniff|dig|shak|splash|fight|headbutt|nibbl|chew|sleep|hunt|carry)\w*", re.I)
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
+_used = {CF_BEST: 0}
 
 
 # ---------------------------------------------------------------- looking at a clip
@@ -51,7 +56,7 @@ def sheet(path: Path) -> tuple[bytes, list[tuple[float, float]]]:
     """One picture with 6 or 9 numbered frames in time order, and the seconds each frame stands for."""
     total = max(0.5, duration(path) or 4.0)
     count = 6 if total <= 15 else 9
-    cell = "scale=448:320:force_original_aspect_ratio=decrease,pad=448:320:(ow-iw)/2:(oh-ih)/2"
+    cell = "scale=480:480:force_original_aspect_ratio=decrease:force_divisible_by=2"
     number = ("drawtext=text='%{eif\\:n+1\\:d}':x=8:y=6:fontsize=44:fontcolor=yellow:borderw=4:bordercolor=black"
               ":font='DejaVu Sans'")
     r = subprocess.run([ffmpeg(), "-loglevel", "error", "-i", str(path), "-vf",
@@ -79,9 +84,9 @@ def _chat(url: str, key: str, model: str, text: str, jpg: bytes) -> str:
     body = {"model": model, "temperature": 0.1, "max_tokens": 900, "messages": [{"role": "user", "content": [
         {"type": "text", "text": text},
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpg).decode()}}]}]}
-    if "qwen" in model:
+    if model == GROQ_MODEL:
         body["reasoning_effort"] = "none"
-    if "gemma" in model:
+    else:
         body["chat_template_kwargs"] = {"enable_thinking": False}
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
         "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "WildPactBot/1.0"})
@@ -91,11 +96,12 @@ def _chat(url: str, key: str, model: str, text: str, jpg: bytes) -> str:
 
 def _eyes(allow_groq: bool = True):
     acc, tok, groq = (os.getenv(k, "").strip() for k in ("CF_ACCOUNT_ID", "CF_API_TOKEN", "GROQ_API_KEY"))
-    if acc and tok:
-        for m in CF_MODELS:
-            yield m, f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok
     if groq and allow_groq:
         yield GROQ_MODEL, "https://api.groq.com/openai/v1/chat/completions", groq
+    if acc and tok:
+        for m in (CF_BEST, CF_CHEAP):
+            if _used.get(m, 0) < MAX_CF_BEST:
+                yield m, f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok
 
 
 def can_see(allow_groq: bool = True) -> bool:
@@ -138,13 +144,19 @@ def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[d
         if model in _off:
             continue
         for attempt in range(2):
+            if model in _used:
+                _used[model] += 1
             try:
                 moments = look(path, query, model, url, key)
             except urllib.error.HTTPError as exc:
-                detail = exc.read()[:200]
-                if exc.code == 429 and not attempt and model == GROQ_MODEL:
-                    time.sleep(25)                            # its limit is per minute; the day limit fails again below
-                    continue
+                detail = exc.read()[:400]
+                if exc.code == 429 and b"per minute" in detail:
+                    if can_see(False):
+                        break                                 # just busy: the next model takes this clip
+                    if not attempt:
+                        time.sleep(25)
+                        continue
+                    break
                 print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
                 _off[model] = str(exc.code)
                 break
