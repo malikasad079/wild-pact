@@ -364,9 +364,57 @@ def test_a_short_never_mixes_two_voices(tmp_path, monkeypatch):
         raise ImportError("kokoro")
     monkeypatch.setattr(voice, "_edge_retry", edge)
     monkeypatch.setattr(voice, "_kokoro", no_kokoro)
-    monkeypatch.setattr(voice, "_trim_tail", lambda p: p)
-    monkeypatch.setattr(voice, "_tighten", lambda p, w: (p, w))
+    monkeypatch.setattr(voice, "_smooth", lambda p, w: (p, w))
     monkeypatch.setattr(voice, "duration", lambda p: 1.0)
-    lines = render._one_voice(["One", "Two", "Three"], CONFIG["voices"][0], tmp_path, max_total=38.0, strict=True)
+    lines = render._one_voice(["One", "Two", "Three"], CONFIG["voices"][0], tmp_path, max_total=38.0)
     backup = CONFIG["voices"][1]
     assert len(lines) == 3 and asked[-3:] == [(backup, voice.pitch_for(backup))] * 3
+
+
+def _speech(seconds, level=0.2):
+    import numpy as np
+    from src.voice import RATE
+    t = np.arange(int(seconds * RATE)) / RATE
+    return (level * np.sin(2 * np.pi * 110 * t) * (0.8 + 0.2 * np.sin(2 * np.pi * 4 * t))).astype("float32")
+
+
+def test_a_line_has_no_holes_clicks_or_level_jumps(tmp_path):
+    import numpy as np
+    from src import voice
+    rng = np.random.default_rng(1)
+
+    def hush(seconds):
+        return rng.normal(0, 0.0004, int(seconds * voice.RATE)).astype("float32")
+    breath = rng.normal(0, 0.004, int(0.04 * voice.RATE)).astype("float32")      # used to hide the hole around it
+    for level in (0.05, 0.3):
+        raw = tmp_path / f"raw{level}.wav"
+        voice._write(raw, np.concatenate([hush(0.4), _speech(1, level), hush(0.5), breath * level * 4, hush(0.45), _speech(1, level),
+                                          hush(0.8)]))
+        assert voice.pauses(raw, 0.9)
+        clean, words = voice._smooth(raw, [(0.4, 1.4, "One"), (2.39, 3.39, "two")])
+        assert not voice.pauses(clean, 0.3)
+        x = voice._read(clean)
+        assert abs(len(x) / voice.RATE - 2.42) < 0.06
+        assert abs(words[0][0] - 0.06) < 0.03 and abs(words[1][0] - 1.30) < 0.04          # captions stay on the words
+        assert np.abs(np.diff(x)).max() < 0.02                                            # no click at a join or an edge
+        middle = x[int(0.3 * voice.RATE):int(0.8 * voice.RATE)]
+        assert 0.08 < np.sqrt((middle ** 2).mean()) < 0.12                                # every line equally loud
+
+
+def test_a_line_that_was_cut_off_is_not_used(tmp_path, monkeypatch):
+    import sys
+    import types
+    import pytest
+    from src import voice
+
+    class Cut:
+        def __init__(self, *a, **k):
+            pass
+
+        async def stream(self):
+            yield {"type": "audio", "data": b"x" * 5000}
+            yield {"type": "WordBoundary", "offset": 0, "duration": 5e6, "text": "Togo"}
+    monkeypatch.setitem(sys.modules, "edge_tts", types.SimpleNamespace(Communicate=Cut))
+    monkeypatch.setattr(voice, "duration", lambda p: 1.0)
+    with pytest.raises(RuntimeError, match="middle of the line"):
+        voice._edge("Togo was the real hero.", "v", tmp_path / "a.mp3", "+0%", "+0Hz")

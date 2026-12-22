@@ -6,7 +6,7 @@
     python -m src.studio --text "Line one. Line two." # a script typed on the command line / in GitHub Actions
 
 What it does, the way paid tools (InVideo, Pictory, CapCut, Submagic) do it, with free parts only:
-  voice     Microsoft Edge neural voices (Kokoro fallback), word timings for captions
+  voice     Microsoft Edge neural voices (one deep narrator), word timings for captions
   visuals   real licensed wildlife clips (Pexels / Pixabay / Wikimedia), matched to every line, never reused
   motion    a slow camera drift on every shot, colour grade, new scene on every line
   captions  big word-by-word captions: spoken word pops yellow, numbers + power words green, hook title card

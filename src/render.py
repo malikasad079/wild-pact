@@ -17,7 +17,7 @@ from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.soundtrack import mood_for
 from src.vision import shows_animal
-from src.voice import LONG_PACE, Line, narrate
+from src.voice import KOKORO, LONG_PACE, TAKE, Line, narrate, pauses
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
@@ -40,12 +40,13 @@ def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], 
 
 
 def _ambience(src: Path, dur: float, out: Path) -> bool:
-    """Keep the clip's own natural sound (birds, water, wind) when it has any."""
+    """Keep the clip's own natural sound (birds, water, wind) when it has any; it fades at every cut, never jumps."""
     if not has_audio(src):
         return False
     try:
         run([ffmpeg(), "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{dur:.3f}",
-             "-vn", "-ac", "2", "-ar", "48000", str(out)])
+             "-vn", "-ac", "2", "-ar", "48000",
+             "-af", f"afade=t=in:d=0.08,afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08", str(out)])
         return True
     except RuntimeError:
         return False
@@ -341,18 +342,15 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     return out
 
 
-def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.7) -> list[str]:
+def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6) -> list[str]:
     """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black."""
     import re
     import subprocess
     problems = []
-    r = subprocess.run([ffmpeg(), "-i", str(voice), "-af", f"silencedetect=noise=-40dB:d={max_pause}", "-f", "null", "-"],
-                       capture_output=True, text=True, errors="replace")
     total = duration(voice)
-    for start, dur in zip(re.findall(r"silence_start: ([\d.]+)", r.stderr),
-                          re.findall(r"silence_duration: ([\d.]+)", r.stderr)):
-        if float(start) < total - 0.8:                       # ignore the very end
-            problems.append(f"narration silent {float(dur):.1f}s at {float(start):.1f}s")
+    for start, dur in pauses(voice, max_pause):
+        if start < total - 0.8:                              # ignore the very end
+            problems.append(f"narration silent {dur:.1f}s at {start:.1f}s")
     r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
                         "-an", "-f", "null", "-"], capture_output=True, text=True, errors="replace")
     vdur = duration(video)
@@ -418,7 +416,7 @@ def _punctuated(lines: list[Line]) -> list[Line]:
 def _one_voice(texts: list[str], voice: str, folder: Path, **how) -> list[Line]:
     """The whole video in one voice: if the narrator stops answering, start again with a backup that sounds alike."""
     last: Exception | None = None
-    for v in [voice, *(x for x in CONFIG["voices"] if x != voice)][:3]:
+    for v in [*[voice, *(x for x in CONFIG["voices"] if x != voice)][:3], KOKORO]:
         try:
             return narrate(texts, v, folder, **how)
         except RuntimeError as exc:
@@ -432,13 +430,13 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
     saved = work / "lines.json"
     if saved.exists():
         data = json.loads(saved.read_text(encoding="utf-8"))
-        data = data if isinstance(data, dict) and data.get("pace") == LONG_PACE else {"lines": []}   # another pace: again
+        data = data if isinstance(data, dict) and data.get("pace") == [LONG_PACE, TAKE] else {"lines": []}   # another pace: again
         old = [Line(x["text"], Path(x["audio"]), x["dur"], [tuple(t) for t in x["words"]]) for x in data["lines"]]
         if [x.text for x in old] == texts and all(x.audio.exists() for x in old):
             print("[voice] narration already recorded")
             return old
     lines = _one_voice(texts, voice, work / "voice", patient=True)
-    saved.write_text(json.dumps({"pace": LONG_PACE, "lines": [
+    saved.write_text(json.dumps({"pace": [LONG_PACE, TAKE], "lines": [
         {"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words} for x in lines]}), encoding="utf-8")
     return lines
 
@@ -466,7 +464,7 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = _one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0), strict=True)
+    lines = _one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
     if script.get("visual") == "illustrated":
         from src.illustrate import build_scenes
@@ -482,9 +480,7 @@ def render_short(script: dict) -> dict:
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),
              mood=mood_for(script), seed=script["slug"], next_up=script.get("next_up", ""))
-    # stories are allowed a dramatic beat ("For nine years.") and funny Shorts a comic beat, but never dead air
-    problems = quality_check(out, work / "voice.wav", short=True,
-                             max_pause=1.0 if str(script.get("format", "")).startswith(("story", "funny")) else 0.7)
+    problems = quality_check(out, work / "voice.wav", short=True)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}

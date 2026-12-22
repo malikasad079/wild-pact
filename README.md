@@ -122,7 +122,9 @@ then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) write
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
 `src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never reuses a clip for 60 days.
 `src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
-`config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`); `src/render.py` cuts a new shot
+`config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`).
+Every line is trimmed, set to the same loudness and its long pauses shortened with soft joins; a video whose narration
+still has a hole of 0.6 s is not uploaded. A voice that stops answering is replaced for the whole video, never for one line; `src/render.py` cuts a new shot
 every ~2.5 s, keeps the clips' natural sound under the voice, adds word-by-word captions above the Shorts UI and masters
 audio to -14 LUFS. `src/upload.py` refuses to upload to any channel except Wild Pact, then the mp4 and work files are deleted.
 
