@@ -1,7 +1,7 @@
 """Writes original, varied scripts for Shorts and long videos.
 
 Monetization guardrails (YouTube, July 2026 "inauthentic content" update):
-  * every video gets a different narrative format, hook and voice, never one template on repeat;
+  * every video gets a different narrative format, hook and story, never one template on repeat;
   * real facts and real narration value, no invented events;
   * no staged-distress / "rescue bait" framing and no gore (limited ads);
   * per the owner: never describe the channel or videos as educational / study material.
@@ -91,10 +91,8 @@ GENZ = (
 
 
 def pick_voice() -> str:
-    used = load_json(USED, [])
-    last = used[-1].get("voice") if used else None
-    voices = [v for v in CONFIG["voices"] if v != last]
-    return random.choice(voices)
+    """The channel's one narrator. The other voices in the config are only used when this one does not answer."""
+    return CONFIG["voices"][0]
 
 
 def insights_brief() -> str:
@@ -236,7 +234,7 @@ JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],
  "outro": "...", "description": "...", "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
     data, provider = generate_json(SYSTEM + GENZ, user, 6000, validate=_long_problems)
-    data.update({"type": "long", "theme": theme, "voice": random.choice(CONFIG["voices"][:3]),
+    data.update({"type": "long", "theme": theme, "voice": pick_voice(),
                  "provider": provider, "slug": slugify(data["title"]),
                  "created": datetime.now(timezone.utc).isoformat()})
     return data

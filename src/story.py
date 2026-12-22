@@ -383,8 +383,7 @@ JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],
  "outro": "...", "description": "...", "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
     data, provider = generate_json(STORY_SYSTEM, user, 6000, validate=_long_problems)
-    data.update({"type": "long", "theme": theme, "voice": random.choice(load_json(ROOT / "config" / "channel.json",
-                                                                                     {})["voices"][:3]),
+    data.update({"type": "long", "theme": theme, "voice": pick_voice(),
                  "provider": provider, "slug": slugify(data["title"]), "illustrative": True, "format": "story_long",
                  "created": datetime.now(timezone.utc).isoformat()})
     return data

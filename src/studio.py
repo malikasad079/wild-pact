@@ -6,7 +6,7 @@
     python -m src.studio --text "Line one. Line two." # a script typed on the command line / in GitHub Actions
 
 What it does, the way paid tools (InVideo, Pictory, CapCut, Submagic) do it, with free parts only:
-  voice     Microsoft Edge neural voices (Kokoro fallback), word timings for captions
+  voice     Microsoft Edge neural voices (one deep narrator), word timings for captions
   visuals   real licensed wildlife clips (Pexels / Pixabay / Wikimedia), matched to every line, never reused
   motion    a slow camera drift on every shot, colour grade, new scene on every line
   captions  big word-by-word captions: spoken word pops yellow, numbers + power words green, hook title card
@@ -20,7 +20,7 @@ Script format (plain text; everything except the lines is optional):
     hook: HE NEVER STOPPED WAITING
     animal: akita dog
     mood: emotional            (emotional | playful | tense | epic; picked automatically if left out)
-    voice: en-US-AndrewNeural
+    voice: en-US-ChristopherNeural
     kind: true                 (true = a real documented story -> "Illustrative footage" label; funny; journey)
     tags: hachiko, loyal dog, true story
     question: Would your dog wait for you?
