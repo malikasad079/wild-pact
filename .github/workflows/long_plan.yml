@@ -1,0 +1,63 @@
+name: Wild Pact long video plan
+
+# Writes the next long videos (script, checked clips, SEO) so the owner's PC only has to render and upload them.
+# The PC has no API keys; the plan it reads (data/long_plans/*.json) contains none either.
+on:
+  schedule:
+    - cron: "37 8 * * 5"      # Friday, for the Saturday evening render
+    - cron: "37 8 * * 0"      # Sunday, for the Monday evening render
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Make one more plan if fewer than this are ready"
+        type: string
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wild-pact-short      # shares the data/ files and the footage budget with the daily Shorts
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90      # picking and checking about 100 clips takes 10-40 min
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -r requirements.txt
+      - name: Tests
+        run: pytest -q tests
+      - name: Plan the next long videos
+        id: plan
+        env:
+          COUNT: ${{ inputs.count || '2' }}
+          MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
+          MAX_VISION_CALLS: "600"
+        run: python -m src.longform --count "$COUNT"
+      - name: Save the plans
+        if: ${{ !cancelled() && steps.plan.outcome != 'skipped' }}     # a plan made before a later one failed is kept
+        run: |
+          git config user.name "wild-pact-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ studio/
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: long video plan $(date -u +%F)"
+          git pull -q --rebase && git push -q

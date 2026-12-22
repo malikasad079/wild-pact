@@ -24,6 +24,7 @@ CLIPS = WORK / "clips"
 CLIPS.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "WildPactBot/1.0 (https://github.com/malikasad079/wild-pact; low-volume, 1 video/day)"}
 MAX_BYTES = 80 * 1024 * 1024
+MAX_SECONDS = 120               # a clip that trickles in would hold up the whole video
 REUSE_DAYS = 60
 
 
@@ -224,12 +225,14 @@ def download(clip: dict) -> Path | None:
         time.sleep(3)                     # Wikimedia asks bots to go slowly
     try:
         req = urllib.request.Request(clip["url"], headers=UA)
-        with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
-            size = 0
+        with urllib.request.urlopen(req, timeout=60) as r, open(dest, "wb") as f:
+            size, end = 0, time.time() + MAX_SECONDS
             while chunk := r.read(1 << 20):
                 size += len(chunk)
                 if size > MAX_BYTES:
                     raise IOError("clip too large")
+                if time.time() > end:
+                    raise IOError("download too slow")
                 f.write(chunk)
         return dest
     except Exception as exc:  # noqa: BLE001

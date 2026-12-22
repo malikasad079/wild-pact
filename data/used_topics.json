@@ -196,5 +196,26 @@
     "title": "This Goat Treats Every Rock Like a Boss Fight 😂",
     "created": "2026-12-21T23:45:11.310779+00:00",
     "video_id": "Y1ADrHNfJMk"
+  },
+  {
+    "type": "long",
+    "topic": null,
+    "theme": "8 True Animal Stories That Sound Completely Made Up",
+    "kind": "true",
+    "format": "story_long",
+    "voice": "en-US-BrianNeural",
+    "title": "8 True Animal Stories That Sound Completely Made Up",
+    "created": "2026-12-22T13:32:55.073888+00:00",
+    "stories": [
+      "smoky",
+      "clever-hans",
+      "moko",
+      "simon-cat",
+      "owen-mzee",
+      "godwit-b6",
+      "shirley-jenny",
+      "binti-jua"
+    ],
+    "video_id": "adfD4MLl2LM"
   }
 ]

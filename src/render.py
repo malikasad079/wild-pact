@@ -5,6 +5,7 @@ Long : 1920x1080, chapter cards, slower 4-6 s shots.
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import re
@@ -16,7 +17,7 @@ from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.soundtrack import mood_for
 from src.vision import shows_animal
-from src.voice import Line, narrate
+from src.voice import LONG_PACE, Line, narrate
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
@@ -60,8 +61,17 @@ def _good_clip(path: Path, query: str) -> bool:
     return False
 
 
+def _too_dark(shot: Path) -> bool:
+    import subprocess
+    r = subprocess.run([ffmpeg(), "-i", str(shot), "-vf", "blackdetect=d=0.4:pix_th=0.08", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True, errors="replace")
+    return "black_start" in r.stderr
+
+
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
-                shot_len: float, workdir: Path, gap: float = 0.10) -> tuple[list[Path], list[Path], list[dict]]:
+                shot_len: float, workdir: Path, gap: float = 0.10,
+                chosen: list[list[dict]] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+    """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
@@ -71,25 +81,46 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
-        clips = find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
-        for fallback in seed_words:                            # other footage of this story; never random wildlife
+        ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
+        key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces]
+        made = [workdir / f"shot{n + p:03d}.json" for p in range(pieces)]
+        if ready_made and all(m.exists() for m in made):       # made before a break in this long video: keep it
+            old = [json.loads(m.read_text(encoding="utf-8")) for m in made]
+            if all(o["key"] == key for o in old):
+                for o in old:
+                    shots.append(workdir / f"shot{n:03d}.mp4")
+                    ambi.append(workdir / f"amb{n:03d}.wav")
+                    shot_queries.append(query)
+                    used_ids.add(o["clip"]["id"])
+                    starts.setdefault(o["clip"]["id"], []).extend(o["starts"])
+                    if o["clip"] not in credits:
+                        credits.append(o["clip"])
+                    n += 1
+                continue
+        clips = ready_made or find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
+        for fallback in seed_words if not ready_made else []:  # other footage of this story; never random wildlife
             if len(clips) >= pieces + 2:
                 break
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
                                 exclude=used_ids | {c["id"] for c in clips})
         want = pieces + (2 if idx == 0 else 0)                 # the first shot decides the swipe: choose from more
         ready: list[tuple[dict, Path]] = []
+        spare = None
         for clip in clips:                                     # downloads can 404 or be too big: keep going
             if len(ready) >= want:
                 break
             path = download(clip)
             if not path:
                 used_ids.add(clip["id"])                       # too big or gone: don't ask again
-            if path and not _good_clip(path, query):                # loose stock tags: harbours, empty forests...
+            # a planned clip is checked against its own search (the intro shows several animals in one line)
+            if path and not _good_clip(path, clip.get("query", query) if ready_made else query):
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
+                spare = spare or (clip, path)
                 continue
             if path:
                 ready.append((clip, path))
+        if not ready and ready_made and spare:                 # it passed the check on GitHub: right animal, small in frame
+            ready = [spare]
         for fallback in seed_words if not ready else []:       # every result failed to download: widen
             for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
                 path = download(clip)
@@ -106,15 +137,23 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                     break
         if not ready:
             raise NoFootage(f"no usable footage for '{query}' (are PEXELS/PIXABAY keys set?)")
-        if idx == 0:                                           # open on the clearest, biggest view of the animal
+        if idx == 0 and not ready_made:                        # open on the clearest, biggest view of the animal
             ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1], query)))
         for p in range(pieces):
+            out = workdir / f"shot{n:03d}.mp4"
             clip, path = ready[p % len(ready)]
+            _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []),
+                  clip.get("query", query) if ready_made else query)
+            for other in [c for c in ready_made if c["id"] != clip["id"]] if ready_made and _too_dark(out) else []:
+                other_path = download(other)                   # one black shot would fail the whole long video
+                if other_path:
+                    clip, path = other, other_path
+                    _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query))
+                    if not _too_dark(out):
+                        break
             used_ids.add(clip["id"])
             if clip not in credits:
                 credits.append(clip)
-            out = workdir / f"shot{n:03d}.mp4"
-            _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), query)
             shots.append(out)
             shot_queries.append(query)
             a = workdir / f"amb{n:03d}.wav"
@@ -124,6 +163,9 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
                      "-t", f"{piece_dur:.3f}", str(a)])
                 ambi.append(a)
+            if ready_made:
+                (workdir / f"shot{n:03d}.json").write_text(json.dumps(
+                    {"key": key, "clip": clip, "starts": starts[clip["id"]][-1:]}), encoding="utf-8")
             n += 1
     mark_used(list(used_ids))
     framing.report(shots, shot_queries)
@@ -156,7 +198,7 @@ def _word(raw: str, active: bool) -> str:
 
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
                  hook_text: str = "", tag: tuple[str, str] | None = None, next_up: str = "") -> None:
-    size = 86 if short else 58
+    size = 86 if short else 66
     margin = 690 if short else 70          # Shorts: inside the middle third, clear of the UI
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -191,10 +233,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     group = 3 if short else 6
     for line, off in zip(lines, offsets):
         words = line.words
-        for i in range(0, len(words), group):
-            chunk = words[i:i + group]
+        starts, i = [], 0
+        while i < len(words):                      # long videos: a caption never runs on into the next sentence
+            starts.append(i)
+            end_s = next((k + 1 for k in range(i, len(words)) if words[k][2][-1:] in ".?!"), len(words))
+            rest = end_s - i                       # the words left in this sentence, split evenly: no lone last word
+            i += group if short else -(-rest // -(-rest // group))
+        for i, after in zip(starts, starts[1:] + [len(words)]):
+            chunk = words[i:after]
             start = off + chunk[0][0]
-            end = off + (words[i + group][0] if i + group < len(words) else line.dur)
+            end = off + (words[after][0] if after < len(words) else line.dur)
             for j, (ws, we, _) in enumerate(chunk):          # highlight the word being spoken
                 ws_abs = off + ws
                 we_abs = off + (chunk[j + 1][0] if j + 1 < len(chunk) else (end - off))
@@ -249,7 +297,8 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     if cards:
         for start, txt in cards:                                   # chapter titles (long videos)
             safe = txt.replace("'", "").replace(":", " ")
-            vf += (f",drawtext=text='{safe.upper()}':fontcolor=white:fontsize=96:borderw=6:bordercolor=black"
+            size = min(96, int(w * 0.86 / (0.68 * max(1, len(safe)))))          # long titles stay inside the frame
+            vf += (f",drawtext=text='{safe.upper()}':fontcolor=white:fontsize={size}:borderw=6:bordercolor=black"
                    f":x=(w-text_w)/2:y=h*0.12:enable='between(t,{start:.2f},{start + 2.8:.2f})'"
                    + (":font='DejaVu Sans'" if sys.platform != "win32" else ":font='Arial'"))
     # sound: voice mastered for phones + the clips' own nature sound + faint air bed so it never sounds dead
@@ -354,6 +403,48 @@ def story_tag(script: dict) -> tuple[str, str] | None:
     return None
 
 
+def _punctuated(lines: list[Line]) -> list[Line]:
+    """Long-video captions: the voice returns bare words; put the script's own punctuation back."""
+    for ln in lines:
+        written = ln.text.split()
+        if len(written) == len(ln.words):
+            ln.words = [(a, b, w) for (a, b, _), w in zip(ln.words, written)]
+    return lines
+
+
+def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
+    """Narrate, and keep the result: a run that is cut off later does not have to voice 100 lines again."""
+    saved = work / "lines.json"
+    if saved.exists():
+        data = json.loads(saved.read_text(encoding="utf-8"))
+        data = data if isinstance(data, dict) and data.get("pace") == LONG_PACE else {"lines": []}   # another pace: again
+        old = [Line(x["text"], Path(x["audio"]), x["dur"], [tuple(t) for t in x["words"]]) for x in data["lines"]]
+        if [x.text for x in old] == texts and all(x.audio.exists() for x in old):
+            print("[voice] narration already recorded")
+            return old
+    lines, last = None, None
+    for v in [voice, *(x for x in CONFIG["voices"] if x != voice)][:3]:     # one voice for the whole video
+        try:
+            lines = narrate(texts, v, work / "voice", patient=True)
+            break
+        except RuntimeError as exc:
+            last = exc
+            print(f"[voice] {v} is not answering, recording the whole video with another voice")
+    if not lines:
+        raise last or RuntimeError("no voice")
+    saved.write_text(json.dumps({"pace": LONG_PACE, "lines": [
+        {"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words} for x in lines]}), encoding="utf-8")
+    return lines
+
+
+def _shot_at(shots: list[Path], t: float) -> Path:
+    for s in shots:
+        t -= duration(s)
+        if t < 0:
+            return s
+    return shots[-1]
+
+
 def _cues(lines: list[Line], gap: float) -> list[tuple[float, float, str]]:
     """Caption cues on the same timeline as assemble() (each line starts after the previous line + gap)."""
     from src.seo import cues
@@ -405,9 +496,11 @@ def render_long(script: dict) -> dict:
             queries.append(x["footage"])
     texts.append(script["outro"])
     queries.append(queries[-1])
-    lines = narrate(texts, script["voice"], work / "voice")
+    lines = _punctuated(_voice_once(texts, script["voice"], work))
     seeds = [q.split()[0] for q in queries]
-    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25)
+    chosen = [script.get("intro_clips") or [], *(x.get("clips") or [] for c in script["chapters"] for x in c["lines"]),
+              script.get("outro_clips") or []]
+    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25, chosen=chosen)
     t, cards, chapters = 0.0, [], []
     for i, ln in enumerate(lines):
         if i in chapter_at_line:
@@ -420,6 +513,6 @@ def render_long(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=False)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    thumb = thumbnail(shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
+    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
             "captions": _cues(lines, 0.25)}
