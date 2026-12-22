@@ -12,9 +12,6 @@ on:
         description: "How many plans should be ready"
         type: string
         default: "2"
-  push:                       # TEMP: test run 3 from the branch, removed before merge
-    branches: [claude/long-videos-on-pc]
-    paths: [.github/workflows/long_plan.yml]
 
 permissions:
   contents: write
@@ -26,7 +23,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150     # two plans; picking and checking clips takes 15-40 min each
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -51,7 +48,7 @@ jobs:
       - name: Plan the next long videos
         id: plan
         env:
-          COUNT: ${{ inputs.count || '1' }}
+          COUNT: ${{ inputs.count || '2' }}
           MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
           MAX_VISION_CALLS: "600"
         run: python -m src.longform --count "$COUNT"

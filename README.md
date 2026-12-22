@@ -8,7 +8,8 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 |---|---|---|---|
 | Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 daily (11 AM New York, 4 PM London), uploaded a day ahead |
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
-| Long video (9-11 min, 1920x1080) | Your PC, Task Scheduler | Sat + Mon 20:30 local | Sun + Tue 15:00 (10 AM New York) |
+| Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
+| Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
 
 Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late afternoon (Friday 4 PM best) and long-form peaks
@@ -28,6 +29,17 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 * Videos go into series playlists ("True Animal Stories", "Wild Journeys") so viewers binge.
 * Long videos are 5-7 true stories, one chapter each.
 * Manual run: Actions -> daily Short -> `story` = an id such as `hachiko`; `classic` = the old fact Short.
+
+## Long videos: planned on GitHub, made on the PC (since 22 Dec 2026)
+The PC has no API keys, so `long_plan.yml` does everything that needs one: it writes the script chapter by chapter,
+picks and checks every clip, does the SEO and saves a plan in `data/long_plans/` (no keys in it). The PC only voices,
+renders and uploads it (`scripts/run_long.bat` -> `run_long.py` -> `src/long_job.py`).
+* Your own long scripts go first: put them in `studio/queue_long/` (`.txt` as in Studio, or `.json`).
+* Each release has two evenings, three tries per evening, and a cut-off run carries on where it stopped. It runs at low
+  priority, keeps the PC awake only while it works, and waits for the charger when the battery is under 50 %.
+* Clean-up happens only after YouTube reports the video as processed, and removes only that video's clips, audio, shots,
+  mp4 and thumbnail. Scripts, branding, settings, keys and your own Studio renders stay.
+* Log: `logs/long.log`. Try it without uploading: `python -m src.pipeline --long --dry-run`.
 
 ## Funny animal Shorts (second daily Short, since Dec 2026)
 * Real licensed clips of animals being naturally silly (goats, cats, dog zoomies, otters...) + an original comic

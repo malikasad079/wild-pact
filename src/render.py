@@ -172,10 +172,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     group = 3 if short else 6
     for line, off in zip(lines, offsets):
         words = line.words
-        for i in range(0, len(words), group):
-            chunk = words[i:i + group]
+        starts, i = [], 0
+        while i < len(words):                      # long videos: a caption never runs on into the next sentence
+            starts.append(i)
+            stop = next((k + 1 for k in range(i, min(i + group, len(words))) if words[k][2][-1:] in ".?!"), i + group)
+            i = i + group if short else stop
+        for i, after in zip(starts, starts[1:] + [len(words)]):
+            chunk = words[i:after]
             start = off + chunk[0][0]
-            end = off + (words[i + group][0] if i + group < len(words) else line.dur)
+            end = off + (words[after][0] if after < len(words) else line.dur)
             for j, (ws, we, _) in enumerate(chunk):          # highlight the word being spoken
                 ws_abs = off + ws
                 we_abs = off + (chunk[j + 1][0] if j + 1 < len(chunk) else (end - off))
@@ -230,7 +235,8 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     if cards:
         for start, txt in cards:                                   # chapter titles (long videos)
             safe = txt.replace("'", "").replace(":", " ")
-            vf += (f",drawtext=text='{safe.upper()}':fontcolor=white:fontsize=96:borderw=6:bordercolor=black"
+            size = min(96, int(w * 0.86 / (0.68 * max(1, len(safe)))))          # long titles stay inside the frame
+            vf += (f",drawtext=text='{safe.upper()}':fontcolor=white:fontsize={size}:borderw=6:bordercolor=black"
                    f":x=(w-text_w)/2:y=h*0.12:enable='between(t,{start:.2f},{start + 2.8:.2f})'"
                    + (":font='DejaVu Sans'" if sys.platform != "win32" else ":font='Arial'"))
     # sound: voice mastered for phones + the clips' own nature sound + faint air bed so it never sounds dead
@@ -333,6 +339,39 @@ def story_tag(script: dict) -> tuple[str, str] | None:
     return None
 
 
+def _punctuated(lines: list[Line]) -> list[Line]:
+    """Long-video captions: the voice returns bare words; put the script's own punctuation back."""
+    for ln in lines:
+        written = ln.text.split()
+        if len(written) == len(ln.words):
+            ln.words = [(a, b, w) for (a, b, _), w in zip(ln.words, written)]
+    return lines
+
+
+def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
+    """Narrate, and keep the result: a run that is cut off later does not have to voice 100 lines again."""
+    import json
+    saved = work / "lines.json"
+    if saved.exists():
+        old = [Line(x["text"], Path(x["audio"]), x["dur"], [tuple(t) for t in x["words"]])
+               for x in json.loads(saved.read_text(encoding="utf-8"))]
+        if [x.text for x in old] == texts and all(x.audio.exists() for x in old):
+            print("[voice] narration already recorded")
+            return old
+    lines = narrate(texts, voice, work / "voice", patient=True)
+    saved.write_text(json.dumps([{"text": x.text, "audio": str(x.audio), "dur": x.dur, "words": x.words}
+                                 for x in lines]), encoding="utf-8")
+    return lines
+
+
+def _shot_at(shots: list[Path], t: float) -> Path:
+    for s in shots:
+        t -= duration(s)
+        if t < 0:
+            return s
+    return shots[-1]
+
+
 def _cues(lines: list[Line], gap: float) -> list[tuple[float, float, str]]:
     """Caption cues on the same timeline as assemble() (each line starts after the previous line + gap)."""
     from src.seo import cues
@@ -384,7 +423,7 @@ def render_long(script: dict) -> dict:
             queries.append(x["footage"])
     texts.append(script["outro"])
     queries.append(queries[-1])
-    lines = narrate(texts, script["voice"], work / "voice")
+    lines = _punctuated(_voice_once(texts, script["voice"], work))
     seeds = [q.split()[0] for q in queries]
     chosen = [script.get("intro_clips") or [], *(x.get("clips") or [] for c in script["chapters"] for x in c["lines"]),
               script.get("outro_clips") or []]
@@ -401,6 +440,6 @@ def render_long(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=False)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    thumb = thumbnail(shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
+    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
             "captions": _cues(lines, 0.25)}

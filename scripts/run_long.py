@@ -45,6 +45,24 @@ def sync_packages(log) -> None:
             done.write_text(req.read_text(encoding="utf-8"), encoding="utf-8")
 
 
+def wait_for_power(log, hours: float = 4) -> bool:
+    """An hour of rendering empties a laptop battery: below 50 % wait until it is plugged in."""
+    class Power(ctypes.Structure):
+        _fields_ = [("ac", ctypes.c_byte), ("flag", ctypes.c_byte), ("percent", ctypes.c_ubyte),
+                    ("saver", ctypes.c_byte), ("left", ctypes.c_ulong), ("full", ctypes.c_ulong)]
+    power, told = Power(), False
+    for _ in range(int(hours * 30)):
+        ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(power))
+        if power.ac != 0 or power.percent >= 50:              # plugged in, desktop PC (255 = no battery), or enough
+            return True
+        if not told:
+            print(f"battery at {power.percent}%: waiting for the charger", file=log, flush=True)
+            told = True
+        time.sleep(120)
+    print("still not plugged in, trying again at the next scheduled run", file=log, flush=True)
+    return False
+
+
 def take_lock():
     """Held by an open file, so Windows frees it even if the PC is switched off mid-run."""
     import msvcrt
@@ -69,9 +87,11 @@ def main() -> int:
         if not lock:
             print("a long video is already being made, nothing to do", file=log)
             return 0
+        if not wait_for_power(log):
+            return 1
         # keep the PC awake only while this runs; the render has low priority so the PC stays usable
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
-        env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
+        env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8", "X264_PRESET": "veryfast"}
         code = 1
         for attempt in range(1, TRIES + 1):
             sh(["git", *BOT, "pull", "-q", "--rebase", "--autostash"], log)

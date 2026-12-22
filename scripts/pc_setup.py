@@ -5,7 +5,7 @@
 2. Opens Google sign-in once: pick the WILD PACT channel, then Allow.
 3. Pushes the login + keys to GitHub Actions secrets of malikasad079/wild-pact (needs `gh auth login` done once).
 4. Uploads the channel banner.
-5. Registers Windows Task Scheduler jobs: long video Sat + Mon 20:30 (uploads for Sun/Tue 15:00 UTC),
+5. Registers Windows Task Scheduler jobs: long video Fri-Mon 20:30 (uploads for Sun/Tue 15:00 UTC),
    plus the daily Short when PC mode is chosen (--pc-shorts).
 """
 from __future__ import annotations
@@ -94,7 +94,9 @@ def step_banner() -> None:
 
 def step_tasks(pc_shorts: bool) -> None:
     long_bat = ROOT / "scripts" / "run_long.bat"
-    jobs = [("WildPact Long Sat", "SAT"), ("WildPact Long Mon", "MON")]
+    # two evenings for each release (Sunday, Tuesday): if the PC is off on one, the other makes the video.
+    # A run that finds the next release already filled stops at once.
+    jobs = [("WildPact Long Sat", "FRI,SAT"), ("WildPact Long Mon", "SUN,MON")]
     for name, day in jobs:
         subprocess.run(["schtasks", "/Create", "/F", "/TN", name, "/SC", "WEEKLY", "/D", day, "/ST", "20:30",
                         "/TR", f'"{long_bat}"'], check=True)
@@ -105,7 +107,7 @@ def step_tasks(pc_shorts: bool) -> None:
         print("task 'WildPact Short' registered (daily 12:30)")
     # run missed tasks as soon as the PC wakes (StartWhenAvailable)
     ps = ("Get-ScheduledTask -TaskName 'WildPact*' | ForEach-Object { $s=$_.Settings; $s.StartWhenAvailable=$true; "
-          "$s.DisallowStartIfOnBatteries=$false; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
+          "$s.DisallowStartIfOnBatteries=$false; $s.StopIfGoingOnBatteries=$false; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
     subprocess.run(["powershell", "-NoProfile", "-Command", ps])
 
 
