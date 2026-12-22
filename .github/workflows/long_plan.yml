@@ -12,7 +12,7 @@ on:
         description: "How many plans should be ready"
         type: string
         default: "2"
-  push:                       # TEMP: test run from the branch, removed before merge
+  push:                       # TEMP: test run 2 from the branch, removed before merge
     branches: [claude/long-videos-on-pc]
     paths: [.github/workflows/long_plan.yml]
 
@@ -49,13 +49,14 @@ jobs:
       - name: Tests
         run: pytest -q tests
       - name: Plan the next long videos
+        id: plan
         env:
           COUNT: ${{ inputs.count || '1' }}
           MAX_PIXABAY_CALLS: "36"     # 2 s apart, still far below the free 100 a minute
           MAX_VISION_CALLS: "600"
         run: python -m src.longform --count "$COUNT"
       - name: Save the plans
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.plan.outcome != 'skipped' }}     # a plan made before a later one failed is kept
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
