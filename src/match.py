@@ -119,7 +119,7 @@ def _eyes(allow_groq: bool = True):
         yield GROQ_MODEL, "https://api.groq.com/openai/v1/chat/completions", groq
     if acc and tok:
         for m in (CF_BEST, CF_CHEAP):
-            if _used.get(m, 0) < MAX_CF_BEST:
+            if m != CF_BEST or _used[CF_BEST] < MAX_CF_BEST:
                 yield m, f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok
 
 

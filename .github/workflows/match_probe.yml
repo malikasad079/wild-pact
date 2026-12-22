@@ -28,3 +28,4 @@ jobs:
           d = funny._from_shots(funny.pick_seed("dog-zoomies"), "deadpan_doc", [r for r in funny.bank()["ready"] if r["id"] == "dog-zoomies"][0], rounds=2)
           print("RESULT", d and d["title"], d and d["provider"])
           PY
+# run 2
