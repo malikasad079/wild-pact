@@ -6,7 +6,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
-| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 daily (11 AM New York, 4 PM London), uploaded a day ahead |
+| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video (9-11 min, 1920x1080) | Your PC, Task Scheduler | Sat + Mon 20:30 local | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
@@ -14,6 +14,10 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late afternoon (Friday 4 PM best) and long-form peaks
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
+
+**Weekly plan: 2 long videos + 10 Shorts (7 story, 3 funny).** Only long videos earn the watch hours monetization needs;
+Shorts watched in the feed don't count. Days are `schedule.longDays` and `schedule.funnyDays` in `config/channel.json`.
+Next step: a third long video on Thursday, once 4 in a row have published cleanly.
 
 ## Story mode (default since Dec 2026)
 Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> turn -> payoff), not a fact list.
@@ -116,7 +120,7 @@ audio to -14 LUFS. `src/upload.py` refuses to upload to any channel except Wild 
 
 ## Free-limit budget (shared with your other projects)
 * GitHub Actions: Short ~7 min/day, review ~3 min/week. Long videos render on the PC (0 minutes). No artifacts or caches stored.
-* YouTube Data API (same Google project as your other channels, 10,000 units/day shared): 1 upload (~1,600) + ~10 units/day.
+* YouTube Data API (same Google project as your other channels): uploads have their own limit of 100 a day; captions (400 each) and playlists (50) use the shared 10,000 units a day.
 * Pixabay key is shared with your other channels: max 12 searches per run, 2 s apart, 24 h cache, stops on the first "too many requests". Edge voices free.
 
 ## Setup (once)

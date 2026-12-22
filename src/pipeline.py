@@ -62,6 +62,12 @@ def next_funny_slot() -> datetime:
     return _slot(2, hhmm)
 
 
+def funny_day(slot: datetime) -> bool:
+    """Funny Shorts go out on schedule.funnyDays only (no list = every day)."""
+    days = CONFIG["schedule"].get("funnyDays")
+    return not days or slot.strftime("%A") in days
+
+
 def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -191,6 +197,9 @@ def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
     from src.funny import pet_question, pet_question_day, write_funny_short
     from src.render import render_short
     slot = next_funny_slot()
+    if not dry and not force and not seed and not funny_day(slot):
+        print(f"[short] no funny Short planned for {slot:%A}")
+        return 0
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
     from src.studio import next_queued

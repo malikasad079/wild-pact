@@ -325,3 +325,16 @@ def test_next_queued_picks_the_right_slot_and_survives_an_empty_queue(tmp_path, 
     studio.mark_done(path)
     assert studio.next_queued(funny=True) is None               # funny ones used up, stories still waiting
     assert studio.next_queued(funny=False) is not None
+
+
+def test_funny_shorts_only_on_their_days(monkeypatch):
+    from datetime import datetime, timezone
+    from src import pipeline
+    monkeypatch.setitem(pipeline.CONFIG["schedule"], "funnyDays", ["Monday", "Wednesday", "Friday"])
+    week = [datetime(2026, 12, 21 + i, 16, tzinfo=timezone.utc) for i in range(7)]      # Monday to Sunday
+    assert [pipeline.funny_day(d) for d in week] == [True, False, True, False, True, False, False]
+    monkeypatch.setattr(pipeline, "next_funny_slot", lambda: week[1])
+    monkeypatch.setattr(pipeline, "already_scheduled", lambda *a, **k: 1 / 0)            # must stop before this
+    assert pipeline.do_funny(dry=False) == 0
+    monkeypatch.delitem(pipeline.CONFIG["schedule"], "funnyDays")
+    assert pipeline.funny_day(week[1])
