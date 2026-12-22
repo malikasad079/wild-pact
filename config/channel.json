@@ -35,13 +35,17 @@
     "whooshes": true,
     "hookHit": true
   },
+  "_voicesNote": "First voice = the narrator of every Short and long video: deep, calm, confident male. The others are backups that sound alike, used for a whole video only when the narrator does not answer. voicePitch lowers each voice (Hz) to the same depth.",
   "voices": [
-    "en-US-AndrewNeural",
-    "en-US-BrianNeural",
-    "en-GB-RyanNeural",
     "en-US-ChristopherNeural",
-    "en-AU-WilliamNeural"
+    "en-US-EricNeural",
+    "en-US-SteffanNeural"
   ],
+  "voicePitch": {
+    "en-US-ChristopherNeural": -20,
+    "en-US-EricNeural": -15,
+    "en-US-SteffanNeural": -25
+  },
   "competitors": {
     "LatestSightings": 1.0,
     "BBCEarth": 1.0,

@@ -211,7 +211,7 @@ JSON shape: {{"title": "...", "intro": "...", "outro": "...", "description": "..
     script = {k: data.get(k) for k in ("title", "intro", "outro", "description", "tags", "thumbnail_text", "question")}
     script.update({"type": "long", "format": "story_long", "illustrative": True, "provider": provider,
                    "theme": data["title"], "stories": [s["id"] for s in told], "chapters": chapters,
-                   "intro_footage": chapters[0]["lines"][0]["footage"], "voice": random.choice(CONFIG["voices"][:3]),
+                   "intro_footage": chapters[0]["lines"][0]["footage"], "voice": pick_voice(),
                    "footage_seed": told[0]["footage"], "slug": slugify(data["title"]),
                    "created": datetime.now(timezone.utc).isoformat()})
     return script, pools
