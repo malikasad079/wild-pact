@@ -295,10 +295,10 @@ def test_vision_labels_and_fail_open(tmp_path, monkeypatch):
 
 
 def test_queue_scripts_are_valid_and_true_to_facts():
-    from src.studio import QUEUE, next_queued, parse_script, problems
+    from src.studio import DONE, QUEUE, parse_script, problems
     from src.story import _bank, number_problems
     bank = {s["id"]: s for s in _bank()["stories"]}
-    files = sorted(QUEUE.glob("*.txt"))
+    files = sorted(QUEUE.glob("*.txt")) + sorted(DONE.glob("*.txt"))     # every upload moves one from queue to done
     assert files
     for f in files:
         s = parse_script(f.read_text(encoding="utf-8"))
@@ -306,5 +306,22 @@ def test_queue_scripts_are_valid_and_true_to_facts():
         assert 60 <= sum(len(x["text"].split()) for x in s["lines"]) <= 125, f.name
         if s.get("topic") in bank:
             assert number_problems(s, bank[s["topic"]]) == [], f.name
-    assert next_queued(funny=False)[0]["kind"] != "funny"
-    assert next_queued(funny=True)[0]["kind"] == "funny"
+
+
+def test_next_queued_picks_the_right_slot_and_survives_an_empty_queue(tmp_path, monkeypatch):
+    """Uses its own queue: the real one runs dry as Shorts go out, and that must never fail the daily run."""
+    from src import studio
+    monkeypatch.setattr(studio, "QUEUE", tmp_path / "queue")
+    monkeypatch.setattr(studio, "DONE", tmp_path / "done")
+    assert studio.next_queued(funny=True) is None               # no folder (git drops empty ones)
+    studio.QUEUE.mkdir()
+    assert studio.next_queued(funny=False) is None
+    done = studio.ROOT / "studio" / "done"
+    for name in ("01_hachiko.txt", "50_goat_side_quest.txt"):
+        (studio.QUEUE / name).write_text((done / name).read_text(encoding="utf-8"), encoding="utf-8")
+    assert studio.next_queued(funny=False)[1].name == "01_hachiko.txt"
+    script, path = studio.next_queued(funny=True)
+    assert script["kind"] == "funny" and path.name == "50_goat_side_quest.txt"
+    studio.mark_done(path)
+    assert studio.next_queued(funny=True) is None               # funny ones used up, stories still waiting
+    assert studio.next_queued(funny=False) is not None
