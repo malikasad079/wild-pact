@@ -126,7 +126,7 @@ def _even_words(text: str, dur: float) -> list[tuple[float, float, str]]:
     return [(i * step, (i + 1) * step, w) for i, w in enumerate(words)]
 
 
-LONG_PACE = -2          # percent: long videos are told calmly
+LONG_PACE = -5          # percent: long videos are told calmly
 
 
 def narrate(lines: list[str], voice: str, workdir: Path, max_total: float | None = None,
