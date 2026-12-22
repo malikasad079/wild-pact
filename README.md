@@ -6,7 +6,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
-| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 daily (11 AM New York, 4 PM London), uploaded a day ahead |
+| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` (or PC in PC mode) | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video (9-11 min, 1920x1080) | Your PC, Task Scheduler | Sat + Mon 20:30 local | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
@@ -14,6 +14,10 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late afternoon (Friday 4 PM best) and long-form peaks
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
+
+**Weekly plan: 2 long videos + 10 Shorts (7 story, 3 funny).** Only long videos earn the watch hours monetization needs;
+Shorts watched in the feed don't count. Days are `schedule.longDays` and `schedule.funnyDays` in `config/channel.json`.
+Next step: a third long video on Thursday, once 4 in a row have published cleanly.
 
 ## Story mode (default since Dec 2026)
 Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> turn -> payoff), not a fact list.
@@ -57,11 +61,25 @@ What it adds over the old renderer, modelled on the top editors:
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
-## Gen Z voice (owner's rule, Dec 2026)
-Every script must feel viral to Gen Z (16-28) and have a unique angle: `GENZ` in `src/script.py` is added to every
-writer (stories, funny, classic, long) and the story editor scores drafts as a 19-year-old would. Funny Shorts gained
-4 Gen Z styles (`genz_narrator`, `pov`, `group_chat`, `side_quest`), picked twice as often until the weekly review
-learns which styles actually win. Facts stay 100% true.
+## Written for every age (since 22 Dec 2026)
+YouTube Studio showed most viewers are 25-65+ and only about 5% are under 25, so scripts keep the scroll-stopping
+hooks but drop slang: every line must land with a teenager and a grandparent (`GENZ` in `src/script.py`).
+
+## The animal stays in the picture (`src/framing.py`)
+Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
+The 9:16 crop starts when the animal is there and follows it; an animal far too wide for the frame gets a wider
+view over a blurred background; clips where the searched animal is hardly visible are dropped. If the free libraries have no usable
+clip of an animal, that day's Short is about another animal: a wrong animal is never shown. The first shot is the clearest one found.
+The log ends with `[framing] animal clearly in frame in N of M shots`. Without the detector, the sharpest area is used.
+
+## Genius Pets & Trained Animals, search-led topics, reasons to come back
+* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit between the other
+  scripts in `studio/queue/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
+* `src/demand.py` checks YouTube's search autocomplete: ideas people search for are picked more often, the writer gets
+  the real searches, and the weekly review turns the questions people ask about pets into new stories.
+* The series is numbered on screen ("Genius animals #3"), has its own playlist, and every story ends by naming the
+  next one on screen and in the description (`teaser:` line in the script file).
+* The weekly review ignores "rescued / abandoned animal" ideas: YouTube does not pay for that kind of video.
 
 ## YouTube SEO on every upload (since Dec 2026)
 
@@ -102,7 +120,7 @@ audio to -14 LUFS. `src/upload.py` refuses to upload to any channel except Wild 
 
 ## Free-limit budget (shared with your other projects)
 * GitHub Actions: Short ~7 min/day, review ~3 min/week. Long videos render on the PC (0 minutes). No artifacts or caches stored.
-* YouTube Data API (same Google project as your other channels, 10,000 units/day shared): 1 upload (~1,600) + ~10 units/day.
+* YouTube Data API (same Google project as your other channels): uploads have their own limit of 100 a day; captions (400 each) and playlists (50) use the shared 10,000 units a day.
 * Pixabay key is shared with your other channels: max 12 searches per run, 2 s apart, 24 h cache, stops on the first "too many requests". Edge voices free.
 
 ## Setup (once)

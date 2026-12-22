@@ -1,5 +1,6 @@
 story: moko
 title: Rescuers Gave Up. Then a Dolphin Took Over. 🐬
+teaser: The dolphin that did what people could not
 hook: DOLPHIN TO THE RESCUE
 animal: dolphin
 kind: true
@@ -16,4 +17,4 @@ Then a local bottlenose dolphin named Moko swims up. [dolphin swimming]
 Moko leads them along the sandbar, through a channel, out into open water.
 The whales do not come back. [whale underwater]
 And Moko? Goes right back to playing with swimmers near the beach. [dolphin swimming]
-Saved two lives, then clocked out like it was nothing.
+Two lives saved. Then back to the game, as if nothing happened.

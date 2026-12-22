@@ -93,7 +93,7 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
         wait = 2.0 - (time.time() - _pix["last"])
         if wait > 0:
             time.sleep(wait)
-        q = urllib.parse.urlencode({"key": key, "q": query, "per_page": 30, "safesearch": "true",
+        q = urllib.parse.urlencode({"key": key, "q": query, "per_page": 100, "safesearch": "true",
                                     "video_type": "film"})
         _pix["calls"] += 1
         _pix["last"] = time.time()
@@ -104,7 +104,9 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
                 _pix["blocked"] = True          # shared key is busy: back off for this run
             print(f"[footage] pixabay '{query}': {exc}")
             return []
-        data = {"hits": [{k: h.get(k) for k in ("id", "videos", "duration", "user", "pageURL", "tags")}
+        data = {"hits": [{**{k: h.get(k) for k in ("id", "duration", "user", "pageURL", "tags")},
+                          "videos": {s: {k: v.get(k) for k in ("url", "width", "height", "size")}
+                                     for s, v in (h.get("videos") or {}).items() if s in ("large", "medium", "small")}}
                          for h in data.get("hits", [])]}
         cache = {k: v for k, v in cache.items() if time.time() - v["t"] < 86400}
         cache[query.lower()] = {"t": time.time(), "data": data}
@@ -112,7 +114,9 @@ def search_pixabay(query: str, portrait: bool) -> list[dict]:
     out = []
     for h in data.get("hits", []):
         vids = h.get("videos", {})
-        f = vids.get("medium") if vids.get("medium", {}).get("url") else vids.get("large", {})   # 1080p, small files
+        # 1080p first; a clip whose 1080p file is over the size limit is taken in 720p instead of being lost
+        f = next((vids[s] for s in ("medium", "small", "large")
+                  if vids.get(s, {}).get("url") and (vids[s].get("size") or 0) <= MAX_BYTES), None)
         if not f or not f.get("url"):
             continue
         out.append({"id": f"pixabay-{h['id']}", "url": f["url"], "w": f.get("width", 0), "h": f.get("height", 0),
@@ -187,7 +191,7 @@ def relevant(clip: dict, query: str) -> bool:
 
 def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:
     """Up to `need` unused clips for a query; falls back to broader words (animal name only)."""
-    seen = set(_seen()) | (exclude or set())
+    seen, exclude, again = _seen(), exclude or set(), []
     queries = [query]
     first = query.split()[0]
     if first != query:
@@ -196,13 +200,19 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
         found = search_pexels(q, portrait) + search_pixabay(q, portrait)
         if not found:
             found = search_commons(q, portrait)
-        found = [c for c in found if c["id"] not in seen and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
+        found = [c for c in found if c["id"] not in exclude and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
         random.shuffle(found)
         # prefer clips already in the right orientation and at least 720p
-        found.sort(key=lambda c: (((c["h"] > c["w"]) != portrait), min(c["w"], c["h"]) < 720))
-        if found:
-            return found[:need]
-    return []
+        # best match first ("border collie" before just "collie"), then the right orientation
+        words = [w.rstrip("s") for w in q.lower().split()]
+        found.sort(key=lambda c: (-sum(w in c.get("text", "").lower() for w in words),
+                                  (c["h"] > c["w"]) != portrait, min(c["w"], c["h"]) < 720))
+        new = [c for c in found if c["id"] not in seen]
+        again += [c for c in found if c["id"] in seen]
+        if new:                       # too few new clips: the right animal shown before beats a wrong animal
+            again.sort(key=lambda c: seen[c["id"]])
+            return (new + again)[:need]
+    return sorted(again, key=lambda c: seen[c["id"]])[:need]
 
 
 def download(clip: dict) -> Path | None:

@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 
+from src import framing
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.soundtrack import mood_for
@@ -22,21 +23,19 @@ GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=an
 
 
 # ---------------------------------------------------------------- footage
-def _shot(src: Path, dur: float, w: int, h: int, out: Path, push: bool) -> None:
+class NoFootage(RuntimeError):
+    """The free libraries have no usable clip of this animal: make another video, never show a wrong animal."""
+
+
+def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "") -> None:
+    """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
-    start = random.uniform(0, max(0.0, total - dur - 0.2)) if total > dur + 0.5 else 0.0
     loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    zoom = random.choice([1.08, 1.12, 1.16]) if push else 1.0
-    sw, sh = int(w * zoom) // 2 * 2, int(h * zoom) // 2 * 2
-    # slow camera drift across the frame (the "Ken Burns" move every pro editor adds): start/end points 0..1
-    (x0, x1), (y0, y1) = (random.sample([0.0, 0.5, 1.0], 2) for _ in range(2)) if push else ((0.5, 0.5),) * 2
-    k = f"min(t/{dur:.3f},1)"
-    crop = (f"crop={w}:{h}:x='(iw-{w})*({x0}+({x1 - x0})*{k})':y='(ih-{h})*({y0}+({y1 - y0})*{k})'"
-            if push else f"crop={w}:{h}")
-    vf = (f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,{crop},"
-          f"fps=30,{GRADE},setsar=1,format=yuv420p")
-    run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
-         "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
+    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid)
+    avoid.append(p["start"])
+    run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
+         "-filter_complex", framing.filters(p, dur, w, h, GRADE), "-an", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "18", str(out)])
 
 
 def _ambience(src: Path, dur: float, out: Path) -> bool:
@@ -51,57 +50,73 @@ def _ambience(src: Path, dur: float, out: Path) -> bool:
         return False
 
 
+def _good_clip(path: Path, query: str) -> bool:
+    """The clip shows an animal (vision check) and the animal is really in the picture long enough to frame it."""
+    if not (framing.detector_on() and framing.expects_animal(query)):
+        return shows_animal(path, query)                   # species the detector doesn't know (or no detector)
+    if framing.usable(framing.analyse(path, query), query):
+        return True
+    print(f"[framing] dropped {path.name} for '{query}': the animal is hardly ever in the picture")
+    return False
+
+
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
                 shot_len: float, workdir: Path, gap: float = 0.10) -> tuple[list[Path], list[Path], list[dict]]:
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
+    starts: dict[str, list[float]] = {}
+    shot_queries: list[str] = []
     n = 0
     for idx, (line, query) in enumerate(zip(lines, queries)):
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
         clips = find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
-        for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
+        for fallback in seed_words:                            # other footage of this story; never random wildlife
             if len(clips) >= pieces + 2:
                 break
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
                                 exclude=used_ids | {c["id"] for c in clips})
+        want = pieces + (2 if idx == 0 else 0)                 # the first shot decides the swipe: choose from more
         ready: list[tuple[dict, Path]] = []
-        rejected: list[tuple[dict, Path]] = []
         for clip in clips:                                     # downloads can 404 or be too big: keep going
-            if len(ready) >= pieces:
+            if len(ready) >= want:
                 break
             path = download(clip)
-            if path and not shows_animal(path, query):                # loose stock tags: harbours, empty forests...
+            if not path:
+                used_ids.add(clip["id"])                       # too big or gone: don't ask again
+            if path and not _good_clip(path, query):                # loose stock tags: harbours, empty forests...
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
-                rejected.append((clip, path))
                 continue
             if path:
                 ready.append((clip, path))
         for fallback in seed_words if not ready else []:       # every result failed to download: widen
             for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
                 path = download(clip)
-                if path and shows_animal(path, fallback):
+                if path and _good_clip(path, fallback):
                     ready.append((clip, path))
                     break
             if ready:
                 break
         if not ready and credits:                              # reuse a clip already in this video
-            clip = random.choice(credits)
-            path = download(clip)
-            ready = [(clip, path)] if path else []
-        if not ready and rejected:                             # last resort: never stop the daily video
-            ready = rejected[:1]
+            for clip in random.sample(credits, len(credits)):
+                path = download(clip)
+                if path and (not framing.expects_animal(query) or _good_clip(path, query)):
+                    ready = [(clip, path)]
+                    break
         if not ready:
-            raise RuntimeError(f"no footage at all for '{query}' (are PEXELS/PIXABAY keys set?)")
+            raise NoFootage(f"no usable footage for '{query}' (are PEXELS/PIXABAY keys set?)")
+        if idx == 0:                                           # open on the clearest, biggest view of the animal
+            ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1], query)))
         for p in range(pieces):
             clip, path = ready[p % len(ready)]
             used_ids.add(clip["id"])
             if clip not in credits:
                 credits.append(clip)
             out = workdir / f"shot{n:03d}.mp4"
-            _shot(path, piece_dur, w, h, out, push=True)
+            _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), query)
             shots.append(out)
+            shot_queries.append(query)
             a = workdir / f"amb{n:03d}.wav"
             if _ambience(path, piece_dur, a):
                 ambi.append(a)
@@ -111,6 +126,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 ambi.append(a)
             n += 1
     mark_used(list(used_ids))
+    framing.report(shots, shot_queries)
     return shots, ambi, credits
 
 
@@ -139,7 +155,7 @@ def _word(raw: str, active: bool) -> str:
 
 
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
-                 hook_text: str = "", tag: tuple[str, str] | None = None) -> None:
+                 hook_text: str = "", tag: tuple[str, str] | None = None, next_up: str = "") -> None:
     size = 86 if short else 58
     margin = 690 if short else 70          # Shorts: inside the middle third, clear of the UI
     head = f"""[Script Info]
@@ -152,6 +168,7 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,2,60,60,{margin},1
 Style: Tag,{FONT},{46 if short else 34},&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,1,7,60,60,{170 if short else 40},1
+Style: Next,{FONT},{54 if short else 40},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,3,8,70,70,{330 if short else 60},1
 Style: Hook,{FONT},132,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,70,330,1
 
 [Events]
@@ -166,6 +183,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         big, small = (t.replace("{", "").replace("}", "") for t in tag)
         events.append(f"Dialogue: 2,0:00:00.00,0:00:04.00,Tag,,0,0,0,,{{\\fad(150,300)}}{big.upper()}"
                       + (f"\\N{{\\fs{30 if short else 24}\\c&H00FFFFFF&\\b0}}{small}" if small else ""))
+    if next_up and lines:              # last seconds: the next story, a reason to come back (text only, so the loop holds)
+        end = offsets[-1] + lines[-1].dur
+        events.append(f"Dialogue: 2,{_ts(max(2.4, end - 2.6))},{_ts(end + 0.2)},Next,,0,0,0,,"
+                      r"{\fad(200,0)\c&H0000E5FF&}NEXT STORY\N{\c&H00FFFFFF&}"
+                      + next_up.upper().replace("{", "").replace("}", ""))
     group = 3 if short else 6
     for line, off in zip(lines, offsets):
         words = line.words
@@ -197,7 +219,7 @@ def _concat(files: list[Path], out: Path, workdir: Path, reencode_audio: bool = 
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
              hook_text: str = "", tag: tuple[str, str] | None = None, mood: str | None = None,
-             seed: str = "") -> Path:
+             seed: str = "", next_up: str = "") -> Path:
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -221,7 +243,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     amb = workdir / "ambience.wav"
     _concat(ambi, amb, workdir, reencode_audio=True)
     ass = workdir / "captions.ass"
-    captions_ass(lines, offsets, w, h, ass, short, hook_text, tag)
+    captions_ass(lines, offsets, w, h, ass, short, hook_text, tag, next_up)
     ass_arg = ass.resolve().as_posix().replace(":", r"\:")
     vf = f"tpad=stop_mode=clone:stop_duration=2,ass='{ass_arg}'"
     if cards:
@@ -324,6 +346,8 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
 def story_tag(script: dict) -> tuple[str, str] | None:
     if str(script.get("format", "")).startswith("story"):
         big = "True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story"
+        if script.get("kind") in ("pet", "trained"):        # a numbered series people can follow
+            big = CONFIG.get("geniusSeries", "Genius animals") + (f" #{script['episode']}" if script.get("episode") else "")
         if script.get("visual") == "illustrated":
             return big, "AI-generated visuals"
         return big, "Illustrative footage" if script.get("illustrative") else ""
@@ -353,14 +377,14 @@ def render_short(script: dict) -> dict:
         print(f"[render] {made} AI-illustrated scenes")
         if not made:                                   # image service down: honest real-footage video instead
             script["visual"], script["synthetic"] = "footage", False
-            script["illustrative"] = script.get("kind") == "true"
+            script["illustrative"] = script.get("kind") in ("true", "pet", "trained")
     if script.get("visual") != "illustrated":
         shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
                                            script.get("shot_len", 1.8), work, gap=0.06)
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),
-             mood=mood_for(script), seed=script["slug"])
+             mood=mood_for(script), seed=script["slug"], next_up=script.get("next_up", ""))
     # stories are allowed a dramatic beat ("For nine years.") and funny Shorts a comic beat, but never dead air
     problems = quality_check(out, work / "voice.wav", short=True,
                              max_pause=1.0 if str(script.get("format", "")).startswith(("story", "funny")) else 0.7)
