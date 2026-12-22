@@ -64,7 +64,8 @@ hooks but drop slang: every line must land with a teenager and a grandparent (`G
 ## The animal stays in the picture (`src/framing.py`)
 Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
 The 9:16 crop starts when the animal is there and follows it; an animal far too wide for the frame gets a wider
-view over a blurred background; clips where the animal is hardly visible are dropped. The first shot is the clearest one found.
+view over a blurred background; clips where the searched animal is hardly visible are dropped. If the free libraries have no usable
+clip of an animal, that day's Short is about another animal: a wrong animal is never shown. The first shot is the clearest one found.
 The log ends with `[framing] animal clearly in frame in N of M shots`. Without the detector, the sharpest area is used.
 
 ## Genius Pets & Trained Animals, search-led topics, reasons to come back

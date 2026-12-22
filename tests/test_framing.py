@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from src import demand, framing, story, studio, weekly
 from src.pipeline import _come_back
 
@@ -89,3 +91,39 @@ def test_weekly_never_learns_rescue_bait():
 def test_pet_stories_use_only_their_facts():
     s = story.pick_story(story_id="dog-yawn")
     assert story.number_problems({"title": "", "lines": [{"text": "500 dogs yawned"}]}, s)
+
+
+def test_a_butterfly_can_never_play_the_goat():
+    assert framing.BIRD not in framing.classes_for("goat jumping")
+    assert framing.classes_for("elephant calf") == (framing.ELEPHANT,)
+    assert framing.classes_for("red crab") == framing.ANIMAL_CLASSES and not framing.expects_animal("whale calf")
+
+
+def test_no_footage_means_another_animal_not_a_wrong_picture(monkeypatch):
+    from src import funny, pipeline, render, studio as st
+    monkeypatch.setattr(st, "next_queued", lambda funny: None)
+    made = []
+
+    def write(seed=None):
+        made.append(seed)
+        return {"title": f"T{len(made)}", "kind": "funny", "format": "funny_pov", "voice": "v", "lines": []}
+
+    def render_short(script):
+        if len(made) == 1:
+            raise render.NoFootage("no goats")
+        return {"video": Path("x.mp4"), "duration": 20.0, "credits": []}
+    monkeypatch.setattr(funny, "write_funny_short", write)
+    monkeypatch.setattr(render, "render_short", render_short)
+    monkeypatch.setattr(pipeline, "_seo_preview", lambda s, r: None)
+    monkeypatch.setattr(pipeline, "save_json", lambda p, s: None)
+    assert pipeline.do_funny(True, seed="goat-parkour") == 0 and made == ["goat-parkour", None]
+
+
+def test_seen_clip_of_the_right_animal_is_reused_when_new_ones_run_out(monkeypatch):
+    from src import footage
+    clips = [{"id": f"p-{i}", "text": "goat", "w": 1080, "h": 1920, "dur": 8} for i in range(3)]
+    monkeypatch.setattr(footage, "_seen", lambda: {"p-0": 50.0, "p-1": 10.0})
+    monkeypatch.setattr(footage, "search_pexels", lambda q, p: list(clips))
+    monkeypatch.setattr(footage, "search_pixabay", lambda q, p: [])
+    assert [c["id"] for c in footage.find_clips("goat", True, need=3)] == ["p-2", "p-1", "p-0"]
+    assert [c["id"] for c in footage.find_clips("goat", True, need=3, exclude={"p-2"})] == ["p-1", "p-0"]

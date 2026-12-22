@@ -23,11 +23,15 @@ GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=an
 
 
 # ---------------------------------------------------------------- footage
-def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float]) -> None:
+class NoFootage(RuntimeError):
+    """The free libraries have no usable clip of this animal: make another video, never show a wrong animal."""
+
+
+def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "") -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     loop = ["-stream_loop", "-1"] if total < dur + 0.1 else []
-    p = framing.plan(framing.analyse(src), dur, w, h, avoid)
+    p = framing.plan(framing.analyse(src, query), dur, w, h, avoid)
     avoid.append(p["start"])
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
          "-filter_complex", framing.filters(p, dur, w, h, GRADE), "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -48,9 +52,9 @@ def _ambience(src: Path, dur: float, out: Path) -> bool:
 
 def _good_clip(path: Path, query: str) -> bool:
     """The clip shows an animal (vision check) and the animal is really in the picture long enough to frame it."""
-    if not shows_animal(path, query):
-        return False
-    if framing.usable(framing.analyse(path), query):
+    if not (framing.detector_on() and framing.expects_animal(query)):
+        return shows_animal(path, query)                   # species the detector doesn't know (or no detector)
+    if framing.usable(framing.analyse(path, query), query):
         return True
     print(f"[framing] dropped {path.name} for '{query}': the animal is hardly ever in the picture")
     return False
@@ -68,21 +72,21 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
         clips = find_clips(query, portrait, need=pieces + 5, exclude=used_ids)   # spares for the shot check
-        for fallback in [*seed_words, "wildlife"]:          # never stop a video for one missing shot
+        for fallback in seed_words:                            # other footage of this story; never random wildlife
             if len(clips) >= pieces + 2:
                 break
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
                                 exclude=used_ids | {c["id"] for c in clips})
         want = pieces + (2 if idx == 0 else 0)                 # the first shot decides the swipe: choose from more
         ready: list[tuple[dict, Path]] = []
-        rejected: list[tuple[dict, Path]] = []
         for clip in clips:                                     # downloads can 404 or be too big: keep going
             if len(ready) >= want:
                 break
             path = download(clip)
+            if not path:
+                used_ids.add(clip["id"])                       # too big or gone: don't ask again
             if path and not _good_clip(path, query):                # loose stock tags: harbours, empty forests...
                 used_ids.add(clip["id"])                       # remembered, so it is not offered again
-                rejected.append((clip, path))
                 continue
             if path:
                 ready.append((clip, path))
@@ -95,22 +99,22 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if ready:
                 break
         if not ready and credits:                              # reuse a clip already in this video
-            clip = random.choice(credits)
-            path = download(clip)
-            ready = [(clip, path)] if path else []
-        if not ready and rejected:                             # last resort: never stop the daily video
-            ready = rejected[:1]
+            for clip in random.sample(credits, len(credits)):
+                path = download(clip)
+                if path and (not framing.expects_animal(query) or _good_clip(path, query)):
+                    ready = [(clip, path)]
+                    break
         if not ready:
-            raise RuntimeError(f"no footage at all for '{query}' (are PEXELS/PIXABAY keys set?)")
+            raise NoFootage(f"no usable footage for '{query}' (are PEXELS/PIXABAY keys set?)")
         if idx == 0:                                           # open on the clearest, biggest view of the animal
-            ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1])))
+            ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1], query)))
         for p in range(pieces):
             clip, path = ready[p % len(ready)]
             used_ids.add(clip["id"])
             if clip not in credits:
                 credits.append(clip)
             out = workdir / f"shot{n:03d}.mp4"
-            _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []))
+            _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), query)
             shots.append(out)
             shot_queries.append(query)
             a = workdir / f"amb{n:03d}.wav"

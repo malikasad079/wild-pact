@@ -26,14 +26,23 @@ from src.common import CACHE, duration, ffmpeg
 MODEL_URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx"
 MODEL_SHA = "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
 SIZE = 640
-ANIMAL_CLASSES = list(range(14, 24))       # COCO: bird cat dog horse sheep cow elephant bear zebra giraffe
+BIRD, CAT, DOG, HORSE, SHEEP, COW, ELEPHANT, BEAR, ZEBRA, GIRAFFE = range(14, 24)      # COCO class numbers
+ANIMAL_CLASSES = tuple(range(14, 24))
+# which detector classes really are the animal we searched for: a butterfly is seen as a "bird", so it can never
+# stand in for a goat (the detector has no goat: it calls them sheep, cow, horse or dog)
+FAMILIES = [
+    (r"cats?|kittens?", (CAT,)),
+    (r"goats?|sheep|lambs?", (SHEEP, COW, HORSE, DOG)),
+    (r"horses?|foals?", (HORSE,)),
+    (r"elephants?", (ELEPHANT,)), (r"zebras?", (ZEBRA,)), (r"giraffes?", (GIRAFFE,)), (r"bears?", (BEAR,)),
+    (r"dogs?|pupp(?:y|ies)|collies?|akitas?|husk(?:y|ies)|terriers?|shepherds?|retrievers?|labradors?|poodles?|"
+     r"corgis?|wol(?:f|ves)|fox(?:es)?", (DOG,)),
+    (r"birds?|parrots?|pigeons?|ducks?|ducklings?|geese|goose|penguins?|owls?|eagles?|albatross|crows?|chickens?|"
+     r"swans?|flamingos?", (BIRD,)),
+    (r"cows?|cal(?:f|ves)|bulls?", (COW,)),            # last: an "elephant calf" is an elephant
+]
 MIN_CONF = 0.30
 MAX_SAMPLES = 24
-# animals the detector recognises (goats come out as sheep / cow / dog, foxes and wolves as dog: any animal counts)
-KNOWN = re.compile(r"\b(dogs?|pupp(y|ies)|collies?|akitas?|husk(y|ies)|terriers?|shepherds?|retrievers?|labradors?|"
-                   r"poodles?|corgis?|cats?|kittens?|horses?|foals?|goats?|sheep|lambs?|cows?|cal(f|ves)|bulls?|"
-                   r"elephants?|bears?|zebras?|giraffes?|birds?|parrots?|pigeons?|ducks?|duckling|geese|goose|"
-                   r"penguins?|owls?|eagles?|albatross|crows?|wol(f|ves)|fox(es)?|chickens?|swans?|flamingos?)\b", re.I)
 MARINE = re.compile(r"\b(whales?|orcas?|dolphins?|seals?|sea lions?|sharks?|underwater)\b", re.I)
 Box = tuple[float, float, float, float]    # x0, y0, x1, y1 as fractions of the frame
 
@@ -65,7 +74,16 @@ def _session():
 
 def expects_animal(query: str) -> bool:
     """The search names an animal the detector knows, so a clip without one is a bad clip."""
-    return bool(KNOWN.search(query)) and not MARINE.search(query)
+    return classes_for(query) != ANIMAL_CLASSES
+
+
+def classes_for(query: str) -> tuple[int, ...]:
+    """Detector classes that count as the searched animal (baby elephant -> elephant); any animal if unknown."""
+    if not MARINE.search(query):
+        for pat, classes in FAMILIES:
+            if re.search(rf"\b(?:{pat})\b", query, re.I):
+                return classes
+    return ANIMAL_CLASSES
 
 
 def _frames(path: Path, count: int, total: float) -> np.ndarray:
@@ -102,14 +120,14 @@ def _grid() -> tuple[np.ndarray, np.ndarray]:
     return _GRID
 
 
-def _detect(frame: np.ndarray, uw: int, uh: int) -> tuple[Box, float] | None:
+def _detect(frame: np.ndarray, uw: int, uh: int, classes: tuple[int, ...] = ANIMAL_CLASSES) -> tuple[Box, float] | None:
     """Best animal in one letterboxed frame, as fractions of the real picture."""
     ses = _session()
     if ses is None:
         return None
     x = frame[:, :, ::-1].astype(np.float32).transpose(2, 0, 1)[None]
     out = ses.run(None, {ses.get_inputs()[0].name: x})[0][0]
-    score = out[:, 4] * out[:, 5:][:, ANIMAL_CLASSES].max(1)
+    score = out[:, 4] * out[:, 5:][:, list(classes)].max(1)
     hits = np.nonzero(score >= MIN_CONF)[0]
     if not len(hits):
         return None
@@ -138,9 +156,10 @@ def _focus(frame: np.ndarray, uw: int, uh: int) -> Box:
     return float(x0), float(y0), float(x1), float(y1)
 
 
-def analyse(path: Path) -> dict:
+def analyse(path: Path, query: str = "") -> dict:
     """{'dur', 'w', 'h', 'points': [(t, box, confidence)]}; confidence 0 = no animal seen, box from sharpness."""
-    key = str(path)
+    classes = classes_for(query)
+    key = f"{path}|{classes}"
     if key in _tracks:
         return _tracks[key]
     total = max(0.5, duration(path) or 4.0)
@@ -150,7 +169,7 @@ def analyse(path: Path) -> dict:
     count = int(min(MAX_SAMPLES, max(4, total * 2)))
     points = []
     for i, frame in enumerate(_frames(path, count, total)):
-        hit = _detect(frame, uw, uh)
+        hit = _detect(frame, uw, uh, classes)
         box, conf = hit if hit else (_focus(frame, uw, uh), 0.0)
         points.append(((i + 0.5) * total / count, box, conf))
     _tracks[key] = {"dur": total, "w": w, "h": h, "points": points}
@@ -164,6 +183,10 @@ def quality(track: dict) -> float:
         return 0.0
     vals = [c * min(1.0, 0.4 + (b[3] - b[1])) for _, b, c in pts if c]
     return sum(vals) / len(pts)
+
+
+def detector_on() -> bool:
+    return _session() is not None
 
 
 def usable(track: dict, query: str) -> bool:
@@ -248,7 +271,7 @@ def report(shots: list[Path], queries: list[str]) -> tuple[int, int]:
         if not expects_animal(q):
             continue
         want += 1
-        pts = analyse(shot)["points"]
+        pts = analyse(shot, q)["points"]
         good += sum(1 for _, _, c in pts if c) * 2 >= len(pts)
     if want:
         print(f"[framing] animal clearly in frame in {good} of {want} shots")
