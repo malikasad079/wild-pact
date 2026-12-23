@@ -25,13 +25,16 @@ def sh(cmd: list[str], log, **kw) -> int:
     return subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, **kw).returncode
 
 
-def save_data(log) -> None:
+def save_data(log, what: str = "data: long video") -> None:
     sh(["git", "add", "data", "studio"], log)
     if sh(["git", "diff", "--cached", "--quiet"], log):
-        sh(["git", *BOT, "commit", "-qm", f"data: long video {datetime.now():%Y-%m-%d}"], log)
+        sh(["git", *BOT, "commit", "-qm", f"{what} {datetime.now():%Y-%m-%d}"], log)
     for _ in range(3):                                   # the daily Short may push at the same moment
-        if sh(["git", *BOT, "pull", "-q", "--rebase", "--autostash"], log) == 0 and sh(["git", "push", "-q"], log) == 0:
+        if sh(["git", *BOT, "pull", "-q", "--rebase", "--autostash", "-X", "theirs"], log) == 0 \
+                and sh(["git", "push", "-q"], log) == 0:
             return
+        if any((ROOT / ".git" / d).exists() for d in ("rebase-merge", "rebase-apply")):
+            sh(["git", "rebase", "--abort"], log)        # never leave the folder half way; the commit is kept
         time.sleep(20)
 
 
@@ -63,22 +66,25 @@ def wait_for_power(log, hours: float = 4) -> bool:
     return False
 
 
-def take_lock():
+def take_lock(wait_hours: float = 0):
     """Held by an open file, so Windows frees it even if the PC is switched off mid-run."""
     import msvcrt
     LOCK.parent.mkdir(exist_ok=True)
-    handle = open(LOCK, "a+")
-    try:
-        handle.seek(0)
-        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        return handle
-    except OSError:
-        return None
+    handle, end = open(LOCK, "a+"), time.time() + wait_hours * 3600
+    while True:
+        try:
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            return handle
+        except OSError:
+            if time.time() >= end:
+                return None
+            time.sleep(60)
 
 
 def main() -> int:
     LOG.parent.mkdir(exist_ok=True)
-    lock = take_lock()
+    lock = take_lock(wait_hours=1)                       # the daily Shorts may be rendering
     if LOG.exists() and lock:                            # keep the log small
         lines = LOG.read_text(encoding="utf-8", errors="replace").splitlines()[-3000:]
         LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
