@@ -7,7 +7,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
 | Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
-| Daily Short (45-55 s, 1080x1920) | Your PC, Task Scheduler (GitHub `daily_short.yml` is paused) | 18:30 local (+21:45 and 12:00 if one is missing) | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
+| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
 | Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
@@ -34,13 +34,11 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 * Long videos are 5-7 true stories, one chapter each.
 * Manual run: Actions -> daily Short -> `story` = an id such as `hachiko`; `classic` = the old fact Short.
 
-## Shorts on the PC (since 23 Dec 2026; GitHub's daily run is paused)
-`scripts/run_short.bat` -> `run_short.py` -> `src/pc_short.py` makes tomorrow's story Short, and the funny one the day
-before a funny day. YouTube is asked which slots are filled before the work and again right before the upload.
-* `.env` in this folder needs `GROQ_API_KEY` and `PIXABAY_API_KEY`; `CF_ACCOUNT_ID` and `CF_API_TOKEN` switch on the
-  check that every clip shows the right animal. Log: `logs/short.log`. Look only: `python -m src.pc_short story --check`.
-* **Back to GitHub:** `gh workflow enable daily_short.yml` (or Actions -> Wild Pact daily Short -> Enable workflow) and
-  disable the three "WildPact Short" tasks in Task Scheduler. **Pause again:** `gh workflow disable daily_short.yml`.
+## Shorts on the PC (spare, not in use)
+Shorts run on GitHub, long videos on the PC (owner's choice, 23 Dec 2026). This repo is public, so its standard
+GitHub runs are free and leave the private projects' minutes alone. If GitHub is ever down, `scripts/run_short.bat`
+makes the missing Shorts on the PC; it asks YouTube which slots are filled first and again right before the upload.
+It needs `GROQ_API_KEY` and `PIXABAY_API_KEY` in `.env` (`CF_ACCOUNT_ID` + `CF_API_TOKEN`: right-animal check).
 
 ## Long videos: planned on GitHub, made on the PC (since 22 Dec 2026)
 The PC has no API keys, so `long_plan.yml` does everything that needs one: it writes the script chapter by chapter,

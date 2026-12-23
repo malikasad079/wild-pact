@@ -1,4 +1,4 @@
-"""The daily Shorts on the owner's PC (scripts/run_short.py), in place of GitHub's daily_short.yml.
+"""Spare: the daily Shorts on the owner's PC (scripts/run_short.py) when GitHub is down.
 
   python -m src.pc_short story | funny          # make and schedule the next missing one; exits at once if none is
   python -m src.pc_short story --check          # only say what it would do
