@@ -217,5 +217,27 @@
       "binti-jua"
     ],
     "video_id": "adfD4MLl2LM"
+  },
+  {
+    "type": "short",
+    "topic": "togo",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-AndrewNeural",
+    "title": "The Real Hero Dog Everyone Forgot 🐺❄️",
+    "created": "2026-12-22T22:01:00+00:00",
+    "video_id": "er-eXXkpl0M"
+  },
+  {
+    "type": "short",
+    "topic": "cat-knocks-things",
+    "theme": null,
+    "kind": "funny",
+    "format": "funny_ready_inner_voice",
+    "voice": "en-US-BrianNeural",
+    "title": "What Your Cat Is REALLY Thinking 🐱",
+    "created": "2026-12-22T22:05:00+00:00",
+    "video_id": "M3GL1vdKZhM"
   }
 ]

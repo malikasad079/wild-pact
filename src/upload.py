@@ -114,6 +114,13 @@ def title_for(script: dict) -> str:
     return str(seo.prepare(script).get("title") or script["title"])[:100].replace("<", "").replace(">", "")
 
 
+taken = None          # set by pipeline.already_scheduled(): "does this slot have a video by now?"
+
+
+class SlotTaken(RuntimeError):
+    pass
+
+
 def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy: str = "public",
            thumb: Path | None = None, captions: list | None = None, on_uploaded=None) -> str:
     from googleapiclient.http import MediaFileUpload
@@ -135,6 +142,8 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
                    "containsSyntheticMedia": bool(CONFIG["containsSyntheticMedia"] or script.get("synthetic"))},
         **({"localizations": locs} if locs else {}),
     }
+    if taken and script.get("type") == "short" and taken():
+        raise SlotTaken("this slot got a video while this one was being made; not uploaded")
     req = yt.videos().insert(part="snippet,status" + (",localizations" if locs else ""), body=body,
                              media_body=MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True))
     resp = None

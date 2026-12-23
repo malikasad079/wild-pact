@@ -78,10 +78,13 @@ def cleanup(*paths) -> None:
             shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
 
 
-def already_scheduled(slot: datetime, max_seconds: int, window_hours: float | None = None) -> bool:
+def already_scheduled(slot: datetime, max_seconds: int, window_hours: float | None = None, again: bool = True) -> bool:
     """A video already set for this slot? With window_hours, only one published within that many hours of the slot
     counts (the story Short and the funny Short share a day, at different times)."""
+    from src import upload
     from src.upload import published_since
+    if again:      # asked once more right before the upload: the PC and GitHub must never both fill a slot
+        upload.taken = lambda: already_scheduled(slot, max_seconds, window_hours, again=False)
     try:
         for v in published_since(36, max_seconds):
             when = datetime.fromisoformat(v["when"].replace("Z", "+00:00"))
@@ -122,9 +125,9 @@ def _story_script(story_id: str | None) -> dict:
 
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
-             classic: bool = False) -> int:
+             classic: bool = False, slot: datetime | None = None) -> int:
     from src.render import NoFootage, render_short
-    slot = next_short_slot()
+    slot = slot or next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
@@ -193,10 +196,10 @@ def _seo_preview(script: dict, res: dict) -> None:
           f"\n[seo] description:\n{desc}")
 
 
-def do_funny(dry: bool, force: bool = False, seed: str | None = None) -> int:
+def do_funny(dry: bool, force: bool = False, seed: str | None = None, slot: datetime | None = None) -> int:
     from src.funny import pet_question, pet_question_day, write_funny_short
     from src.render import render_short
-    slot = next_funny_slot()
+    slot = slot or next_funny_slot()
     if not dry and not force and not seed and not funny_day(slot):
         print(f"[short] no funny Short planned for {slot:%A}")
         return 0
