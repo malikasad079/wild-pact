@@ -47,7 +47,7 @@ CF_BEST, CF_CHEAP = "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it"
 MAX_CF_BEST = 10                # clips per run: keeps the shared free allowance for the other channels and checks
 ACTIONS = ("climbing", "running", "jumping", "playing", "eating")       # extra searches: things worth narrating
 LIVELY = re.compile(r"\b(climb|jump|run|gallop|play|balanc|scratch|roll|chas|leap|dig|shak|splash|fight|headbutt|hunt|"
-                    r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt)\w*", re.I)
+                    r"carry|pull|swim|div|flying|flight|yawn|stretch|sniff|nudg|butt|slid)\w*", re.I)
 MILD = re.compile(r"\b(eat|feed|drink|walk|groom|nibbl|chew|graz|lick|cuddl|nurs)\w*", re.I)
 BREED = re.compile(r"\b(husky|akita|collie|terrier|yorkshire|shepherd|retriever|labrador|poodle|corgi|beagle|bulldog)", re.I)
 # story places worth showing by themselves -> what to search for (a place alone never fills more than two lines)
@@ -58,6 +58,7 @@ VEHICLE = re.compile(r"\b(train|car|cars|road|truck|bus|ship|boat|city|building|
 MIN_BREED_CLIPS = 5             # a story about one breed needs this many different clips of it
 MIN_LIVELY = 3                  # a comedy where nothing happens is not funny: that animal waits for better clips
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
+UNCLEAR = "the animal is in the picture, but nothing clear happens"
 BUSY_WAITS = 3                  # times 20 s: free models count tokens per minute
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
@@ -237,13 +238,15 @@ def _look_again(clip: dict, path: Path, shot: dict) -> dict | None:
     return _ask(question, clip["id"])
 
 
-def confirm(shots: list[dict]) -> set[str]:
+def confirm(shots: list[dict], every: list[dict] = ()) -> set[str]:
     """Look closer at the chosen shots that claim movement, and correct notes that were wrong.
-    Returns the ids whose action changed. Every shot is checked once; the answer is remembered."""
+    Returns the ids whose action changed. Every shot is checked once; the answer is remembered.
+    One wrong note makes the other unchecked notes about that clip (in `every`) worthless too: they are cleared."""
     from src.footage import download
     changed = set()
     for s in shots:
-        if s.get("ok") or s["energy"] != "lively" or is_scenery(s["clip"].get("query", "animal")):
+        claims = s["energy"] == "lively" or LIVELY.search(s["action"])
+        if s.get("ok") or not claims or is_scenery(s["clip"].get("query", "animal")):
             continue
         if not can_see():
             break
@@ -261,10 +264,17 @@ def confirm(shots: list[dict]) -> set[str]:
             s.update(action=action, energy=str(data.get("energy", "slow"))[:10])
             changed.add(s["id"])
             print(f"[match] second look {s['id']}: NOT '{old}' but '{action}'")
+            for x in every:
+                if x["clip"]["id"] == s["clip"]["id"] and not x.get("ok"):
+                    x.update(action=UNCLEAR, energy="still", ok=True)
+                    changed.add(x["id"])
         memory = load_json(SEEN_ACTIONS, {})
-        for m in memory.get(s["clip"]["id"], {}).get("moments", []):
+        known = memory.get(s["clip"]["id"], {})
+        for m in known.get("moments", []):
             if (m["start"], m["end"]) == (s["start"], s["end"]):
                 m.update(action=s["action"], energy=s["energy"], ok=True)
+        if s["id"] in changed:
+            known["moments"] = [m for m in known.get("moments", []) if m.get("ok")]
         save_json(SEEN_ACTIONS, memory)
     return changed
 
@@ -500,7 +510,7 @@ def _recheck(lines: list[dict], shots: list[dict], keep: bool = False) -> bool:
         m = line.get("moment")
         return m and next((s for s in shots if (s["clip"]["id"], s["start"]) == (m["clip"]["id"], m["start"])), None)
     used = {s["id"]: s for s in map(of, lines) if s}
-    changed = confirm(list(used.values()))
+    changed = confirm(list(used.values()), shots)
     for line in lines:
         s = of(line)
         if s and s["id"] in changed:

@@ -209,6 +209,22 @@ def test_second_look_corrects_a_wrong_note_once_and_the_line_loses_that_shot(mon
     assert not match._recheck(lines, shots) and len(asked) == 2
 
 
+def test_one_wrong_note_clears_the_other_notes_about_that_clip(monkeypatch, tmp_path):
+    from src import footage
+    a, b, other = _shots(3)
+    b["clip"] = a["clip"]
+    b.update(start=8.0, end=12.0, action="A penguin leans forward to slide", energy="slow")
+    monkeypatch.setattr(match, "SEEN_ACTIONS", tmp_path / "seen.json")
+    match.save_json(match.SEEN_ACTIONS, {a["clip"]["id"]: {"t": 1, "moments": [
+        {k: s[k] for k in ("start", "end", "action", "energy")} for s in (a, b)]}})
+    monkeypatch.setattr(footage, "download", lambda clip: tmp_path)
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: True)
+    monkeypatch.setattr(match, "_look_again", lambda c, p, s: {"shown": False, "action": "Penguins stand on rocks", "energy": "still"})
+    assert match.confirm([a], [a, b, other]) == {a["id"], b["id"]}
+    assert b["action"] == match.UNCLEAR and "climbs" in other["action"]
+    assert [m["action"] for m in match.load_json(match.SEEN_ACTIONS, {})[a["clip"]["id"]]["moments"]] == ["Penguins stand on rocks"]
+
+
 def test_sheet_can_show_only_one_moment(tmp_path):
     import subprocess
     clip = tmp_path / "a.mp4"
