@@ -1,13 +1,12 @@
 """Started by run_short.bat (Task Scheduler): the daily Shorts on this PC. Log: logs\\short.log
 
 Runs several times a day; when the Shorts are already on YouTube it only looks and stops. It shares the long video's
-lock, so the two never render at the same time.
+lock, so the two never render at the same time. Normal priority: at low priority other renders on a busy PC starved it.
 """
 from __future__ import annotations
 
 import ctypes
 import os
-import subprocess
 import sys
 import time
 from datetime import datetime
@@ -39,8 +38,7 @@ def main() -> int:
         worst = 0
         for kind in ("story", "funny"):
             for attempt in (1, 2):
-                code = sh([sys.executable, "-m", "src.pc_short", kind], log, env=env,
-                          creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+                code = sh([sys.executable, "-m", "src.pc_short", kind], log, env=env)
                 save_data(log, f"data: {kind} short")    # at once, so the next one never repeats a story
                 if code in (0, 2) or attempt == 2:       # 2: keys missing, trying again does not help
                     break

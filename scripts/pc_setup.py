@@ -108,7 +108,7 @@ def step_tasks(pc_shorts: bool) -> None:
         print("tasks 'WildPact Short' registered (18:30, again 21:45 and 12:00 if one is missing)")
     # run missed tasks as soon as the PC wakes (StartWhenAvailable)
     ps = ("Get-ScheduledTask -TaskName 'WildPact*' | ForEach-Object { $s=$_.Settings; $s.StartWhenAvailable=$true; "
-          "$s.DisallowStartIfOnBatteries=$false; $s.StopIfGoingOnBatteries=$false; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
+          "$s.DisallowStartIfOnBatteries=$false; $s.StopIfGoingOnBatteries=$false; $s.WakeToRun=$true; $s.Priority=5; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
     subprocess.run(["powershell", "-NoProfile", "-Command", ps])
 
 
