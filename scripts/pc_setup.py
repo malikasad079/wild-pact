@@ -102,12 +102,13 @@ def step_tasks(pc_shorts: bool) -> None:
                         "/TR", f'"{long_bat}"'], check=True)
         print(f"task '{name}' registered")
     if pc_shorts:
-        subprocess.run(["schtasks", "/Create", "/F", "/TN", "WildPact Short", "/SC", "DAILY", "/ST", "12:30",
-                        "/TR", f'"{ROOT / "scripts" / "run_short.bat"}"'], check=True)
-        print("task 'WildPact Short' registered (daily 12:30)")
+        for name, at in (("WildPact Short", "18:30"), ("WildPact Short late", "21:45"), ("WildPact Short noon", "12:00")):
+            subprocess.run(["schtasks", "/Create", "/F", "/TN", name, "/SC", "DAILY", "/ST", at,
+                            "/TR", f'"{ROOT / "scripts" / "run_short.bat"}"'], check=True)
+        print("tasks 'WildPact Short' registered (18:30, again 21:45 and 12:00 if one is missing)")
     # run missed tasks as soon as the PC wakes (StartWhenAvailable)
     ps = ("Get-ScheduledTask -TaskName 'WildPact*' | ForEach-Object { $s=$_.Settings; $s.StartWhenAvailable=$true; "
-          "$s.DisallowStartIfOnBatteries=$false; $s.StopIfGoingOnBatteries=$false; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
+          "$s.DisallowStartIfOnBatteries=$false; $s.StopIfGoingOnBatteries=$false; $s.WakeToRun=$true; $s.Priority=5; Set-ScheduledTask -TaskName $_.TaskName -Settings $s | Out-Null }")
     subprocess.run(["powershell", "-NoProfile", "-Command", ps])
 
 
