@@ -58,6 +58,7 @@ VEHICLE = re.compile(r"\b(train|car|cars|road|truck|bus|ship|boat|city|building|
 MIN_BREED_CLIPS = 5             # a story about one breed needs this many different clips of it
 MIN_LIVELY = 3                  # a comedy where nothing happens is not funny: that animal waits for better clips
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
+BUSY_WAITS = 3                  # times 20 s: free models count tokens per minute
 _off: dict[str, str] = {}
 _libs: dict[tuple, list[dict]] = {}
 _used = {CF_BEST: 0}
@@ -169,40 +170,48 @@ def look(path: Path, query: str, model: str, url: str, key: str) -> list[dict]:
     return parse_moments(data, spans)
 
 
+def _ask(question, what: str, allow_groq: bool = True):
+    """question(model, url, key) from the first free model that answers; None when nobody can.
+    A model that is only busy (its tokens per minute are used) is asked again after a short wait."""
+    for wait in range(BUSY_WAITS + 1):
+        busy = False
+        for model, url, key in _eyes(allow_groq):
+            if model in _off:
+                continue
+            for attempt in range(2):
+                if model in _used:
+                    _used[model] += 1
+                try:
+                    return question(model, url, key)
+                except urllib.error.HTTPError as exc:
+                    detail = exc.read()[:400]
+                    if exc.code == 429 and b"per minute" in detail:
+                        busy = True                           # the next model takes this one
+                    else:
+                        print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
+                        _off[model] = str(exc.code)
+                    break
+                except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)
+                    if attempt:
+                        print(f"[match] {model} could not describe {what}: {str(exc)[:120]}")
+        if not busy or wait == BUSY_WAITS:
+            return None
+        time.sleep(20)
+
+
 def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[dict] | None:
     """Every action in the clip with its seconds; [] = nothing usable in it; None = nobody could look."""
     memory = load_json(SEEN_ACTIONS, {})
     if clip["id"] in memory:
         return memory[clip["id"]]["moments"]
-    for model, url, key in _eyes(allow_groq):
-        if model in _off:
-            continue
-        for attempt in range(2):
-            if model in _used:
-                _used[model] += 1
-            try:
-                moments = look(path, query, model, url, key)
-            except urllib.error.HTTPError as exc:
-                detail = exc.read()[:400]
-                if exc.code == 429 and b"per minute" in detail:
-                    if can_see(False):
-                        break                                 # just busy: the next model takes this clip
-                    if not attempt:
-                        time.sleep(25)
-                        continue
-                    break
-                print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
-                _off[model] = str(exc.code)
-                break
-            except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)
-                if attempt:
-                    print(f"[match] {model} could not describe {clip['id']}: {str(exc)[:120]}")
-                continue
-            memory[clip["id"]] = {"t": int(time.time()), "by": model.split("/")[-1], "moments": moments}
-            keep = sorted(memory.items(), key=lambda kv: -kv[1]["t"])[:KEEP]
-            save_json(SEEN_ACTIONS, dict(keep))
-            return moments
-    return None
+    answer = _ask(lambda model, url, key: (model, look(path, query, model, url, key)), clip["id"], allow_groq)
+    if answer is None:
+        return None
+    model, moments = answer
+    memory[clip["id"]] = {"t": int(time.time()), "by": model.split("/")[-1], "moments": moments}
+    keep = sorted(memory.items(), key=lambda kv: -kv[1]["t"])[:KEEP]
+    save_json(SEEN_ACTIONS, dict(keep))
+    return moments
 
 
 def _second_question(action: str, count: int) -> str:
@@ -219,28 +228,13 @@ Reply with JSON only:
 def _look_again(clip: dict, path: Path, shot: dict) -> dict | None:
     """The second look's answer, or None when nobody can look."""
     jpg, spans = sheet(path, shot["start"], shot["end"])
-    for model, url, key in _eyes():
-        if model in _off:
-            continue
-        if model in _used:
-            _used[model] += 1
-        for attempt in range(2):
-            try:
-                data = extract_json(_chat(url, key, model, _second_question(shot["action"], len(spans)), jpg))
-                if isinstance(data.get("shown"), bool):
-                    return data
-            except urllib.error.HTTPError as exc:
-                detail = exc.read()[:400]
-                if exc.code == 429 and b"per minute" in detail and not attempt:
-                    time.sleep(25)
-                    continue
-                if exc.code != 429 or b"per minute" not in detail:
-                    print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
-                    _off[model] = str(exc.code)
-                break
-            except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)
-                print(f"[match] second look at {clip['id']} failed: {str(exc)[:120]}")
-    return None
+
+    def question(model: str, url: str, key: str) -> dict:
+        data = extract_json(_chat(url, key, model, _second_question(shot["action"], len(spans)), jpg))
+        if not isinstance(data.get("shown"), bool):
+            raise ValueError("no yes or no in the answer")
+        return data
+    return _ask(question, clip["id"])
 
 
 def confirm(shots: list[dict]) -> set[str]:
@@ -347,7 +341,9 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
             continue
         moments = watch(clip, path, q)
         if moments is None:
-            return []
+            if can_see():
+                continue                           # no clear answer about this clip: try the next one
+            break                                  # the free quotas ran out: work with what has been watched
         if not found:                              # the detector missed the animal: fine if the model says where it is
             moments = [m for m in moments if m.get("at") and m["energy"] == "lively"]
         if moments:
