@@ -128,6 +128,7 @@ jobs:
             ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart "prev/$n.mp4"
             [ -f "output/shorts/$n.json" ] && cp "output/shorts/$n.json" "prev/$n.json"
           done
+          cp data/clip_actions.json prev/ || true     # what the test watched, so it need not be watched again
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
