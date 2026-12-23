@@ -159,3 +159,37 @@ def test_search_by_name_never_shows_people_or_another_animal():
     from src.longform import right_animal
     assert not relevant({"id": "pixabay-9", "text": "gorilla row, kettlebell, fitness, strength"}, "gorilla")
     assert not right_animal({"id": "pixabay-8", "text": "giraffe, zoo"}, "gorilla")
+
+
+def test_second_look_corrects_a_wrong_note_once_and_the_line_loses_that_shot(monkeypatch, tmp_path):
+    from src import footage
+    shots, asked = _shots(3), []
+    for s in shots:
+        s["energy"] = "lively"
+    first = shots[0]
+    monkeypatch.setattr(match, "SEEN_ACTIONS", tmp_path / "seen.json")
+    match.save_json(match.SEEN_ACTIONS, {first["clip"]["id"]: {"t": 1, "moments": [
+        {k: first[k] for k in ("start", "end", "action", "energy")}]}})
+    monkeypatch.setattr(footage, "download", lambda clip: tmp_path)
+
+    def again(clip, path, shot):
+        asked.append(shot["id"])
+        return {"shown": shot is not first, "action": "Penguins stand together on the rocks", "energy": "still"}
+    monkeypatch.setattr(match, "_look_again", again)
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: True)
+    lines = [{"text": "It slides down.", "footage": "penguin"}, {"text": "It swims.", "footage": "penguin"}]
+    match.attach(lines[0], first, 10)
+    match.attach(lines[1], shots[1], 10)
+    assert match._recheck(lines, shots)
+    assert "moment" not in lines[0] and lines[1]["moment"]
+    assert first["action"].startswith("Penguins stand") and first["energy"] == "still"
+    assert match.load_json(match.SEEN_ACTIONS, {})[first["clip"]["id"]]["moments"][0]["ok"]
+    assert not match._recheck(lines, shots) and len(asked) == 2
+
+
+def test_sheet_can_show_only_one_moment(tmp_path):
+    import subprocess
+    clip = tmp_path / "a.mp4"
+    subprocess.run([match.ffmpeg(), "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=320x240:d=10:r=25", str(clip)], check=True)
+    jpg, spans = match.sheet(clip, 4.0, 7.0)
+    assert jpg and len(spans) == 6 and spans[0][0] == 4.0 and abs(spans[-1][1] - 7.0) < 0.01

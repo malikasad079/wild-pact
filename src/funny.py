@@ -247,6 +247,9 @@ def _from_shots(seed: dict, style: str, idea: dict | None = None, rounds: int = 
             continue
         for x in data["lines"]:
             match.attach(x, by_id[str(x["shot"]).strip()])
+        if match.confirm([by_id[str(x["shot"]).strip()] for x in data["lines"]]):       # a note was wrong: judge the real picture
+            for x in data["lines"]:
+                match.attach(x, by_id[str(x["shot"]).strip()])
         verdict = match.judge(data["lines"])
         for n, score, _ in verdict or []:
             if 1 <= n <= len(data["lines"]):

@@ -64,20 +64,20 @@ _used = {CF_BEST: 0}
 
 
 # ---------------------------------------------------------------- looking at a clip
-def sheet(path: Path) -> tuple[bytes, list[tuple[float, float]]]:
+def sheet(path: Path, start: float = 0.0, end: float | None = None) -> tuple[bytes, list[tuple[float, float]]]:
     """One picture with 6 or 9 numbered frames in time order, and the seconds each frame stands for."""
-    total = max(0.5, duration(path) or 4.0)
-    count = 6 if total <= 15 else 9
+    total = max(0.5, (end or duration(path) or 4.0) - start)
+    count = 6 if end or total <= 15 else 9
     cell = "scale=480:480:force_original_aspect_ratio=decrease:force_divisible_by=2"
     number = ("drawtext=text='%{eif\\:n+1\\:d}':x=8:y=6:fontsize=44:fontcolor=yellow:borderw=4:bordercolor=black"
               ":font='DejaVu Sans'")
-    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-i", str(path), "-vf",
+    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{start:.2f}", "-t", f"{total:.2f}", "-i", str(path), "-vf",
                         f"fps={count / total:.5f},{cell},{number},tile=3x{count // 3}", "-frames:v", "1",
                         "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"], capture_output=True)
     if r.returncode or not r.stdout:
         raise RuntimeError(f"no frames from {path.name}: {r.stderr[-200:]!r}")
     step = total / count
-    return r.stdout, [(i * step, (i + 1) * step) for i in range(count)]
+    return r.stdout, [(start + i * step, start + (i + 1) * step) for i in range(count)]
 
 
 def _question(query: str, count: int, scenery: bool = False) -> str:
@@ -203,6 +203,76 @@ def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[d
             save_json(SEEN_ACTIONS, dict(keep))
             return moments
     return None
+
+
+def _second_question(action: str, count: int) -> str:
+    return f"""These {count} numbered frames come from ONE shot, in time order. Somebody who saw only a few frames wrote:
+"{action}"
+Such notes are often wrong: a moving camera is mistaken for a moving animal, or an action is imagined.
+Compare the frames one by one. Is that exact action visible (the same movement, not only the same animal or place)?
+
+Reply with JSON only:
+{{"frames": "what the animals do in frame 1, 2, 3 ... in a few words each", "shown": true or false,
+ "action": "8-18 words: what the animals really do here, where", "energy": "still | slow | lively"}}"""
+
+
+def _look_again(clip: dict, path: Path, shot: dict) -> dict | None:
+    """The second look's answer, or None when nobody can look."""
+    jpg, spans = sheet(path, shot["start"], shot["end"])
+    for model, url, key in _eyes():
+        if model in _off:
+            continue
+        if model in _used:
+            _used[model] += 1
+        for attempt in range(2):
+            try:
+                data = extract_json(_chat(url, key, model, _second_question(shot["action"], len(spans)), jpg))
+                if isinstance(data.get("shown"), bool):
+                    return data
+            except urllib.error.HTTPError as exc:
+                detail = exc.read()[:400]
+                if exc.code == 429 and b"per minute" in detail and not attempt:
+                    time.sleep(25)
+                    continue
+                if exc.code != 429 or b"per minute" not in detail:
+                    print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
+                    _off[model] = str(exc.code)
+                break
+            except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)
+                print(f"[match] second look at {clip['id']} failed: {str(exc)[:120]}")
+    return None
+
+
+def confirm(shots: list[dict]) -> set[str]:
+    """Look closer at the chosen shots that claim movement, and correct notes that were wrong.
+    Returns the ids whose action changed. Every shot is checked once; the answer is remembered."""
+    from src.footage import download
+    changed = set()
+    for s in shots:
+        if s.get("ok") or s["energy"] != "lively" or is_scenery(s["clip"].get("query", "animal")):
+            continue
+        if not can_see():
+            break
+        try:
+            path = download(s["clip"])
+            data = _look_again(s["clip"], path, s) if path else None
+        except Exception as exc:  # noqa: BLE001
+            print(f"[match] second look skipped: {str(exc)[:120]}")
+            data = None
+        if data is None:
+            continue
+        old, action = s["action"], " ".join(str(data.get("action", "")).split())[:200]
+        s["ok"] = True
+        if not data["shown"] and len(action.split()) >= 3:
+            s.update(action=action, energy=str(data.get("energy", "slow"))[:10])
+            changed.add(s["id"])
+            print(f"[match] second look {s['id']}: NOT '{old}' but '{action}'")
+        memory = load_json(SEEN_ACTIONS, {})
+        for m in memory.get(s["clip"]["id"], {}).get("moments", []):
+            if (m["start"], m["end"]) == (s["start"], s["end"]):
+                m.update(action=s["action"], energy=s["energy"], ok=True)
+        save_json(SEEN_ACTIONS, memory)
+    return changed
 
 
 # ---------------------------------------------------------------- the shots we really have
@@ -404,7 +474,8 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
         used = [str(r["shot"]) for r in rows]
         return [] if max(map(used.count, used)) <= most else [f"no shot more than {most} times: spread the lines over the shots"]
     data, _ = generate_json("You are a careful video editor. Reply with JSON only.", user, 1800, validate=check)
-    given, uses = 0, {s["id"]: 0 for s in shots}
+    taken = [(x["moment"]["clip"]["id"], x["moment"]["start"]) for x in lines if x.get("moment")]
+    given, uses = 0, {s["id"]: taken.count((s["clip"]["id"], s["start"])) for s in shots}
     for r in data["lines"]:
         try:
             line, shot, score = lines[int(r["line"]) - 1], by_id[str(r["shot"])], float(r.get("score", 0))
@@ -427,6 +498,23 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
     return given
 
 
+def _recheck(lines: list[dict], shots: list[dict], keep: bool = False) -> bool:
+    """Second look at the assigned shots. A line whose shot shows something else loses it (`keep`: only the note changes)."""
+    def of(line: dict) -> dict | None:
+        m = line.get("moment")
+        return m and next((s for s in shots if (s["clip"]["id"], s["start"]) == (m["clip"]["id"], m["start"])), None)
+    used = {s["id"]: s for s in map(of, lines) if s}
+    changed = confirm(list(used.values()))
+    for line in lines:
+        s = of(line)
+        if s and s["id"] in changed:
+            if keep:
+                line["moment"]["action"] = s["action"]
+            else:
+                line.pop("moment")
+    return bool(changed) and not keep
+
+
 def align(script: dict, strict: bool = False) -> None:
     """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best.
     `strict` (daily videos): raises NoFootage when a story about one breed could only be told with other dogs."""
@@ -444,7 +532,10 @@ def align(script: dict, strict: bool = False) -> None:
                 shots = []
         if shots:
             # a named breed: the right dog in a calm shot beats a perfect action by a poodle
-            assign(lines, shots, reuse=len(shots) < len(lines) * 1.5, least=0 if breed else MIN_FIT)
+            for _ in range(2):
+                assign(lines, shots, reuse=len(shots) < len(lines) * 1.5, least=0 if breed else MIN_FIT)
+                if not _recheck(lines, shots, keep=bool(breed)):
+                    break
             report(lines)
         if breed and not shots and strict and can_see():
             raise NoFootage(f"too few free clips of the right breed ({breed.group(0)}) for this story")

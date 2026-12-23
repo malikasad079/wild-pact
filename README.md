@@ -82,7 +82,7 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * **Watch first.** A free vision model (Qwen 3.8 on Groq, the same model or Gemma 4 on Cloudflare while Groq is busy)
   looks at numbered frames of each clip and notes every action with its seconds. Clips tagged with an action
   (climbing, running, scratching) are watched first. Results are kept in `data/clip_actions.json`, so a clip is
-  watched once.
+  watched once. Shots that claim movement get a second, closer look before they are used.
 * **Funny Shorts are written from that list**: every line names its shot, and the shot starts at that second. A second
   pass scores each line against its picture; lines that don't match are rewritten or cut.
 * **True stories and your own Studio scripts keep their words** (facts are never changed to fit a clip). Each line gets
