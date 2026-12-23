@@ -98,4 +98,8 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
           if [ -n "$FILE" ] && [ -f "$FILE" ]; then mkdir -p studio/done && git mv "$FILE" studio/done/; fi
-          git add data/ studio/ && git commit -qm "studio: uploaded $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ studio/
+          git commit -qm "studio: uploaded $(date -u +%F)" || { echo "nothing to save"; exit 0; }
+          # main may have moved while the video was made (a merged change): a lost save means the same Short twice
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          echo "::error::the used stories could not be saved"; exit 1

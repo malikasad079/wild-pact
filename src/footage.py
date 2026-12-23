@@ -150,7 +150,7 @@ def search_commons(query: str, portrait: bool) -> list[dict]:
             head, name = url.rsplit("/", 1)
             url = head.replace("/commons/", "/commons/transcoded/") + f"/{name}/{name}.720p.vp9.webm"
         artist = (info.get("extmetadata", {}).get("Artist", {}) or {}).get("value", "Wikimedia Commons")
-        out.append({"id": f"commons-{page.get('pageid')}", "url": url, "w": info.get("width", 0),
+        out.append({"id": f"commons-{page.get('pageid')}", "text": page.get("title", ""), "url": url, "w": info.get("width", 0),
                     "h": info.get("height", 0), "dur": float(info.get("duration", 0) or 0),
                     "credit": re.sub("<[^>]+>", "", artist)[:60], "page": info.get("descriptionurl", ""),
                     "license": lic})
@@ -158,7 +158,7 @@ def search_commons(query: str, portrait: bool) -> list[dict]:
 
 
 PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|child|children|kid|kids|family|father|mother|"
-                    r"dad|mom|human|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
+                    r"dad|mom|human|fitness|workout|gym|athlete|exercise|kettlebell|dumbbell|bodybuilder|muscular|barbell|couple|portrait|tourist|hand|hands|selfie|toy|cartoon|animation|3d|render)\b", re.I)
 
 
 GENERIC = {"baby", "young", "wild", "mother", "closeup", "close", "up", "running", "walking", "flying", "swimming",
@@ -181,11 +181,16 @@ def relevant(clip: dict, query: str) -> bool:
     text = clip.get("text", "").lower().replace("-", " ")
     if not text:
         return clip["id"].startswith("commons-")
+    text = re.sub(r"[_.]", " ", text)
+    if re.search(r"\bgoats?\b", text):
+        text = re.sub(r"\bkids?\b", "", text)               # a kid is a young goat here, not a child
     if PEOPLE.search(text):
         return False
     if FOOD.search(text):                                   # "salmon" must never find sushi
         return False
     words = [w for w in query.lower().split() if w not in GENERIC] or query.lower().split()[:1]
+    if clip["id"].startswith("commons-"):                   # titles come in every language: the picture check decides
+        return True
     animals = [w for w in words if w not in HABITAT]        # "salmon river" needs salmon, not just a river
     return any(w.rstrip("s") in text for w in (animals or words))   # "akita dog" accepts a clip tagged "dog"
 

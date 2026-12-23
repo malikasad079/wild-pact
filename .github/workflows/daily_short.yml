@@ -55,7 +55,7 @@ concurrency:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 45     # two Shorts, ~7-9 min each
+    timeout-minutes: 75     # two Shorts, ~8-14 min each (clips are watched first)
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
@@ -100,7 +100,11 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ studio/ && git commit -qm "data: short $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ studio/
+          git commit -qm "data: short $(date -u +%F)" || { echo "nothing to save"; exit 0; }
+          # main may have moved while the video was made (a merged change): a lost save means the same Short twice
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          echo "::error::the used stories could not be saved"; exit 1
       - name: Make and schedule tomorrow's funny animal Short
         id: funny
         if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' }}
@@ -121,8 +125,10 @@ jobs:
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
             ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 "prev/$n.jpg"
             ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k "prev/$n.mp3"     # to check the music mix
+            ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart "prev/$n.mp4"
             [ -f "output/shorts/$n.json" ] && cp "output/shorts/$n.json" "prev/$n.json"
           done
+          cp data/clip_actions.json prev/ || true     # what the test watched, so it need not be watched again
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
@@ -138,4 +144,8 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ studio/ && git commit -qm "data: funny short $(date -u +%F)" && git push -q || echo "nothing to save"
+          git add data/ studio/
+          git commit -qm "data: funny short $(date -u +%F)" || { echo "nothing to save"; exit 0; }
+          # main may have moved while the video was made (a merged change): a lost save means the same Short twice
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          echo "::error::the used stories could not be saved"; exit 1

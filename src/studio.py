@@ -212,9 +212,11 @@ def teaser_after(path: Path | None) -> str:
     return ""
 
 
-def next_queued(funny: bool) -> tuple[dict, Path] | None:
+def next_queued(funny: bool, skip: set[str] = frozenset()) -> tuple[dict, Path] | None:
     """Hand-written scripts in studio/queue/ go out first, in file-name order (funny ones in the funny slot)."""
     for f in sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []:
+        if f.name in skip:
+            continue
         try:
             script = parse_script(f.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001  (a broken file must never stop the daily Short)
@@ -252,6 +254,9 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None) -> d
     print(f"[studio] {script['title']} ({script['type']}, voice {script['voice']}, mood {mood_for(script)})")
     for x in script.get("lines") or [x for c in script["chapters"] for x in c["lines"]]:
         print(f"   {x['text']}  [{x['footage']}]")
+    if script["type"] != "long":
+        from src.match import align
+        align(script)
     res = render_long(script) if script["type"] == "long" else render_short(script)
     print(f"[studio] rendered {res['video']} ({res['duration']:.1f}s)")
     save_json(Path(res["video"]).with_suffix(".json"), script)

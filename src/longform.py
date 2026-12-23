@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src.common import CONFIG, DATA, ROOT, load_json, save_json, slugify
+from src import match
 from src.llm import LLMError, generate_json
 from src.script import USED, insights_brief, text_problems
 
@@ -292,7 +293,8 @@ def clip_pool(queries: list[str], taken: set[str], size: int = POOL) -> list[dic
                     break
                 path = download(clip)
                 if path and clear_picture(path) and (scenery or _good_clip(path, q)):
-                    pool.append({**clip, "query": q})
+                    seen = match.watch(clip, path, q, allow_groq=False)     # what it does, and when (free, optional)
+                    pool.append({**clip, "query": q, **({"moments": seen} if seen else {})})
                     found += 1
                 else:
                     bad.add(clip["id"])
@@ -314,6 +316,25 @@ def assign_clips(lines: list[dict], pool: list[dict], per_line: int = 3) -> None
         if ranked:
             uses[ranked[0]["id"]] += 1                                        # most lines show only the first one
         last = {c["id"] for c in ranked[:1]}
+
+
+def match_actions(lines: list[dict], pool: list[dict]) -> None:
+    """Put the clip whose action fits the line first, starting at that second. Keeps assign_clips() when it can't."""
+    shots = match.number(pool)
+    if len(shots) < MIN_CLIPS:
+        return
+    try:
+        rows = [{"text": x["text"], "footage": x["footage"]} for x in lines]
+        match.assign(rows, shots, reuse=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[match] chapter keeps its clips by name: {str(exc)[:160]}")
+        return
+    for line, row in zip(lines, rows):
+        m = row.get("moment")
+        if m and m.get("score", 0) >= match.PASS_SCORE:
+            first = {**m["clip"], "window": [m["start"], m["end"]], "at": m.get("at")}
+            line["clips"] = [first, *(c for c in line["clips"] if c["id"] != first["id"])][:3]
+    match.report(rows)
 
 
 def _queued_script() -> tuple[dict, list[list[dict]], Path] | None:
@@ -344,6 +365,10 @@ def make_plan() -> Path:
     script, pools = queued[:2] if queued else write_script()
     for chapter, pool in zip(script["chapters"], pools):
         assign_clips(chapter["lines"], pool)
+        match_actions(chapter["lines"], pool)
+        time.sleep(LLM_PAUSE if pool and pool[0].get("moments") else 0)
+        for c in [*pool, *(c for x in chapter["lines"] for c in x["clips"])]:
+            c.pop("moments", None)                                              # the plan file stays small
         chapter.pop("seeds", None)
     script["intro_clips"] = [p[0] for p in pools[:4]]
     script["outro_clips"] = [p[-1] for p in pools[-3:]]

@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from src.common import CACHE, duration, ffmpeg
+from src.smooth import clean, clean_starts
 
 MODEL_URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx"
 MODEL_SHA = "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
@@ -197,14 +198,42 @@ def usable(track: dict, query: str) -> bool:
     return len(seen) >= max(2, 0.25 * len(track["points"]))
 
 
-def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None) -> dict:
+def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None,
+         window: tuple[float, float] | None = None, at: list[float] | None = None,
+         breaks: list[tuple[float, float]] | None = None) -> dict:
     """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
-    (source pixels; the crop moves from the first to the second position during the shot)."""
+    (source pixels; the crop moves from the first to the second position during the shot).
+    `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them.
+    `at`: [left, right] of the animal doing it, 0..1: with two goats in view, the crop goes to the one that climbs."""
     sw, sh, total = track["w"], track["h"], track["dur"]
     pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
+    unsure = False
+    if at and window:
+        inside = [p for p in pts if window[0] <= p[0] <= window[1]]
+        if inside and not any(c for _, _, c in inside):         # a gorilla, say: the detector doesn't know it
+            sharp = float(np.median([(b[0] + b[2]) / 2 for _, b, _ in inside]))
+            if at[1] - at[0] < 0.1 or abs((at[0] + at[1]) / 2 - sharp) > 0.15:       # two different guesses
+                unsure = True
+                mid = (min(max(at[0], 0.0) + 0.05, sharp) + max(at[1] - 0.05, sharp)) / 2
+                at = [max(0.0, mid - 0.2), min(1.0, mid + 0.2)]
+
+        def steer(p):
+            t, b, c = p
+            if not window[0] <= t <= window[1] or (c and b[0] - 0.08 <= (at[0] + at[1]) / 2 <= b[2] + 0.08):
+                return p                                       # another moment, or the detector has the same animal
+            return t, (at[0], b[1] if c else 0.2, at[1], b[3] if c else 0.85), 0.5
+        pts = [steer(p) for p in pts]
     last = max(0.0, total - dur - 0.1)
     starts = sorted({0.0, last, *(min(last, max(0.0, t - 0.2)) for t, _, _ in pts)})
-    best, best_score = (0.0, pts), -1.0
+    if window:
+        lo = min(last, max(0.0, window[0]))
+        hi = min(last, max(lo, window[1] - dur))
+        starts = sorted({lo, hi, *(s for s in starts if lo <= s <= hi)})
+    if breaks:                                   # never across a freeze, a black moment or a hidden cut in the clip
+        lo, hi = starts[0], starts[-1]
+        near = [s for s in {*starts, *clean_starts(total, dur, breaks)} if clean(s, dur, breaks)]
+        starts = sorted(s for s in near if lo <= s <= hi) or sorted(near, key=lambda s: abs(s - lo))[:1] or starts
+    best, best_score = (starts[0], pts), -1.0
     for s in starts:
         win = [p for p in pts if s - 0.3 <= p[0] <= s + dur + 0.3] or [min(pts, key=lambda p: abs(p[0] - s))]
         score = sum(c * min(1.0, 0.4 + b[3] - b[1]) for _, b, c in win) / len(win)
@@ -213,6 +242,8 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
         if score > best_score + 1e-6:
             best, best_score = (s, win), score
     start, win = best
+    if at and window:                            # frame the animal that acts, not what walks in afterwards
+        win = [p for p in win if window[0] <= p[0] <= window[1]] or win
     seen = [p for p in win if p[2]] or win
     mid = start + dur / 2
     first = [p for p in seen if p[0] <= mid] or seen
@@ -231,7 +262,9 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
     cw, ch = cw / zoom, ch / zoom
     # a full-screen picture beats a strip, so a slightly wide animal may lose a tail or a flank at the edge
     fit = found and h > w and bw > cw * 1.45
-    if fit:                                      # far too wide for 9:16: widen the view over a blurred background
+    if unsure and h > w:                         # show most of the picture rather than a corner without the animal
+        fit, cw, ch = True, min(sw, sh * w / h * 2.5), float(sh)
+    elif fit:                                    # far too wide for 9:16: widen the view over a blurred background
         cw, ch = min(sw, bw * 0.92, sh * w / h * 1.9), float(sh)
     # the camera follows the animal, with a small drift so a still subject never looks like a photo
     (ax, ay), (bx, by) = centre(first), centre(second)
@@ -251,14 +284,24 @@ def filters(p: dict, dur: float, w: int, h: int, grade: str) -> str:
     cw, ch = int(p["cw"]) // 2 * 2, int(p["ch"]) // 2 * 2
     (x0, y0), (x1, y1) = p["path"]
     k = f"min(t/{dur:.3f},1)"
-    crop = f"crop={cw}:{ch}:x='{x0:.1f}+({x1 - x0:.1f})*{k}':y='{y0:.1f}+({y1 - y0:.1f})*{k}'"
+    # The camera glides in steps smaller than one OUTPUT pixel: cut the area it travels, enlarge that, then crop the moving
+    # window (cropping first moved two source pixels at a time, which showed as a jerky picture).
+    def glide(tw: int, th: int) -> str:
+        left, top = int(min(x0, x1)) // 2 * 2, int(min(y0, y1)) // 2 * 2
+        aw = -int(-(max(x0, x1) + cw - left)) // 2 * 2 + 2
+        ah = -int(-(max(y0, y1) + ch - top)) // 2 * 2 + 2
+        s, t = 2 * tw / cw, th / ch                # twice as wide while it moves: half-pixel steps sideways
+        return (f"crop='min({aw},iw-{left})':'min({ah},ih-{top})':{left}:{top},format=yuv444p,"
+                f"scale='max({2 * tw},round(iw*{s:.6f}))':'max({th},round(ih*{t:.6f}))':flags=lanczos,"
+                f"crop={2 * tw}:{th}:x='{(x0 - left) * s:.2f}+({(x1 - x0) * s:.2f})*{k}'"
+                f":y='{(y0 - top) * t:.2f}+({(y1 - y0) * t:.2f})*{k}',scale={tw}:{th}:flags=area")
     end = f"fps=30,{grade},setsar=1,format=yuv420p"
     if not p["fit"]:
-        return f"{crop},scale={w}:{h}:flags=lanczos,{end}"
+        return f"fps=30,{glide(w, h)},{end}"
     fh = min(h, round(w * ch / cw)) // 2 * 2
     # wide blur done small, then scaled up: same look, a fraction of the work
-    return (f"split[a][b];[b]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
-            f"boxblur=12:2,eq=brightness=-0.12,scale={w}:{h}[bg];[a]{crop},scale={w}:{fh}:flags=lanczos[fg];"
+    return (f"fps=30,split[a][b];[b]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
+            f"boxblur=12:2,eq=brightness=-0.12,scale={w}:{h}[bg];[a]{glide(w, fh)}[fg];"
             f"[bg][fg]overlay=0:(H-h)*0.42,{end}")
 
 
