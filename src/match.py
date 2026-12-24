@@ -343,6 +343,20 @@ def action_rank(text: str) -> int:
     return 0 if LIVELY.search(text) else 1 if MILD.search(text) else 2
 
 
+def clip_rank(query: str, text: str, lately: bool, story: bool) -> tuple:
+    """Lowest first. `lately`: shown in the last weeks, so only taken when little else is left. In a story, a clip that
+    shows exactly what is told (macaque + hot + spring) comes before any other view of the animal, even when seen before:
+    on 24 Dec 2026 the snow monkey story used none of the 8 bathing clips, because a long video had planned them."""
+    text, words = text.lower().replace("-", " "), query.lower().split()
+    missing = sum(w.rstrip("s") not in text for w in words)
+    lively, old = action_rank(text), 5 if lately else 0
+    if not story:
+        return lively + old, missing
+    if len(words) >= 3 and not missing:
+        return -1, old, lively
+    return missing + old, lively
+
+
 def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False) -> list[dict]:
     """Watched shots of this animal. Empty when nobody can look or there is too little footage.
     `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip."""
@@ -364,11 +378,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     lately = {cid for cid, t in _seen().items() if t > fresh}
 
     def rank(q: str, clip: dict) -> tuple:
-        text = clip.get("text", "").lower()
-        missing = sum(w.rstrip("s") not in text for w in q.lower().split())
-        lively = action_rank(text)
-        old = 5 if clip["id"] in lately else 0                # shown in the last weeks: only when little else is left
-        return (missing + old, lively) if story else (lively + old, missing)
+        return clip_rank(q, clip.get("text", ""), clip["id"] in lately, story)
     places = [w for w in dict.fromkeys(" ".join(queries).lower().split()) if w in PLACES][:2] if story else []
     pool: list[dict] = []
     tried: set[str] = set()                                   # two searches often find the same clip
@@ -512,7 +522,8 @@ Rules:
 - If a shot shows the action, object or place the line talks about, take that one.
 - If none does, take a calm shot whose mood fits and that does NOT contradict the line (never a sleeping animal while
   the voice says it runs, never an animal eating while the voice says it waits).
-- A shot of a place without an animal is for a line about that place or its weather, once.
+- A shot of a place without an animal is for a line about that place or its weather, once, and never for line 1:
+  the video opens on the animal.
 - The setting must fit the story: no beach, bed or toy in a snow story, no other breed, no puppy for an old dog.
 - {'Prefer a different shot for every line; reuse one only when nothing else fits.' if reuse else 'Use every shot at most once while there are enough shots.'}
 - "score": 10 = the shot shows exactly what is said, 6 = fits the mood and setting, 3 = wrong setting,
@@ -538,6 +549,8 @@ JSON: {{"lines": [{{"line": 1, "shot": "S1", "score": 0-10}}]}}  (all {len(lines
         if int(r["line"]) < 1 or line.get("moment") or score < least:
             continue                                          # a bad fit: that line is searched by name, as before
         animals = [s for s in shots if not is_scenery(s["clip"].get("query", "animal"))]
+        if line is lines[0] and shot not in animals and len(lines) > 1:
+            continue                                          # never open on a landscape: search the animal by name
         if uses[shot["id"]] and shot not in animals and animals:               # a landscape is shown once
             shot = min(animals, key=lambda s: uses[s["id"]])
         before = lines[int(r["line"]) - 2].get("moment") if int(r["line"]) > 1 else None

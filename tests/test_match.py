@@ -301,3 +301,12 @@ def test_sheet_can_show_only_one_moment(tmp_path):
     subprocess.run([match.ffmpeg(), "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=320x240:d=10:r=25", str(clip)], check=True)
     jpg, spans = match.sheet(clip, 4.0, 7.0)
     assert jpg and len(spans) == 6 and spans[0][0] == 4.0 and abs(spans[-1][1] - 7.0) < 0.01
+
+
+def test_the_clip_that_shows_the_story_comes_first():
+    """The snow monkeys of 24 Dec 2026 never got into their bath."""
+    bath = "Japanese macaque, snow monkey, hot-spring, onsen, bathing"
+    rows = [("macaque", "macaque, tree", False), ("macaque hot spring", bath, True), ("macaque hot spring", "macaque, rock", False)]
+    best = min(rows, key=lambda r: match.clip_rank(*r, True))
+    assert best[1] == bath
+    assert match.clip_rank("macaque", "macaque, tree", False, True) < match.clip_rank("macaque", "macaque, tree", True, True)

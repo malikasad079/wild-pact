@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from src.common import CACHE, duration, ffmpeg
+from src.footage import HABITAT
 from src.smooth import clean, clean_starts
 
 MODEL_URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx"
@@ -325,6 +326,8 @@ def opening(shot: Path, query: str) -> float:
     light = min(1.0, max(0.0, (min(float(np.mean(grey)), float(grey[0].mean())) - 40) / 45))   # 40 = night, 85 = day
     depth = min(1.0, float(np.mean([g.std() for g in grey])) / 45)            # flat grey pictures say nothing
     look = 0.3 * light + 0.1 * depth
+    if all(word in HABITAT for word in query.lower().split()):
+        return round(look, 3)                                                # a landscape: people swipe
     if _session() is None or not expects_animal(query):
         return round(0.3 + look, 3)                                          # animal unknown to the detector
     hits = [_detect(f, uw, uh, classes_for(query)) for f in frames]
