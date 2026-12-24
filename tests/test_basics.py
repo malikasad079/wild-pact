@@ -301,6 +301,15 @@ def test_short_captions_stay_still(tmp_path):
         assert len(part) <= LINE_CHARS or " " not in part
 
 
+def test_short_captions_break_between_phrases():
+    from src.render import _short_captions
+    for text, wrong in (("A three-year-old falls 18 feet into a gorilla enclosure.", "18"),
+                        ("Brookfield Zoo, near Chicago, August 1996.", "near")):
+        words = text.split()
+        caps = [words[a:b] for a, b in _short_captions(words)]
+        assert sum(caps, []) == words and wrong not in [c[-1] for c in caps]
+
+
 def test_true_story_numbers_must_be_in_facts():
     from src.story import number_problems
     story = {"kind": "true", "facts": ["The journey was about 2,500 miles", "Six months later, in 1924, he came home"]}
