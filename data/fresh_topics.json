@@ -178,5 +178,86 @@
       "waggle dance",
       "flower field"
     ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Why meerkats use sentinel behavior to protect colonies",
+    "footage": [
+      "meerkat",
+      "sentinel stand",
+      "savanna"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "The chameleon’s lightning‑fast tongue strike mechanics",
+    "footage": [
+      "chameleon",
+      "tongue snap",
+      "rainforest"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Elephant matriarchs leading her herd through drought",
+    "footage": [
+      "elephant",
+      "matriarch lead",
+      "dry savanna"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Crows using tools to extract insects from bark",
+    "footage": [
+      "crow",
+      "tool use",
+      "forest"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Peregrine falcons’ stoop speed compared to a speeding car",
+    "footage": [
+      "falcon",
+      "stoop dive",
+      "cliff"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Bonobo alliances: sharing food to strengthen bonds",
+    "footage": [
+      "bonobo",
+      "food sharing",
+      "jungle"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Dolphins coordinating to herd fish into bubbles",
+    "footage": [
+      "dolphin",
+      "bubble herd",
+      "ocean"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Tiger’s ambush strategy in dense undergrowth",
+    "footage": [
+      "tiger",
+      "ambush",
+      "tropical forest"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Cleaner fish cleaning larger predators without being eaten",
+    "footage": [
+      "cleaner fish",
+      "cleaning",
+      "coral reef"
+    ]
   }
 ]

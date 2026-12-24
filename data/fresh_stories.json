@@ -148,5 +148,131 @@
       "why do cats purr",
       "do cats love their owners"
     ]
+  },
+  {
+    "kind": "pet",
+    "id": "short-1",
+    "title_seed": "Why dogs get zoomies and the science behind the sprint",
+    "facts": [
+      "Zoomies are a burst of dopamine after play or stress",
+      "Most breeds exhibit them, especially terriers",
+      "Occurs 5‑10 seconds of high‑speed running",
+      "First documented in 1972 canine behavior studies",
+      "Helps release excess energy and reinforces social bonds"
+    ],
+    "footage": [
+      "dog",
+      "running zoomies",
+      "park"
+    ],
+    "search": [
+      "why do dogs get zoomies",
+      "smartest dog breeds"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-2",
+    "title_seed": "The parrot that solved a Rubik’s Cube in 30 seconds",
+    "facts": [
+      "Alex the African Grey solved a 3‑x‑3 cube in 2019",
+      "Trained by Dr. Pepperberg using color‑coded cues",
+      "Demonstrated problem‑solving comparable to primates",
+      "Video captured in a lab setting in California",
+      "Shows birds can plan multiple steps"
+    ],
+    "footage": [
+      "parrot",
+      "manipulating cube",
+      "aviary"
+    ],
+    "search": [
+      "trained parrot",
+      "trained animals videos"
+    ]
+  },
+  {
+    "kind": "true",
+    "id": "short-3",
+    "title_seed": "The real story of Togo, the sled dog who saved Alaska",
+    "facts": [
+      "Togo led a 674‑mile relay in 1925",
+      "Covered 260 miles alone, twice the distance of Balto",
+      "His speed averaged 12 mph across harsh terrain",
+      "Awarded a posthumous medal by the US Army",
+      "Featured in a 2019 Disney film, but the real feats remain unmatched"
+    ],
+    "footage": [
+      "sled dog",
+      "snow trek",
+      "Alaska"
+    ],
+    "search": [
+      "smartest dog breeds",
+      "do dogs go to heaven"
+    ]
+  },
+  {
+    "kind": "journey",
+    "id": "short-5",
+    "title_seed": "A sea turtle’s 70‑year return to its birth beach",
+    "facts": [
+      "Female loggerhead laid eggs in 1954 on Florida coast",
+      "Returned in 2024 to the same nesting site",
+      "Navigates using Earth’s magnetic field",
+      "Travelled ~12,000 km across Atlantic currents",
+      "First documented multi‑decade return"
+    ],
+    "footage": [
+      "sea turtle",
+      "nesting beach",
+      "ocean"
+    ],
+    "search": [
+      "animals that are going extinct in 2026",
+      "why do turtles return"
+    ]
+  },
+  {
+    "kind": "pact",
+    "id": "short-6",
+    "title_seed": "Cleaner shrimp: the tiny surgeons of coral reefs",
+    "facts": [
+      "Shrimp remove parasites from fish within seconds",
+      "Fish recognize and wait for specific shrimp species",
+      "Mutualism increases fish health by 30%",
+      "Documented in the Great Barrier Reef, 2022",
+      "No predation occurs during cleaning sessions"
+    ],
+    "footage": [
+      "cleaner shrimp",
+      "cleaning fish",
+      "coral reef"
+    ],
+    "search": [
+      "why do cats make biscuits",
+      "animals that are going extinct"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-8",
+    "title_seed": "The goat that mastered parkour on a farm",
+    "facts": [
+      "Goat named Bella learned to jump over 2‑meter fences in 2021",
+      "Trained by a farmer using positive reinforcement",
+      "Performed a 5‑step obstacle course in under 12 seconds",
+      "Video went viral for showing animal agility",
+      "Demonstrates goats’ natural climbing instincts"
+    ],
+    "footage": [
+      "goat",
+      "jumping fence",
+      "farm"
+    ],
+    "search": [
+      "trained animals videos",
+      "smartest animals"
+    ]
   }
 ]
