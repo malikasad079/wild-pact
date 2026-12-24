@@ -137,6 +137,7 @@ def test_weekly_reads_public_hits(monkeypatch, tmp_path):
     def v(i, title, views): return {"id": i, "snippet": {"title": title}, "statistics": {"viewCount": str(views)}}
     yt = _Yt([v("a", "The Smartest Crow Ever #shorts", 5_000_000), v("b", "An octopus opens a jar", 9_000_000),
               v("c", "A quiet little pond", 900), v("d", "I rescued an abandoned puppy", 8_000_000),
+              v("f", "ROBLOX animal hospital story", 9_500_000),
               v("e", "ये है जानवरों का Doctor", 7_000_000)])
     assert [h["title"] for h in weekly.viral_hits(yt)] == ["An octopus opens a jar", "The Smartest Crow Ever"]
     assert len(weekly.viral_hits(None)) == 2                                   # YouTube silent: the last list stays

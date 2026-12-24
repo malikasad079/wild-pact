@@ -108,6 +108,7 @@ def benchmark() -> dict:
 
 
 HIT_SEARCHES = ("smart animal", "animals helping each other", "true animal story")   # 100 of our 10,000 daily units each
+NOT_REAL = re.compile(r"roblox|minecraft|animal hospital|animation|cartoon|songs?\b|\bkids?\b|nursery|drawing|\bgame\w*|toys?\b", re.I)
 HIT_VIEWS, HIT_DAYS = 1_000_000, 180
 
 
@@ -126,7 +127,7 @@ def viral_hits(yt) -> list[dict]:
             for v in yt.videos().list(part="snippet,statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
                 title = re.sub(r"\s*#\S+", "", v["snippet"]["title"]).strip()
                 views = int(v["statistics"].get("viewCount", 0))
-                if views >= HIT_VIEWS and len(title) >= 12 and _latin(title) and safe([title]):
+                if views >= HIT_VIEWS and len(title) >= 12 and _latin(title) and safe([title]) and not NOT_REAL.search(v["snippet"]["title"]):
                     rows.append({"title": title, "views": views, "channel": v["snippet"].get("channelTitle", ""), "id": v["id"]})
     except Exception as exc:  # noqa: BLE001
         print(f"[weekly] viral hits unavailable, keeping the last list: {exc}")
