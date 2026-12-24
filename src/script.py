@@ -100,7 +100,14 @@ def insights_brief() -> str:
     lines = []
     if data.get("top_titles"):
         lines.append("Titles working for top wildlife channels this week (for style only, never copy): "
-                     + " | ".join(data["top_titles"][:8]))
+                     + " | ".join(data["top_titles"][:4]))
+    hits = load_json(DATA / "viral_hits.json", [])
+    if hits:
+        lines.append("Animal Shorts with millions of views (for style only, never copy): "
+                     + " | ".join(h["title"] for h in hits[:6]))
+    viral = load_json(ROOT / "content" / "viral_lessons.json", {}).get("lessons")
+    if viral:
+        lines.append("What animal Shorts with millions of views have in common: " + " ".join(viral))
     if data.get("top_words"):
         lines.append("Words that appear most in their best titles: " + ", ".join(data["top_words"][:15]))
     tips = _learned().get("tips")
