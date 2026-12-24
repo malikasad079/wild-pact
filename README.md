@@ -95,6 +95,8 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
   the moment that fits it best. If no free clip shows an action, a calm shot that doesn't contradict the line is used.
 * **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story about one breed
   needs 5 clips of that breed. Otherwise the script waits in the queue and the next one goes out.
+* **Queue order** (`studio/queue/`, by file name): stories whose main actions free clips can show come first (bathing
+  monkeys, cats, penguins); the ones nobody filmed for free (a goldfish driving) or with few clips of the breed come last.
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
