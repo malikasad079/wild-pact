@@ -236,20 +236,91 @@ POWER = re.compile(r"^(never|ever|only|first|last|every|still|alone|always|nobod
 
 
 def _word(raw: str, active: bool) -> str:
-    """Submagic-style word: the spoken word pops (yellow, quick scale bounce); numbers and power words stay green."""
+    """The spoken word turns yellow; numbers and power words stay green. Colour only, never size: a word that grows
+    pushes its neighbours sideways and the whole line jumps."""
     w = raw.upper().replace("{", "").replace("}", "")
     core = re.sub(r"[^\w']", "", w)
     if active:
-        return r"{\c&H0000E5FF&\fscx128\fscy128\t(0,110,\fscx110\fscy110)}" + w + r"{\r}"
+        return r"{\c&H0000E5FF&}" + w + r"{\r}"
     if re.search(r"\d", core) or POWER.match(core):
         return r"{\c&H007AFF55&}" + w + r"{\r}"
     return w
 
 
+LINE_CHARS = 18         # capitals that fit across a Short at the caption size
+
+
+def _two_lines(words: list[str]) -> int | None:
+    """Where to break a caption so its two lines are about equally wide (0 = one line is enough, None = too long)."""
+    def width(ws: list[str]) -> int:
+        return len(" ".join(ws))
+    if len(words) == 1 or width(words) <= LINE_CHARS:
+        return 0
+    cut = min(range(1, len(words)), key=lambda k: max(width(words[:k]), width(words[k:])))
+    fits = all(len(part) == 1 or width(part) <= LINE_CHARS for part in (words[:cut], words[cut:]))
+    return cut if fits else None
+
+
+def _short_captions(words: list[str]) -> list[tuple[int, int]]:
+    """Captions of a Short as (first, last + 1) word: whole phrases of up to two lines that stay still while they are
+    spoken. A caption never runs on into the next sentence, except that a tiny one ("Gently.") joins its neighbour."""
+    sentences, first = [], 0
+    for k, word in enumerate(words):
+        if word[-1:] in ".?!" or k == len(words) - 1:
+            sentences.append((first, k + 1))
+            first = k + 1
+    joined: list[tuple[int, int]] = []
+    for a, b in sentences:
+        if joined and min(b - a, joined[-1][1] - joined[-1][0]) <= 2 and _two_lines(words[joined[-1][0]:b]) is not None:
+            joined[-1] = (joined[-1][0], b)
+        else:
+            joined.append((a, b))
+    return [cap for a, b in joined for cap in _phrases(words, a, b)]
+
+
+# words that belong to the next one: a caption never ends on them if it can be helped
+LEANS = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "near", "into", "and", "or", "but",
+         "so", "that", "his", "her", "its", "their", "my", "your", "our", "is", "was", "are", "were", "than", "as",
+         "she", "he", "they", "it", "named", "who", "when", "every", "other", "own"}
+
+
+def _phrases(words: list[str], a: int, b: int) -> list[tuple[int, int]]:
+    """words[a:b] cut into as few captions as fit, at a comma if there is one, never between "18" and "feet"."""
+    def cost(x: int, y: int) -> float:
+        last = words[y - 1].lower()
+        ends = 0 if y == b or last[-1:] in ",;:" else 5 if last in LEANS or last[-1:].isdigit() else 2
+        return 4 + ends + (2 if y - x <= 2 else 0) + (0.05 * abs(y - x - 5))
+
+    best: dict[int, tuple[float, list[tuple[int, int]]]] = {b: (0.0, [])}
+    for x in range(b - 1, a - 1, -1):
+        best[x] = min((cost(x, y) + best[y][0], [(x, y), *best[y][1]]) for y in range(x + 1, b + 1)
+                      if _two_lines(words[x:y]) is not None)
+    return best[a][1]
+
+
+def _short_events(lines: list[Line], offsets: list[float]) -> list[str]:
+    caps = [(off, line.words[a:b], off + (line.words[b][0] if b < len(line.words) else line.dur))
+            for line, off in zip(lines, offsets) for a, b in _short_captions([w[2] for w in line.words])]
+    events = []
+    for n, (off, chunk, end) in enumerate(caps):
+        if n + 1 < len(caps):                      # hold it until the next one starts: no blink between lines
+            following = caps[n + 1][0] + caps[n + 1][1][0][0]
+            end = following if following - end < 0.5 else end
+        cut = _two_lines([c[2] for c in chunk])
+        for j, (ws, _, _) in enumerate(chunk):     # same words, same place: only the yellow moves on
+            until = off + chunk[j + 1][0] if j + 1 < len(chunk) else end
+            text = "".join((r"\N" if k and k == cut else " " if k else "") + _word(c[2], k == j)
+                           for k, c in enumerate(chunk))
+            events.append(f"Dialogue: 0,{_ts(off + ws)},{_ts(until)},Cap,,0,0,0,,{{\\q2}}{text}")
+    return events
+
+
 def captions_ass(lines: list[Line], offsets: list[float], w: int, h: int, out: Path, short: bool,
                  hook_text: str = "", tag: tuple[str, str] | None = None, next_up: str = "") -> None:
-    size = 86 if short else 66
-    margin = 690 if short else 70          # Shorts: inside the middle third, clear of the UI
+    size = 80 if short else 66
+    # Shorts: hung from the top (alignment 8), so the first line is always at the same height, with one line or two;
+    # inside the middle third, clear of the UI
+    align, margin = (8, 1070) if short else (2, 70)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -258,7 +329,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,2,60,60,{margin},1
+Style: Cap,{FONT},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{6 if short else 4},2,{align},60,60,{margin},1
 Style: Tag,{FONT},{46 if short else 34},&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,1,7,60,60,{170 if short else 40},1
 Style: Next,{FONT},{54 if short else 40},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,3,8,70,70,{330 if short else 60},1
 Style: Hook,{FONT},132,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,70,330,1
@@ -269,8 +340,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     events = []
     if short and hook_text:            # huge on-screen hook for the first 2.2 s: stops the scroll on muted phones
         txt = hook_text.upper().replace("{", "").replace("}", "")
-        events.append(r"Dialogue: 1,0:00:00.00,0:00:02.20,Hook,,0,0,0,,"
-                      r"{\fscx70\fscy70\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}" + txt)
+        events.append(r"Dialogue: 1,0:00:00.00,0:00:02.20,Hook,,0,0,0,," + txt)
     if tag:                            # "TRUE STORY / Illustrative footage": honest label, top-left, first 4 s
         big, small = (t.replace("{", "").replace("}", "") for t in tag)
         events.append(f"Dialogue: 2,0:00:00.00,0:00:04.00,Tag,,0,0,0,,{{\\fad(150,300)}}{big.upper()}"
@@ -280,29 +350,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         events.append(f"Dialogue: 2,{_ts(max(2.4, end - 2.6))},{_ts(end + 0.2)},Next,,0,0,0,,"
                       r"{\fad(200,0)\c&H0000E5FF&}NEXT STORY\N{\c&H00FFFFFF&}"
                       + next_up.upper().replace("{", "").replace("}", ""))
-    group = 3 if short else 6
-    for line, off in zip(lines, offsets):
+    if short:
+        events += _short_events(lines, offsets)
+    for line, off in zip(lines, offsets) if not short else ():
         words = line.words
-        starts, i = [], 0
-        while i < len(words):                      # long videos: a caption never runs on into the next sentence
-            starts.append(i)
+        i = 0
+        while i < len(words):                      # a caption never runs on into the next sentence
             end_s = next((k + 1 for k in range(i, len(words)) if words[k][2][-1:] in ".?!"), len(words))
             rest = end_s - i                       # the words left in this sentence, split evenly: no lone last word
-            i += group if short else -(-rest // -(-rest // group))
-        for i, after in zip(starts, starts[1:] + [len(words)]):
-            chunk = words[i:after]
-            start = off + chunk[0][0]
+            after = i + -(-rest // -(-rest // 6))
             end = off + (words[after][0] if after < len(words) else line.dur)
-            for j, (ws, we, _) in enumerate(chunk):          # highlight the word being spoken
-                ws_abs = off + ws
-                we_abs = off + (chunk[j + 1][0] if j + 1 < len(chunk) else (end - off))
-                text = " ".join(_word(c[2], k == j) for k, c in enumerate(chunk)) if short else \
-                    " ".join(c[2] for c in chunk)
-                events.append(f"Dialogue: 0,{_ts(ws_abs)},{_ts(we_abs)},Cap,,0,0,0,,{text}")
-                if not short:
-                    break
-            if not short:
-                events[-1] = f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,," + " ".join(c[2] for c in chunk)
+            events.append(f"Dialogue: 0,{_ts(off + words[i][0])},{_ts(end)},Cap,,0,0,0,,"
+                          + " ".join(w[2] for w in words[i:after]))
+            i = after
     out.write_text(head + "\n".join(events) + "\n", encoding="utf-8")
 
 
@@ -454,11 +514,13 @@ def story_tag(script: dict) -> tuple[str, str] | None:
 
 
 def _punctuated(lines: list[Line]) -> list[Line]:
-    """Long-video captions: the voice returns bare words; put the script's own punctuation back."""
+    """Captions: the voice returns bare words; put the script's own punctuation back."""
     for ln in lines:
         written = ln.text.split()
-        if len(written) == len(ln.words):
-            ln.words = [(a, b, w) for (a, b, _), w in zip(ln.words, written)]
+        sizes = [len(w.split()) for _, _, w in ln.words]          # "18 feet" can come back as one word
+        if len(written) == sum(sizes) and all(sizes):
+            rest = iter(written)
+            ln.words = [(a, b, " ".join(next(rest) for _ in range(n))) for (a, b, _), n in zip(ln.words, sizes)]
     return lines
 
 
@@ -513,7 +575,7 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
-    lines = _one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0))
+    lines = _punctuated(_one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0)))
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
     if script.get("visual") == "illustrated":
         from src.illustrate import build_scenes
