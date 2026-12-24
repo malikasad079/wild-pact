@@ -94,8 +94,9 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
   pass scores each line against its picture; lines that don't match are rewritten or cut.
 * **True stories and your own Studio scripts keep their words** (facts are never changed to fit a clip). Each line gets
   the moment that fits it best. If no free clip shows an action, a calm shot that doesn't contradict the line is used.
-* **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story about one breed
-  needs 5 clips of that breed. Otherwise the script waits in the queue and the next one goes out.
+* **Wrong clips stay out.** Other species, lifeless animals, and lab or cage footage are left out (`match.suits`).
+* **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story
+  needs 5 different clips of its animal (or breed). Otherwise the script waits in the queue and the next one goes out.
 * **Queue order** (`studio/queue/`, by file name): stories whose main actions free clips can show come first (bathing
   monkeys, cats, penguins); the ones nobody filmed for free (a goldfish driving) or with few clips of the breed come last.
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
