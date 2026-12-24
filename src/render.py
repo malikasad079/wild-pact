@@ -9,8 +9,11 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+import numpy as np
 
 from src import framing, look as looks
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
@@ -18,7 +21,7 @@ from src.footage import download, find_clips, mark_used
 from src.smooth import FPS, SLOWEST, breaks
 from src.soundtrack import mood_for
 from src.vision import shows_animal
-from src.voice import KOKORO, LONG_PACE, TAKE, Line, narrate, pauses
+from src.voice import KOKORO, LONG_PACE, RATE, TAKE, Line, _read, narrate, pauses
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
@@ -464,38 +467,63 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
                   level=float(mcfg.get("sfxLevel", 0.30)), style=look["sound"] if look else "whoosh")
         extra_in = ["-i", str(workdir / "music.wav"), "-i", str(workdir / "sfx.wav")]
         mvol = float(mcfg.get("level", 0.17) if short else mcfg.get("longLevel", 0.13))
-        af = (f"[1:a]{VOICE_TONE},volume=1.0,asplit=2[v][key];"
-              "[2:a]volume=0.16,lowpass=f=9000[a];"
+        af = (f"[0:a]{VOICE_TONE},volume=1.0,asplit=2[v][key];"
+              "[1:a]volume=0.16,lowpass=f=9000[a];"
               "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.35[n];"
-              f"[3:a]volume={mvol},equalizer=f=2500:t=q:w=1.2:g=-4[mraw];"     # carve room for the voice
+              f"[2:a]volume={mvol},equalizer=f=2500:t=q:w=1.2:g=-4[mraw];"     # carve room for the voice
               "[mraw][key]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350:makeup=1[m];"
-              "[4:a]volume=1.0[fx];"
+              "[3:a]volume=1.0[fx];"
               "[v][a][n][m][fx]amix=inputs=5:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
     else:
-        af = (f"[1:a]{VOICE_TONE},volume=1.0[v];"
-              "[2:a]volume=0.16,lowpass=f=9000[a];"
+        af = (f"[0:a]{VOICE_TONE},volume=1.0[v];"
+              "[1:a]volume=0.16,lowpass=f=9000[a];"
               "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
               "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
+    # The sound is mixed on its own and then copied in. Mixed in the same pass as the picture, ffmpeg 8 loses whole
+    # seconds of it whenever the picture is slow to encode.
+    sound = workdir / "sound.m4a"
+    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(voice), "-i", str(amb), *extra_in, "-filter_complex", af,
+         "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(sound)])
     out.parent.mkdir(parents=True, exist_ok=True)
-    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb), *extra_in, *frame_in,
-         "-filter_complex", f"[0:v]{vf.replace('[frame]', f'[{3 + len(extra_in) // 2}:v]')}[vid];{af}", "-map", "[vid]", "-map", "[out]",
+    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(sound), *frame_in,
+         "-filter_complex", f"[0:v]{vf.replace('[frame]', '[2:v]')}[vid]", "-map", "[vid]", "-map", "1:a",
          "-t", f"{total + (0.15 if short else 1.5):.3f}", "-r", "30",
          "-c:v", "libx264", "-preset", os.getenv("X264_PRESET", "medium"), "-crf", "19", "-pix_fmt", "yuv420p",
-         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+         "-profile:v", "high", "-c:a", "copy", "-movflags", "+faststart", str(out)])
+    return out
+
+
+def sound_problems(video: Path, total: float) -> list[str]:
+    """Is the finished video's sound complete? Lost pieces leave no silence to detect: the sound that is left is
+    simply shorter than the narration (`total` seconds)."""
+    try:
+        heard = _read(video)
+    except subprocess.CalledProcessError:
+        return ["the video has no sound"]
+    out = []
+    if len(heard) / RATE < total - 0.3:
+        out.append(f"{total - len(heard) / RATE:.1f}s of the sound is missing")
+    step = RATE // 10
+    loud = np.sqrt((heard[:len(heard) // step * step].reshape(-1, step) ** 2).mean(1)) > 0.003        # -50 dB
+    quiet = longest = 0
+    for x in loud:
+        quiet = 0 if x else quiet + 1
+        longest = max(longest, quiet)
+    if longest >= 10:                                        # music, air and nature sound never stop for a second
+        out.append(f"the sound is silent for {longest / 10:.1f}s")
     return out
 
 
 def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6,
                   window: tuple[int, int, int, int] | None = None) -> list[str]:
-    """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black.
+    """Reject a render before upload if the narration has a dead gap, sound is missing or the picture freezes / goes black.
     `window`: where the picture is (x, y, w, h), so a still frame around it does not count as a freeze."""
-    import re
-    import subprocess
     problems = []
     total = duration(voice)
     for start, dur in pauses(voice, max_pause):
         if start < total - 0.8:                              # ignore the very end
             problems.append(f"narration silent {dur:.1f}s at {start:.1f}s")
+    problems += sound_problems(video, total)
     crop = "crop={2}:{3}:{0}:{1},".format(*window) if window else ""
     r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", crop + "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
                         "-an", "-f", "null", "-"], capture_output=True, text=True, errors="replace")
