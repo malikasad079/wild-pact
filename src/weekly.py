@@ -35,7 +35,10 @@ BAIT = re.compile(r"\b(rescu\w*|abandon\w*|stray\w*|distress\w*|suffer\w*|injur\
 # YouTube's own help pages: publish time, upload frequency and tags do not decide long-term reach, and "subscribe"
 # lines break the loop. A script cannot act on such tips, so they never reach the writer.
 NOT_A_SCRIPT_TIP = re.compile(r"\b(UTC|hashtags?|tags?|publish\w*|upload\w*|post(?:ing|ed)? (?:time|at|on|daily)|schedul\w*|"
-                              r"subscrib\w*|call[- ]to[- ]action|CTA)\b", re.I)
+                              r"subscrib\w*|call[- ]to[- ]action|CTA)\b"
+                              # and these break our own script rules (slow "did you know" hooks, length, banned words)
+                              r"|did you know|have you ever|\b\d+ (?:seconds|words) total|under \d+ (?:seconds|words)|"
+                              r"explained|rescued?|educational", re.I)
 
 
 def safe(texts) -> list[str]:
