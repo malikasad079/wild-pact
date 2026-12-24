@@ -88,5 +88,95 @@
       "huddling",
       "ice floe"
     ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Crows using tools to access food",
+    "footage": [
+      "crow",
+      "tool use",
+      "urban park"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Peregrine falcons' high‑speed dive mechanics",
+    "footage": [
+      "falcon",
+      "stoop dive",
+      "cliffside"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Octopuses solving puzzle boxes",
+    "footage": [
+      "octopus",
+      "puzzle box",
+      "coral reef"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Elephants cooperating to dig water holes",
+    "footage": [
+      "elephant",
+      "digging",
+      "savanna"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Lionesses coordinating night hunts",
+    "footage": [
+      "lioness",
+      "coordinated chase",
+      "grassland"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Ravens planning food caches for future shortages",
+    "footage": [
+      "raven",
+      "caching",
+      "forest"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Meerkats teaching pups to handle scorpions",
+    "footage": [
+      "meerkat",
+      "scorpion",
+      "desert"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Tiger stealth tactics in dense jungle",
+    "footage": [
+      "tiger",
+      "stalking",
+      "jungle"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Dolphins using sponges as tools",
+    "footage": [
+      "dolphin",
+      "sponge",
+      "coastal water"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Bees communicating food sources via waggle dance",
+    "footage": [
+      "bee",
+      "waggle dance",
+      "flower field"
+    ]
   }
 ]
