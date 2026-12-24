@@ -483,11 +483,11 @@ PAPER = "#FBF8F1"
 def write_text(look: dict, lines: list, offsets: list[float], out: Path, hook_text: str = "",
                tag: tuple[str, str] | None = None, next_up: str = "") -> None:
     """Everything that is written on the Short, as one ASS file."""
-    from src.render import _phrases
+    from src.render import timed_captions
     caps = Captions(look)
     total = offsets[-1] + lines[-1].dur
     events = label_events(look, tag, next_up, total, hook_text) + opening_events(look, hook_text)
-    groups = _phrases(lines, offsets, caps.two_lines)
+    groups = timed_captions(lines, offsets, caps.two_lines)
     if groups:
         off, chunk, _ = groups[0]
         events += caps.strip(off + chunk[0][0], groups[-1][2])

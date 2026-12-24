@@ -247,7 +247,7 @@ def _word(raw: str, active: bool) -> str:
     return w
 
 
-LINE_CHARS = 16         # capitals that fit across a Short at the caption size
+LINE_CHARS = 18         # capitals that fit across a Short at the caption size
 
 
 def _two_lines(words: list[str]) -> int | None:
@@ -276,18 +276,30 @@ def _short_captions(words: list[str], two_lines=_two_lines) -> list[tuple[int, i
             joined[-1] = (joined[-1][0], b)
         else:
             joined.append((a, b))
-    out = []
-    for a, b in joined:
-        for parts in range(1, b - a + 1):          # as few captions as fit, evenly filled: no lone last word
-            edges = [a + (b - a) * p // parts for p in range(parts + 1)]
-            chunks = list(zip(edges, edges[1:]))
-            if all(two_lines(words[x:y]) is not None for x, y in chunks):
-                break
-        out += chunks
-    return out
+    return [cap for a, b in joined for cap in _phrases(words, a, b, two_lines)]
 
 
-def _phrases(lines: list[Line], offsets: list[float], two_lines=_two_lines) -> list[tuple[float, list, float]]:
+# words that belong to the next one: a caption never ends on them if it can be helped
+LEANS = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "near", "into", "and", "or", "but",
+         "so", "that", "his", "her", "its", "their", "my", "your", "our", "is", "was", "are", "were", "than", "as",
+         "she", "he", "they", "it", "named", "who", "when", "every", "other", "own"}
+
+
+def _phrases(words: list[str], a: int, b: int, two_lines=_two_lines) -> list[tuple[int, int]]:
+    """words[a:b] cut into as few captions as fit, at a comma if there is one, never between "18" and "feet"."""
+    def cost(x: int, y: int) -> float:
+        last = words[y - 1].lower()
+        ends = 0 if y == b or last[-1:] in ",;:" else 5 if last in LEANS or last[-1:].isdigit() else 2
+        return 4 + ends + (2 if y - x <= 2 else 0) + (0.05 * abs(y - x - 5))
+
+    best: dict[int, tuple[float, list[tuple[int, int]]]] = {b: (0.0, [])}
+    for x in range(b - 1, a - 1, -1):
+        best[x] = min((cost(x, y) + best[y][0], [(x, y), *best[y][1]]) for y in range(x + 1, b + 1)
+                      if two_lines(words[x:y]) is not None)
+    return best[a][1]
+
+
+def timed_captions(lines: list[Line], offsets: list[float], two_lines=_two_lines) -> list[tuple[float, list, float]]:
     """(start of the line, words, end on the video's clock) of every caption, without a blink in between."""
     caps = [(off, line.words[a:b], off + (line.words[b][0] if b < len(line.words) else line.dur))
             for line, off in zip(lines, offsets) for a, b in _short_captions([w[2] for w in line.words], two_lines)]
@@ -302,7 +314,7 @@ def _phrases(lines: list[Line], offsets: list[float], two_lines=_two_lines) -> l
 
 def _short_events(lines: list[Line], offsets: list[float]) -> list[str]:
     events = []
-    for off, chunk, end in _phrases(lines, offsets):
+    for off, chunk, end in timed_captions(lines, offsets):
         cut = _two_lines([c[2] for c in chunk])
         for j, (ws, _, _) in enumerate(chunk):     # same words, same place: only the yellow moves on
             until = off + chunk[j + 1][0] if j + 1 < len(chunk) else end
@@ -541,8 +553,10 @@ def _punctuated(lines: list[Line]) -> list[Line]:
     """Captions: the voice returns bare words; put the script's own punctuation back."""
     for ln in lines:
         written = ln.text.split()
-        if len(written) == len(ln.words):
-            ln.words = [(a, b, w) for (a, b, _), w in zip(ln.words, written)]
+        sizes = [len(w.split()) for _, _, w in ln.words]          # "18 feet" can come back as one word
+        if len(written) == sum(sizes) and all(sizes):
+            rest = iter(written)
+            ln.words = [(a, b, " ".join(next(rest) for _ in range(n))) for (a, b, _), n in zip(ln.words, sizes)]
     return lines
 
 
