@@ -104,6 +104,7 @@ def test_retention_query():
 
 def test_tips_a_script_cannot_use_are_dropped():
     assert weekly.script_tips(["Publish shorts between 11:00 and 14:00 UTC", "Add a call-to-action", "Use 3 hashtags",
+                               'Ask a fact question ("Did you know crows remember faces?")', "Keep narration under 12 seconds total",
                                "Open on the animal's face"]) == ["Open on the animal's face"]
 
 
