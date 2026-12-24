@@ -311,5 +311,31 @@
       "title": "off"
     },
     "video_id": "wG-lW7DJu4w"
+  },
+  {
+    "type": "short",
+    "topic": "dog-zoomies",
+    "theme": null,
+    "kind": "funny",
+    "format": "funny_ready_deadpan_doc",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Dog Zoomies: Surf, Sand, and Sudden Sprints 🐾😂",
+    "created": "2026-12-24T22:59:33.863307+00:00",
+    "look": {
+      "layout": "bands",
+      "palette": "sand",
+      "font": "titan-one",
+      "captions": "bar",
+      "opening": "hollow",
+      "change": "sweep",
+      "grade": "film",
+      "pattern": "grid",
+      "sound": "tick",
+      "lead": "bells",
+      "pace": 0.86,
+      "group": "funny",
+      "title": "off"
+    },
+    "video_id": "pzHUSs9QH0Y"
   }
 ]

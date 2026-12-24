@@ -1,4 +1,158 @@
 {
+  "pixabay-20552": {
+    "t": 1798152947,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.38,
+        "action": "Dog runs along the wet sand at the water's edge on the beach",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "ok": true
+      },
+      {
+        "start": 6.38,
+        "end": 12.76,
+        "action": "Dog runs through the shallow surf and waves on the beach",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ]
+      }
+    ]
+  },
+  "pixabay-222837": {
+    "t": 1798152940,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.7,
+        "action": "Puppy stands in grass, head turned to the right, looking forward",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 4.7,
+        "end": 11.76,
+        "action": "Puppy faces forward, looking directly at the camera with head still",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.5
+        ]
+      },
+      {
+        "start": 11.76,
+        "end": 14.11,
+        "action": "Puppy turns head back to the right, looking away from camera",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "pixabay-320471": {
+    "t": 1798152904,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.85,
+        "action": "Puppy lies in a fluffy bed, head down, resting quietly",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.6
+        ]
+      },
+      {
+        "start": 7.85,
+        "end": 11.78,
+        "action": "Puppy sits up in the bed, looking forward with alert ears",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 11.78,
+        "end": 15.7,
+        "action": "Puppy sits upright in the bed, looking to the right",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 15.7,
+        "end": 19.63,
+        "action": "Puppy lies down in the bed, head lowered towards the blanket",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.8
+        ]
+      },
+      {
+        "start": 19.63,
+        "end": 23.56,
+        "action": "Puppy sits up in the bed, looking to the right",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 23.56,
+        "end": 27.48,
+        "action": "Puppy lies down in the bed, head resting on the blanket",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.7
+        ]
+      },
+      {
+        "start": 27.48,
+        "end": 31.41,
+        "action": "Puppy lies down in the bed, head lowered to the right",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.8
+        ]
+      },
+      {
+        "start": 31.41,
+        "end": 35.34,
+        "action": "Puppy lies in the bed, head turned away to the right",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-109611": {
+    "t": 1798152882,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
   "pixabay-112876": {
     "t": 1798152636,
     "by": "qwen3.8-27b",
@@ -669,14 +823,9 @@
       {
         "start": 0.0,
         "end": 7.1,
-        "action": "Husky runs away from the camera through tall dry grass and snow",
-        "energy": "lively"
-      },
-      {
-        "start": 7.1,
-        "end": 14.1,
-        "action": "Husky sits in the snowy field, looking back toward the camera",
-        "energy": "still"
+        "action": "Dog runs towards the camera from the right side of the field",
+        "energy": "lively",
+        "ok": true
       }
     ]
   },
@@ -688,7 +837,8 @@
         "start": 2.1,
         "end": 6.4,
         "action": "Dog lowers head to lick the stick, then lifts head quickly",
-        "energy": "lively"
+        "energy": "lively",
+        "ok": true
       },
       {
         "start": 6.4,
@@ -711,20 +861,9 @@
       {
         "start": 0.0,
         "end": 14.0,
-        "action": "Multiple dogs run and play in the snow near a green tire",
-        "energy": "lively"
-      },
-      {
-        "start": 14.0,
-        "end": 28.0,
-        "action": "A black dog runs across the snow while others play in the distance",
-        "energy": "lively"
-      },
-      {
-        "start": 28.0,
-        "end": 42.0,
-        "action": "A group of dogs stands and moves slowly in the snowy yard",
-        "energy": "slow"
+        "action": "Dogs stand and walk slowly in a snowy yard near a tire",
+        "energy": "slow",
+        "ok": true
       }
     ]
   },
@@ -735,14 +874,9 @@
       {
         "start": 0.0,
         "end": 4.3,
-        "action": "A white dog runs along the wet sand at the water's edge",
-        "energy": "lively"
-      },
-      {
-        "start": 4.3,
-        "end": 8.5,
-        "action": "The dog continues running along the shoreline near the breaking waves",
-        "energy": "lively"
+        "action": "A white dog stands still on the wet sand at the water's edge",
+        "energy": "still",
+        "ok": true
       }
     ]
   },
@@ -874,13 +1008,15 @@
         "start": 0.0,
         "end": 5.4,
         "action": "a golden dog runs through the shallow water towards the camera, splashing water around its legs",
-        "energy": "lively"
+        "energy": "lively",
+        "ok": true
       },
       {
         "start": 5.4,
         "end": 10.8,
         "action": "the golden dog continues running through the water towards the camera with a wide open mouth",
-        "energy": "lively"
+        "energy": "lively",
+        "ok": true
       },
       {
         "start": 10.8,
