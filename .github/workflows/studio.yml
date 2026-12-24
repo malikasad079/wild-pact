@@ -77,13 +77,12 @@ jobs:
           if [ "$MODE" = "auto" ] || [ "$MODE" = "all" ]; then want=true
           elif [ "$MODE" != "off" ] && { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^scenes: *(auto|all)|\[scene:'; then want=true; fi
           echo "want=$want" >> "$GITHUB_OUTPUT"
-          echo "cpu=$(lscpu | grep -E 'Model name|Flags' | sha1sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
-      - name: Picture engine (built once per kind of CPU)
+      - name: Picture engine (kept, in case its download disappears)
         if: steps.ai.outputs.want == 'true'
         uses: actions/cache@v4
         with:
-          path: ~/.cache/wild-pact-scenes/sd-cli
-          key: scene-engine-${{ steps.ai.outputs.cpu }}-${{ hashFiles('scripts/get_scene_model.sh') }}
+          path: ~/.cache/wild-pact-scenes/engine
+          key: scene-engine-${{ hashFiles('scripts/get_scene_model.sh') }}
       - name: Picture model
         if: steps.ai.outputs.want == 'true'
         run: bash scripts/get_scene_model.sh

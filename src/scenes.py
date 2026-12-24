@@ -34,7 +34,7 @@ def home() -> Path:
 
 def _files() -> dict[str, Path]:
     h = home()
-    exe = h / ("sd-cli.exe" if os.name == "nt" else "sd-cli")
+    exe = h / "engine" / ("sd-cli.exe" if os.name == "nt" else "sd-cli")
     return {"exe": exe, "model": h / "model.gguf", "llm": h / "text.gguf", "vae": h / "vae.safetensors"}
 
 
