@@ -517,8 +517,10 @@ def _punctuated(lines: list[Line]) -> list[Line]:
     """Captions: the voice returns bare words; put the script's own punctuation back."""
     for ln in lines:
         written = ln.text.split()
-        if len(written) == len(ln.words):
-            ln.words = [(a, b, w) for (a, b, _), w in zip(ln.words, written)]
+        sizes = [len(w.split()) for _, _, w in ln.words]          # "18 feet" can come back as one word
+        if len(written) == sum(sizes) and all(sizes):
+            rest = iter(written)
+            ln.words = [(a, b, " ".join(next(rest) for _ in range(n))) for (a, b, _), n in zip(ln.words, sizes)]
     return lines
 
 
