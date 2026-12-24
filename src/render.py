@@ -75,8 +75,9 @@ def _good_clip(path: Path, query: str) -> bool:
 
 def _worth_showing(clip: dict, path: Path, query: str) -> bool:
     """A clip found by name only: its tags must name this animal, and it must not be nearly black."""
-    from src.longform import clear_picture, right_animal
-    return (clip["id"].startswith("commons-") or right_animal(clip, query)) and clear_picture(path)
+    from src.longform import clear_picture, right_animal, unfit
+    named = not unfit(clip, query) if clip["id"].startswith("commons-") else right_animal(clip, query)
+    return named and clear_picture(path)
 
 
 def _too_dark(shot: Path) -> bool:
