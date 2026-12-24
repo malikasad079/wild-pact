@@ -10,6 +10,7 @@ import base64
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from src.common import CONFIG, ROOT
@@ -240,6 +241,26 @@ def video_status(video_id: str) -> str:
     """uploaded | processed | failed | rejected | deleted, or 'missing' if YouTube does not know the video."""
     items = client().videos().list(part="status", id=video_id).execute().get("items", [])
     return items[0]["status"]["uploadStatus"] if items else "missing"
+
+
+def scheduled_for(video_id: str) -> datetime:
+    """When a private, scheduled video goes public. Raises for any other video: only those may be replaced."""
+    items = client().videos().list(part="status", id=video_id).execute().get("items", [])
+    at = items[0]["status"].get("publishAt") if items else None
+    if not at or items[0]["status"].get("privacyStatus") != "private":
+        raise RuntimeError(f"{video_id} is not a scheduled video, nothing is replaced")
+    return datetime.fromisoformat(at.replace("Z", "+00:00"))
+
+
+def hold_back(video_id: str) -> None:
+    """Cancel a scheduled video's publishing: it stays on the channel as private, nothing is deleted."""
+    yt = client()
+    yt.videos().update(part="status", body={"id": video_id, "status": {
+        "privacyStatus": "private", "selfDeclaredMadeForKids": CONFIG["madeForKids"]}}).execute()
+    left = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    if left.get("publishAt") or left.get("privacyStatus") != "private":
+        raise RuntimeError(f"{video_id} is still scheduled: set it to private by hand in YouTube Studio")
+    print(f"[upload] {video_id} will not go public any more (kept as private)")
 
 
 def published_since(hours: float, max_seconds: int, min_seconds: int = 0) -> list[dict]:

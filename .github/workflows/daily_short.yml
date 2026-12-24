@@ -34,6 +34,10 @@ on:
         description: "Upload even if today's Short already exists"
         type: boolean
         default: false
+      replace:
+        description: "Optional id of a scheduled Short to replace (it stays on the channel as private)"
+        type: string
+        default: ""
       funny:
         description: "Which Shorts: both (default), story only, or funny only"
         type: choice
@@ -87,12 +91,14 @@ jobs:
         env:
           TOPIC: ${{ inputs.topic }}
           STORY: ${{ inputs.story }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           ARGS=(--short)
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
           [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
           [ -n "$TOPIC" ] && ARGS+=(--topic "$TOPIC")
           [ -n "$STORY" ] && ARGS+=(--story "$STORY")
+          [ -n "$REPLACE" ] && ARGS+=(--replace "$REPLACE")
           [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
       - name: Save memory after the story Short
