@@ -24,6 +24,22 @@ from src.script import GENZ, SYSTEM, USED, insights_brief, pick_voice, text_prob
 STORIES = ROOT / "content" / "stories.json"
 FRESH = DATA / "fresh_stories.json"
 BEATS = ["hook", "setup", "struggle", "turn", "payoff"]
+# How the same five beats are told. Each new story takes one the last ones did not use (data/used_topics.json: angle).
+ANGLES = {
+    "straight": "Tell it in order, close to the animal, like a friend telling you what happened.",
+    "ending_first": "Start from the ending: the hook shows how it ended, then go back and tell how it came to that.",
+    "mystery": "Tell it as a mystery: the hook is an unanswered question about what the animal does, and the reason is only "
+               "revealed in the turn.",
+    "witness": "Tell it through the people or animals who saw it: what they expected, and what they saw instead. Only "
+               "witnesses that are in the facts, otherwise 'you' as the one watching.",
+    "clock": "Tell it against the clock: every line moves time forward (hours, days, seasons), using only times in the facts.",
+    "letter": "Speak directly to the animal as 'you', like a short letter to it, from the hook to the payoff.",
+    "odds": "Tell it as a list of everything that was against the animal, one obstacle per line, until the turn breaks the "
+            "pattern.",
+    "small_detail": "Build it around one small detail from the facts: it opens the story, returns in the middle and gets its "
+                    "full meaning in the payoff.",
+    "myth": "Open with what people believe about this animal, then let the story take that belief apart line by line.",
+}
 STORY_WORDS = (85, 110)            # ~34-42 s: room for an arc, still inside the length that worked for us
 STORY_MIN, STORY_MAX = 78, 120
 PASS = {"hook": 8, "arc": 8, "emotion": 7, "accuracy": 8}
@@ -36,6 +52,12 @@ STORY_SYSTEM = SYSTEM + (
     "are given: never add names, dates, numbers, quotes or events that are not in them. Telling it vividly is fine; "
     "inventing is not."
 ) + GENZ
+
+
+def pick_angle() -> str:
+    from src.look import least_recent
+    used = [u["angle"] for u in load_json(USED, []) if u.get("angle")]
+    return least_recent(ANGLES, used, random.Random())
 
 
 def _bank() -> dict:
@@ -119,7 +141,7 @@ def footage_problems(d: dict, seeds: list[str]) -> list[str]:
     return p
 
 
-def _prompt(story: dict, extra: str) -> str:
+def _prompt(story: dict, extra: str, angle: str = "straight") -> str:
     true = story["kind"] in REAL
     facts = "\n".join(f"- {f}" for f in story["facts"])
     return f"""Write a YouTube Short that tells ONE animal story (34-42 seconds read aloud).
@@ -127,6 +149,9 @@ Story: {story['title_seed']}
 {'TRUE STORY. The only facts you may use' if true else 'Real species behaviour. Facts to build on'}:
 {facts}
 Footage: real stock clips of the same species, found by search: {', '.join(story['footage'])}
+
+Way of telling: {ANGLES[angle]}
+It must be recognisable in every line, inside the structure below; the facts stay exactly as they are.
 
 First brainstorm 5 very different hooks in "hook_options" (a shocking number, a cliffhanger moment, a mystery,
 an emotional line, a bold claim, a "POV:" line), then use the single strongest one as the hook line.
@@ -291,10 +316,11 @@ def on_story_problems(d: dict, story: dict) -> list[str]:
 
 def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 3) -> dict:
     story = story or pick_story()
-    best, best_review, notes = None, None, ""
+    best, best_review, notes, angle = None, None, "", pick_angle()
+    print(f"[story] way of telling: {angle}")
     for r in range(rounds):
         try:
-            data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes), 2500,
+            data, provider = generate_json(STORY_SYSTEM, _prompt(story, extra + notes, angle), 2500,
                                            validate=lambda d: _story_problems(d) + footage_problems(d, story["footage"])
                                            + on_story_problems(d, story) + number_problems(d, story))
         except LLMError as exc:                    # free tier busy: a clean earlier draft beats no video today
@@ -328,7 +354,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     if best_review.get("policy_risks"):
         raise LLMError(f"story '{story['id']}' still has policy risks after {rounds} drafts: {best_review['policy_risks']}")
     true = story["kind"] in REAL
-    data.update({"kind": story["kind"], "topic": story["id"], "format": "story_" + story["kind"],
+    data.update({"kind": story["kind"], "topic": story["id"], "angle": angle, "format": "story_" + story["kind"],
                  "voice": pick_voice(), "footage_seed": story["footage"], "provider": provider, "type": "short",
                  "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),

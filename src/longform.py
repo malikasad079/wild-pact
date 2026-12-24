@@ -225,12 +225,14 @@ LOOKALIKES = {
     "dog": r"wolf|wolves|fox(?:es)?|seals?|prairie", "horse": r"zebras?|seahorses?|donkeys?", "tortoise": r"sea turtles?|pandas?",
     "whale": r"div(?:er|ers|ing)|scuba", "dolphin": r"div(?:er|ers|ing)|scuba|shows?|dolphinarium|circus",
     "bear": r"pandas?|teddy", "elephant": r"seals?",
+    "rat": r"snakes?|ratsnakes?|moles?|kangaroo|muskrats?|squirrels?|birds?", "gorilla": r"chimpanzees?|chimps?|orangutans?|bonobos?",
 }
 
 
 # footage that names the right animal but must never be shown
 UNWANTED = re.compile(r"\b(?:statues?|sculptures?|monuments?|figurines?|toys?|mating|copulat\w+|halloween|christmas|"
-                      r"pumpkins?|orcas?|killer whales?)\b")
+                      r"pumpkins?|orcas?|killer whales?|dead|carcass\w*|roadkill|taxidermy|skeletons?|dissect\w+|"
+                      r"laborator\w+|experiments?|optogenetic\w*|electrodes?|implant\w*)\b")
 
 
 def _noun(query: str) -> str | None:
@@ -240,16 +242,23 @@ def _noun(query: str) -> str | None:
     return found.split()[-1] if found else None
 
 
+def unfit(clip: dict, query: str) -> bool:
+    """The clip's own words say it is something we never show, or an animal that is only similar (a rat snake)."""
+    noun, text = _noun(query), re.sub(r"[-_.]", " ", str(clip.get("text", "")).lower())
+    if UNWANTED.search(text) and not UNWANTED.search(query.lower()):
+        return True
+    return noun in LOOKALIKES and bool(re.search(rf"\b(?:{LOOKALIKES[noun]})\b", text))
+
+
 def right_animal(clip: dict, query: str) -> bool:
     """The clip's own tags must name this animal, and not one that is only similar."""
     noun, text = _noun(query), str(clip.get("text", "")).lower().replace("-", " ")
-    if UNWANTED.search(text) and not UNWANTED.search(query.lower()):
+    if unfit(clip, query):
         return False
     if not noun:
         return True                                        # a landscape, or a bird the list does not know
     names = {"tortoise": "tortoise|turtle", "hippo": "hippo|hippopotamus"}.get(noun, noun)
-    return bool(re.search(rf"\b(?:{names})(?:e?s)?\b", text)) and not (
-        noun in LOOKALIKES and re.search(rf"\b(?:{LOOKALIKES[noun]})\b", text))
+    return bool(re.search(rf"\b(?:{names})(?:e?s)?\b", text))
 
 
 def clear_picture(path: Path) -> bool:

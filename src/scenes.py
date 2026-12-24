@@ -138,14 +138,13 @@ def paint(script: dict, work: Path) -> int:
     lines = script.get("lines") or []
     chosen = [x for x in lines if wanted(x, mode)]
     # the limit goes to pictures the script asks for, then to the lines with the worst real clip
-    chosen.sort(key=lambda x: (not x.get("scene"), (x.get("moment") or {}).get("score") or 0))
+    chosen.sort(key=lambda x: (0, 0) if x.get("scene") else (1, (x.get("moment") or {}).get("score") or 0))
     if not chosen:
         return 0
     if not ready():
         print("[scenes] the picture model is not installed here: real clips are used")
         return 0
     describe(script, chosen)
-    seed = zlib.crc32(script["slug"].encode()) % 10 ** 6
     made: dict[str, Path | None] = {}
     work.mkdir(parents=True, exist_ok=True)
     for x in chosen:
@@ -153,7 +152,7 @@ def paint(script: dict, work: Path) -> int:
         if text not in made:
             if len(made) >= MAX_NEW:
                 continue
-            made[text] = draw(text, work / f"scene{len(made):02d}.png", seed + len(made))
+            made[text] = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(text.encode()) % 10 ** 6)
         if made[text]:
             x["picture"] = str(made[text])
             x.pop("moment", None)

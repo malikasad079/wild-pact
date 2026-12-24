@@ -55,7 +55,24 @@ PLACES = {"snowstorm": "snowstorm", "snow": "snow forest", "ice": "sea ice", "oc
           "waves": "ocean waves", "mountains": "mountains snow", "mountain": "mountains snow", "station": "train station",
           "train": "train station", "river": "river forest", "reef": "coral reef", "savanna": "savanna sunset"}
 VEHICLE = re.compile(r"\b(train|car|cars|road|truck|bus|ship|boat|city|building|house)s?\b", re.I)
-MIN_BREED_CLIPS = 5             # a story about one breed needs this many different clips of it
+MIN_STORY_CLIPS = 5             # a story needs this many different clips of its animal (of its breed, if it names one)
+# what a description may call the animal we searched for; any other animal in it means a wrong clip
+DOGS = {"dog", "puppy", "pup", "husky", "akita", "collie", "terrier", "yorkshire", "shepherd", "retriever", "labrador",
+        "poodle", "corgi", "beagle", "bulldog"}
+BIRDS = {"albatross", "parrot", "pigeon", "tern", "godwit", "seabird", "shorebird", "penguin", "duck", "owl", "crow", "eagle",
+         "heron", "swan", "goose", "gull", "seagull", "hawk", "falcon", "vulture", "raven", "hummingbird", "sparrow", "puffin",
+         "pelican", "flamingo", "ostrich", "peacock", "stork", "crane"}
+KIN = {**{d: DOGS for d in DOGS}, **{b: {"bird", "chick"} for b in BIRDS}, "bird": BIRDS | {"chick"},
+       "cat": {"kitten"}, "goat": {"kid"}, "gorilla": {"ape"}, "orangutan": {"ape", "monkey"}, "chimpanzee": {"ape"},
+       "monkey": {"macaque", "ape"}, "macaque": {"monkey", "ape"}, "hippo": {"hippopotamus", "calf"},
+       "elephant": {"calf"}, "whale": {"calf"}, "orca": {"whale", "dolphin"}, "dolphin": {"porpoise"},
+       "tortoise": {"turtle"}, "turtle": {"tortoise"}, "rat": {"rodent"}, "bear": {"cub"}, "pig": {"piglet", "hog", "boar"},
+       "horse": {"foal", "pony", "mare"}, "salmon": {"fish"}, "eel": {"fish"}, "goldfish": {"fish"}, "fish": {"goldfish", "salmon"}, "chicken": {"hen", "rooster", "bird"},
+       "beetle": {"insect", "bug"}, "butterfly": {"insect"}, "bee": {"insect", "bumblebee"}, "bumblebee": {"insect", "bee"},
+       "wildebeest": {"antelope", "calf"}, "caribou": {"reindeer", "deer"}, "reindeer": {"caribou", "deer"}}
+YOUNG = {"kid", "calf", "cub", "lamb", "foal", "chick"}             # say nothing about which animal it is
+LIFELESS = re.compile(r"\b(dead|lifeless|motionless|carcass|corpse|skeleton|absent|not visible|no animal|empty frame)\b", re.I)
+LAB = re.compile(r"\b(wires?(?! (?:fenc|mesh|net))|cables?|electrodes?|laboratory|syringe|gloved|implants?|cages?)\b", re.I)
 MIN_LIVELY = 3                  # a comedy where nothing happens is not funny: that animal waits for better clips
 PER_CLIP = 3                    # moments kept per clip: the liveliest, not five ways of standing still
 UNCLEAR = "the animal is in the picture, but nothing clear happens"
@@ -82,6 +99,26 @@ def sheet(path: Path, start: float = 0.0, end: float | None = None) -> tuple[byt
     return r.stdout, [(start + i * step, start + (i + 1) * step) for i in range(count)]
 
 
+def _kind(query: str) -> str | None:
+    from src.longform import _noun
+    noun = _noun(query)
+    return "dog" if noun in DOGS else None if noun in YOUNG else noun
+
+
+def suits(action: str, query: str) -> bool:
+    """False when the description names only other animals, a lifeless one, or an animal in a lab or cage."""
+    if is_scenery(query):
+        return True
+    from src.studio import ANIMALS
+    known, kind = ({*ANIMALS, *KIN} | BIRDS) - YOUNG, _kind(query)
+    if LIFELESS.search(action) or LAB.search(action) or (kind in ("rat", "mouse") and "bedding" in action.lower()):
+        return False
+    named = {w for word in re.findall(r"[a-z]+", action.lower())
+             for w in (word, word.removesuffix("s"), word.removesuffix("es"), re.sub("ies$", "y", word),
+                       {"mice": "mouse", "wolves": "wolf", "geese": "goose"}.get(word, word)) if w in known}
+    return not kind or not named or bool(named & {kind, *KIN.get(kind, ())})
+
+
 def _question(query: str, count: int, scenery: bool = False) -> str:
     if scenery:
         return f"""These {count} numbered frames come from ONE video clip, in time order. We searched for: {query}.
@@ -94,9 +131,14 @@ Group frames with the same action. Be literal and exact: only what the pictures 
 between frames. If it just stands, lies or looks around, say so. Name the object it uses (rock, tree, fence, food, water).
 "x": where the animal doing it is inside its own frame, [left edge, right edge] in percent of that frame's width
 (0 = left side of the frame, 100 = right side).
+"right_animal": is it really a {_kind(query) or query}? A different species is false, also when only the names are alike
+(a rat snake is not a rat, a chimpanzee is not a gorilla).
+"alive": false if it looks dead or hurt. A sleeping or resting animal is alive.
+"lab": true for a laboratory, a bare cage, or wires or devices on the animal.
 
 Reply with JSON only:
-{{"animal": "species seen, or none", "people": true or false,
+{{"animal": "species seen, or none", "right_animal": true or false, "alive": true or false, "lab": true or false,
+ "people": true or false,
  "moments": [{{"from": 1, "to": 2, "action": "8-18 words: which animal, what it does, where",
    "energy": "still | slow | lively", "x": [30, 70]}}]}}"""
 
@@ -168,6 +210,10 @@ def look(path: Path, query: str, model: str, url: str, key: str) -> list[dict]:
     animal = str(data.get("animal", "")).strip().lower() not in ("none", "")
     if data.get("people") is True or animal == scenery:
         return []
+    if not scenery and (data.get("right_animal") is False or data.get("alive") is False or data.get("lab") is True):
+        print(f"[match] {path.stem} left out: {data.get('animal')}, right animal {data.get('right_animal')}, "
+              f"alive {data.get('alive')}, lab {data.get('lab')}")
+        return []
     return parse_moments(data, spans)
 
 
@@ -204,7 +250,7 @@ def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[d
     """Every action in the clip with its seconds; [] = nothing usable in it; None = nobody could look."""
     memory = load_json(SEEN_ACTIONS, {})
     if clip["id"] in memory:
-        return memory[clip["id"]]["moments"]
+        return [m for m in memory[clip["id"]]["moments"] if suits(m["action"], query)]
     answer = _ask(lambda model, url, key: (model, look(path, query, model, url, key)), clip["id"], allow_groq)
     if answer is None:
         return None
@@ -212,7 +258,7 @@ def watch(clip: dict, path: Path, query: str, allow_groq: bool = True) -> list[d
     memory[clip["id"]] = {"t": int(time.time()), "by": model.split("/")[-1], "moments": moments}
     keep = sorted(memory.items(), key=lambda kv: -kv[1]["t"])[:KEEP]
     save_json(SEEN_ACTIONS, dict(keep))
-    return moments
+    return [m for m in moments if suits(m["action"], query)]
 
 
 def _second_question(action: str, count: int) -> str:
@@ -238,12 +284,12 @@ def _look_again(clip: dict, path: Path, shot: dict) -> dict | None:
     return _ask(question, clip["id"])
 
 
-def confirm(shots: list[dict], every: list[dict] = ()) -> set[str]:
+def confirm(shots: list[dict], every: list[dict] | None = None) -> set[str]:
     """Look closer at the chosen shots that claim movement, and correct notes that were wrong.
     Returns the ids whose action changed. Every shot is checked once; the answer is remembered.
     One wrong note makes the other unchecked notes about that clip (in `every`) worthless too: they are cleared."""
     from src.footage import download
-    changed = set()
+    changed, every = set(), [] if every is None else every
     for s in shots:
         claims = s["energy"] == "lively" or LIVELY.search(s["action"])
         if s.get("ok") or not claims or is_scenery(s["clip"].get("query", "animal")):
@@ -268,6 +314,8 @@ def confirm(shots: list[dict], every: list[dict] = ()) -> set[str]:
                 if x["clip"]["id"] == s["clip"]["id"] and not x.get("ok"):
                     x.update(action=UNCLEAR, energy="still", ok=True)
                     changed.add(x["id"])
+            if not suits(action, s["clip"].get("query", "animal")) and s in every:
+                every.remove(s)                               # another animal after all: nobody may choose it again
         memory = load_json(SEEN_ACTIONS, {})
         known = memory.get(s["clip"]["id"], {})
         for m in known.get("moments", []):
@@ -509,12 +557,11 @@ def _recheck(lines: list[dict], shots: list[dict], keep: bool = False) -> bool:
     def of(line: dict) -> dict | None:
         m = line.get("moment")
         return m and next((s for s in shots if (s["clip"]["id"], s["start"]) == (m["clip"]["id"], m["start"])), None)
-    used = {s["id"]: s for s in map(of, lines) if s}
-    changed = confirm(list(used.values()), shots)
-    for line in lines:
-        s = of(line)
-        if s and s["id"] in changed:
-            if keep:
+    chosen = [(line, s) for line in lines if (s := of(line))]
+    changed = confirm(list({s["id"]: s for _, s in chosen}.values()), shots)
+    for line, s in chosen:
+        if s["id"] in changed:
+            if keep and s in shots:
                 line["moment"]["action"] = s["action"]
             else:
                 line.pop("moment")
@@ -523,7 +570,7 @@ def _recheck(lines: list[dict], shots: list[dict], keep: bool = False) -> bool:
 
 def align(script: dict, strict: bool = False) -> None:
     """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best.
-    `strict` (daily videos): raises NoFootage when a story about one breed could only be told with other dogs."""
+    `strict` (daily videos): raises NoFootage when there are too few clips of the story's own animal or breed."""
     from src.render import NoFootage
     lines = script.get("lines") or []
     breed = script.get("kind") != "funny" and BREED.search(" ".join(x.get("footage", "") for x in lines))
@@ -532,10 +579,10 @@ def align(script: dict, strict: bool = False) -> None:
     try:
         shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
                         story=script.get("kind") != "funny")
-        if shots:
-            if breed and len({s["clip"]["id"] for s in shots if not is_scenery(s["clip"].get("query", "x"))}) \
-                    < MIN_BREED_CLIPS:
-                shots = []
+        few = script.get("kind") != "funny" and MIN_STORY_CLIPS > len(
+            {s["clip"]["id"] for s in shots if not is_scenery(s["clip"].get("query", "x"))})
+        if few and (breed or strict):
+            shots = []
         if shots:
             # a named breed: the right dog in a calm shot beats a perfect action by a poodle
             for _ in range(2):
@@ -543,8 +590,8 @@ def align(script: dict, strict: bool = False) -> None:
                 if not _recheck(lines, shots, keep=bool(breed)):
                     break
             report(lines)
-        if breed and not shots and strict and can_see():
-            raise NoFootage(f"too few free clips of the right breed ({breed.group(0)}) for this story")
+        if few and strict and can_see():
+            raise NoFootage(f"too few good free clips of the right {'breed (' + breed.group(0) + ')' if breed else 'animal'} for this story")
     except NoFootage:
         raise
     except Exception as exc:  # noqa: BLE001  (matching must never cost us the daily video)

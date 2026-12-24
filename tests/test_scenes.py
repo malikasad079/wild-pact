@@ -106,3 +106,15 @@ def test_animal_is_only_described_when_it_is_in_the_picture():
     assert "a female gorilla" in scenes.prompt(s, "A gorilla walks over grass")
     crowd = scenes.prompt(s, "Visitors lean over a railing")
     assert "gorilla" not in crowd and "no animals" in crowd
+
+
+def test_a_retry_asks_for_the_same_pictures(monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(scenes, "ready", lambda: True)
+    monkeypatch.setattr(scenes, "describe", lambda s, lines: [x.setdefault("scene", x["text"]) for x in lines])
+    monkeypatch.setattr(scenes, "draw", lambda text, out, seed: asked.append((text, seed)) or out)
+    for scores in ((1, 5), (5, 1)):                          # the real clips found can differ from run to run
+        s = _script()
+        s["lines"][1]["moment"], s["lines"][2]["moment"] = {"score": scores[0]}, {"score": scores[1]}
+        scenes.paint(s, tmp_path)
+    assert set(asked[:3]) == set(asked[3:]) and len(asked) == 6

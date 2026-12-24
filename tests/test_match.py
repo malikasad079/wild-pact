@@ -141,6 +141,76 @@ def test_breed_story_waits_instead_of_showing_other_dogs(monkeypatch):
     assert "moment" not in script["lines"][0]
 
 
+def test_only_the_right_living_animal_outside_a_lab_is_shown():
+    bad = [("rat", "Snake lies on a log, head raised, moving its head slightly forward"),
+           ("rat", "Birds fly low over the water and grass, with one landing on the water."),
+           ("rat", "A dark rat lies motionless on its side on a wet, debris-strewn surface."),
+           ("rat face", "White rat stands on bedding in a cage, facing forward with a wire attached to its back."),
+           ("rat", "White rat stands on bedding, holding a metal tube in its mouth."),
+           ("gorilla mother", "Chimpanzee runs with a branch, then falls onto the dirt"),
+           ("gorilla", "Gorilla is not visible in the frame, which shows only the forest floor and trees"),
+           ("goat", "A deer lies still on the grass with its head facing left.")]
+    good = [("rat", "Two rats sleep close together in a burrow"), ("border collie", "A dog runs across the grass"),
+            ("snow monkey", "Macaques sit in the steaming water"), ("goat", "Chickens stand on grass while a white goat walks away"),
+            ("goat", "A goat pushes its head through a wire fence"), ("parrot", "The bird turns its head"),
+            ("whale calf", "A calf swims beside a whale"), ("hot spring", "Steam rises from a pool while a bird flies over"),
+            ("bear cub", "A cub climbs a tree"), ("gorilla", "The animal sits among green leaves")]
+    assert [x for x in bad if match.suits(x[1], x[0])] == []
+    assert [x for x in good if not match.suits(x[1], x[0])] == []
+
+
+def test_the_watcher_leaves_out_other_dead_and_lab_animals(monkeypatch, tmp_path):
+    import json
+    monkeypatch.setattr(match, "sheet", lambda path, *a: (b"", [(0.0, 2.0), (2.0, 4.0)]))
+    answer = {"animal": "rat", "right_animal": True, "alive": True, "lab": False, "people": False,
+              "moments": [{"from": 1, "to": 2, "action": "Rat walks across the gravel", "energy": "slow"}]}
+
+    def look(**change):
+        monkeypatch.setattr(match, "_chat", lambda *a: json.dumps({**answer, **change}))
+        return match.look(tmp_path / "a.mp4", "rat", "m", "u", "k")
+    assert look()
+    assert not look(right_animal=False) and not look(alive=False) and not look(lab=True)
+
+
+def test_story_with_too_few_good_clips_is_told_another_day(monkeypatch):
+    import pytest
+    from src.render import NoFootage
+    monkeypatch.setattr(match, "generate_json", lambda *a, **k: ({"lines": [{"line": 1, "shot": "S1", "score": 8}]}, "t"))
+    script = {"kind": "trained", "lines": [{"text": "This rat has a job.", "footage": "rat"}]}
+    monkeypatch.setattr(match, "library", lambda q, portrait=True, story=False: _shots(4))
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: True)
+    with pytest.raises(NoFootage):
+        match.align(script, strict=True)
+    monkeypatch.setattr(match, "library", lambda q, portrait=True, story=False: _shots(5))
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: False)
+    match.align(script, strict=True)
+    assert script["lines"][0]["moment"]
+
+
+def test_second_look_that_finds_another_animal_removes_the_shot(monkeypatch, tmp_path):
+    from src import footage
+    shots = _shots(3)
+    monkeypatch.setattr(match, "SEEN_ACTIONS", tmp_path / "seen.json")
+    monkeypatch.setattr(footage, "download", lambda clip: tmp_path)
+    monkeypatch.setattr(match, "can_see", lambda allow_groq=True: True)
+    monkeypatch.setattr(match, "_look_again", lambda c, p, s: {"shown": s["id"] != "S1", "energy": "still",
+                                                              "action": "A dark bird floats in the water"})
+    for keep in (True, False):
+        mine = [dict(s) for s in shots]
+        lines = [{"text": "It climbs.", "footage": "goat"}]
+        match.attach(lines[0], mine[0], 10)
+        match._recheck(lines, mine, keep=keep)
+        assert "moment" not in lines[0] and [s["id"] for s in mine] == ["S2", "S3"]
+
+
+def test_a_rat_snake_is_not_a_rat():
+    from src.longform import right_animal, unfit
+    assert unfit({"id": "commons-1", "text": "File:Black rat snake on a log.webm"}, "rat")
+    assert unfit({"id": "commons-2", "text": "File:Chimpanzee_eating.webm"}, "gorilla mother")
+    assert not unfit({"id": "commons-3", "text": "File:Gorille des plaines.webm"}, "gorilla")
+    assert right_animal({"id": "pixabay-1", "text": "rat, rodent, garden"}, "rat")
+
+
 def test_captions_in_a_row_are_not_a_script_and_a_clip_is_shown_twice_at_most():
     assert len(funny._voice_problems([{"text": "He walks like a king."}, {"text": "He sits like a king."},
                                       {"text": "Then he sleeps as if nothing happened."}])) == 2
