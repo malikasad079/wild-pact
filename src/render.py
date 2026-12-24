@@ -83,6 +83,21 @@ def _worth_showing(clip: dict, path: Path, query: str) -> bool:
     return named and clear_picture(path)
 
 
+def _opening(src: Path, dur: float, w: int, h: int, workdir: Path, query: str, grade: str,
+             moment: dict | None = None) -> float:
+    """Cut the clip exactly as the Short would open with it, and score what is on screen (framing.opening)."""
+    test = workdir / "opening_test.mp4"
+    try:
+        _shot(src, dur, w, h, test, [], query, (moment["start"], moment["end"]) if moment else None,
+              moment.get("at") if moment else None, grade=grade)
+        return framing.opening(test, query)
+    except RuntimeError as exc:
+        print(f"[opening] {src.name} could not be tested: {str(exc)[:100]}")
+        return 0.0
+    finally:
+        test.unlink(missing_ok=True)
+
+
 def _too_dark(shot: Path) -> bool:
     import subprocess
     r = subprocess.run([ffmpeg(), "-i", str(shot), "-vf", "blackdetect=d=0.4:pix_th=0.08", "-an", "-f", "null", "-"],
@@ -128,9 +143,15 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             continue
         moment = moments[idx] if moments else None
         path = download(moment["clip"]) if moment else None
-        began = clock
-        if path:                                               # one unbroken shot of the action, for the whole line
-            clip, out = moment["clip"], workdir / f"shot{n:03d}.mp4"
+        began, moment_mark = clock, 0.0
+        ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
+        first = idx == 0 and portrait and not ready_made       # the opening shot decides whether people swipe
+        if path and first:
+            moment_mark = _opening(path, min(span, framing.OPEN_SECONDS), w, h, workdir, query, grade, moment)
+            if moment_mark < framing.OPEN_OK:                  # weak: only used if the search finds nothing better
+                path = None
+        for clip, path in [(moment["clip"], path)] if path else []:   # one unbroken shot of the action, for the whole line
+            out = workdir / f"shot{n:03d}.mp4"
             _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
                   moment.get("at"), frames(span), grade)
             if not _too_dark(out):
@@ -143,9 +164,10 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 if clip not in credits:
                     credits.append(clip)
                 n += 1
-                continue
+                break
             clock = began
-        ready_made = list(chosen[idx]) if chosen and chosen[idx] else []
+        if clock != began:
+            continue
         key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces]
         made = [workdir / f"shot{n + p:03d}.json" for p in range(pieces)]
         if ready_made and all(m.exists() for m in made):       # made before a break in this long video: keep it
@@ -168,7 +190,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 break
             clips += find_clips(fallback, portrait, need=pieces + 2 - len(clips),
                                 exclude=used_ids | {c["id"] for c in clips})
-        want = pieces + (2 if idx == 0 else 0)                 # the first shot decides the swipe: choose from more
+        want = pieces + (4 if first else 2 if idx == 0 else 0)     # the first shot decides the swipe: choose from more
         ready: list[tuple[dict, Path]] = []
         spare = None
         for clip in clips:                                     # downloads can 404 or be too big: keep going
@@ -187,6 +209,10 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 ready.append((clip, path))
         if not ready and ready_made and spare:                 # it passed the check on GitHub: right animal, small in frame
             ready = [spare]
+        weak = download(moment["clip"]) if first and moment else None      # fits the words, but opens weakly
+        as_told = {**moment["clip"], "window": (moment["start"], moment["end"]), "at": moment.get("at")} if weak else {}
+        if weak and not ready:
+            ready = [(as_told, weak)]
         for fallback in seed_words if not ready else []:       # every result failed to download: widen
             for clip in find_clips(fallback, portrait, need=3, exclude=used_ids | {c["id"] for c in clips}):
                 path = download(clip)
@@ -203,7 +229,16 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                     break
         if not ready:
             raise NoFootage(f"no usable footage for '{query}' (are PEXELS/PIXABAY keys set?)")
-        if idx == 0 and not ready_made:                        # open on the clearest, biggest view of the animal
+        if first:                                              # open on the picture a stranger understands at once
+            marks = {c["id"]: _opening(p, min(piece_dur, framing.OPEN_SECONDS), w, h, workdir, query, grade)
+                     for c, p in ready}
+            if weak and as_told["id"] not in marks:            # the shot that fits the words, when it is as good
+                ready.append((as_told, weak))
+                marks[as_told["id"]] = moment_mark + 0.05
+            ready.sort(key=lambda cp: -marks[cp[0]["id"]])
+            print(f"[opening] first shot {marks[ready[0][0]['id']]:.2f} of 1, chosen from "
+                  f"{', '.join(f'{m:.2f}' for m in sorted(marks.values(), reverse=True))}")
+        elif idx == 0 and not ready_made:                      # wide videos: the clearest, biggest view of the animal
             ready.sort(key=lambda cp: -framing.quality(framing.analyse(cp[1], query)))
         for p in range(pieces):
             count = frames(piece_dur)
@@ -584,8 +619,10 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
 def story_tag(script: dict) -> tuple[str, str] | None:
     if str(script.get("format", "")).startswith("story"):
         big = "True story" if script.get("kind") == "true" or script["type"] == "long" else "Wild story"
-        if script.get("kind") in ("pet", "trained"):        # a numbered series people can follow
-            big = CONFIG.get("geniusSeries", "Genius animals") + (f" #{script['episode']}" if script.get("episode") else "")
+        series = {"pet": CONFIG.get("geniusSeries", "Genius animals"), "pact": CONFIG.get("pactSeries", "Wild pact")}
+        series["trained"] = series["pet"]
+        if script.get("kind") in series:                    # a numbered series people can follow
+            big = series[script["kind"]] + (f" #{script['episode']}" if script.get("episode") else "")
         if script.get("visual") == "illustrated":
             return big, "AI-generated visuals"
         if script.get("ai_scenes"):
@@ -668,7 +705,7 @@ def render_short(script: dict) -> dict:
         print(f"[render] {made} AI-illustrated scenes")
         if not made:                                   # image service down: honest real-footage video instead
             script["visual"], script["synthetic"] = "footage", False
-            script["illustrative"] = script.get("kind") in ("true", "pet", "trained")
+            script["illustrative"] = script.get("kind") in ("true", "pet", "trained", "pact")
     if script.get("visual") != "illustrated":
         shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], w, h,
                                            script.get("shot_len", 1.8) * look["pace"], work, gap=0.06,

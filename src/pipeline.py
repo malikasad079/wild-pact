@@ -165,8 +165,9 @@ def _come_back(script: dict, queue_file) -> None:
     """Reasons to return: a numbered series, and the real next story teased on screen and in the description."""
     from src.common import DATA, load_json
     from src.studio import teaser_after
-    if script.get("kind") in ("pet", "trained"):
-        done = [u for u in load_json(DATA / "used_topics.json", []) if u.get("kind") in ("pet", "trained")]
+    series = next((s for s in (("pet", "trained"), ("pact",)) if script.get("kind") in s), None)
+    if series:
+        done = [u for u in load_json(DATA / "used_topics.json", []) if u.get("kind") in series]
         script["episode"] = len(done) + 1
     if script.get("kind") != "funny":
         script["next_up"] = teaser_after(queue_file)

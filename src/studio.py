@@ -188,9 +188,9 @@ def _finish(data: dict) -> dict:
     data.setdefault("footage_seed", list(dict.fromkeys(x["footage"] for x in lines))[:4] or ["wildlife"])
     kind = data.get("kind")
     data.setdefault("format", {"funny": "funny_studio", "true": "story_true", "journey": "story_journey", "pet": "story_pet",
-                                "trained": "story_trained"}
+                                "trained": "story_trained", "pact": "story_pact"}
                     .get(kind or "", "studio"))
-    if kind in ("true", "pet", "trained"):
+    if kind in ("true", "pet", "trained", "pact"):
         data.setdefault("illustrative", True)            # free clips can't show that exact animal: say so
     if not data.get("description"):
         data["description"] = " ".join(x["text"] for x in lines[:3])[:600]
