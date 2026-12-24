@@ -75,7 +75,8 @@ What it adds over the old renderer, modelled on the top editors:
 * **Original music** (`src/soundtrack.py`): a new score composed for every video (emotional / playful / tense /
   epic, picked from the script), ducking under each word. No stock tracks, so no copyright claims.
 * **Sound design:** a whoosh into every scene change, a cinematic hit under the hook title.
-* **Captions:** the spoken word pops yellow with a bounce, numbers and power words stay green.
+* **Captions:** a whole phrase (up to two lines) stays still in one place while the spoken word turns yellow; numbers
+  and power words stay green. Words never change size, so nothing jumps.
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
