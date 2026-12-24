@@ -581,6 +581,18 @@ def _recheck(lines: list[dict], shots: list[dict], keep: bool = False) -> bool:
     return bool(changed) and not keep
 
 
+LOOSE = {"monkey", "ape", "bird", "fish", "whale"}       # words that find any species
+
+
+def exact_species(query: str, others: list[str]) -> str:
+    """A story about macaques never searches for just "monkey": that finds other species."""
+    if query.lower() not in LOOSE:
+        return query
+    kinds = {o: _kind(o) for o in others}
+    return next((o for o, k in kinds.items() if k and k not in LOOSE and (
+        query.lower() in KIN.get(k, ()) or k in KIN.get(query.lower(), ()))), query)
+
+
 def align(script: dict, strict: bool = False) -> None:
     """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best.
     `strict` (daily videos): raises NoFootage when there are too few clips of the story's own animal or breed."""
@@ -589,6 +601,13 @@ def align(script: dict, strict: bool = False) -> None:
     breed = script.get("kind") != "funny" and BREED.search(" ".join(x.get("footage", "") for x in lines))
     if not lines or script.get("visual") == "illustrated" or any(x.get("moment") for x in lines):
         return
+    if script.get("kind") != "funny":
+        asked = [*script.get("footage_seed", []), *(x["footage"] for x in lines)]
+        for x in lines:
+            x["footage"] = exact_species(x["footage"], asked)
+        for key in ("footage_seed", "shot_queries"):
+            if script.get(key):
+                script[key] = list(dict.fromkeys(exact_species(q, asked) for q in script[key]))
     try:
         shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
                         story=script.get("kind") != "funny")

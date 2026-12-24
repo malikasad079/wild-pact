@@ -310,3 +310,10 @@ def test_the_clip_that_shows_the_story_comes_first():
     best = min(rows, key=lambda r: match.clip_rank(*r, True))
     assert best[1] == bath
     assert match.clip_rank("macaque", "macaque, tree", False, True) < match.clip_rank("macaque", "macaque, tree", True, True)
+
+
+def test_a_macaque_story_never_searches_for_any_monkey():
+    asked = ["snow monkey", "macaque hot spring", "macaque", "monkey"]
+    assert match.exact_species("monkey", asked) == "macaque hot spring"
+    assert match.exact_species("snow monkey", asked) == "snow monkey"
+    assert match.exact_species("monkey", ["monkey", "elephant"]) == "monkey"

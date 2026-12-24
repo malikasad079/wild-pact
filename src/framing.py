@@ -296,7 +296,10 @@ def filters(p: dict, dur: float, w: int, h: int, grade: str) -> str:
                 f"scale='max({2 * tw},round(iw*{s:.6f}))':'max({th},round(ih*{t:.6f}))':flags=lanczos,"
                 f"crop={2 * tw}:{th}:x='{(x0 - left) * s:.2f}+({(x1 - x0) * s:.2f})*{k}'"
                 f":y='{(y0 - top) * t:.2f}+({(y1 - y0) * t:.2f})*{k}',scale={tw}:{th}:flags=area")
-    end = f"fps=30,{grade},setsar=1,format=yuv420p"
+    # every shot carries the same colour tags: a change halfway makes ffmpeg restart its filters, and the coloured frame
+    # around the picture (one still image) is lost for the rest of the Short
+    end = (f"fps=30,{grade},setsar=1,scale=out_range=tv,format=yuv420p,"
+           "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709")
     if not p["fit"]:
         return f"fps=30,{glide(w, h)},{end}"
     fh = min(h, round(w * ch / cw)) // 2 * 2
