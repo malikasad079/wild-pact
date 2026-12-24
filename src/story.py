@@ -43,7 +43,7 @@ ANGLES = {
 STORY_WORDS = (85, 110)            # ~34-42 s: room for an arc, still inside the length that worked for us
 STORY_MIN, STORY_MAX = 78, 120
 PASS = {"hook": 8, "arc": 8, "emotion": 7, "accuracy": 8}
-REAL = ("true", "trained", "pet")     # kinds that may only use the facts they are given
+REAL = ("true", "trained", "pet", "pact")     # kinds that may only use the facts they are given
 ILLUSTRATIVE = "Illustrative footage"
 
 STORY_SYSTEM = SYSTEM + (

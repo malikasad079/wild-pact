@@ -101,6 +101,20 @@ def least_recent(options, used: list, rnd: random.Random):
     return rnd.choice([o for o in options if o not in rest] or options)
 
 
+def opening_title(group: str, past: list[dict]) -> str:
+    """"on" = the hook title covers the top of the picture for 2.2 s, "off" = nothing hides the animal.
+
+    Our three Shorts with the most "stayed to watch" had no title, but they differed in other ways too, so this is
+    tested: every other story (and every other funny Short) goes without one, and the weekly review compares them.
+    Once it has a clear answer (data/learned.json: opening_title) that one is used."""
+    learned = load_json(DATA / "learned.json", {})
+    winner = learned.get("opening_title") if isinstance(learned, dict) else None
+    if winner in ("on", "off"):
+        return winner
+    last = next((p["title"] for p in reversed(past) if p.get("title") and p.get("group") == group), "on")
+    return "off" if last == "on" else "on"
+
+
 def _key(look: dict) -> tuple:
     return tuple(look.get(a) for a in AXES)
 
@@ -127,11 +141,13 @@ def pick(script: dict, past: list[dict] | None = None) -> dict:
             look[axis] = least_recent(values, used, rnd)
         if _key(look) not in keys and _face(look) not in faces:
             break
+    look["group"] = "funny" if _playful(script) else "story"
+    look["title"] = opening_title(look["group"], past)
     return look
 
 
 def describe(look: dict) -> str:
-    return ", ".join(f"{a} {look[a]}" for a in AXES)
+    return ", ".join(f"{a} {look[a]}" for a in AXES) + f", title {look.get('title', 'on')}"
 
 
 # ---------------------------------------------------------------- text measuring
@@ -372,7 +388,7 @@ def label_events(look: dict, tag: tuple[str, str] | None, next_up: str, total: f
         step = pen.caps(em) + 24
         y = 320 - (step * len(lines) - 24) / 2
         for i, x in enumerate(lines):
-            out.append(_event(3, HOOK_SECONDS, total + 1, pen.at(x, W / 2, y + i * step, em, ink, tags=r"\fad(200,0)")))
+            out.append(_event(3, 0 if look.get("title") == "off" else HOOK_SECONDS, total + 1, pen.at(x, W / 2, y + i * step, em, ink, tags=r"\fad(200,0)")))
     if next_up:
         a, b = max(2.4, total - 2.6), total + 0.2
         lines, em = fit(plain(next_up).upper(), look["font"], 860, 50, 2)
@@ -486,7 +502,8 @@ def write_text(look: dict, lines: list, offsets: list[float], out: Path, hook_te
     from src.render import timed_captions
     caps = Captions(look)
     total = offsets[-1] + lines[-1].dur
-    events = label_events(look, tag, next_up, total, hook_text) + opening_events(look, hook_text)
+    events = label_events(look, tag, next_up, total, hook_text) + (
+        [] if look.get("title") == "off" else opening_events(look, hook_text))
     groups = timed_captions(lines, offsets, caps.two_lines)
     if groups:
         off, chunk, _ = groups[0]

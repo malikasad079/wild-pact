@@ -24,6 +24,7 @@ from src.script import text_problems
 INSIGHTS = DATA / "competitor_insights.json"
 LEARNED = DATA / "learned.json"
 IDS = DATA / "competitor_ids.json"
+RETENTION = DATA / "retention.json"       # video id -> stayed / avg_viewed_pct; last known values when the API is off
 NS = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/",
       "yt": "http://www.youtube.com/xml/schemas/2015"}
 UA = {"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"}
@@ -31,8 +32,18 @@ UA = {"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"}
 BAIT = re.compile(r"\b(rescu\w*|abandon\w*|stray\w*|distress\w*|suffer\w*|injur\w*|starv\w*|adopt\w*|saved from)\b", re.I)
 
 
+# YouTube's own help pages: publish time, upload frequency and tags do not decide long-term reach, and "subscribe"
+# lines break the loop. A script cannot act on such tips, so they never reach the writer.
+NOT_A_SCRIPT_TIP = re.compile(r"\b(UTC|hashtags?|tags?|publish\w*|upload\w*|post(?:ing|ed)? (?:time|at|on|daily)|schedul\w*|"
+                              r"subscrib\w*|call[- ]to[- ]action|CTA)\b", re.I)
+
+
 def safe(texts) -> list[str]:
     return [str(t) for t in texts or [] if not BAIT.search(str(t))]
+
+
+def script_tips(texts) -> list[str]:
+    return [t for t in safe(texts) if not NOT_A_SCRIPT_TIP.search(t)][:5]
 
 
 STOP = set("the a an of to in and for is are on how why what you your this that with it its from by at as was be i we "
@@ -107,43 +118,83 @@ def our_stats() -> list[dict]:
             days = max(0.5, (datetime.now(timezone.utc) - pub).total_seconds() / 86400)
             u = by_id[v["id"]]
             out.append({"id": v["id"], "title": v["snippet"]["title"], "type": u.get("type"), "kind": u.get("kind"),
-                        "format": u.get("format"), "voice": u.get("voice"), "views": int(s.get("viewCount", 0)),
+                        "format": u.get("format"), "voice": u.get("voice"), "look": u.get("look") or {}, "views": int(s.get("viewCount", 0)),
                         "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0)),
                         "vpd": int(s.get("viewCount", 0)) / days})
-    try:   # retention (needs yt-analytics.readonly; skipped if the token lacks it)
+    known = load_json(RETENTION, {})
+    try:   # needs yt-analytics.readonly in the token and the YouTube Analytics API enabled in the Google project
         from googleapiclient.discovery import build
         ya = build("youtubeAnalytics", "v2", credentials=yt._http.credentials, cache_discovery=False)
-        end, start = date.today(), date.today() - timedelta(days=28)
-        rep = ya.reports().query(ids="channel==MINE", startDate=str(start), endDate=str(end),
-                                 metrics="averageViewPercentage,averageViewDuration", dimensions="video",
-                                 maxResults=50, sort="-averageViewPercentage").execute()
-        ret = {r[0]: (r[1], r[2]) for r in rep.get("rows", [])}
-        for o in out:
-            if o["id"] in ret:
-                o["avg_viewed_pct"], o["avg_view_sec"] = ret[o["id"]]
+        known.update(retention(ya))
+        save_json(RETENTION, known)
     except Exception as exc:  # noqa: BLE001
-        print(f"[weekly] retention unavailable: {exc}")
+        print(f"[weekly] retention unavailable, using the last known numbers: {exc}")
+    for o in out:
+        o.update(known.get(o["id"], {}))
     return out
+
+
+def retention(ya) -> dict:
+    """{video id: stayed, avg_viewed_pct, subs}. `stayed` = engaged views / views in %: close to Studio's "stayed to
+    watch" (48 against 54 on our elephant Short), the number that says whether the first second worked."""
+    end, start = date.today(), date.today() - timedelta(days=60)
+    ask = dict(ids="channel==MINE", startDate=str(start), endDate=str(end), dimensions="video", maxResults=200, sort="-views")
+    rep = ya.reports().query(metrics="views,engagedViews,averageViewPercentage,subscribersGained", **ask).execute()
+    return {vid: {"stayed": round(100 * engaged / views, 1), "avg_viewed_pct": round(pct, 1), "subs": subs}
+            for vid, views, engaged, pct, subs in rep.get("rows", []) if views >= MIN_VIEWS}
+
+
+MIN_VIEWS = 100          # fewer views than this say nothing about the first second
+
+
+def _median(values, default: float) -> float:
+    values = list(values)
+    return (statistics.median(values) if values else default) or default
+
+
+def appeal(m: dict, shorts: list[dict]) -> float:
+    """1.0 = our usual Short. Views a day alone mostly reward the newest video, so half of the score is what viewers
+    did: stayed instead of swiping, and how much they watched (a loop counts, but not without limit)."""
+    reach = m["vpd"] / _median((x["vpd"] for x in shorts), 1)
+    if "stayed" not in m:
+        return min(3.0, reach)
+    kept = m["stayed"] / _median((x["stayed"] for x in shorts if "stayed" in x), 38)
+    watched = min(1.3, max(0.6, m.get("avg_viewed_pct", 65) / 65))
+    return 0.5 * min(3.0, reach) + 0.5 * min(3.0, kept * watched)
+
+
+TEST_SIZE, TEST_GAP = 8, 5.0
+
+
+def title_test(mine: list[dict]) -> dict:
+    """Shorts with and without the hook title over the picture (look.opening_title): who stayed? A winner needs
+    TEST_SIZE Shorts on each side and TEST_GAP points between them."""
+    side = {t: [m["stayed"] for m in mine if "stayed" in m and (m.get("look") or {}).get("title") == t]
+            for t in ("on", "off")}
+    res = {t: {"n": len(v), "stayed": round(statistics.mean(v), 1) if v else None} for t, v in side.items()}
+    if min(len(v) for v in side.values()) >= TEST_SIZE:
+        gap = res["on"]["stayed"] - res["off"]["stayed"]
+        if abs(gap) >= TEST_GAP:
+            res["winner"] = "on" if gap > 0 else "off"
+    return res
 
 
 def reweight(mine: list[dict]) -> dict:
     learned = load_json(LEARNED, {})
     shorts = [m for m in mine if m.get("type") == "short"]
     if len(shorts) >= 6:
-        med = statistics.median([m["vpd"] for m in shorts]) or 1
         story = [m for m in shorts if str(m.get("format", "")).startswith("story")]
         funny = [m for m in shorts if str(m.get("format", "")).startswith("funny")]
         classic = [m for m in shorts if m not in story and m not in funny]
         for field, key, base, subset in (("kind", "kind_weights", {"ally": .45, "hunt": .35, "clever": .2}, classic),
                                          ("format", "format_weights", {}, classic),
-                                         ("kind", "story_weights", {"true": .3, "journey": .15, "pet": .3, "trained": .25}, story),
+                                         ("kind", "story_weights", {"true": .3, "journey": .15, "pet": .3, "trained": .25, "pact": .3}, story),
                                          ("format", "funny_weights", {}, funny)):
             if len(subset) < 4:
                 continue
             groups = defaultdict(list)
             for m in subset:
-                score = m["vpd"] / med * (1 + (m.get("avg_viewed_pct", 70) - 70) / 100)
-                groups[m.get(field)].append(score)
+                groups[m.get(field)].append(appeal(m, shorts))
             old = learned.get(key, base)
             new = dict(old)
             for g, scores in groups.items():
@@ -162,7 +213,10 @@ def run() -> str:
         print(f"[weekly] own stats unavailable: {exc}")
         mine = []
     learned = reweight(mine)
-    ours = sorted(mine, key=lambda m: m["vpd"], reverse=True)
+    test = title_test(mine)
+    if test.get("winner"):
+        learned["opening_title"] = test["winner"]
+    ours = sorted(mine, key=lambda m: (m.get("stayed", 0), m["vpd"]), reverse=True)
     asked = trending_questions()
     prompt = f"""You are the growth analyst for the wildlife YouTube channel {CONFIG['name']} (real footage, narrated Shorts
 daily + long videos twice a week). Compare us with the leading wildlife channels and find our weaknesses.
@@ -170,23 +224,27 @@ daily + long videos twice a week). Compare us with the leading wildlife channels
 Leaders' best recent titles (views/day order): {comp['top_titles']}
 Words in their best titles: {comp['top_words']}
 Their best upload hours UTC: {comp['best_hours_utc']}; days: {comp['best_days']}
-Our recent videos (title | type | kind | format | views/day | avg % viewed | comments):
-{chr(10).join(f"- {m['title']} | {m['type']} | {m['kind']} | {m['format']} | {m['vpd']:.0f} | {m.get('avg_viewed_pct', '?')} | {m['comments']}" for m in ours[:25]) or '- (no data yet: channel is new)'}
+What decides reach on Shorts: how many people stay instead of swiping away in the first second, how much of it they
+watch, and whether they liked it. Publish time, tags and upload frequency do not, so give no tips about them.
+
+Our recent videos, best "stayed" first (title | type | kind | format | stayed % | avg % viewed | views/day | comments):
+{chr(10).join(f"- {m['title']} | {m['type']} | {m['kind']} | {m['format']} | {m.get('stayed', '?')} | {m.get('avg_viewed_pct', '?')} | {m['vpd']:.0f} | {m['comments']}" for m in ours[:25]) or '- (no data yet: channel is new)'}
 
 What people type into YouTube search about pets and clever animals right now: {asked}
 
 Return JSON: {{"weaknesses": ["...5 concrete weaknesses vs the leaders..."],
- "tips": ["...5 short, specific instructions for next week's scripts (hooks, titles, pacing, topics)..."],
+ "tips": ["...5 short, specific instructions for next week's scripts (first line, first picture, titles, pacing, topics), drawn from what our best 'stayed' videos have in common..."],
  "fresh_topics": [{{"kind": "ally|hunt|clever", "topic": "...true, well documented animal behaviour...",
                    "footage": ["animal word", "animal action", "habitat"]}}  ...10 items],
- "fresh_stories": [{{"kind": "pet|trained|true|journey", "id": "short-kebab-id", "title_seed": "one-line hook of the story",
+ "fresh_stories": [{{"kind": "pet|trained|true|journey|pact", "id": "short-kebab-id", "title_seed": "one-line hook of the story",
                     "facts": ["5-6 short facts. true = a real, well documented individual animal (name, place, year);
+                              pact = a real species whose members protect, teach or feed each other;
                               journey = a real species' documented life challenge;
                               trained = a real animal that learned something astonishing (name, place, year);
                               pet = published research that answers one of the searches above about dogs, cats,
                               horses, parrots... Only facts you are sure of."],
                     "search": ["1-3 of the searches above it answers"],
-                    "footage": ["species word", "species action", "habitat"]}}  ...8 items, at least 4 of them pet or trained, none involving animal
+                    "footage": ["species word", "species action", "habitat"]}}  ...8 items, at least 3 of them pact and 3 pet or trained, none involving animal
                     cruelty, staged rescues or gore],
  "schedule_note": "one sentence: keep or change our posting times and why"}}
 Never suggest rescue, adoption or abandoned-animal angles, distress bait, gore, or calling the channel educational."""
@@ -195,7 +253,7 @@ Never suggest rescue, adoption or abandoned-animal angles, distress bait, gore, 
                                   validate=lambda d: [] if d.get("tips") and d.get("fresh_topics") else ["missing keys"])
     except Exception as exc:  # noqa: BLE001
         advice = {"weaknesses": [], "tips": [], "fresh_topics": [], "schedule_note": f"LLM unavailable: {exc}"}
-    learned["tips"] = safe(advice.get("tips"))[:5]
+    learned["tips"] = script_tips(advice.get("tips")) or script_tips(learned.get("tips"))
     learned["updated"] = datetime.now(timezone.utc).isoformat()
     save_json(LEARNED, learned)
     fresh = load_json(DATA / "fresh_topics.json", [])
@@ -208,16 +266,19 @@ Never suggest rescue, adoption or abandoned-animal angles, distress bait, gore, 
     known = {t["id"] for t in stories} | {t["id"] for t in load_json(ROOT / "content" / "stories.json", {}).get("stories", [])}
     for t in advice.get("fresh_stories", []):
         if (isinstance(t, dict) and t.get("id") and t.get("facts") and t.get("footage") and t["id"] not in known
-                and t.get("kind") in ("true", "journey", "pet", "trained") and not BAIT.search(str(t.get("title_seed", "")))
+                and t.get("kind") in ("true", "journey", "pet", "trained", "pact") and not BAIT.search(str(t.get("title_seed", "")))
                 and not text_problems(" ".join(map(str, t["facts"])))):
             stories.append({k: t[k] for k in ("kind", "id", "title_seed", "facts", "footage", "search") if k in t})
     save_json(DATA / "fresh_stories.json", stories[-80:])
     today = date.today().isoformat()
     md = [f"# {CONFIG['name']} weekly review, {today}", "",
           "## Leaders this week", *[f"- {r['channel']}: {r['title']} ({r['views']:,} views)" for r in comp["rows"][:10]], "",
-          "## Our videos", *([f"- {m['title']}: {m['views']:,} views, {m['vpd']:.0f}/day, "
-                              f"{m.get('avg_viewed_pct', '?')}% viewed, {m['comments']} comments" for m in ours[:20]]
+          "## Our videos, by how many people stayed", *([f"- {m['title']}: {m.get('stayed', '?')}% stayed, {m['views']:,} views, {m['vpd']:.0f}/day, "
+                              f"{m.get('avg_viewed_pct', '?')}% viewed, {m.get('subs', '?')} new subscribers, {m['comments']} comments" for m in ours[:20]]
                              or ["- no published videos yet"]), "",
+          "## Test: hook title over the first 2 seconds",
+          *[f"- title {t}: {test[t]['n']} Shorts, {test[t]['stayed'] or '?'}% stayed" for t in ("on", "off")],
+          f"- result: {'title ' + test['winner'] + ' wins, used from now on' if test.get('winner') else 'not clear yet'}", "",
           "## Weaknesses found", *[f"- {w}" for w in advice.get("weaknesses", [])], "",
           "## Fixes applied to next week's scripts", *[f"- {t}" for t in learned["tips"]], "",
           f"## Topic weights now\n- stories: {learned.get('story_weights', 'default')}\n- kinds: {learned.get('kind_weights', 'default')}\n- formats: {learned.get('format_weights', 'default')}",

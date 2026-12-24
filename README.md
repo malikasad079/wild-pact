@@ -113,6 +113,19 @@ Shorts and long videos. A clip a little too short is slowed down instead of star
 twice in a row when another fits, the camera drift moves in half-pixel steps, and every shot has an exact frame count
 so cuts stay on the voice.
 
+## The first second decides (since 24 Dec 2026)
+YouTube says what counts is whether viewers choose to watch, how much they watch and how satisfied they are. Publish
+time, tags and upload frequency do not decide long-term reach (YouTube Help 141805, 16089387, 16559651).
+In Studio, 38 % stayed to watch our Shorts and 62 % swiped. The best (elephants, crows: 54 %) opened on a bright picture with
+the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %) opened dark, without the animal, or with a title over it.
+* `framing.opening` cuts every candidate as the Short would open with it and scores the first 2.2 s (animal there from
+  the first frame, big enough, bright). The best one goes first; the clip that fits the words wins when it is as good. Log: `[opening]`.
+* **Test:** every other Short has no hook title over the first 2 seconds (`look.opening_title`). The weekly review
+  compares who stayed and uses the winner once each side has 8 Shorts and they are 5 points apart.
+* **The weekly review learns from "stayed"**, not only from views (`weekly.appeal`). It needs the YouTube Analytics API enabled in
+  the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
+* **Wild Pact series** (`kind: pact`): animals that protect, teach or comfort each other, numbered on screen, own playlist.
+
 ## The animal stays in the picture (`src/framing.py`)
 Every clip is scanned with a free detector (YOLOX-s, runs on the CPU, 36 MB downloaded once into `.cache/models`).
 The 9:16 crop starts when the animal is there and follows it; an animal far too wide for the frame gets a wider
