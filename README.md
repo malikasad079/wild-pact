@@ -86,7 +86,7 @@ What it adds over the old renderer, modelled on the top editors:
 
 ## Our own scene maker (`src/scenes.py`, since 24 Dec 2026)
 For lines no free clip can show. A free open model (FLUX.2 klein 4B, Apache 2.0) draws the picture on the runner's own CPU,
-ffmpeg adds a slow camera move. No service, no key, no daily picture limit; one picture takes about 5 minutes.
+ffmpeg adds a slow camera move. No service, no key, no daily picture limit; one picture takes 3 to 8 minutes, depending on the runner.
 * In a Studio script: `[scene: what the picture shows]` after a line, or the header `scenes: auto` (lines whose best real
   clip scores under 7). `character:` describes the animal, so it looks alike in every picture.
 * Without the model, or if a picture fails, the line gets a real clip as before.

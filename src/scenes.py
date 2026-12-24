@@ -30,7 +30,7 @@ from src.illustrate import STYLE
 
 SET = CONFIG.get("scenes", {})
 WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)), int(SET.get("steps", 4))
-MAX_NEW = int(SET.get("maxPictures", 5))        # per video, about 5 minutes each on a GitHub runner
+MAX_NEW = int(SET.get("maxPictures", 5))        # per video, 3 to 8 minutes each on a GitHub runner
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
 
