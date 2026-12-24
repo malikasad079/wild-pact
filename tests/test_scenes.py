@@ -99,3 +99,10 @@ def test_a_picture_is_drawn_only_once(monkeypatch, tmp_path):
     monkeypatch.setattr(scenes.subprocess, "run", engine)
     assert scenes.draw("a gorilla", tmp_path / "a.png", 1) and scenes.draw("a gorilla", tmp_path / "b.png", 1)
     assert len(runs) == 1 and (tmp_path / "b.png").exists()
+
+
+def test_animal_is_only_described_when_it_is_in_the_picture():
+    s = _script()
+    assert "a female gorilla" in scenes.prompt(s, "A gorilla walks over grass")
+    crowd = scenes.prompt(s, "Visitors lean over a railing")
+    assert "gorilla" not in crowd and "no animals" in crowd

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -92,8 +93,16 @@ JSON: {{"scenes": [{{"line": 1, "scene": "..."}}]}}"""
         x.setdefault("scene", f"{who}. {x['text']}")
 
 
+PLAIN = ("Photorealistic documentary photograph, natural light, true-to-life colours, sharp focus, no animals, "
+         "no text, no signs, no watermark")
+
+
 def prompt(script: dict, scene: str) -> str:
+    """The animal's looks are only added when it is in the picture: otherwise the model paints it in anyway."""
     who = script.get("character")
+    noun = re.sub(r"e?s$", "", ((script.get("footage_seed") or [""])[0].split() or [""])[-1].lower())
+    if noun and noun not in scene.lower():
+        return f"{scene.rstrip('. ')}. {PLAIN}"
     return f"{scene.rstrip('. ')}. {f'The animal: {who}. ' if who else ''}{STYLE}"
 
 
