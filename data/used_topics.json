@@ -285,5 +285,31 @@
       "pace": 0.86
     },
     "video_id": "OlyJsefP6Qo"
+  },
+  {
+    "type": "short",
+    "topic": "jigokudani",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "One Monkey Discovered the Hot Spring. Now It's a Spa Day Forever ♨️🐒",
+    "created": "2026-12-24T22:47:47.540138+00:00",
+    "look": {
+      "layout": "card",
+      "palette": "arctic",
+      "font": "alfa-slab-one",
+      "captions": "tile",
+      "opening": "sticker",
+      "change": "shutter",
+      "grade": "golden",
+      "pattern": "stripes",
+      "sound": "swish",
+      "lead": "house",
+      "pace": 1.0,
+      "group": "story",
+      "title": "off"
+    },
+    "video_id": "wG-lW7DJu4w"
   }
 ]
