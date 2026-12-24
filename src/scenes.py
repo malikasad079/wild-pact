@@ -139,6 +139,8 @@ def paint(script: dict, work: Path) -> int:
     chosen = [x for x in lines if wanted(x, mode)]
     # the limit goes to pictures the script asks for, then to the lines with the worst real clip
     chosen.sort(key=lambda x: (0, 0) if x.get("scene") else (1, (x.get("moment") or {}).get("score") or 0))
+    asked = {x["scene"] for x in chosen if x.get("scene")}
+    chosen = chosen[:sum(1 for x in chosen if x.get("scene")) + max(0, MAX_NEW - len(asked))]
     if not chosen:
         return 0
     if not ready():

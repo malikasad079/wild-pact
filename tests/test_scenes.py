@@ -118,3 +118,10 @@ def test_a_retry_asks_for_the_same_pictures(monkeypatch, tmp_path):
         s["lines"][1]["moment"], s["lines"][2]["moment"] = {"score": scores[0]}, {"score": scores[1]}
         scenes.paint(s, tmp_path)
     assert set(asked[:3]) == set(asked[3:]) and len(asked) == 6
+
+
+def test_no_descriptions_for_lines_over_the_limit(monkeypatch, tmp_path):
+    _fake_engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(scenes, "MAX_NEW", 1)
+    s = _script()
+    assert scenes.paint(s, tmp_path) == 1 and "scene" not in s["lines"][1] and "scene" not in s["lines"][2]

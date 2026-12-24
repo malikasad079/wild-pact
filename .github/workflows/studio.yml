@@ -77,7 +77,7 @@ jobs:
         run: |
           want=false
           if [ "$MODE" = "auto" ] || [ "$MODE" = "all" ]; then want=true
-          elif [ "$MODE" != "off" ] && { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^scenes: *(auto|all)|\[scene:'; then want=true; fi
+          elif [ "$MODE" != "off" ] && { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^scenes: *(auto|all)|\[scene:|"scene": *"'; then want=true; fi
           if [ "$want" = "true" ]; then       # keep GitHub use modest: over the weekly limit, or unknown = real clips only
             limit=$(python -c "import json; print(json.load(open('config/channel.json', encoding='utf-8'))['scenes']['weeklyMinutes'])")
             used=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/studio.yml/runs?per_page=100&created=%3E%3D$(date -u -d '7 days ago' +%F)" \
