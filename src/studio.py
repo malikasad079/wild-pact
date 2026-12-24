@@ -263,8 +263,9 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None) -> d
         print(f"   {x['text']}  [{x['footage']}]")
     if script["type"] != "long":
         from src.match import align
-        from src.scenes import paint, ready
-        if not (script.get("scenes") == "all" and ready()):       # every line gets a picture: no clips to watch
+        from src.scenes import MAX_NEW, paint, ready
+        # every line gets a picture: no clips to watch
+        if not (script.get("scenes") == "all" and ready() and len(script["lines"]) <= MAX_NEW):
             align(script)
         paint(script, WORK / script["slug"])
     res = render_long(script) if script["type"] == "long" else render_short(script)

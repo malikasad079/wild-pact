@@ -103,7 +103,8 @@
     "width": 576,
     "height": 1024,
     "steps": 4,
-    "maxPictures": 12
+    "maxPictures": 5,
+    "weeklyMinutes": 180
   },
   "storyVisual": "footage",
   "_storyVisualNote": "illustrated = AI-painted scenes of the same animal, animated, uploaded with containsSyntheticMedia=true and labelled AI-illustrated. footage = real stock clips labelled Illustrative footage."

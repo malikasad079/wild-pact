@@ -9,10 +9,16 @@ FLUX.2 klein 4B (Apache 2.0, commercial use allowed) draws the picture through s
 ffmpeg adds the camera move. scripts/get_scene_model.sh installs both into SCENE_HOME. Without them nothing breaks:
 the lines are shown with real clips, as before. A video with even one AI picture is uploaded with YouTube's
 altered-content label and says so on screen and in the description.
+
+Careful with GitHub: its runners are meant for software work, so drawing is limited on purpose. At most `maxPictures` a
+video, only when somebody starts a Studio run (never on a schedule), and studio.yml stops drawing after `weeklyMinutes`
+of Studio runs in 7 days. A picture that was drawn once is kept and not drawn again.
 """
 from __future__ import annotations
 
+import hashlib
 import os
+import shutil
 import subprocess
 import time
 import zlib
@@ -23,7 +29,7 @@ from src.illustrate import STYLE
 
 SET = CONFIG.get("scenes", {})
 WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)), int(SET.get("steps", 4))
-MAX_NEW = int(SET.get("maxPictures", 12))       # per video: keeps a run short
+MAX_NEW = int(SET.get("maxPictures", 5))        # per video, about 5 minutes each on a GitHub runner
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
 
@@ -95,6 +101,11 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
     """One picture; the same words and seed always give the same picture."""
     f = _files()
     began = time.time()
+    kept = home() / "pictures" / f"{hashlib.sha1(f'{text}|{seed}|{WIDTH}x{HEIGHT}|{STEPS}'.encode()).hexdigest()[:20]}.png"
+    if kept.exists():
+        shutil.copy(kept, out)
+        print(f"[scenes] {out.name} was drawn before: {text[:90]}")
+        return out
     cmd = [str(f["exe"]), "--diffusion-model", str(f["model"]), "--llm", str(f["llm"]), "--vae", str(f["vae"]),
            "-p", text, "--cfg-scale", "1.0", "--steps", str(STEPS), "-W", str(WIDTH), "-H", str(HEIGHT),
            "--seed", str(seed), "-t", str(os.cpu_count() or 4), "--diffusion-fa", "-o", str(out)]
@@ -106,6 +117,8 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
     if r.returncode or not out.exists() or out.stat().st_size < 20000:
         print(f"[scenes] picture failed: {(r.stderr or r.stdout)[-300:]}")
         return None
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(out, kept)
     print(f"[scenes] {out.name} in {time.time() - began:.0f} s: {text[:90]}")
     return out
 
@@ -115,6 +128,8 @@ def paint(script: dict, work: Path) -> int:
     mode = str(script.get("scenes") or SET.get("mode", "off")).lower()
     lines = script.get("lines") or []
     chosen = [x for x in lines if wanted(x, mode)]
+    # the limit goes to pictures the script asks for, then to the lines with the worst real clip
+    chosen.sort(key=lambda x: (not x.get("scene"), (x.get("moment") or {}).get("score") or 0))
     if not chosen:
         return 0
     if not ready():

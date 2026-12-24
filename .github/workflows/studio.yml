@@ -36,6 +36,7 @@ on:
 permissions:
   contents: write
   models: read
+  actions: read       # adds up this week's Studio minutes (limit for AI pictures)
 
 concurrency:
   group: wild-pact-short${{ inputs.upload != true && '-test' || '' }}   # uploads share data/ with the daily Shorts; previews don't
@@ -44,7 +45,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 150    # AI pictures are drawn on the runner's own CPU
+    timeout-minutes: 75    # AI pictures are drawn on the runner's own CPU
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
@@ -72,10 +73,20 @@ jobs:
           FILE: ${{ inputs.script_file }}
           TEXT: ${{ inputs.script_text }}
           MODE: ${{ inputs.scenes }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           want=false
           if [ "$MODE" = "auto" ] || [ "$MODE" = "all" ]; then want=true
           elif [ "$MODE" != "off" ] && { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^scenes: *(auto|all)|\[scene:'; then want=true; fi
+          if [ "$want" = "true" ]; then       # keep GitHub use modest: over the weekly limit, or unknown = real clips only
+            limit=$(python -c "import json; print(json.load(open('config/channel.json', encoding='utf-8'))['scenes']['weeklyMinutes'])")
+            used=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/studio.yml/runs?per_page=100&created=%3E%3D$(date -u -d '7 days ago' +%F)" \
+              --jq '[.workflow_runs[] | select(.status == "completed") | (.updated_at | fromdate) - (.run_started_at | fromdate)] | (add // 0) / 60 | floor') || used=unknown
+            echo "Studio minutes in the last 7 days: $used of $limit"
+            if ! [[ "$used" =~ ^[0-9]+$ ]] || [ "$used" -ge "$limit" ]; then
+              want=false; echo "::warning::No AI pictures this time: the weekly limit is reached or could not be checked"
+            fi
+          fi
           echo "want=$want" >> "$GITHUB_OUTPUT"
       - name: Picture engine (kept, in case its download disappears)
         if: steps.ai.outputs.want == 'true'
@@ -83,6 +94,13 @@ jobs:
         with:
           path: ~/.cache/wild-pact-scenes/engine
           key: scene-engine-${{ hashFiles('scripts/get_scene_model.sh') }}
+      - name: Pictures drawn before
+        if: steps.ai.outputs.want == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/wild-pact-scenes/pictures
+          key: scene-pictures-${{ github.run_id }}
+          restore-keys: scene-pictures-
       - name: Picture model
         if: steps.ai.outputs.want == 'true'
         run: bash scripts/get_scene_model.sh
@@ -107,9 +125,11 @@ jobs:
           d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
           ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 contact.jpg
           ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3
+          ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart preview.mp4
           cp "${f%.mp4}.json" preview.json || true
+          mkdir -p pictures && cp work/*/scene*.png pictures/ 2>/dev/null || true
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f contact.jpg preview.json preview_audio.mp3
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f contact.jpg preview.json preview_audio.mp3 preview.mp4 pictures
           git commit -qm "studio preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Preview video (kept 1 day, then GitHub deletes it)
         if: inputs.upload != true

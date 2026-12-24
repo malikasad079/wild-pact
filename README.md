@@ -79,6 +79,18 @@ What it adds over the old renderer, modelled on the top editors:
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
+## Our own scene maker (`src/scenes.py`, since 24 Dec 2026)
+For lines no free clip can show. A free open model (FLUX.2 klein 4B, Apache 2.0) draws the picture on the runner's own CPU,
+ffmpeg adds a slow camera move. No service, no key, no daily picture limit; one picture takes about 5 minutes.
+* In a Studio script: `[scene: what the picture shows]` after a line, or the header `scenes: auto` (lines whose best real
+  clip scores under 7). `character:` describes the animal, so it looks alike in every picture.
+* Without the model, or if a picture fails, the line gets a real clip as before.
+* Any AI picture sets YouTube's altered-content label, and the screen and description say so.
+* **Kept small on purpose:** GitHub's terms want its runners used for software work. So: max 5 pictures a video, only in Studio
+  runs somebody starts (never in the daily Shorts), one at a time, and no drawing after 180 Studio minutes in 7 days
+  (`scenes` in `config/channel.json`). A picture drawn once is kept. These limits lower the risk; they can't rule it out.
+* On your own computer there is no such limit: put the engine and models in `SCENE_HOME` (`scripts/get_scene_model.sh`).
+
 ## Written for every age (since 22 Dec 2026)
 YouTube Studio showed most viewers are 25-65+ and only about 5% are under 25, so scripts keep the scroll-stopping
 hooks but drop slang: every line must land with a teenager and a grandparent (`GENZ` in `src/script.py`).

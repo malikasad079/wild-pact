@@ -76,4 +76,26 @@ def test_binti_sample_parses():
     from src.common import ROOT
     from src.studio import parse_script, problems
     s = parse_script((ROOT / "studio/inbox/binti_jua_ai.txt").read_text(encoding="utf-8"))
-    assert all(x.get("scene") for x in s["lines"]) and not problems(s)
+    assert len({x["scene"] for x in s["lines"] if x.get("scene")}) == scenes.MAX_NEW and not problems(s)
+
+
+def test_limit_goes_to_the_worst_lines(monkeypatch, tmp_path):
+    _fake_engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(scenes, "MAX_NEW", 2)
+    s = _script()
+    s["lines"][1]["moment"], s["lines"][2]["moment"] = {"score": 6}, {"score": 2}
+    assert scenes.paint(s, tmp_path) == 2
+    assert s["lines"][0]["picture"] and s["lines"][2]["picture"] and s["lines"][1]["moment"]
+
+
+def test_a_picture_is_drawn_only_once(monkeypatch, tmp_path):
+    runs = []
+
+    def engine(cmd, **kw):
+        runs.append(cmd)
+        Path(cmd[cmd.index("-o") + 1]).write_bytes(b"x" * 30000)
+        return type("R", (), {"returncode": 0, "stderr": "", "stdout": ""})
+    monkeypatch.setenv("SCENE_HOME", str(tmp_path))
+    monkeypatch.setattr(scenes.subprocess, "run", engine)
+    assert scenes.draw("a gorilla", tmp_path / "a.png", 1) and scenes.draw("a gorilla", tmp_path / "b.png", 1)
+    assert len(runs) == 1 and (tmp_path / "b.png").exists()
