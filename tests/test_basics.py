@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 
 from src import pipeline, script
@@ -272,9 +273,32 @@ def test_soundtrack_moods_and_levels(tmp_path):
 
 def test_captions_emphasis():
     from src.render import _word
-    assert "E5FF" in _word("waited", True)              # spoken word pops yellow
+    assert "E5FF" in _word("waited", True)              # spoken word turns yellow
     assert "7AFF55" in _word("nine", False) or "7AFF55" in _word("9", False)
     assert _word("station", False) == "STATION"
+
+
+def test_short_captions_stay_still(tmp_path):
+    from src.render import LINE_CHARS, Line, captions_ass
+    texts = ["She picks the boy up. Gently. She cradles him like he's hers.",
+             "When the other gorillas come closer, she keeps them away.", "Unbelievably extraordinarily brave."]
+    lines, offsets = [], []
+    for t in texts:
+        words = [(0.06 + k * .3, 0.3 + k * .3, w) for k, w in enumerate(t.split())]
+        offsets.append(sum(x.dur + 0.06 for x in lines))
+        lines.append(Line(t, tmp_path, len(words) * .3 + .1, words))
+    captions_ass(lines, offsets, 1080, 1920, tmp_path / "c.ass", short=True, hook_text="Nobody breathed")
+    ass = (tmp_path / "c.ass").read_text(encoding="utf-8")
+    assert "\\fsc" not in ass and "\\t(" not in ass                       # nothing grows, shrinks or bounces
+    rows = [l.split(",", 9) for l in ass.splitlines() if ",Cap,,0,0,0,," in l]
+    shown = [re.sub(r"\{.*?\}", "", r[9]) for r in rows]
+    assert len(rows) == sum(len(t.split()) for t in texts)              # every spoken word gets its yellow
+    assert all(a[2] == b[1] for a, b in zip(rows, rows[1:]))            # and the text never blinks off in between
+    blocks = list(dict.fromkeys(shown))
+    assert blocks[0].replace("\\N", " ") == "SHE PICKS THE BOY UP. GENTLY."
+    assert " ".join(blocks).replace("\\N", " ") == " ".join(texts).upper()
+    for part in (p for b in blocks for p in b.split("\\N")):
+        assert len(part) <= LINE_CHARS or " " not in part
 
 
 def test_true_story_numbers_must_be_in_facts():
