@@ -87,11 +87,13 @@
     "captions": "long"
   },
   "geniusSeries": "Genius animals",
+  "pactSeries": "Wild pact",
   "shortMode": "story",
   "_shortModeNote": "story = one animal story per Short from content/stories.json (default). classic = the old fact Shorts from content/topics.json.",
   "playlists": {
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
+    "pact": "Wild Pacts: Animals That Protect Each Other 🐾",
     "pet": "Genius Pets & Trained Animals 🧠",
     "trained": "Genius Pets & Trained Animals 🧠",
     "long": "True Animal Stories (Full Episodes)",

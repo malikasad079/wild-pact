@@ -305,6 +305,34 @@ def filters(p: dict, dur: float, w: int, h: int, grade: str) -> str:
             f"[bg][fg]overlay=0:(H-h)*0.42,{end}")
 
 
+OPEN_SECONDS = 2.2
+OPEN_OK = 0.7            # an opening this good is used at once; below it, other clips are tried as well
+
+
+def opening(shot: Path, query: str) -> float:
+    """0..1: would a stranger see at once what this is? Judged on the first seconds of a finished shot.
+
+    On our own Shorts (Dec 2026) people stayed when a bright picture showed the animal from the very first frame
+    (elephants, crows: 54 %) and swiped when it was dark or the animal was missing (goat, opossum: 17-19 %)."""
+    total = min(OPEN_SECONDS, duration(shot) or OPEN_SECONDS)
+    w, h = dimensions(shot)
+    k = SIZE / max(w, h)
+    uw, uh = min(SIZE, max(8, round(w * k))), min(SIZE, max(8, round(h * k)))
+    frames = _frames(shot, 5, total)
+    if not len(frames):
+        return 0.0
+    grey = [f[:uh, :uw].mean(2) for f in frames]
+    light = min(1.0, max(0.0, (min(float(np.mean(grey)), float(grey[0].mean())) - 40) / 45))   # 40 = night, 85 = day
+    depth = min(1.0, float(np.mean([g.std() for g in grey])) / 45)            # flat grey pictures say nothing
+    look = 0.3 * light + 0.1 * depth
+    if _session() is None or not expects_animal(query):
+        return round(0.3 + look, 3)                                          # animal unknown to the detector
+    hits = [_detect(f, uw, uh, classes_for(query)) for f in frames]
+    seen = sum(1 for x in hits if x) / len(hits)
+    size = float(np.mean([min(1.0, (x[0][3] - x[0][1]) / 0.45) if x else 0.0 for x in hits]))
+    return round(max(0.0, 0.4 * seen + 0.2 * size + look - (0.0 if hits[0] else 0.25)), 3)
+
+
 def report(shots: list[Path], queries: list[str]) -> tuple[int, int]:
     """Check the finished shots: (shots with the animal visible, shots that should show one)."""
     if _session() is None:
