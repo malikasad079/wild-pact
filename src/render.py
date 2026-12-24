@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from src import framing
+from src import framing, look as looks
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.smooth import FPS, SLOWEST, breaks
@@ -30,7 +30,7 @@ class NoFootage(RuntimeError):
 
 
 def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
-          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0) -> None:
+          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0, grade: str = GRADE) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     frames = frames or round(dur * FPS)
@@ -39,7 +39,7 @@ def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], 
     loop = ["-stream_loop", "-1"] if total < real + 0.1 else []
     p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src))
     avoid.append(p["start"])
-    chain = (f"setpts={slow:.4f}*(PTS-STARTPTS)," if slow > 1 else "") + framing.filters(p, dur, w, h, GRADE)
+    chain = (f"setpts={slow:.4f}*(PTS-STARTPTS)," if slow > 1 else "") + framing.filters(p, dur, w, h, grade)
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src),
          "-filter_complex", f"{chain},tpad=stop_mode=clone:stop_duration=1", "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "18", str(out)])
@@ -89,7 +89,7 @@ def _too_dark(shot: Path) -> bool:
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
                 shot_len: float, workdir: Path, gap: float = 0.10,
                 chosen: list[list[dict]] | None = None,
-                moments: list[dict | None] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+                moments: list[dict | None] | None = None, grade: str = GRADE) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
     `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py)."""
     portrait = h > w
@@ -114,7 +114,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         if path:                                               # one unbroken shot of the action, for the whole line
             clip, out = moment["clip"], workdir / f"shot{n:03d}.mp4"
             _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
-                  moment.get("at"), frames(span))
+                  moment.get("at"), frames(span), grade)
             if not _too_dark(out):
                 a = workdir / f"amb{n:03d}.wav"
                 _ambience(path, span, a) or _silence(span, a)
@@ -192,14 +192,14 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             out = workdir / f"shot{n:03d}.mp4"
             clip, path = ready[p % len(ready)]
             _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []),
-                  clip.get("query", query) if ready_made else query, clip.get("window"), clip.get("at"), count)
+                  clip.get("query", query) if ready_made else query, clip.get("window"), clip.get("at"), count, grade)
             others = ready_made or [c for c, _ in ready]
             for other in [c for c in others if c["id"] != clip["id"]] if _too_dark(out) else []:
                 other_path = download(other)                   # one black shot would fail the whole long video
                 if other_path:
                     clip, path = other, other_path
                     _shot(path, piece_dur, w, h, out, starts.setdefault(clip["id"], []), clip.get("query", query),
-                          clip.get("window"), clip.get("at"), count)
+                          clip.get("window"), clip.get("at"), count, grade)
                     if not _too_dark(out):
                         break
             used_ids.add(clip["id"])
@@ -261,9 +261,10 @@ def _two_lines(words: list[str]) -> int | None:
     return cut if fits else None
 
 
-def _short_captions(words: list[str]) -> list[tuple[int, int]]:
+def _short_captions(words: list[str], two_lines=_two_lines) -> list[tuple[int, int]]:
     """Captions of a Short as (first, last + 1) word: whole phrases of up to two lines that stay still while they are
-    spoken. A caption never runs on into the next sentence, except that a tiny one ("Gently.") joins its neighbour."""
+    spoken. A caption never runs on into the next sentence, except that a tiny one ("Gently.") joins its neighbour.
+    `two_lines` measures in the font of this Short (src/look.py)."""
     sentences, first = [], 0
     for k, word in enumerate(words):
         if word[-1:] in ".?!" or k == len(words) - 1:
@@ -271,7 +272,7 @@ def _short_captions(words: list[str]) -> list[tuple[int, int]]:
             first = k + 1
     joined: list[tuple[int, int]] = []
     for a, b in sentences:
-        if joined and min(b - a, joined[-1][1] - joined[-1][0]) <= 2 and _two_lines(words[joined[-1][0]:b]) is not None:
+        if joined and min(b - a, joined[-1][1] - joined[-1][0]) <= 2 and two_lines(words[joined[-1][0]:b]) is not None:
             joined[-1] = (joined[-1][0], b)
         else:
             joined.append((a, b))
@@ -280,20 +281,28 @@ def _short_captions(words: list[str]) -> list[tuple[int, int]]:
         for parts in range(1, b - a + 1):          # as few captions as fit, evenly filled: no lone last word
             edges = [a + (b - a) * p // parts for p in range(parts + 1)]
             chunks = list(zip(edges, edges[1:]))
-            if all(_two_lines(words[x:y]) is not None for x, y in chunks):
+            if all(two_lines(words[x:y]) is not None for x, y in chunks):
                 break
         out += chunks
     return out
 
 
-def _short_events(lines: list[Line], offsets: list[float]) -> list[str]:
+def _phrases(lines: list[Line], offsets: list[float], two_lines=_two_lines) -> list[tuple[float, list, float]]:
+    """(start of the line, words, end on the video's clock) of every caption, without a blink in between."""
     caps = [(off, line.words[a:b], off + (line.words[b][0] if b < len(line.words) else line.dur))
-            for line, off in zip(lines, offsets) for a, b in _short_captions([w[2] for w in line.words])]
-    events = []
+            for line, off in zip(lines, offsets) for a, b in _short_captions([w[2] for w in line.words], two_lines)]
+    out = []
     for n, (off, chunk, end) in enumerate(caps):
         if n + 1 < len(caps):                      # hold it until the next one starts: no blink between lines
             following = caps[n + 1][0] + caps[n + 1][1][0][0]
             end = following if following - end < 0.5 else end
+        out.append((off, chunk, end))
+    return out
+
+
+def _short_events(lines: list[Line], offsets: list[float]) -> list[str]:
+    events = []
+    for off, chunk, end in _phrases(lines, offsets):
         cut = _two_lines([c[2] for c in chunk])
         for j, (ws, _, _) in enumerate(chunk):     # same words, same place: only the yellow moves on
             until = off + chunk[j + 1][0] if j + 1 < len(chunk) else end
@@ -367,10 +376,31 @@ VOICE_TONE = ("highpass=f=60,equalizer=f=120:t=q:w=1:g=3,acompressor=threshold=-
               "equalizer=f=3000:t=q:w=1:g=2")
 
 
+def _escaped(path: Path) -> str:
+    return path.resolve().as_posix().replace(":", r"\:")
+
+
+def _dressed(look: dict, cuts: list[float], ass: Path, workdir: Path) -> tuple[str, list[str]]:
+    """Filter chain that sets the picture in its layout: picture -> scene changes -> frame -> text. ([frame] = the PNG)"""
+    x, y, w, h = looks.LAYOUTS[look["layout"]]["win"]
+    vf = "tpad=stop_mode=clone:stop_duration=2"
+    if (w, h) != (looks.W, looks.H):
+        vf += f",pad={looks.W}:{looks.H}:{x}:{y}"
+    changes = workdir / "changes.ass"
+    if looks.write_changes(look, cuts, changes):
+        vf += f",ass='{_escaped(changes)}'"
+    text = f"ass='{_escaped(ass)}':fontsdir='{_escaped(looks.FONTS)}'"
+    png = looks.frame(look, workdir / "frame.png")
+    if not png:
+        return f"{vf},{text}", []
+    return f"{vf}[pic];[pic][frame]overlay=0:0,{text}", ["-i", str(png)]
+
+
 def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: int, out: Path,
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
              hook_text: str = "", tag: tuple[str, str] | None = None, mood: str | None = None,
-             seed: str = "", next_up: str = "") -> Path:
+             seed: str = "", next_up: str = "", look: dict | None = None) -> Path:
+    """`look`: the template of this Short (src/look.py); without one, the plain style of the long videos."""
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -394,9 +424,12 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     amb = workdir / "ambience.wav"
     _concat(ambi, amb, workdir, reencode_audio=True)
     ass = workdir / "captions.ass"
-    captions_ass(lines, offsets, w, h, ass, short, hook_text, tag, next_up)
-    ass_arg = ass.resolve().as_posix().replace(":", r"\:")
-    vf = f"tpad=stop_mode=clone:stop_duration=2,ass='{ass_arg}'"
+    if look:
+        looks.write_text(look, lines, offsets, ass, hook_text, tag, next_up)
+        vf, frame_in = _dressed(look, offsets[1:], ass, workdir)
+    else:
+        captions_ass(lines, offsets, w, h, ass, short, hook_text, tag, next_up)
+        vf, frame_in = f"tpad=stop_mode=clone:stop_duration=2,ass='{_escaped(ass)}'", []
     if cards:
         for start, txt in cards:                                   # chapter titles (long videos)
             safe = txt.replace("'", "").replace(":", " ")
@@ -411,11 +444,11 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
         from src.soundtrack import music_track, sfx_track
         mcfg = CONFIG.get("music", {})
         length = total + 2.5
-        music_track(mood, length, workdir / "music.wav", seed or out.stem)
+        music_track(mood, length, workdir / "music.wav", seed or out.stem, lead=look["lead"] if look else "house")
         cuts = [offsets[i] for i in range(1, len(lines))] if short else [c[0] for c in cards or [] if c[0] > 1]
         sfx_track(length, workdir / "sfx.wav", cuts if mcfg.get("whooshes", True) else [],
                   with_hit=short and bool(hook_text) and mcfg.get("hookHit", True), seed=seed or out.stem,
-                  level=float(mcfg.get("sfxLevel", 0.30)))
+                  level=float(mcfg.get("sfxLevel", 0.30)), style=look["sound"] if look else "whoosh")
         extra_in = ["-i", str(workdir / "music.wav"), "-i", str(workdir / "sfx.wav")]
         mvol = float(mcfg.get("level", 0.17) if short else mcfg.get("longLevel", 0.13))
         af = (f"[1:a]{VOICE_TONE},volume=1.0,asplit=2[v][key];"
@@ -431,16 +464,18 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
               "anoisesrc=color=brown:amplitude=0.02:r=48000,lowpass=f=500,volume=0.5[n];"
               "[v][a][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
     out.parent.mkdir(parents=True, exist_ok=True)
-    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb), *extra_in,
-         "-filter_complex", f"[0:v]{vf}[vid];{af}", "-map", "[vid]", "-map", "[out]",
+    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice), "-i", str(amb), *extra_in, *frame_in,
+         "-filter_complex", f"[0:v]{vf.replace('[frame]', f'[{3 + len(extra_in) // 2}:v]')}[vid];{af}", "-map", "[vid]", "-map", "[out]",
          "-t", f"{total + (0.15 if short else 1.5):.3f}", "-r", "30",
          "-c:v", "libx264", "-preset", os.getenv("X264_PRESET", "medium"), "-crf", "19", "-pix_fmt", "yuv420p",
          "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
     return out
 
 
-def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6) -> list[str]:
-    """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black."""
+def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6,
+                  window: tuple[int, int, int, int] | None = None) -> list[str]:
+    """Reject a render before upload if the narration has a dead gap or the picture freezes / goes black.
+    `window`: where the picture is (x, y, w, h), so a still frame around it does not count as a freeze."""
     import re
     import subprocess
     problems = []
@@ -448,7 +483,8 @@ def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6)
     for start, dur in pauses(voice, max_pause):
         if start < total - 0.8:                              # ignore the very end
             problems.append(f"narration silent {dur:.1f}s at {start:.1f}s")
-    r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
+    crop = "crop={2}:{3}:{0}:{1},".format(*window) if window else ""
+    r = subprocess.run([ffmpeg(), "-i", str(video), "-vf", crop + "freezedetect=n=0.002:d=2.0,blackdetect=d=0.5:pix_th=0.08",
                         "-an", "-f", "null", "-"], capture_output=True, text=True, errors="replace")
     vdur = duration(video)
     for t in re.findall(r"freeze_start: ([\d.]+)", r.stderr):
@@ -561,24 +597,29 @@ def render_short(script: dict) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     texts = [x["text"] for x in script["lines"]]
     queries = [x["footage"] for x in script["lines"]]
+    look = script["look"] = looks.pick(script)          # saved with the topic, so no later Short looks the same
+    print(f"[look] {looks.describe(look)}")
+    window = looks.LAYOUTS[look["layout"]]["win"]
+    w, h = window[2:]
     lines = _punctuated(_one_voice(texts, script["voice"], work / "voice", max_total=script.get("max_seconds", 38.0)))
     # fact Shorts cut every ~1.8 s to keep thumbs off the swipe; stories breathe a little more (~2.3 s)
     if script.get("visual") == "illustrated":
         from src.illustrate import build_scenes
-        shots, ambi, credits, made = build_scenes(lines, script, 1080, 1920, work, gap=0.06)
+        shots, ambi, credits, made = build_scenes(lines, script, w, h, work, gap=0.06)
         print(f"[render] {made} AI-illustrated scenes")
         if not made:                                   # image service down: honest real-footage video instead
             script["visual"], script["synthetic"] = "footage", False
             script["illustrative"] = script.get("kind") in ("true", "pet", "trained")
     if script.get("visual") != "illustrated":
-        shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], 1080, 1920,
-                                           script.get("shot_len", 1.8), work, gap=0.06,
+        shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], w, h,
+                                           script.get("shot_len", 1.8) * look["pace"], work, gap=0.06,
+                                           grade=looks.GRADES[look["grade"]],
                                            moments=[x.get("moment") for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),
-             mood=mood_for(script), seed=script["slug"], next_up=script.get("next_up", ""))
-    problems = quality_check(out, work / "voice.wav", short=True)
+             mood=mood_for(script), seed=script["slug"], next_up=script.get("next_up", ""), look=look)
+    problems = quality_check(out, work / "voice.wav", short=True, window=window)
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}

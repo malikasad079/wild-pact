@@ -243,5 +243,6 @@ JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
 def remember(script: dict, video_id: str | None) -> None:
     used = load_json(USED, [])
     used.append({k: script.get(k) for k in ("type", "topic", "theme", "kind", "format", "voice", "title", "created")}
+                | {k: script[k] for k in ("look", "angle") if script.get(k)}
                 | ({"stories": script["stories"]} if script.get("stories") else {}) | {"video_id": video_id})
     save_json(USED, used[-400:])

@@ -95,6 +95,24 @@ def pluck(midi: float, dur: float, vel: float = 0.6) -> np.ndarray:
     return (out * np.exp(-t * 9) * _env(n, 0.002, 0.05) * vel).astype(np.float32)
 
 
+def bell(midi: float, dur: float, vel: float = 0.6) -> np.ndarray:
+    """Music box / glockenspiel: a clear tone with two high partials that ring out at once."""
+    n = int((min(dur, 1.6) + 0.9) * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = _hz(midi)
+    out = (np.sin(2 * np.pi * f * t) * np.exp(-t * 3.2) + 0.32 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 9)
+           + 0.12 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 20))
+    return (out * _env(n, 0.003, 0.2) * vel * 0.8).astype(np.float32)
+
+
+def bowed(midi: float, dur: float, vel: float = 0.6) -> np.ndarray:
+    """One soft string note that swells and lets go."""
+    return pad([midi], max(0.25, dur), vel * 1.5)
+
+
+LEADS = {"bells": bell, "pluck": pluck, "strings": bowed}      # "house" = the mood's own instrument
+
+
 def pad(notes: list[float], dur: float, vel: float = 0.25) -> np.ndarray:
     """Warm string pad: detuned soft saws (few harmonics), slow swell, gentle vibrato."""
     n = int((dur + 0.8) * SR)
@@ -159,10 +177,16 @@ def _reverb(buf: np.ndarray, rng: np.random.Generator, secs: float = 1.8, wet: f
 
 
 # ---------------------------------------------------------------- composer
-def compose(mood: str, seed: int | str = 0, bars: int = 16) -> np.ndarray:
-    """A loopable `bars`-bar cue (stereo float32). Second half varies the first so the loop is not obvious."""
+def compose(mood: str, seed: int | str = 0, bars: int = 16, lead: str = "house") -> np.ndarray:
+    """A loopable `bars`-bar cue (stereo float32). Second half varies the first so the loop is not obvious.
+    `lead`: the instrument that plays the melody (LEADS); the bass and the drums stay the mood's own."""
     rnd = random.Random(str(seed) + mood)
     rng = np.random.default_rng(rnd.randrange(1 << 30))
+    keys, plucks = LEADS.get(lead, piano), piano if lead == "pluck" else LEADS.get(lead, pluck)   # playful plucks anyway
+    first, then = ([0, 1, 2, 1, 2, 1, 0, 1], [0, 2, 1, 2, 0, 2, 1, 2]) if lead == "house" else \
+        random.Random(f"{seed}{lead}").choice([([0, 1, 2, 1, 0, 1, 2, 1], [2, 1, 0, 1, 2, 1, 0, 1]),
+                                               ([0, 2, 1, 2, 0, 2, 1, 2], [0, 1, 2, 2, 1, 0, 1, 2]),
+                                               ([2, 1, 0, 0, 1, 2, 1, 0], [0, 1, 0, 2, 0, 1, 0, 2])])
     mood = mood if mood in MOODS else "emotional"
     table, prog = rnd.choice(PROGRESSIONS[mood])
     bpm = rnd.uniform(*TEMPO[mood])
@@ -179,22 +203,22 @@ def compose(mood: str, seed: int | str = 0, bars: int = 16) -> np.ndarray:
         if mood == "emotional":
             _add(buf, pad([c + 12 for c in chord], bar, 0.22), t0)
             _add(buf, piano(chord[0] - 12, bar, 0.30), t0)
-            pattern = [0, 1, 2, 1, 2, 1, 0, 1] if not second else [0, 2, 1, 2, 0, 2, 1, 2]
+            pattern = then if second else first
             for i, p in enumerate(pattern):
-                _add(buf, piano(chord[p] + 12 + (12 if second and i == 0 else 0), beat, 0.30), t0 + i * beat / 2,
+                _add(buf, keys(chord[p] + 12 + (12 if second and i == 0 else 0), beat, 0.30), t0 + i * beat / 2,
                      pan=0.25 if i % 2 else -0.25)
         elif mood == "playful":
             _add(buf, pluck(chord[0] - 12, beat, 0.75), t0)
             _add(buf, pluck(chord[0] - 5, beat, 0.6), t0 + 2 * beat)
             for off in (1.5, 3.5):
                 for c in chord:
-                    _add(buf, pluck(c + 12, beat / 2, 0.22), t0 + off * beat, pan=0.2)
+                    _add(buf, plucks(c + 12, beat / 2, 0.22), t0 + off * beat, pan=0.2)
             for i in range(8):
                 _add(buf, shaker(rng, 0.10 if i % 2 else 0.06), t0 + i * beat / 2, pan=-0.3)
             if second or b % 2:                                  # little melody, rests make it bouncy
                 for i in range(8):
                     if rnd.random() < 0.55:
-                        _add(buf, pluck(root + 24 + rnd.choice(scale) + 12 * rnd.choice([0, 0, 1]), beat / 2,
+                        _add(buf, plucks(root + 24 + rnd.choice(scale) + 12 * rnd.choice([0, 0, 1]), beat / 2,
                                         0.30), t0 + i * beat / 2, pan=0.35)
         elif mood == "tense":
             if b % 2 == 0:
@@ -204,7 +228,7 @@ def compose(mood: str, seed: int | str = 0, bars: int = 16) -> np.ndarray:
             _add(buf, kick(0.55), t0)
             _add(buf, kick(0.40), t0 + 2.5 * beat)
             if b % 2 == 1 or second:
-                _add(buf, piano(chord[2] + 24, beat, 0.22), t0 + 3 * beat, pan=0.4)
+                _add(buf, keys(chord[2] + 24, beat, 0.22), t0 + 3 * beat, pan=0.4)
         else:  # epic
             _add(buf, pad([c + 12 for c in chord] + [chord[0]], bar, 0.30), t0)
             _add(buf, piano(chord[0] - 12, bar, 0.35), t0)
@@ -212,8 +236,8 @@ def compose(mood: str, seed: int | str = 0, bars: int = 16) -> np.ndarray:
             for off, m in ((1.0, root - 2), (2.5, root - 5), (3.0, root - 2), (3.5, root)) if second else \
                     ((2.0, root - 2), (3.5, root - 5)):
                 _add(buf, tom(m, 0.45), t0 + off * beat, pan=-0.2)
-            _add(buf, piano(chord[rnd.randrange(3)] + 24, 2 * beat, 0.28), t0, pan=0.2)
-            _add(buf, piano(chord[rnd.randrange(3)] + 24, 2 * beat, 0.24), t0 + 2 * beat, pan=-0.2)
+            _add(buf, keys(chord[rnd.randrange(3)] + 24, 2 * beat, 0.28), t0, pan=0.2)
+            _add(buf, keys(chord[rnd.randrange(3)] + 24, 2 * beat, 0.24), t0 + 2 * beat, pan=-0.2)
     buf = _reverb(buf, rng, 2.4 if mood in ("emotional", "epic") else 1.2,
                   0.35 if mood in ("emotional", "epic") else 0.18)
     n = int(total * SR)
@@ -234,9 +258,9 @@ def _write(path: Path, chunks) -> None:
             w.writeframes((np.clip(c, -1, 1).T * 32767).astype("<i2").tobytes())
 
 
-def music_track(mood: str, seconds: float, out: Path, seed: int | str = 0) -> Path:
+def music_track(mood: str, seconds: float, out: Path, seed: int | str = 0, lead: str = "house") -> Path:
     """Loop the composed cue to the video's length, 0.4 s fade-in, 2.5 s fade-out (written in chunks)."""
-    loop = compose(mood, seed)
+    loop = compose(mood, seed, lead=lead)
     n_total = int(seconds * SR)
     fade_in, fade_out = int(0.4 * SR), min(n_total, int(2.5 * SR))
 
@@ -288,16 +312,39 @@ def hit(rng: np.random.Generator) -> np.ndarray:
     return out / (np.max(np.abs(out)) + 1e-9)
 
 
+def tick(rng: np.random.Generator) -> np.ndarray:
+    """Soft wooden tick, like a slide being changed."""
+    n = int(0.09 * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    out = np.sin(2 * np.pi * rng.uniform(880, 1100) * t) * np.exp(-t * 70) + 0.3 * rng.standard_normal(n) * np.exp(-t * 220)
+    return (out / (np.max(np.abs(out)) + 1e-9)).astype(np.float32)
+
+
+def drop(rng: np.random.Generator) -> np.ndarray:
+    """Short deep thump that falls in pitch."""
+    n = int(0.5 * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 46 + rng.uniform(70, 95) * np.exp(-t * 16)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 8) * _env(n, 0.004, 0.08)).astype(np.float32)
+
+
+# sound at a scene change: (maker, loudness, where its loudest point lies)
+CHANGES = {"whoosh": (lambda rng: whoosh(rng, rng.uniform(0.32, 0.48)), 1.0, 0.75),
+           "swish": (lambda rng: whoosh(rng, rng.uniform(0.16, 0.22)), 0.7, 0.75),
+           "tick": (tick, 0.6, 0.0), "drop": (drop, 0.9, 0.0)}
+
+
 def sfx_track(seconds: float, out: Path, whooshes: list[float], with_hit: bool, seed: int | str = 0,
-              level: float = 0.35) -> Path:
-    """Whooshes end exactly on each cut time (they lead into the new scene)."""
+              level: float = 0.35, style: str = "whoosh") -> Path:
+    """One sound per scene change, on the cut (a whoosh leads into it). style: a key of CHANGES, or "quiet" = none."""
     rng = np.random.default_rng(abs(hash(str(seed))) % (1 << 30))
     buf = np.zeros((2, int(seconds * SR) + SR), dtype=np.float32)
     if with_hit:
         _add(buf, hit(rng) * level * 1.4, 0.0)
-    for k, t in enumerate(whooshes):
-        w = whoosh(rng, rng.uniform(0.32, 0.48))
-        start = max(0.0, t - len(w) / SR * 0.75)                 # loudest point lands on the cut
-        _add(buf, w * level, start, pan=0.35 if k % 2 else -0.35)
+    for k, t in enumerate(whooshes if style in CHANGES else []):
+        make, loud, peak = CHANGES[style]
+        w = make(rng)
+        start = max(0.0, t - len(w) / SR * peak)                 # loudest point lands on the cut
+        _add(buf, w * level * loud, start, pan=0.35 if k % 2 else -0.35)
     _write(out, [buf[:, : int(seconds * SR)]])
     return out
