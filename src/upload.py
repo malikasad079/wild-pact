@@ -70,6 +70,11 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
                      "Based on the real life of this species."), ""]
+    elif script.get("ai_scenes"):
+        real = "" if script["ai_scenes"] == "all" else " The other clips are real footage of the same species."
+        parts += [("The story is true. " if script.get("kind") == "true" else "")
+                  + ("Its scenes are" if script["ai_scenes"] == "all" else "Some scenes are")
+                  + " AI-generated recreations, not film of the actual animal." + real, ""]
     elif script.get("illustrative"):
         parts += [("Real research, really published. " if script.get("kind") == "pet" else "True story. ")
                   + "The clips are real footage of the same species used to illustrate it, "

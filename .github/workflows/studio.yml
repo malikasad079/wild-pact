@@ -19,6 +19,11 @@ on:
         description: "Long 16:9 video instead of a Short"
         type: boolean
         default: false
+      scenes:
+        description: "AI pictures by our own free model: as the script says, only where no clip fits, or every line"
+        type: choice
+        options: [script, auto, all, off]
+        default: script
       upload:
         description: "Upload to Wild Pact (off = preview only)"
         type: boolean
@@ -39,7 +44,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150    # AI pictures are drawn on the runner's own CPU
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
@@ -61,8 +66,30 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
           pip install -q -r requirements.txt
+      - name: Does this script want AI pictures?
+        id: ai
+        env:
+          FILE: ${{ inputs.script_file }}
+          TEXT: ${{ inputs.script_text }}
+          MODE: ${{ inputs.scenes }}
+        run: |
+          want=false
+          if [ "$MODE" = "auto" ] || [ "$MODE" = "all" ]; then want=true
+          elif [ "$MODE" != "off" ] && { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^scenes: *(auto|all)|\[scene:'; then want=true; fi
+          echo "want=$want" >> "$GITHUB_OUTPUT"
+          echo "cpu=$(lscpu | grep -E 'Model name|Flags' | sha1sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - name: Picture engine (built once per kind of CPU)
+        if: steps.ai.outputs.want == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/wild-pact-scenes/sd-cli
+          key: scene-engine-${{ steps.ai.outputs.cpu }}-${{ hashFiles('scripts/get_scene_model.sh') }}
+      - name: Picture model
+        if: steps.ai.outputs.want == 'true'
+        run: bash scripts/get_scene_model.sh
       - name: Make the video
         env:
+          SCENES: ${{ inputs.scenes }}
           FILE: ${{ inputs.script_file }}
           TEXT: ${{ inputs.script_text }}
           WHEN: ${{ inputs.publish_at }}
@@ -72,6 +99,7 @@ jobs:
           [ "${{ inputs.long }}" = "true" ] && ARGS+=(--long)
           [ "${{ inputs.upload }}" = "true" ] && ARGS+=(--upload)
           [ -n "$WHEN" ] && ARGS+=(--publish-at "$WHEN")
+          [ -n "$SCENES" ] && [ "$SCENES" != "script" ] && ARGS+=(--scenes "$SCENES")
           python -m src.studio "${ARGS[@]}"
       - name: Contact sheet (12 stills on the 'previews' branch, overwritten each time)
         if: inputs.upload != true

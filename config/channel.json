@@ -97,6 +97,14 @@
     "long": "True Animal Stories (Full Episodes)",
     "funny": "Funny Animals 😂"
   },
+  "scenes": {
+    "_note": "Our own picture model (src/scenes.py), used by Studio scripts only. mode: off = only where a script asks for it, auto = lines no real clip fits, all = every line.",
+    "mode": "off",
+    "width": 576,
+    "height": 1024,
+    "steps": 4,
+    "maxPictures": 12
+  },
   "storyVisual": "footage",
   "_storyVisualNote": "illustrated = AI-painted scenes of the same animal, animated, uploaded with containsSyntheticMedia=true and labelled AI-illustrated. footage = real stock clips labelled Illustrative footage."
 }
