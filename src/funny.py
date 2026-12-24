@@ -70,7 +70,8 @@ def pick_seed(seed_id: str | None = None) -> dict:
 
 def pick_style() -> str:
     styles = list(bank()["styles"])
-    used = [u.get("format", "").replace("funny_", "") for u in load_json(USED, []) if u.get("kind") == "funny"][-2:]
+    used = [re.sub(r"^funny_(ready_)?", "", u.get("format") or "") for u in load_json(USED, []) if u.get("kind") == "funny"]
+    used = used[-(len(styles) * 3 // 5):]                 # a comic style rests until six others have had their turn
     options = [s for s in styles if s not in used] or styles
     learned = load_json(LEARNED, {}).get("funny_weights", {})
     boost = bank().get("style_boost", {})          # starting weights, until real results say otherwise
