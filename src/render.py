@@ -247,7 +247,7 @@ def _word(raw: str, active: bool) -> str:
     return w
 
 
-LINE_CHARS = 16         # capitals that fit across a Short at the caption size
+LINE_CHARS = 18         # capitals that fit across a Short at the caption size
 
 
 def _two_lines(words: list[str]) -> int | None:
