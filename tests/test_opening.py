@@ -118,3 +118,33 @@ def test_pact_scripts_belong_to_the_series():
         assert s["illustrative"] and "Wild Pacts" in playlist_for(s)
         assert render.story_tag(s) == (f"Wild pact #{s['episode']}", "Illustrative footage")
         assert len(s["lines"][0]["text"].split()) <= 16
+
+
+class _Yt:
+    """search().list() and videos().list() of the YouTube API."""
+    def __init__(self, items): self.items, self.kind = items, None
+    def search(self): self.kind = "s"; return self
+    def videos(self): self.kind = "v"; return self
+    def list(self, **kw): return self
+    def execute(self):
+        if self.kind == "s":
+            return {"items": [{"id": {"videoId": i["id"]}} for i in self.items]}
+        return {"items": self.items}
+
+
+def test_weekly_reads_public_hits(monkeypatch, tmp_path):
+    monkeypatch.setattr(weekly, "HITS", tmp_path / "hits.json")
+    def v(i, title, views): return {"id": i, "snippet": {"title": title}, "statistics": {"viewCount": str(views)}}
+    yt = _Yt([v("a", "The Smartest Crow Ever #shorts", 5_000_000), v("b", "An octopus opens a jar", 9_000_000),
+              v("c", "A quiet little pond", 900), v("d", "I rescued an abandoned puppy", 8_000_000),
+              v("f", "ROBLOX animal hospital story", 9_500_000),
+              v("e", "ये है जानवरों का Doctor", 7_000_000)])
+    assert [h["title"] for h in weekly.viral_hits(yt)] == ["An octopus opens a jar", "The Smartest Crow Ever"]
+    assert len(weekly.viral_hits(None)) == 2                                   # YouTube silent: the last list stays
+
+
+def test_lessons_from_public_hits_reach_the_writer():
+    from src.script import insights_brief, text_problems
+    lessons = weekly.load_json(weekly.ROOT / "content" / "viral_lessons.json", {})["lessons"]
+    assert weekly.script_tips(lessons) == lessons and not text_problems(" ".join(lessons))
+    assert lessons[0] in insights_brief()

@@ -124,6 +124,9 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   compares who stayed and uses the winner once each side has 8 Shorts and they are 5 points apart.
 * **The weekly review learns from "stayed"**, not only from views (`weekly.appeal`). It needs the YouTube Analytics API enabled in
   the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
+* **Lessons from public hits** (`content/viral_lessons.json`): what 42 animal Shorts with 2 to 253 million views share. Every
+  script prompt gets them. The weekly review lists fresh ones over a million views in `data/viral_hits.json` (3 searches,
+  about 300 of the 10,000 free daily API units, no Claude). Titles are style only, never copied.
 * **Wild Pact series** (`kind: pact`): animals that protect, teach or comfort each other, numbered on screen, own playlist.
 
 ## The animal stays in the picture (`src/framing.py`)
