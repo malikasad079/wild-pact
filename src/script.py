@@ -8,6 +8,7 @@ Monetization guardrails (YouTube, July 2026 "inauthentic content" update):
 """
 from __future__ import annotations
 
+import hashlib
 import random
 import re
 from datetime import datetime, timezone
@@ -247,9 +248,28 @@ JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
     return data
 
 
+def fingerprint(script: dict) -> str:
+    """The same for the same narration, whatever its title, clips or look."""
+    lines = script.get("lines") or [x for c in script.get("chapters") or [] for x in c["lines"]]
+    words = re.findall(r"[a-z0-9]+", " ".join(str(x.get("text", "")) for x in lines).lower())
+    return hashlib.sha1(" ".join(words).encode()).hexdigest()[:12] if words else ""
+
+
+def made_before(script: dict) -> str | None:
+    """One script, one video, to save the free limits: the id of the video already made from this script. A hand-written
+    story counts as told once its story id was used; the AI may come back to a subject, but only with new words."""
+    mark, topic = fingerprint(script), script.get("topic")
+    for u in load_json(USED, []):
+        if u.get("video_id") and ((mark and u.get("script") == mark) or
+                                  (script.get("hand_written") and topic and u.get("topic") == topic)):
+            return u["video_id"]
+    return None
+
+
 def remember(script: dict, video_id: str | None) -> None:
     used = load_json(USED, [])
     used.append({k: script.get(k) for k in ("type", "topic", "theme", "kind", "format", "voice", "title", "created")}
                 | {k: script[k] for k in ("look", "angle") if script.get(k)}
-                | ({"stories": script["stories"]} if script.get("stories") else {}) | {"video_id": video_id})
+                | ({"stories": script["stories"]} if script.get("stories") else {})
+                | {"script": fingerprint(script), "video_id": video_id})
     save_json(USED, used[-400:])

@@ -44,6 +44,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from src.common import CONFIG, ROOT, WORK, save_json, slugify
+from src.script import made_before
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
            "type", "thumbnail", "footage", "teaser"}
@@ -207,6 +208,11 @@ def teaser_after(path: Path | None) -> str:
         if path and f.name <= path.name:
             continue
         m = re.search(r"^teaser:\s*(.+)$", f.read_text(encoding="utf-8"), re.M)
+        try:
+            if made_before(parse_script(f.read_text(encoding="utf-8"))):
+                continue
+        except Exception:  # noqa: BLE001  (a broken file is never the next story)
+            continue
         if m and not re.search(r"^kind:\s*funny", f.read_text(encoding="utf-8"), re.M):
             return m.group(1).strip()[:60]
     return ""
@@ -221,6 +227,8 @@ def next_queued(funny: bool, skip: set[str] = frozenset()) -> tuple[dict, Path] 
             script = parse_script(f.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001  (a broken file must never stop the daily Short)
             print(f"[studio] skipping {f.name}: {exc}")
+            continue
+        if made_before(script):                              # one script, one video
             continue
         if (script.get("kind") == "funny") == funny and not any(p.startswith("remove banned")
                                                                 for p in problems(script)):
@@ -251,6 +259,8 @@ def problems(script: dict) -> list[str]:
 def make(script: dict, upload: bool = False, publish_at: str | None = None) -> dict:
     from src.render import render_long, render_short
     from src.soundtrack import mood_for
+    if upload and (old := made_before(script)):               # before anything is rendered: saves the free limits
+        raise SystemExit(f"this script is already a video ({old}): one script, one video. Change the script to make another")
     print(f"[studio] {script['title']} ({script['type']}, voice {script['voice']}, mood {mood_for(script)})")
     for x in script.get("lines") or [x for c in script["chapters"] for x in c["lines"]]:
         print(f"   {x['text']}  [{x['footage']}]")

@@ -175,7 +175,11 @@ def _come_back(script: dict, queue_file) -> None:
 
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None, strict: bool = True) -> int:
     from src.match import align
+    from src.render import NoFootage
+    from src.script import made_before
     _come_back(script, queue_file)
+    if not dry and (old := made_before(script)):
+        raise NoFootage(f"this script is already a video ({old}), one script is one video")      # callers take another one
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"

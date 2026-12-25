@@ -124,8 +124,10 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   compares who stayed and uses the winner once each side has 8 Shorts and they are 5 points apart.
 * **The weekly review learns from "stayed"**, not only from views (`weekly.appeal`). It needs the YouTube Analytics API enabled in
   the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
-* **Replace a scheduled Short:** run the daily workflow with `replace` = its video id. The new one takes its slot and the old
-  one stays on the channel as private; nothing is deleted.
+* **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
+  not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.
+* **Replace a scheduled Short:** run the daily workflow with `replace` = its video id. A new Short **from another script**
+  takes its slot and the old one stays on the channel as private; nothing is deleted.
 * **Lessons from public hits** (`content/viral_lessons.json`): what 42 animal Shorts with 2 to 253 million views share. Every
   script prompt gets them. The weekly review lists fresh ones over a million views in `data/viral_hits.json` (3 searches,
   about 300 of the 10,000 free daily API units, no Claude). Titles are style only, never copied.
