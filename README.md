@@ -113,11 +113,23 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * **Wrong clips stay out.** Other species, lifeless animals, and lab or cage footage are left out (`match.suits`).
 * **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story
   needs 5 different clips of its animal (or breed). Otherwise the script waits in the queue and the next one goes out.
-* **Queue order** (`studio/queue/`, by file name): stories whose main actions free clips can show come first (bathing
-  monkeys, cats, penguins); the ones nobody filmed for free (a goldfish driving) or with few clips of the breed come last.
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
+
+## Story Shorts are written from the clips (`src/seen.py`, since 25 Dec 2026)
+* The daily story picks one of the animals in `content/animals.json` and watches its clips. The first time, it tells our own
+  `script` for that animal: `shows` says which picture each line needs (`*`: any clear one), and a
+  line no clip shows is left out (`goes_on`: lines that only make sense after the one before).
+* When the animal comes back, the free writer makes a new story in which every line names its clip. Lines may only use what the clip shows and the facts listed there (each with
+  its source page). A line that does not match its picture is rewritten, then cut; a wrong first line or an invented
+  fact means another animal. An animal rests for 14 other stories.
+* **The famous stories wait in `studio/waiting/`** (Magawa, the crow mask, Shirley and Jenny...): no free clip shows their
+  moments. Move a file back to `studio/queue/` when its scenes can be shown, and it goes out next. Your own scripts in
+  `studio/queue/` still go first. Without a queue there is no "next story" line on screen, so nothing is promised.
+* Animals whose clips were watched on an earlier day go first, so a day without free AI left still gets matched pictures.
+  If no story can be matched, one of our own stories goes out with clips searched by the animal's name.
+* Back to the old way: `"storySource": "bank"` in `config/channel.json`.
 
 ## No breaks in the picture (`src/smooth.py`, since 22 Dec 2026)
 Every clip is scanned once for frozen seconds, black moments and hidden cuts, and shots are placed between them, in
@@ -136,6 +148,19 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   compares who stayed and uses the winner once each side has 8 Shorts and they are 5 points apart.
 * **The weekly review learns from "stayed"**, not only from views (`weekly.appeal`). It needs the YouTube Analytics API enabled in
   the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
+* **Every video is reviewed** (`src/review.py`), without Claude. Before the upload a free vision model looks at the finished
+  Short (first picture, pictures against the words, subtitles); one that fails twice is not uploaded and the run takes another
+  script. Every morning `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
+  subscribers) and writes `reports/videos.md`. The best and weakest openings go into every new script. Few views are no
+  reason for a remake; a real fault is.
+* **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
+  not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.
+  Only a video with a problem may be made again: `replace` (below), or `instead_of` in the Studio workflow, with its video id.
+* **Replace a scheduled Short:** run the daily workflow with `replace` = its video id. The same script is
+  made again for its slot and the old one stays on the channel as private; nothing is deleted.
+* **Lessons from public hits** (`content/viral_lessons.json`): what 42 animal Shorts with 2 to 253 million views share. Every
+  script prompt gets them. The weekly review lists fresh ones over a million views in `data/viral_hits.json` (3 searches,
+  about 300 of the 10,000 free daily API units, no Claude). Titles are style only, never copied.
 * **Wild Pact series** (`kind: pact`): animals that protect, teach or comfort each other, numbered on screen, own playlist.
 
 ## The animal stays in the picture (`src/framing.py`)
@@ -146,8 +171,8 @@ clip of an animal, that day's Short is about another animal: a wrong animal is n
 The log ends with `[framing] animal clearly in frame in N of M shots`. Without the detector, the sharpest area is used.
 
 ## Genius Pets & Trained Animals, search-led topics, reasons to come back
-* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit between the other
-  scripts in `studio/queue/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
+* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit in
+  `studio/waiting/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
 * `src/demand.py` checks YouTube's search autocomplete: ideas people search for are picked more often, the writer gets
   the real searches, and the weekly review turns the questions people ask about pets into new stories.
 * The series is numbered on screen ("Genius animals #3"), has its own playlist, and every story ends by naming the

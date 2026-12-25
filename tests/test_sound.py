@@ -27,7 +27,9 @@ def test_finished_short_has_all_its_sound(tmp_path):
 def test_missing_sound_stops_the_upload(tmp_path):
     picture = ["-f", "lavfi", "-i", "testsrc2=s=160x90:r=10:d=6", "-f", "lavfi", "-i", "sine=f=200:r=48000:d=6"]
     good = _make(tmp_path / "good.mp4", *picture)
-    hole = _make(tmp_path / "hole.mp4", *picture, "-af", "aselect='not(between(t,2,4))'")          # lost, not silent
+    # two seconds lost, not silent: 4 s of sound, the second half stamped 2 s later (aselect drops nothing in ffmpeg 8.0)
+    hole = _make(tmp_path / "hole.mp4", *picture, "-af", "atrim=end=4,asetpts='PTS+gte(T,2)*2/TB'")
+    assert abs(len(render._read(hole)) / render.RATE - 4.0) < 0.1                                  # the test file is right
     mute = _make(tmp_path / "mute.mp4", *picture, "-af", "volume=0:enable='between(t,2,4)'")
     none = _make(tmp_path / "none.mp4", *picture[:4])
     assert render.sound_problems(good, 6.0) == []

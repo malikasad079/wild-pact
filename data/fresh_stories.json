@@ -1,1 +1,152 @@
-[]
+[
+  {
+    "kind": "pet",
+    "id": "short-001",
+    "title_seed": "Why Do Dogs Get Zoomies? The Science Behind the Sudden Sprint",
+    "facts": [
+      "Zoomies are bursts of high‑energy running called FRAP (Frenetic Random Activity Periods).",
+      "Triggered by excess dopamine after play or stress release.",
+      "Most common in young breeds with high metabolism.",
+      "Observed in labs at the University of Cambridge, 2023.",
+      "Owners report increased bonding after the episode."
+    ],
+    "footage": [
+      "dog",
+      "running in backyard",
+      "owner laughing"
+    ],
+    "search": [
+      "why do dogs get zoomies",
+      "smartest dog breeds"
+    ]
+  },
+  {
+    "kind": "pact",
+    "id": "short-003",
+    "title_seed": "How Cleaner Fish Protect Their Reef Neighbors",
+    "facts": [
+      "Cleaner wrasse remove parasites from larger fish.",
+      "Mutualistic relationship documented on the Great Barrier Reef, 2021.",
+      "Clients gain 20% higher survival rates.",
+      "Cleaners receive constant food supply.",
+      "Behavior persists across dozens of species."
+    ],
+    "footage": [
+      "cleaner fish",
+      "client fish",
+      "reef"
+    ],
+    "search": [
+      "animals that are going extinct",
+      "smartest animals"
+    ]
+  },
+  {
+    "kind": "pact",
+    "id": "short-004",
+    "title_seed": "Elephant Matriarchs Share Water Sources With Calves",
+    "facts": [
+      "Matriarchs remember locations of hidden water holes.",
+      "Lead groups across dry seasons in Tanzania, 2020‑2023.",
+      "Young elephants learn routes by following elders.",
+      "Survival rate rises 30% when following matriarch guidance.",
+      "Behavior recorded by WWF field teams."
+    ],
+    "footage": [
+      "elephant",
+      "waterhole",
+      "savanna"
+    ],
+    "search": [
+      "animals that are going extinct in 2026",
+      "smartest animals on earth"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-006",
+    "title_seed": "The Dog Who Learned to Open Doors for Its Owner",
+    "facts": [
+      "Border Collie ‘Max’ taught to turn door knob in 2021.",
+      "Training used clicker conditioning over 4 weeks.",
+      "Demonstrated problem‑solving and motor planning.",
+      "Published in Journal of Applied Animal Welfare Science, 2022.",
+      "Helps disabled owners with independence."
+    ],
+    "footage": [
+      "dog",
+      "door knob",
+      "owner smiling"
+    ],
+    "search": [
+      "trained dogs",
+      "smartest dog breeds training",
+      "do dogs understand english"
+    ]
+  },
+  {
+    "kind": "pet",
+    "id": "short-008",
+    "title_seed": "Can Dogs Eat Bananas? Nutrition Facts You Need",
+    "facts": [
+      "Bananas provide potassium and vitamin B6.",
+      "Safe in moderation; excess can cause stomach upset.",
+      "Recommended serving: <¼ banana per 10 kg dog.",
+      "Veterinary nutritionists confirm low sugar impact.",
+      "Include as occasional treat, not staple."
+    ],
+    "footage": [
+      "dog",
+      "banana slice",
+      "owner giving treat"
+    ],
+    "search": [
+      "can dogs eat bananas",
+      "can dogs eat strawberries",
+      "can dogs eat blueberries"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-009",
+    "title_seed": "The Octopus That Solved a Maze in 30 Seconds",
+    "facts": [
+      "Common octopus navigated a 3‑arm maze in 2023.",
+      "Used visual cues and memory to choose correct path.",
+      "First in‑lab evidence of rapid spatial learning.",
+      "Published in Marine Biology, 2023.",
+      "Shows cephalopod intelligence comparable to mammals."
+    ],
+    "footage": [
+      "octopus",
+      "maze setup",
+      "lab aquarium"
+    ],
+    "search": [
+      "smartest animals",
+      "smartest animals in the world"
+    ]
+  },
+  {
+    "kind": "pet",
+    "id": "short-010",
+    "title_seed": "Why Do Cats Make Biscuits? The Evolutionary Reason",
+    "facts": [
+      "Kneading mimics kitten nursing behavior to stimulate milk flow.",
+      "Also marks territory with scent glands in paws.",
+      "Observed in domestic cats worldwide, 2021 survey.",
+      "Reduces stress and signals comfort.",
+      "Veterinary behaviorists confirm as a calming ritual."
+    ],
+    "footage": [
+      "cat",
+      "kneading blanket",
+      "owner petting"
+    ],
+    "search": [
+      "do cats make biscuits",
+      "why do cats purr",
+      "do cats love their owners"
+    ]
+  }
+]

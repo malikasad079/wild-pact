@@ -34,6 +34,14 @@ on:
         description: "Upload even if today's Short already exists"
         type: boolean
         default: false
+      replace:
+        description: "Optional id of a scheduled or public Short with a problem: makes it again, the old one becomes private"
+        type: string
+        default: ""
+      hold:
+        description: "Optional id of a scheduled video that must not go public (stays private). Makes no Short"
+        type: string
+        default: ""
       funny:
         description: "Which Shorts: both (default), story only, or funny only"
         type: choice
@@ -82,21 +90,28 @@ jobs:
       - name: Tests
         id: tests
         run: pytest -q tests
+      - name: Hold back a scheduled video
+        if: inputs.hold != ''
+        env:
+          HOLD: ${{ inputs.hold }}
+        run: python -m src.pipeline --hold "$HOLD"
       - name: Make and schedule today's Short
-        if: inputs.funny != 'funny'
+        if: inputs.funny != 'funny' && inputs.hold == ''
         env:
           TOPIC: ${{ inputs.topic }}
           STORY: ${{ inputs.story }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           ARGS=(--short)
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
           [ "${{ inputs.force }}" = "true" ] && ARGS+=(--force)
           [ -n "$TOPIC" ] && ARGS+=(--topic "$TOPIC")
           [ -n "$STORY" ] && ARGS+=(--story "$STORY")
+          [ -n "$REPLACE" ] && ARGS+=(--replace "$REPLACE")
           [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
       - name: Save memory after the story Short
-        if: success() && inputs.dry_run != true && inputs.funny != 'funny'
+        if: success() && inputs.dry_run != true && inputs.funny != 'funny' && inputs.hold == ''
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -107,7 +122,7 @@ jobs:
           echo "::error::the used stories could not be saved"; exit 1
       - name: Make and schedule tomorrow's funny animal Short
         id: funny
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' }}
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' && inputs.hold == '' }}
         env:
           SEED: ${{ inputs.funny_seed }}
         run: |
@@ -117,7 +132,7 @@ jobs:
           [ -n "$SEED" ] && ARGS+=(--seed "$SEED")
           python -m src.pipeline "${ARGS[@]}"
       - name: Dry-run contact sheet (12 stills + audio per render on the 'previews' branch, overwritten each time)
-        if: ${{ !cancelled() && inputs.dry_run == true }}
+        if: ${{ !cancelled() && inputs.dry_run == true && inputs.hold == '' }}
         run: |
           mkdir -p prev
           for f in output/shorts/*.mp4; do
@@ -133,7 +148,7 @@ jobs:
           git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
-        if: ${{ !cancelled() && inputs.dry_run == true }}
+        if: ${{ !cancelled() && inputs.dry_run == true && inputs.hold == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: preview-short

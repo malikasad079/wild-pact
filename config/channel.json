@@ -93,6 +93,7 @@
   "playlists": {
     "true": "True Animal Stories",
     "journey": "Wild Journeys",
+    "seen": "Wild Journeys",
     "pact": "Wild Pacts: Animals That Protect Each Other 🐾",
     "pet": "Genius Pets & Trained Animals 🧠",
     "trained": "Genius Pets & Trained Animals 🧠",
@@ -108,6 +109,8 @@
     "maxPictures": 5,
     "weeklyMinutes": 180
   },
+  "storySource": "clips",
+  "_storySourceNote": "clips = the daily story Short is written from what the animal does in our clips (src/seen.py, content/animals.json). bank = the old way: famous stories from content/stories.json, clips searched afterwards.",
   "storyVisual": "footage",
   "_storyVisualNote": "illustrated = AI-painted scenes of the same animal, animated, uploaded with containsSyntheticMedia=true and labelled AI-illustrated. footage = real stock clips labelled Illustrative footage."
 }

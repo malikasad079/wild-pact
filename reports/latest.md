@@ -1,53 +1,62 @@
-# Wild Pact weekly review, 2026-12-21
+# Wild Pact weekly review, 2026-12-24
 
 ## Leaders this week
-- BBCEarth: The Ancient Fossils That Baffled Scientists | BBC Earth Science (739,027 views)
-- BBCEarth: Could concrete become a surprising environmental ally? #Shorts (205,317 views)
-- BBCEarth: What could the future of nuclear power look like? ⚡️ #Shorts (756,396 views)
-- BBCEarth: The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science (898,856 views)
-- wildernesstvchannel: I Rescued Abandoned Puppies and Built Them an Amazing Mud House with a Crystal Blue Fish Pond 🐶🐟 (7,197,397 views)
-- BBCEarth: From food waste to garden gold🪴 #Shorts (800,132 views)
-- wildlife.animals379: This family adopted a little piglet from a farm and showered it with love… (75,803 views)
-- wildlife.animals379: This family found a duck egg in their backyard and cared for it with all their love… (18,451 views)
-- wildlife.animals379: A wonderful day feeding and caring for these amazing hippos… (36,690 views)
-- LatestSightings: Hilarious Elephant Moment (2,080,402 views)
+- wildlife.animals379: This family adopted a piglet from a farm and took it home to care for it, then… (92,589 views)
+- BBCEarth: The Ancient Fossils That Baffled Scientists | BBC Earth Science (770,716 views)
+- BBCEarth: Could concrete become a surprising environmental ally? #Shorts (431,490 views)
+- BBCEarth: What could the future of nuclear power look like? ⚡️ #Shorts (841,586 views)
+- wildlife.animals379: An unforgettable day caring for giant hippos at my park… (36,056 views)
+- wildlife.animals379: This family took in an abandoned puppy and decided to adopt it, then… (78,859 views)
+- wildernesstvchannel: I Rescued Abandoned Puppies and Built Them an Amazing Mud House with a Crystal Blue Fish Pond 🐶🐟 (7,223,329 views)
+- BBCEarth: The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science (923,763 views)
+- BBCEarth: From food waste to garden gold🪴 #Shorts (872,257 views)
+- wildlife.animals379: Every rescued animal deserves a life filled with love and kindness… (71,102 views)
 
-## Our videos
-- This Goat Thinks It's an Olympic Athlete 😂: 819 views, 847/day, ?% viewed, 0 comments
-- Why Ants Guard Their Own Sweet Farm: 1,144 views, 240/day, ?% viewed, 0 comments
-- The Dog Who Guarded His Owner's Grave for 11 Years: 403 views, 229/day, ?% viewed, 0 comments
-- The Tiny Tern That Races 70,000 km a Year: 125 views, 165/day, ?% viewed, 0 comments
-- Elephants: The Wall Lions Won’t Cross: 1,893 views, 148/day, ?% viewed, 0 comments
-- Porcupine Defence: The Warning Lions Respect: 1,198 views, 137/day, ?% viewed, 0 comments
-- Meerkats: The Lookout vs. the Hungry Group: 887 views, 131/day, ?% viewed, 1 comments
-- Crows Remember More Than You Think: 1,334 views, 124/day, ?% viewed, 0 comments
-- A Baby Humpback's First Epic Migration: 161 views, 43/day, ?% viewed, 0 comments
-- Opossums vs. Hognose Snakes: Who Fakes It Better?: 441 views, 38/day, ?% viewed, 0 comments
-- Hummingbirds vs Hawks: Three Tiny Advantages: 283 views, 36/day, ?% viewed, 0 comments
-- When Christmas Island Roads Close for Red Crabs 🌊: 58 views, 21/day, ?% viewed, 0 comments
-- Cleaner Fish: The Reef’s Most Unexpected Client: 27 views, 3/day, ?% viewed, 0 comments
-- Moonlit Beach: A Tiny Turtle’s Fight for Survival: 1 views, 1/day, ?% viewed, 0 comments
-- Chameleon Tongue: The Strike You Almost Miss: 2 views, 0/day, ?% viewed, 0 comments
-- Elephants Face a Lion Pride—Then Close Ranks: 0 views, 0/day, ?% viewed, 0 comments
+## Our videos, by how many people stayed
+- Crows Remember More Than You Think: 50.4% stayed, 1,335 views, 95/day, 56.2% viewed, 0 new subscribers, 0 comments
+- Elephants: The Wall Lions Won’t Cross: 48.3% stayed, 1,894 views, 118/day, 68.7% viewed, 0 new subscribers, 0 comments
+- Meerkats: The Lookout vs. the Hungry Group: 45.4% stayed, 888 views, 89/day, 68.0% viewed, 3 new subscribers, 1 comments
+- POV: You're the Most Loyal Dog in History 🥺 | Hachiko True Story: 44.8% stayed, 372 views, 184/day, 53.1% viewed, 0 new subscribers, 1 comments
+- Porcupine Defence: The Warning Lions Respect: 35.3% stayed, 1,198 views, 100/day, 43.0% viewed, 4 new subscribers, 0 comments
+- The Dog Who Guarded His Owner's Grave for 11 Years: 34.6% stayed, 419 views, 83/day, 60.7% viewed, 0 new subscribers, 0 comments
+- This Goat Thinks It's an Olympic Athlete 😂: 34.3% stayed, 1,148 views, 271/day, 64.5% viewed, 1 new subscribers, 0 comments
+- Hummingbirds vs Hawks: Three Tiny Advantages: 33.9% stayed, 283 views, 26/day, 90.0% viewed, 0 new subscribers, 0 comments
+- A Baby Humpback's First Epic Migration: 33.3% stayed, 162 views, 23/day, 50.1% viewed, 0 new subscribers, 0 comments
+- Why Ants Guard Their Own Sweet Farm: 31.1% stayed, 1,144 views, 143/day, 59.2% viewed, 0 new subscribers, 0 comments
+- The Tiny Tern That Races 70,000 km a Year: 27.8% stayed, 342 views, 85/day, 221.0% viewed, 0 new subscribers, 0 comments
+- Opossums vs. Hognose Snakes: Who Fakes It Better?: 22.2% stayed, 443 views, 29/day, 36.2% viewed, 0 new subscribers, 0 comments
+- Moonlit Beach: A Tiny Turtle’s Fight for Survival: 21.2% stayed, 202 views, 67/day, 40.5% viewed, 2 new subscribers, 0 comments
+- This Goat Treats Every Rock Like a Boss Fight 😂: 20.8% stayed, 982 views, 440/day, 150.9% viewed, 1 new subscribers, 0 comments
+- The Real Hero Dog Everyone Forgot 🐺❄️ | Togo True Story: ?% stayed, 617 views, 604/day, ?% viewed, ? new subscribers, 0 comments
+- Funny cats reveal what they’re REALLY thinking 🐱: ?% stayed, 363 views, 295/day, ?% viewed, ? new subscribers, 0 comments
+- A Boy Fell Into the Gorilla Enclosure. She Walked Over. 🦍 | Binti Jua: ?% stayed, 37 views, 74/day, ?% viewed, ? new subscribers, 0 comments
+- When Christmas Island Roads Close for Red Crabs 🌊: ?% stayed, 58 views, 10/day, ?% viewed, ? new subscribers, 0 comments
+- Cleaner Fish: The Reef’s Most Unexpected Client: ?% stayed, 28 views, 2/day, ?% viewed, ? new subscribers, 0 comments
+- Chameleon Tongue: The Strike You Almost Miss: ?% stayed, 2 views, 0/day, ?% viewed, ? new subscribers, 0 comments
+
+## Test: hook title over the first 2 seconds
+- title on: 0 Shorts, ?% stayed
+- title off: 0 Shorts, ?% stayed
+- result: not clear yet
 
 ## Weaknesses found
-- Low average view count per short compared to leaders’ high‑performing titles
-- Titles lack strong keywords like “earth”, “science”, “ancient” that boost discoverability
-- Inconsistent upload timing; leaders concentrate uploads on peak weekday evenings while Wild Pact’s schedule is scattered
-- Content leans heavily on humor and “clever” formats, missing the emotional “rescued/family” narratives that drive shares
-- No clear hook in titles; many are descriptive but not curiosity‑driven, resulting in low click‑through rates
+- Low first‑second hold: only two videos exceed 45% stay, while leaders often keep >60% in the first second.
+- Average watch % is modest (most <70%); top competitors achieve >90% on many Shorts.
+- Content over‑relies on generic cute/funny hooks; leaders mix scientific intrigue (e.g., fossils, dark matter) with emotional narratives.
+- Title wording lacks high‑impact keywords (e.g., “BBC Earth Science”, “hidden evidence”) that drive curiosity clicks.
+- Few videos address trending search queries (smartest animals, trained pets); most focus on generic “ally” or “clever” tags.
 
 ## Fixes applied to next week's scripts
-- Add a power word or mystery hook in the first 3 words of every title (e.g., “Hidden”, “Secret”, “Why”)
-- Publish shorts between 11:00‑14:00 UTC on Friday–Sunday to match the leaders’ peak hours
-- Swap half of the “funny_ready_sports” tags for emotional “rescued/family” angles to capture broader audience
-- Use a rapid 3‑second hook: show the most dramatic animal moment, then overlay a bold question on screen
-- Include a clear call‑to‑action at the end (e.g., “Watch the full migration story tomorrow”)
+- Start each script with a 1‑second hook that poses a surprising fact question (e.g., “Did you know crows can remember faces for years?”).
+- Show the most visually striking moment within the first 2 seconds (close‑up eye, rapid movement, bright color).
+- Use titles that combine a strong keyword with a curiosity gap: "Why Crows Remember Faces – The Science Explained".
+- Maintain a fast pacing: cut every 2‑3 seconds, keep narration under 12 seconds total, and end with a clear “wow” fact.
+- Pick topics that match top search terms (smartest dogs, trained parrots, animal extinction) and frame them as true‑story mini‑documentaries.
 
 ## Topic weights now
-- stories: {'true': 0.915, 'journey': 0.363, 'ally': 0.29, 'clever': 0.358}
-- kinds: {'ally': 0.517, 'hunt': 0.245, 'clever': 0.167}
-- formats: {'question': 0.705, 'versus': 1.003, 'myth': 1.146, 'countdown': 0.831, 'pov': 1.565}
+- stories: {'true': 1.083, 'journey': 0.315, 'ally': 0.266, 'clever': 0.35}
+- kinds: {'ally': 0.505, 'hunt': 0.172, 'clever': 0.146}
+- formats: {'question': 0.496, 'versus': 0.941, 'myth': 1.214, 'countdown': 0.78, 'pov': 1.684}
 
 ## Schedule
-Shift most short releases to Friday‑Sunday 11:00‑14:00 UTC to align with peak audience windows used by top wildlife channels.
+Maintain the current Thursday‑Friday posting cadence; the data shows peak audience activity on those days.

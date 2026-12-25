@@ -172,6 +172,14 @@ def test_planner_stops_when_the_shared_free_quota_is_used(monkeypatch):
         longform.write_chapter({"id": "x", "kind": "true", "title_seed": "t", "facts": ["f"], "footage": ["dog"]})
 
 
+def test_only_the_stand_in_used_up_means_the_next_story(monkeypatch):
+    def draft(*a, **k):
+        raise longform.LLMError("groq:openai/gpt-oss-120b: ['narration is 144 words'] | cloudflare:gpt-oss-120b: "
+                                "api.cloudflare.com HTTP 429: used up")
+    monkeypatch.setattr(longform, "generate_json", draft)
+    assert longform.write_chapter({"id": "x", "kind": "true", "title_seed": "t", "facts": ["f"], "footage": ["dog"]}) is None
+
+
 def test_a_hand_written_chapter_only_gets_its_own_animals(monkeypatch, tmp_path):
     asked = []
     monkeypatch.setattr(longform, "clip_pool", lambda q, t: asked.append(set(q)) or [{"id": f"{len(asked)}{i}"} for i in range(9)])

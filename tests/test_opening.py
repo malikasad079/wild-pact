@@ -104,6 +104,7 @@ def test_retention_query():
 
 def test_tips_a_script_cannot_use_are_dropped():
     assert weekly.script_tips(["Publish shorts between 11:00 and 14:00 UTC", "Add a call-to-action", "Use 3 hashtags",
+                               'Ask a fact question ("Did you know crows remember faces?")', "Keep narration under 12 seconds total",
                                "Open on the animal's face"]) == ["Open on the animal's face"]
 
 
@@ -117,3 +118,47 @@ def test_pact_scripts_belong_to_the_series():
         assert s["illustrative"] and "Wild Pacts" in playlist_for(s)
         assert render.story_tag(s) == (f"Wild pact #{s['episode']}", "Illustrative footage")
         assert len(s["lines"][0]["text"].split()) <= 16
+
+
+class _Yt:
+    """search().list() and videos().list() of the YouTube API."""
+    def __init__(self, items): self.items, self.kind = items, None
+    def search(self): self.kind = "s"; return self
+    def videos(self): self.kind = "v"; return self
+    def list(self, **kw): return self
+    def execute(self):
+        if self.kind == "s":
+            return {"items": [{"id": {"videoId": i["id"]}} for i in self.items]}
+        return {"items": self.items}
+
+
+def test_weekly_reads_public_hits(monkeypatch, tmp_path):
+    monkeypatch.setattr(weekly, "HITS", tmp_path / "hits.json")
+    def v(i, title, views): return {"id": i, "snippet": {"title": title}, "statistics": {"viewCount": str(views)}}
+    yt = _Yt([v("a", "The Smartest Crow Ever #shorts", 5_000_000), v("b", "An octopus opens a jar", 9_000_000),
+              v("c", "A quiet little pond", 900), v("d", "I rescued an abandoned puppy", 8_000_000),
+              v("f", "ROBLOX animal hospital story", 9_500_000),
+              v("e", "ये है जानवरों का Doctor", 7_000_000)])
+    assert [h["title"] for h in weekly.viral_hits(yt)] == ["An octopus opens a jar", "The Smartest Crow Ever"]
+    assert len(weekly.viral_hits(None)) == 2                                   # YouTube silent: the last list stays
+
+
+def test_lessons_from_public_hits_reach_the_writer():
+    from src.script import insights_brief, text_problems
+    lessons = weekly.load_json(weekly.ROOT / "content" / "viral_lessons.json", {})["lessons"]
+    assert weekly.script_tips(lessons) == lessons and not text_problems(" ".join(lessons))
+    assert lessons[0] in insights_brief()
+
+
+def test_a_short_never_opens_on_a_landscape(monkeypatch):
+    """Snow monkeys, 24 Dec 2026: the first line got a snowy forest without a monkey."""
+    from src import match
+    assert _opening(monkeypatch, 200, [None] * 5, "snow") < 0.5 < _opening(monkeypatch, 200, [None] * 5, "snow monkey")
+    def shot(i, query): return {"id": i, "clip": {"id": i, "query": query}, "start": 0.0, "end": 5.0, "energy": "slow", "action": i}
+    shots = [shot("S1", "snow"), shot("S2", "macaque"), shot("S3", "macaque")]
+    lines = [{"text": f"line {n}", "footage": "snow monkey"} for n in range(3)]
+    monkeypatch.setattr(match, "generate_json", lambda *a, **k: (
+        {"lines": [{"line": 1, "shot": "S1", "score": 8}, {"line": 2, "shot": "S1", "score": 8}, {"line": 3, "shot": "S2", "score": 8}]}, ""))
+    match.assign(lines, shots)
+    assert "moment" not in lines[0] and lines[0]["footage"] == "snow monkey"
+    assert lines[1]["moment"]["clip"]["id"] == "S1"                            # further on a landscape is fine

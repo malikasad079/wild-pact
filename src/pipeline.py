@@ -18,9 +18,9 @@ from __future__ import annotations
 import argparse
 import shutil
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from src.common import CONFIG, OUT, WORK, save_json
+from src.common import CONFIG, DATA, OUT, WORK, load_json, save_json
 from src.script import remember, write_long, write_short
 
 
@@ -39,6 +39,20 @@ def next_short_slot() -> datetime:
         if slot - datetime.now(timezone.utc) > timedelta(minutes=25):   # YouTube needs a little lead time
             return slot
     return _slot(1, sch["shortPublishUtc"])
+
+
+def free_short_slot() -> datetime:
+    """The first story slot without a Short, for the new version of a public video. That day's own run then finds the
+    slot taken and makes nothing, so a remake costs no extra video."""
+    from src.upload import published_since
+    taken = [datetime.fromisoformat(v["when"].replace("Z", "+00:00")) for v in published_since(24 * 8, 180)]
+    sch, now = CONFIG["schedule"], datetime.now(timezone.utc)
+    for ahead in range(7):
+        friday = (now + timedelta(days=ahead)).strftime("%A") == "Friday"
+        slot = _slot(ahead, sch["fridayShortPublishUtc" if friday else "shortPublishUtc"])
+        if slot - now > timedelta(minutes=45) and all(abs(t - slot) > timedelta(hours=3) for t in taken):
+            return slot
+    raise RuntimeError("every story slot of the next week is taken")
 
 
 def next_long_slot() -> datetime:
@@ -111,18 +125,29 @@ def _story_script(story_id: str | None) -> dict:
     from src.common import CONFIG as C
     from src.llm import LLMError
     from src.story import pick_story, write_story_short
-    story = pick_story(story_id=story_id)
+    from src.seen import pick_animal
+    pick = pick_story
+    if C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
+        def pick(story_id=None):         # the famous stories wait: a plain story about an animal our clips do show
+            return pick_animal(story_id)
+    story = pick(story_id=story_id)
     if not story_id and C.get("storyVisual") == "footage":
         for _ in range(3):
             if _has_footage(story):
                 break
-            story = pick_story()
+            story = pick()
     from src.match import guide
+    from src.seen import own_story
+    if story["kind"] == "seen" and (ours := own_story(story)):
+        return ours
     try:
         return write_story_short(story, extra=guide(story["footage"]) if C.get("storyVisual") == "footage" else "")
     except LLMError as exc:          # a risky or unwritable story: try a different one before giving up
         print(f"[short] story '{story['id']}' rejected ({exc}); trying another")
-        return write_story_short(pick_story())
+        return write_story_short(pick())
+
+
+replacing: str | None = None             # the faulty scheduled Short this run makes again (--replace)
 
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
@@ -131,6 +156,12 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
     slot = slot or next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
+    if replacing and not story and not topic:        # the same script again: allowed only because its video has a problem
+        from src.script import USED, load_json
+        from src.studio import script_of
+        if old := script_of(replacing):
+            return _finish_short(old[0], slot, dry, render_short, old[1])
+        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing), None)
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         from src.studio import next_queued
         waiting: set[str] = set()
@@ -143,6 +174,14 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
             except NoFootage as exc:                 # stays in the queue; today gets the next one
                 print(f"[short] {queued[1].name}: {exc}; telling another story today")
                 waiting.add(queued[1].name)
+        if CONFIG.get("storySource") == "clips":
+            from src.seen import pick_animal, write_seen_short
+            script = write_seen_short(story) if not story or pick_animal(story) else None
+            if script:
+                try:
+                    return _finish_short(script, slot, dry, render_short)
+                except NoFootage as exc:
+                    print(f"[short] {exc}; telling another story today")
         for attempt in range(3):
             try:
                 return _finish_short(_story_script(story if not attempt else None), slot, dry, render_short,
@@ -175,7 +214,13 @@ def _come_back(script: dict, queue_file) -> None:
 
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None, strict: bool = True) -> int:
     from src.match import align
+    from src.render import NoFootage
+    from src.script import made_before
     _come_back(script, queue_file)
+    if not dry and (old := made_before(script, replacing)):
+        raise NoFootage(f"this script is already a video ({old}), one script is one video")      # callers take another one
+    if not dry and not replacing and (why := held_back(script)):
+        raise NoFootage(f"held back earlier: {why}")            # the same clips would only be rendered and refused again
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
@@ -186,6 +231,7 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         _seo_preview(script, res)
         save_json(res["video"].with_suffix(".json"), script)
         return 0
+    _look_once_more(script, res)
     from src.upload import description, upload
     vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
     remember(script, vid)
@@ -194,6 +240,32 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         mark_done(queue_file)
     cleanup(res["video"], WORK / script["slug"])
     return 0
+
+
+HELD = DATA / "held_back.json"
+HELD_DAYS = 14                       # after that there may be other clips
+_held_back: list[str] = []           # a run holds back one Short at most: a daily video matters more than a doubtful picture
+
+
+def held_back(script: dict) -> str | None:
+    """Why this script's finished Short was refused in the last two weeks."""
+    from src.script import fingerprint
+    old = load_json(HELD, {}).get(fingerprint(script))
+    return old["why"] if old and date.today() - date.fromisoformat(old["day"]) < timedelta(days=HELD_DAYS) else None
+
+
+def _look_once_more(script: dict, res: dict) -> None:
+    """The finished Short is looked at before the upload, because a public video can never be swapped."""
+    from src.render import NoFootage
+    from src.review import final_check
+    script["check"] = final_check(res["video"], script, res.get("captions"))
+    if script["check"]["ok"] is False and not _held_back:
+        from src.script import fingerprint
+        why = "; ".join(script["check"]["problems"])
+        _held_back.append(script["title"])
+        save_json(HELD, load_json(HELD, {}) | {fingerprint(script): {"day": str(date.today()), "title": script["title"], "why": why}})
+        cleanup(res["video"], WORK / script["slug"])
+        raise NoFootage(f"the finished Short is not good enough: {why}")
 
 
 def _seo_preview(script: dict, res: dict) -> None:
@@ -276,24 +348,46 @@ def main() -> int:
     ap.add_argument("--funny", action="store_true", help="funny animal Short for the second daily slot")
     ap.add_argument("--seed", help="seed id from content/funny.json for --funny")
     ap.add_argument("--weekly", action="store_true")
+    ap.add_argument("--review", action="store_true", help="review every published video by its numbers (no AI)")
     ap.add_argument("--banner", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--theme")
     ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     ap.add_argument("--story", help="story id from content/stories.json")
+    ap.add_argument("--replace", help="id of a scheduled or public Short with a problem: upload a new one, then make the old one private")
+    ap.add_argument("--hold", help="id of a scheduled video that must not go public (it stays private); makes nothing")
     ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
+    if a.hold:
+        from src.upload import hold_back
+        hold_back(a.hold)
+        return 0
     if a.short or a.long or a.funny:
         from src.common import free_space
         try:
             if a.funny:
                 return do_funny(a.dry_run, a.force, a.seed)
+            if a.short and a.replace and not a.dry_run:
+                from src.upload import hold_back, scheduled_for
+                global replacing
+                replacing = a.replace
+                at = scheduled_for(a.replace)
+                done = do_short(False, a.topic, True, a.story, a.classic, slot=at or free_short_slot())
+                try:
+                    hold_back(a.replace, public_too=at is None)            # only after the new one is safely uploaded
+                except Exception as exc:  # noqa: BLE001  (the new one is up: its story must still be saved as used)
+                    print(f"::error::the old Short is still public or scheduled as well: {str(exc)[:200]}")
+                return done
             return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:
             if not a.dry_run and not a.long:   # long videos clean up themselves, only after YouTube confirms
                 # uploaded (or failed): leave no clips, renders or temp files behind
                 free_space()
+    if a.review:
+        from src.review import run
+        run()
+        return 0
     if a.weekly:
         from src.weekly import run
         run()

@@ -534,7 +534,8 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(voice), "-i", str(amb), *extra_in, "-filter_complex", af,
          "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(sound)])
     out.parent.mkdir(parents=True, exist_ok=True)
-    run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(sound), *frame_in,
+    # -reinit_filter 0: a shot with other colour tags must not restart the filters, that would drop the still frame image
+    run([ffmpeg(), "-y", "-loglevel", "error", "-reinit_filter", "0", "-i", str(video), "-i", str(sound), *frame_in,
          "-filter_complex", f"[0:v]{vf.replace('[frame]', '[2:v]')}[vid]", "-map", "[vid]", "-map", "1:a",
          "-t", f"{total + (0.15 if short else 1.5):.3f}", "-r", "30",
          "-c:v", "libx264", "-preset", os.getenv("X264_PRESET", "medium"), "-crf", "19", "-pix_fmt", "yuv420p",
@@ -561,6 +562,24 @@ def sound_problems(video: Path, total: float) -> list[str]:
     if longest >= 10:                                        # music, air and nature sound never stop for a second
         out.append(f"the sound is silent for {longest / 10:.1f}s")
     return out
+
+
+def frame_problems(video: Path, png: Path) -> list[str]:
+    """Is the coloured frame around the picture still there at the end? (24 Dec 2026: it turned black after 9 s.)"""
+    if not png.exists():
+        return []
+    from PIL import Image
+    small = Image.open(png).convert("RGBA").resize((108, 192))
+    want, solid = np.asarray(small)[..., :3].astype(int), np.asarray(small)[..., 3] == 255
+    if solid.mean() < 0.05:                                  # only thin lines: nothing to compare
+        return []
+    r = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{max(0.0, duration(video) - 0.8):.2f}", "-i", str(video),
+                        "-frames:v", "1", "-vf", "scale=108:192", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    if len(r.stdout) != 108 * 192 * 3:
+        return []
+    got = np.frombuffer(r.stdout, np.uint8).reshape(192, 108, 3).astype(int)
+    off = float(np.median(np.abs(got - want).mean(2)[solid]))
+    return [f"the coloured frame is lost before the end (off by {off:.0f})"] if off > 14 else []
 
 
 def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6,
@@ -716,7 +735,7 @@ def render_short(script: dict) -> dict:
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),
              mood=mood_for(script), seed=script["slug"], next_up=script.get("next_up", ""), look=look)
-    problems = quality_check(out, work / "voice.wav", short=True, window=window)
+    problems = quality_check(out, work / "voice.wav", short=True, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
     return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}

@@ -1,7 +1,8 @@
-"""Weekly competitor comparison + self-improvement (runs Mondays on GitHub, ~3 min, ~10 API units).
+"""Weekly competitor comparison + self-improvement (runs Mondays on GitHub, ~3 min, ~315 API units).
 
 1. Benchmarks top wildlife channels from public RSS feeds (no quota): views/day of their newest uploads,
    best titles, most common title words  -> data/competitor_insights.json (fed into every new script).
+   Also lists public animal Shorts of the last months with over a million views -> data/viral_hits.json.
 2. Reads our own last 4 weeks: views, likes, comments and (if allowed) average % viewed per video.
 3. Re-weights topic kinds (ally / hunt / clever) and narrative formats toward what our viewers watch.
 4. Asks the free LLM to compare us with the leaders, list our weaknesses with concrete fixes and propose
@@ -24,6 +25,7 @@ from src.script import text_problems
 INSIGHTS = DATA / "competitor_insights.json"
 LEARNED = DATA / "learned.json"
 IDS = DATA / "competitor_ids.json"
+HITS = DATA / "viral_hits.json"           # public animal Shorts with over a million views, whole of YouTube
 RETENTION = DATA / "retention.json"       # video id -> stayed / avg_viewed_pct; last known values when the API is off
 NS = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/",
       "yt": "http://www.youtube.com/xml/schemas/2015"}
@@ -35,7 +37,10 @@ BAIT = re.compile(r"\b(rescu\w*|abandon\w*|stray\w*|distress\w*|suffer\w*|injur\
 # YouTube's own help pages: publish time, upload frequency and tags do not decide long-term reach, and "subscribe"
 # lines break the loop. A script cannot act on such tips, so they never reach the writer.
 NOT_A_SCRIPT_TIP = re.compile(r"\b(UTC|hashtags?|tags?|publish\w*|upload\w*|post(?:ing|ed)? (?:time|at|on|daily)|schedul\w*|"
-                              r"subscrib\w*|call[- ]to[- ]action|CTA)\b", re.I)
+                              r"subscrib\w*|call[- ]to[- ]action|CTA)\b"
+                              # and these break our own script rules (slow "did you know" hooks, length, banned words)
+                              r"|did you know|have you ever|\b\d+ (?:seconds|words) total|under \d+ (?:seconds|words)|"
+                              r"explained|rescued?|educational", re.I)
 
 
 def safe(texts) -> list[str]:
@@ -90,7 +95,7 @@ def benchmark() -> dict:
                          "published": pub.isoformat(), "hour_utc": pub.hour, "weekday": pub.strftime("%A")})
     save_json(IDS, cache)
     rows.sort(key=lambda r: r["vpd"], reverse=True)
-    words = Counter(w for r in rows[:40] for w in re.findall(r"[a-z']+", r["title"].lower()) if w not in STOP and len(w) > 2)
+    words = Counter(w for r in rows[:40] for w in re.findall(r"[a-z']+", r["title"].lower()) if w not in STOP and len(w) > 2 and not BAIT.search(w))
     top = rows[:40]
     data = {"updated": now.isoformat(), "top_titles": safe(r["title"] for r in rows[:30])[:12],
             "top_words": [w for w, _ in words.most_common(25)],
@@ -100,6 +105,42 @@ def benchmark() -> dict:
             "rows": rows[:60]}
     save_json(INSIGHTS, data)
     return data
+
+
+HIT_SEARCHES = ("smart animal", "animals helping each other", "true animal story")   # 100 of our 10,000 daily units each
+NOT_REAL = re.compile(r"roblox|minecraft|animal hospital|animation|cartoon|songs?\b|\bkids?\b|nursery|drawing|\bgame\w*|toys?\b", re.I)
+HIT_VIEWS, HIT_DAYS = 1_000_000, 180
+
+
+def viral_hits(yt) -> list[dict]:
+    """Public English animal Shorts of the last HIT_DAYS with at least HIT_VIEWS views, biggest first. Titles are
+    shown to the writer as style, never to copy. The last known list stays when YouTube does not answer."""
+    since = (datetime.now(timezone.utc) - timedelta(days=HIT_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ids = []
+    try:
+        for q in HIT_SEARCHES:
+            res = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
+                                   relevanceLanguage="en", publishedAfter=since, maxResults=25).execute()
+            ids += [i["id"]["videoId"] for i in res.get("items", []) if i["id"]["videoId"] not in ids]
+        rows = []
+        for i in range(0, len(ids), 50):
+            for v in yt.videos().list(part="snippet,statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+                title = re.sub(r"\s*#\S+", "", v["snippet"]["title"]).strip()
+                views = int(v["statistics"].get("viewCount", 0))
+                if views >= HIT_VIEWS and len(title) >= 12 and _latin(title) and safe([title]) and not NOT_REAL.search(v["snippet"]["title"]):
+                    rows.append({"title": title, "views": views, "channel": v["snippet"].get("channelTitle", ""), "id": v["id"]})
+    except Exception as exc:  # noqa: BLE001
+        print(f"[weekly] viral hits unavailable, keeping the last list: {exc}")
+        return load_json(HITS, [])
+    rows = sorted(rows, key=lambda r: r["views"], reverse=True)[:20]
+    if rows:
+        save_json(HITS, rows)
+    return rows or load_json(HITS, [])
+
+
+def _latin(title: str) -> bool:
+    letters = [c for c in title if c.isalpha()]
+    return bool(letters) and sum(c.isascii() for c in letters) / len(letters) > 0.9
 
 
 def our_stats() -> list[dict]:
@@ -212,6 +253,12 @@ def run() -> str:
     except Exception as exc:  # noqa: BLE001
         print(f"[weekly] own stats unavailable: {exc}")
         mine = []
+    try:
+        from src.upload import client
+        hits = viral_hits(client())
+    except Exception as exc:  # noqa: BLE001
+        print(f"[weekly] viral hits unavailable: {exc}")
+        hits = load_json(HITS, [])
     learned = reweight(mine)
     test = title_test(mine)
     if test.get("winner"):
@@ -222,6 +269,7 @@ def run() -> str:
 daily + long videos twice a week). Compare us with the leading wildlife channels and find our weaknesses.
 
 Leaders' best recent titles (views/day order): {comp['top_titles']}
+Animal Shorts from all of YouTube with over a million views: {[f"{h['title']} ({h['views'] / 1e6:.0f}M)" for h in hits[:12]]}
 Words in their best titles: {comp['top_words']}
 Their best upload hours UTC: {comp['best_hours_utc']}; days: {comp['best_days']}
 What decides reach on Shorts: how many people stay instead of swiping away in the first second, how much of it they
@@ -273,6 +321,8 @@ Never suggest rescue, adoption or abandoned-animal angles, distress bait, gore, 
     today = date.today().isoformat()
     md = [f"# {CONFIG['name']} weekly review, {today}", "",
           "## Leaders this week", *[f"- {r['channel']}: {r['title']} ({r['views']:,} views)" for r in comp["rows"][:10]], "",
+          "## Animal Shorts with over a million views", *([f"- {h['channel']}: {h['title']} ({h['views']:,} views)" for h in hits[:10]]
+                                                           or ["- none read yet"]), "",
           "## Our videos, by how many people stayed", *([f"- {m['title']}: {m.get('stayed', '?')}% stayed, {m['views']:,} views, {m['vpd']:.0f}/day, "
                               f"{m.get('avg_viewed_pct', '?')}% viewed, {m.get('subs', '?')} new subscribers, {m['comments']} comments" for m in ours[:20]]
                              or ["- no published videos yet"]), "",

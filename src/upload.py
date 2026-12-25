@@ -10,6 +10,7 @@ import base64
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from src.common import CONFIG, ROOT
@@ -79,6 +80,9 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += [("Real research, really published. " if script.get("kind") == "pet" else "True story. ")
                   + "The clips are real footage of the same species used to illustrate it, "
                   "not film of the actual animal.", ""]
+    elif script.get("kind") == "seen":
+        parts += ["Real animals, real wildlife footage and true facts about the species. "
+                  "The clips show different animals of the same kind.", ""]
     elif str(script.get("format", "")).startswith("story"):
         parts += ["A real species' real life journey, told as one animal's story with real wildlife footage.", ""]
     chapters = seo.valid_chapters(chapters)
@@ -245,6 +249,51 @@ def video_status(video_id: str) -> str:
     """uploaded | processed | failed | rejected | deleted, or 'missing' if YouTube does not know the video."""
     items = client().videos().list(part="status", id=video_id).execute().get("items", [])
     return items[0]["status"]["uploadStatus"] if items else "missing"
+
+
+def scheduled_for(video_id: str) -> datetime | None:
+    """When a private, scheduled video goes public; None for a public one, whose replacement needs a slot of its own.
+    Raises for any other video: only those two may be replaced."""
+    items = client().videos().list(part="status", id=video_id).execute().get("items", [])
+    if items and items[0]["status"].get("privacyStatus") == "public":
+        return None
+    at = items[0]["status"].get("publishAt") if items else None
+    if not at or items[0]["status"].get("privacyStatus") != "private":
+        raise RuntimeError(f"{video_id} is neither scheduled nor public, nothing is replaced")
+    return datetime.fromisoformat(at.replace("Z", "+00:00"))
+
+
+def hold_back(video_id: str, public_too: bool = False) -> None:
+    """Cancel a scheduled video's publishing: it stays on the channel as private, nothing is deleted.
+
+    YouTube keeps the old schedule when a private video is only saved as private again (25 Dec 2026), so it is unlisted
+    for a moment, which drops the schedule, and then private. A public video is only taken off the channel with
+    `public_too`, which is for the owner's decision to replace it: its views stay with the hidden video."""
+    import time
+    yt = client()
+
+    def status() -> dict:
+        return yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    if status().get("privacyStatus") == "public" and not public_too:
+        raise RuntimeError(f"{video_id} is already public, left as it is")
+    try:
+        if status().get("publishAt"):
+            _set_privacy(yt, video_id, "unlisted")
+    finally:
+        _set_privacy(yt, video_id, "private")
+    for wait in (0, 3, 10):                                  # YouTube may answer with the old state for a moment
+        time.sleep(wait)
+        left = status()
+        if not left.get("publishAt") and left.get("privacyStatus") == "private":
+            print(f"[upload] {video_id} will not go public any more (kept as private)")
+            return
+    raise RuntimeError(f"{video_id} is still {left.get('privacyStatus')}, scheduled for {left.get('publishAt')}: "
+                       "set it to private by hand in YouTube Studio")
+
+
+def _set_privacy(yt, video_id: str, privacy: str) -> None:
+    yt.videos().update(part="status", body={"id": video_id, "status": {
+        "privacyStatus": privacy, "selfDeclaredMadeForKids": CONFIG["madeForKids"]}}).execute()
 
 
 def published_since(hours: float, max_seconds: int, min_seconds: int = 0) -> list[dict]:

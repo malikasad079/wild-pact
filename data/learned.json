@@ -1,21 +1,21 @@
 {
   "kind_weights": {
-    "ally": 0.517,
-    "hunt": 0.245,
-    "clever": 0.167
+    "ally": 0.505,
+    "hunt": 0.172,
+    "clever": 0.146
   },
   "format_weights": {
-    "question": 0.705,
-    "versus": 1.003,
-    "myth": 1.146,
-    "countdown": 0.831,
-    "pov": 1.565
+    "question": 0.496,
+    "versus": 0.941,
+    "myth": 1.214,
+    "countdown": 0.78,
+    "pov": 1.684
   },
   "story_weights": {
-    "true": 0.915,
-    "journey": 0.363,
-    "ally": 0.29,
-    "clever": 0.358
+    "true": 1.083,
+    "journey": 0.315,
+    "ally": 0.266,
+    "clever": 0.35
   },
   "tips": [
     "Our most watched openings show the whole animal, in daylight, from the very first frame: the first line must name or show that animal.",
@@ -23,5 +23,5 @@
     "One animal species per Short: our Short comparing two species kept only 19 of 100 viewers.",
     "Plain words anyone from 15 to 75 understands; no gaming or internet slang in the first line."
   ],
-  "updated": "2026-12-21T15:12:09.540604+00:00"
+  "updated": "2026-12-24T21:30:38.040021+00:00"
 }

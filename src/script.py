@@ -8,6 +8,7 @@ Monetization guardrails (YouTube, July 2026 "inauthentic content" update):
 """
 from __future__ import annotations
 
+import hashlib
 import random
 import re
 from datetime import datetime, timezone
@@ -100,9 +101,19 @@ def insights_brief() -> str:
     lines = []
     if data.get("top_titles"):
         lines.append("Titles working for top wildlife channels this week (for style only, never copy): "
-                     + " | ".join(data["top_titles"][:8]))
+                     + " | ".join(data["top_titles"][:4]))
+    hits = load_json(DATA / "viral_hits.json", [])
+    if hits:
+        lines.append("Animal Shorts with millions of views (for style only, never copy): "
+                     + " | ".join(h["title"] for h in hits[:6]))
+    viral = load_json(ROOT / "content" / "viral_lessons.json", {}).get("lessons")
+    if viral:
+        lines.append("What animal Shorts with millions of views have in common: " + " ".join(viral))
     if data.get("top_words"):
         lines.append("Words that appear most in their best titles: " + ", ".join(data["top_words"][:15]))
+    from src.review import REVIEWS, openings
+    if own := openings(load_json(REVIEWS, {}).get("videos", [])):
+        lines.append(own)
     tips = _learned().get("tips")
     if tips:
         lines.append("Lessons from our own last week: " + " ".join(tips[:5]))
@@ -240,9 +251,31 @@ JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
     return data
 
 
+def fingerprint(script: dict) -> str:
+    """The same for the same narration, whatever its title, clips or look."""
+    lines = script.get("lines") or [x for c in script.get("chapters") or [] for x in c["lines"]]
+    words = re.findall(r"[a-z0-9]+", " ".join(str(x.get("text", "")) for x in lines).lower())
+    return hashlib.sha1(" ".join(words).encode()).hexdigest()[:12] if words else ""
+
+
+def made_before(script: dict, instead_of: str | None = None) -> str | None:
+    """One script, one video, to save the free limits: the id of the video already made from this script. A hand-written
+    story counts as told once its story id was used; the AI may come back to a subject, but only with new words.
+
+    The one exception: `instead_of` names an earlier video of this same script that has a problem and is replaced."""
+    mark, topic = fingerprint(script), script.get("topic")
+    made = [u["video_id"] for u in load_json(USED, [])
+            if u.get("video_id") and ((mark and u.get("script") == mark) or
+                                      (script.get("hand_written") and topic and u.get("topic") == topic))]
+    return None if not made or instead_of in made else made[-1]
+
+
 def remember(script: dict, video_id: str | None) -> None:
     used = load_json(USED, [])
     used.append({k: script.get(k) for k in ("type", "topic", "theme", "kind", "format", "voice", "title", "created")}
                 | {k: script[k] for k in ("look", "angle") if script.get(k)}
-                | ({"stories": script["stories"]} if script.get("stories") else {}) | {"video_id": video_id})
+                | ({"stories": script["stories"]} if script.get("stories") else {})
+                | ({"check": script["check"]} if script.get("check") else {})
+                | ({"hook": str(script["lines"][0].get("text", ""))[:120]} if script.get("lines") else {})
+                | {"script": fingerprint(script), "video_id": video_id})
     save_json(USED, used[-400:])
