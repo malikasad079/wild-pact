@@ -79,7 +79,8 @@ What it adds over the old renderer, modelled on the top editors:
   and power words have their own. Words never change size, so nothing jumps.
 * **A template of its own for every Short** (`src/look.py`): layout, colours, font, caption style, opening title, scene
   change, picture grade, sound effects, lead instrument and cutting pace. Whatever the last Shorts used rests, and no
-  combination ever comes twice (the look is saved in `data/used_topics.json`). Stories written by the AI also change
+  combination ever comes twice (the look is saved in `data/used_topics.json`). Long videos have wide templates of their
+  own, with chapter titles and a thumbnail to match (`src/look_long.py`). Stories written by the AI also change
   the way they are told (`ANGLES` in `src/story.py`). The narrator, the WILD PACT mark and still captions stay.
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
