@@ -1,0 +1,46 @@
+name: moving scene probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-za0qyc]
+    paths: [.github/workflows/motion_probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine and models
+        run: |
+          lscpu | grep "Model name"; free -g | head -2; df -h / | tail -1
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p m sd out && cd m
+          curl -sSfL -o sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-Linux-Ubuntu-24.04-x86_64.zip && unzip -q -o sd.zip -d ../sd && chmod +x ../sd/sd-cli
+          get() { curl -sSfL --retry 3 -o "$1" "$2" && ls -la "$1"; }
+          H=https://huggingface.co
+          get t5.gguf $H/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf
+          get vae.safetensors $H/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors
+          get tae.safetensors https://raw.githubusercontent.com/madebyollin/taehv/main/safetensors/taew2_2.safetensors
+          curl -sS $H/api/models/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/tree/main/transformer | head -c 1500; echo
+          get dit.safetensors $H/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/main/transformer/diffusion_pytorch_model.safetensors
+          t=$SECONDS; ../sd/sd-cli -M convert --diffusion-model dit.safetensors --type q8_0 -o dit.gguf 2>&1 | tail -3; echo "CONVERT $((SECONDS-t)) s"; ls -la; rm -f dit.safetensors sd.zip; df -h / | tail -1
+      - name: Clips
+        run: |
+          git fetch -q origin 87d283841d613e4fca56fb3bc05f2b561156aba6 && git checkout -q FETCH_HEAD -- pictures
+          clip() { n=$1; pic=$2; dec=$3; w=$4; h=$5; f=$6; p=$7; shift 7; t=$SECONDS
+            timeout 2700 /usr/bin/time -f "%M KB peak" sd/sd-cli -M vid_gen --diffusion-model m/dit.gguf --t5xxl m/t5.gguf $dec -i "$pic" -p "$p" \
+              --sampling-method lcm --steps 3 --cfg-scale 1 --sigmas 1,0.757,0.522,0 -W $w -H $h --video-frames $f --fps 24 --diffusion-fa -t 4 -s 7 -o out/$n.avi "$@" > $n.log 2>&1 || true
+            tr '\r' '\n' < $n.log | grep -iE "error|completed|s/it|KB peak|fail" | tail -16; echo "CLIP $n ${w}x$h $f frames: $((SECONDS-t)) s"
+            [ -f out/$n.avi ] && ffmpeg -loglevel error -y -i out/$n.avi -c:v libx264 -crf 18 -pix_fmt yuv420p out/$n.mp4 && rm out/$n.avi; ls -la out; }
+          WALK="A female gorilla walks slowly forward on all fours through the forest, her tiny baby riding on her back and looking around, realistic wildlife documentary footage, handheld telephoto camera, natural motion"
+          HOLD="A female gorilla sits on the grass and gently holds a small boy in a red t-shirt, she slowly lowers her head and breathes, leaves move in the wind, realistic documentary footage, natural motion"
+          clip walk_fast pictures/scene01.png "--tae m/tae.safetensors" 480 832 49 "$WALK"
+          clip walk_full pictures/scene01.png "--vae m/vae.safetensors --vae-tiling --vae-tile-size 256x256" 480 832 49 "$WALK"
+          clip hold_fast pictures/scene02.png "--tae m/tae.safetensors" 480 832 49 "$HOLD"
+      - name: Show
+        if: always()
+        run: |
+          for f in out/*.mp4; do ffmpeg -loglevel error -y -i $f -vf "fps=4,scale=300:-1,tile=8x1" -frames:v 1 ${f%.mp4}.jpg; done
+          git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan previews && git rm -rqf --cached . && git add -f out && git commit -qm "motion probe" && git push -qf origin previews
