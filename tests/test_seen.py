@@ -27,12 +27,14 @@ def _draft(texts=TEXTS):
 @pytest.fixture
 def studio(monkeypatch):
     """Fake clips, writer, checker and editor. Returns the prompts and lets a test set the answers."""
-    s = {"prompts": [], "drafts": [_draft()], "bad": [[]], "reviews": [{"hook": 8, "arc": 8, "accuracy": 9}]}
+    s = {"prompts": [], "false": [], "drafts": [_draft()], "bad": [[]], "reviews": [{"hook": 8, "arc": 8, "accuracy": 9}]}
 
     def nth(key, n):
         return copy.deepcopy(s[key][min(n, len(s[key]) - 1)])
 
     def write(system, user, n, validate=None):
+        if "fact checker" in system:
+            return {"lines": [{"line": i, "ok": False, "wrong": "den"} for i in s["false"]] or [{"line": 1, "ok": True}]}, "x"
         d = nth("drafts", len(s["prompts"]))
         s["prompts"].append(user)
         if validate(d):
@@ -50,7 +52,7 @@ def studio(monkeypatch):
     monkeypatch.setattr(seen, "critique", lambda story, d: s.update(facts=story["facts"]) or nth("reviews", len(judged) - 1))
     monkeypatch.setattr(seen.demand, "searches", lambda idea: [])
     monkeypatch.setattr(match, "can_see", lambda *a: True)
-    monkeypatch.setattr(match, "library", lambda q: _shots())
+    monkeypatch.setattr(match, "library", lambda q, **k: _shots())
     monkeypatch.setattr(match, "confirm", lambda chosen, every: set())
     monkeypatch.setattr(match, "judge", judge)
     return s
@@ -98,8 +100,31 @@ def test_a_picture_that_is_another_animal_costs_the_draft(studio, monkeypatch):
     assert d["lines"][2]["moment"]["clip"]["id"] == "c8"
 
 
+def test_a_bent_fact_is_cut(studio):
+    studio["false"] = [3]
+    d = seen.write_seen_short(OTTER)
+    assert "line 3: not in the facts: den" in studio["prompts"][1] and TEXTS[2] not in [x["text"] for x in d["lines"]]
+
+
+def test_a_dull_story_only_goes_out_when_no_animal_gives_a_better_one(studio, monkeypatch):
+    tried = []
+    monkeypatch.setattr(seen, "_from_clips", lambda a, angle: tried.append(a["id"]) or
+                        {"id": a["id"], "review": {"hook": [4, 5, 8][len(tried) - 1], "arc": 8}})
+    assert seen.write_seen_short()["id"] == tried[2] and len(set(tried)) == 3
+    tried.clear()
+    monkeypatch.setattr(seen, "_from_clips", lambda a, angle: tried.append(1) or {"review": {"hook": 6 - len(tried), "arc": 5}})
+    assert seen.write_seen_short()["review"]["hook"] == 5
+
+
+def test_look_alike_species_stay_out():
+    bank = {a["id"]: a for a in seen.animals()}
+    otter, bear = bank["sea-otter-day"], bank["bear-hungry"]
+    assert seen.fits(otter, "sea-otter floating kelp") and not seen.fits(otter, "otter zoo river")
+    assert seen.fits(bear, "brown bear river") and not seen.fits(bear, "Black bear cub sits on a branch")
+
+
 def test_too_few_clips_means_another_animal(studio, monkeypatch):
-    monkeypatch.setattr(match, "library", lambda q: _shots(4))
+    monkeypatch.setattr(match, "library", lambda q, **k: _shots(4))
     assert seen.write_seen_short() is None and not studio["prompts"]
 
 

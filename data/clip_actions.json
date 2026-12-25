@@ -2659,5 +2659,426 @@
         "energy": "lively"
       }
     ]
+  },
+  "pixabay-88010": {
+    "t": 1798194569,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 27.26,
+        "action": "Two brown bears stand on hind legs, grappling and pushing against each other",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.9
+        ],
+        "ok": true
+      },
+      {
+        "start": 27.26,
+        "end": 35.05,
+        "action": "Two brown bears walk on all fours, moving away from each other",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-199372": {
+    "t": 1798194562,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.04,
+        "action": "Two brown bears stand on a path, one with head down sniffing the ground",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      },
+      {
+        "start": 10.04,
+        "end": 18.07,
+        "action": "Two brown bears stand close together, both with heads down eating from the ground",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-43108": {
+    "t": 1798194541,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.41,
+        "action": "Two brown bears swim close together in the water, facing each other.",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.6
+        ],
+        "ok": true
+      },
+      {
+        "start": 11.41,
+        "end": 34.22,
+        "action": "Two brown bears swim apart in the water, keeping distance from each other.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 34.22,
+        "end": 51.33,
+        "action": "Two brown bears swim back together, touching noses and interacting closely.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-168896": {
+    "t": 1798194521,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.35,
+        "action": "Brown bear stands behind a rock, turning its head to look right and forward",
+        "energy": "slow",
+        "at": [
+          0.25,
+          0.75
+        ]
+      },
+      {
+        "start": 5.35,
+        "end": 12.49,
+        "action": "Brown bear faces forward, holding green leaves in its mouth and chewing",
+        "energy": "slow",
+        "at": [
+          0.25,
+          0.7
+        ]
+      },
+      {
+        "start": 12.49,
+        "end": 16.06,
+        "action": "Brown bear turns its head to the right, looking away from the camera",
+        "energy": "slow",
+        "at": [
+          0.25,
+          0.75
+        ]
+      }
+    ]
+  },
+  "pixabay-109720": {
+    "t": 1798194508,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-81698": {
+    "t": 1798194495,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.67,
+        "action": "Bear stands on grassy bank, head down, sniffing and foraging on the ground",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.85
+        ],
+        "ok": true
+      },
+      {
+        "start": 9.67,
+        "end": 11.61,
+        "action": "Bear sits on the ground, looking to the right with head raised",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.7
+        ]
+      }
+    ]
+  },
+  "pixabay-117677": {
+    "t": 1798194483,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 25.9,
+        "action": "Two brown bears stand in water facing each other, with one shaking its head",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-138569": {
+    "t": 1798194472,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.98,
+        "action": "Black bear cub sits on a pine tree branch, looking around",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.35
+        ]
+      }
+    ]
+  },
+  "pixabay-169816": {
+    "t": 1798194459,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.77,
+        "action": "Brown bear stands in water facing left, then turns its head to the right",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.55
+        ]
+      },
+      {
+        "start": 3.77,
+        "end": 7.55,
+        "action": "Brown bear stands in water facing left, keeping its head low near the surface",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.55
+        ]
+      }
+    ]
+  },
+  "pixabay-119572": {
+    "t": 1798194449,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.27,
+        "action": "Bear swims through green water, moving its head and body forward",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.9
+        ],
+        "ok": true
+      },
+      {
+        "start": 11.27,
+        "end": 25.37,
+        "action": "Bear lowers its head into the water and shakes it, creating splashes",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-177369": {
+    "t": 1798194442,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-930": {
+    "t": 1798194415,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.55,
+        "action": "Black bear wades through a shallow river, moving from left to right",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 5.55,
+        "end": 12.95,
+        "action": "Black bear turns to face the camera while standing in the river",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 12.95,
+        "end": 16.65,
+        "action": "Black bear wades away from the camera into the distance",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-81157": {
+    "t": 1798194409,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.49,
+        "action": "Black bear cub sits on a pine tree branch, looking forward",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.25
+        ]
+      },
+      {
+        "start": 4.49,
+        "end": 8.98,
+        "action": "Black bear cub sits on a pine tree branch, turning head to the right",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.25
+        ]
+      }
+    ]
+  },
+  "pixabay-114533": {
+    "t": 1798194394,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 21.49,
+        "action": "Brown bear walks forward and lowers its head to sniff the ground",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ],
+        "ok": true
+      },
+      {
+        "start": 21.49,
+        "end": 42.97,
+        "action": "Brown bear walks slowly toward the camera, looking around the area",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 42.97,
+        "end": 64.46,
+        "action": "Brown bear walks away from the camera, moving through the grass",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-50360": {
+    "t": 1798194381,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 57.33,
+        "action": "Black bear climbs and moves through the branches of a leafy tree",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.6
+        ]
+      },
+      {
+        "start": 57.33,
+        "end": 64.5,
+        "action": "Forest scene with tall pine trees and no animal visible",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-117747": {
+    "t": 1798194369,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.34,
+        "action": "Two brown bears swim in water, one nudging the other's head",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.9
+        ],
+        "ok": true
+      },
+      {
+        "start": 5.34,
+        "end": 10.69,
+        "action": "Two brown bears face each other in water, heads close together",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.85
+        ]
+      },
+      {
+        "start": 10.69,
+        "end": 16.03,
+        "action": "Two brown bears splash water while swimming near each other",
+        "energy": "lively",
+        "at": [
+          0.25,
+          0.8
+        ]
+      },
+      {
+        "start": 16.03,
+        "end": 24.04,
+        "action": "Two brown bears swim in water, one turning its head away",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.85
+        ]
+      }
+    ]
   }
 }

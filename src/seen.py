@@ -27,6 +27,7 @@ KEEP_WORDS, KEEP_LINES = 55, 6     # after cutting lines: still a story?
 SEARCH_SECONDS = 900               # looking for an animal we can show, before the plain way is used
 REST = 14                          # an animal comes back after this many other stories at the earliest
 ROUNDS = 3
+GOOD = 6                           # editor's score for hook and arc: a duller story is only used when no animal gives a better one
 
 
 def animals() -> list[dict]:
@@ -50,6 +51,40 @@ def pick_animal(animal_id: str | None = None, skip: set[str] = frozenset()) -> d
     fresh = [a for a in pool if a["id"] not in resting]
     other = [a for a in fresh if a["footage"][0].split()[-1] not in lately]
     return demand.choose(other or fresh or pool)
+
+
+def fits(animal: dict, text: str) -> bool:
+    """The clip's tags name the right species, not one that is only similar."""
+    text = text.lower().replace("-", " ")
+    return not (animal.get("not") and re.search(rf"\b(?:{animal['not']})s?\b", text)) and \
+        (not animal.get("must") or bool(re.search(rf"\b(?:{animal['must']})s?\b", text)))
+
+
+def unsupported(data: dict, animal: dict) -> list[tuple[int, float, str]]:
+    """Every line against the facts, one by one: the editor who reads the whole script overlooks a bent fact
+    ("even while resting its heart slows to eight" when that is only true in the winter den)."""
+    lines = "\n".join(f"{n}. VOICE: {x['text']}\n   PICTURE: {x['moment']['action']}" for n, x in enumerate(data["lines"], 1))
+    try:
+        res, _ = generate_json("You are a strict fact checker for a nature channel. Reply with JSON only.", f"""FACTS
+{chr(10).join('- ' + f for f in animal['facts'])}
+
+SCRIPT
+{lines}
+
+For every line: is each claim in it either stated by the FACTS with the same meaning, the same conditions (when, where, how
+long) and the same number, or visible in its PICTURE? Feelings, opinions, comparisons and rhetorical questions are fine.
+A claim about what the animal did before, will do next, or usually does, that is not in the FACTS, is not fine.
+JSON: {{"lines": [{{"line": 1, "ok": true or false, "wrong": "the claim that is not supported, or empty"}}]}}""", 1200,
+                               validate=lambda d: [] if isinstance(d.get("lines"), list) and d["lines"] else ["include lines"])
+    except LLMError as exc:
+        print(f"[seen] fact checker unavailable: {str(exc)[:120]}")
+        return []                                      # the editor and the number check still guard the facts
+    out = []
+    for r in res["lines"]:
+        if isinstance(r, dict) and r.get("ok") is False and str(r.get("line")).isdigit() \
+                and 1 <= int(r["line"]) <= len(data["lines"]):
+            out.append((int(r["line"]), 0.0, f"not in the facts: {r.get('wrong') or 'an unsupported claim'}"))
+    return out
 
 
 def seen_problems(d: dict) -> list[str]:
@@ -102,6 +137,9 @@ shows, or a fact that explains exactly what the viewer sees there (the fur fact 
 climbs). Never tell about an action, object, place or other animal that the shot does not show. Leave out every fact no
 shot fits.
 
+First fill in "plan": what does this animal want or need right now, what stands in its way, and which fact is the surprise
+that turns it around? Pick the ONE question the whole Short answers (why does it do that? how does it manage?). Then write.
+
 Make it ONE small story, not a list of facts:
 - Hook (max 12 words) on the most surprising lively shot: what the animal is doing or trying to do right now.
 - By line 2 the animal has a goal or a problem that its real life gives it, and the viewer wants to know how it goes.
@@ -121,19 +159,29 @@ Make it ONE small story, not a list of facts:
 {demand.brief(animal)}
 {insights_brief()}
 
+The tone, on a DIFFERENT animal (never reuse it):
+  This beaver is about to drop a whole tree. On purpose.
+  No saw. No plan on paper. Just four orange teeth.
+  They're orange because there is iron in them.
+  And they never stop growing, so it can never stop chewing.
+  Look at it go. That's not hunger. That's building material.
+  Because this tree is about to become a wall.
+  And behind that wall there will be a pond, with a beaver who picks the next tree.
+
 JSON shape:
-{{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"shot": "S1", "text": "..."}}], "question": "...",
+{{"plan": {{"wants": "...", "obstacle": "...", "surprise": "..."}}, "title": "...", "hook_text": "2-5 WORDS", "lines": [{{"shot": "S1", "text": "..."}}], "question": "...",
   "description": "...", "hashtags": ["#animals", "#..", "#.."], "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
 
 
 def _notes(data: dict, bad: list[tuple[int, float, str]], review: dict) -> str:
     out = "\n\nYour last draft was:\n" + "\n".join(f"{n}. ({x['shot']}) {x['text']}" for n, x in enumerate(data["lines"], 1))
     if bad:
-        out += "\nThese lines do NOT match their picture: " + "; ".join(
+        out += "\nThese lines are wrong: " + "; ".join(
             f"line {n}: {why or 'the shot does not show it'}" for n, _, why in bad) + \
-            ". Rewrite them about what their shot really shows, or choose another shot."
+            ". Rewrite them about what their shot really shows, or choose another shot, or drop them."
     fixes = [*(f"remove, it is not in the facts: {x}" for x in review.get("invented") or []),
-             *(f"remove this policy risk: {x}" for x in review.get("policy_risks") or []), *(review.get("fixes") or [])[:3]]
+             *(f"remove this policy risk: {x}" for x in review.get("policy_risks") or []), *(review.get("fixes") or [])[:3],
+             *([f"a stronger hook, if a shot shows it: {review['best_hook']}"] if review.get("best_hook") else [])]
     if fixes:
         out += "\nAn editor also asks: " + "; ".join(map(str, fixes)) + ". Never answer that with a fact or an action you were not given."
     return out + "\nKeep what was good."
@@ -154,9 +202,15 @@ def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[in
     for n, score, _ in verdict:
         if 1 <= n <= len(data["lines"]):
             data["lines"][n - 1]["moment"]["score"] = score
-    bad = [(n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])]
+    wrong = {r[0]: r for r in unsupported(data, animal)}
+    wrong.update({n: (n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])})
+    bad = [wrong[n] for n in sorted(wrong)]
     shown = [f"The viewer sees: {x['moment']['action']}" for x in data["lines"]]
     return bad, critique({**animal, "facts": animal["facts"] + shown}, data)
+
+
+def _appeal(review: dict) -> float:
+    return min(review.get("hook", 7), review.get("arc", 7))
 
 
 def _honest(review: dict) -> bool:
@@ -166,7 +220,8 @@ def _honest(review: dict) -> bool:
 def _from_clips(animal: dict, angle: str) -> dict | None:
     """None: this animal cannot be shown well today."""
     try:
-        shots = list(match.library(animal["footage"]))
+        shots = [s for s in match.library(animal["footage"], fits=lambda text: fits(animal, text))
+                 if fits({"not": animal.get("not")}, s["action"])]
     except Exception as exc:  # noqa: BLE001
         print(f"[seen] clips could not be watched: {str(exc)[:160]}")
         return None
@@ -184,7 +239,7 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
             data, provider = generate_json(
                 STORY_SYSTEM, _prompt(animal, shots, angle, before) + notes, 2200,
                 validate=lambda d: seen_problems(d) + match.shot_problems(d.get("lines") or [], shots)
-                + number_problems(d, animal))
+                + number_problems(d, {**animal, "facts": animal["facts"] + [s["action"] for s in shots]}))
         except LLMError as exc:
             print(f"[seen] draft {i + 1} failed: {str(exc)[:300]}")
             if best:
@@ -197,10 +252,10 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
         bad, review = checked
         print(f"[seen] draft {i + 1}: {data['title']} | {len(data['lines']) - len(bad)} of {len(data['lines'])} lines match "
               f"| { {k: review.get(k) for k in ('hook', 'arc', 'accuracy')} } invented={review.get('invented')}")
-        rank = (not _honest(review), len(bad), -float(review.get("hook", 0)) - float(review.get("arc", 0)))
+        rank = (not _honest(review), len(bad), -_appeal(review))
         if best is None or rank < best[0]:
             best = (rank, data, provider, review, bad)
-        if not bad and _honest(review) and min(review.get("hook", 9), review.get("arc", 9)) >= 7:
+        if not bad and _honest(review) and _appeal(review) >= GOOD + 1:
             break
         notes = _notes(data, bad, review)
     if not best or not _honest(best[3]):
@@ -225,7 +280,7 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
 
 def write_seen_short(animal_id: str | None = None) -> dict | None:
     """The day's story, or None when nothing can be watched or no animal gives a story that matches its pictures."""
-    end, tried = time.time() + SEARCH_SECONDS, set()
+    end, tried, plain = time.time() + SEARCH_SECONDS, set(), []
     for _ in range(1 if animal_id else 3):
         if not match.can_see() or time.time() > end:
             break
@@ -236,7 +291,8 @@ def write_seen_short(animal_id: str | None = None) -> dict | None:
         angle = pick_angle()
         print(f"[seen] {animal['id']}, way of telling: {angle}")
         script = _from_clips(animal, angle)
-        if script:
+        if script and _appeal(script["review"]) >= GOOD:
             return script
-        print(f"[seen] '{animal['id']}' gives no matching story today")
-    return None
+        print(f"[seen] '{animal['id']}' gives {'only a dull' if script else 'no matching'} story today")
+        plain += [script] if script else []
+    return max(plain, key=lambda s: _appeal(s["review"]), default=None)

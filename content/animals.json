@@ -1,5 +1,5 @@
 {
- "_doc": "Animals that free clips show well, for the daily story Short (src/seen.py). The script is written from the clips; these facts, each read on the page in 'sources' (25 Dec 2026), are the only ones it may use. Add an animal: id, title_seed, footage (first phrase = the animal), 4-8 facts, sources.",
+ "_doc": "Animals that free clips show well, for the daily story Short (src/seen.py). The script is written from the clips; these facts, each read on the page in 'sources' (25 Dec 2026), are the only ones it may use. Add an animal: id, title_seed, footage (first phrase = the animal), 4-8 facts, sources. 'not' / 'must' (optional): words that the clip's own tags or our notes about it may not / must have, for look-alike species. Prefer facts about what a viewer can see.",
  "animals": [
   {
    "kind": "seen",
@@ -7,8 +7,8 @@
    "title_seed": "How a sea otter gets through a day on the open water",
    "footage": [
     "sea otter",
-    "otter swimming",
-    "otter eating"
+    "sea otter swimming",
+    "sea otter eating"
    ],
    "facts": [
     "Sea otters have no blubber: they rely on dense, water-resistant fur to stay warm",
@@ -21,7 +21,9 @@
    ],
    "sources": [
     "https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week"
-   ]
+   ],
+   "must": "sea otter|sea|ocean|kelp|marine|coast",
+   "not": "river otter|clawed|giant otter|eurasian"
   },
   {
    "kind": "seen",
@@ -43,7 +45,8 @@
    ],
    "sources": [
     "https://www.nationalgeographic.com/animals/mammals/facts/giant-panda"
-   ]
+   ],
+   "not": "red panda|costume"
   },
   {
    "kind": "seen",
@@ -64,28 +67,32 @@
    ],
    "sources": [
     "https://www.sciencedaily.com/releases/2017/09/170913192952.htm"
-   ]
+   ],
+   "not": "ground squirrel|flying squirrel|chipmunk|marmot"
   },
   {
    "kind": "seen",
-   "id": "gentoo-penguin",
-   "title_seed": "The penguin that waddles on land is the fastest bird under water",
+   "id": "penguin-waddle",
+   "title_seed": "The funniest walk in nature is a clever way to save energy",
    "footage": [
     "penguin",
     "gentoo penguin",
     "penguins walking"
    ],
    "facts": [
+    "Walking costs a penguin about twice as much energy as other animals of its size",
+    "In 2000 researchers let emperor penguins walk over a platform that measures force, and found that the waddle itself saves energy",
     "Gentoo penguins are the fastest birds under water: up to about 36 km/h",
     "They can dive down to about 200 metres",
-    "In a deep dive their heart slows from 80 to 100 beats a minute to about 20",
     "They build their nests from pebbles and old feathers",
     "Pairs usually stay together and raise two chicks a year",
     "Chicks stay in the nest for about one month, then gather in groups called creches"
    ],
    "sources": [
-    "https://ukaht.org/latest-news/2024/22-interesting-facts-about-gentoo-penguins/"
-   ]
+    "https://ukaht.org/latest-news/2024/22-interesting-facts-about-gentoo-penguins/",
+    "https://www.colorado.edu/today/2000/12/19/penguin-waddling-conserves-energy-according-research-team-findings"
+   ],
+   "not": "puffin|statue|toy"
   },
   {
    "kind": "seen",
@@ -131,7 +138,8 @@
    ],
    "sources": [
     "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
-   ]
+   ],
+   "not": "float|inflatable|toy"
   },
   {
    "kind": "seen",
@@ -147,8 +155,6 @@
     "They can also fly backward and upside down",
     "A ruby-throated hummingbird beats its wings about 70 times a second in straight flight",
     "They draw up nectar with a long tongue shaped like a tube",
-    "Their normal body temperature is about 105 degrees Fahrenheit",
-    "On a cold night they can drop into torpor, a deep sleep in which the body almost shuts down to save energy",
     "Ruby-throated hummingbirds can fly 18 to 20 hours without a stop across the Gulf of Mexico"
    ],
    "sources": [
@@ -201,26 +207,29 @@
   },
   {
    "kind": "seen",
-   "id": "bear-winter",
-   "title_seed": "A brown bear has one summer to get ready for a winter without food",
+   "id": "bear-hungry",
+   "title_seed": "A brown bear has a few months to eat enough for the whole winter",
    "footage": [
     "brown bear",
-    "bear eating",
-    "bear walking"
+    "grizzly bear",
+    "bear eating"
    ],
    "facts": [
-    "In the Katmai region of Alaska most bears enter their dens in October and November",
-    "In the den a bear does not eat, drink or go to the toilet",
-    "It takes about 1 breath a minute, and its heart beats 8 to 10 times a minute",
-    "It can still burn more than 4,000 calories a day",
-    "By spring a bear can lose up to 33 percent of its weight",
+    "In summer and early autumn a brown bear eats 80 to 90 pounds of food a day",
+    "It gains three to six pounds of fat a day in that time",
+    "About 75 percent of its food is plants; the rest is fish, insects and other animals",
+    "Bears can smell something more than a mile away",
+    "The hump on its shoulders sets it apart from the black bear",
+    "Over a short distance it can run about 35 miles an hour",
     "Bears rub their backs on trees to leave their scent, and adult males do it most",
-    "A researcher found that these marks may help males recognise each other and fight less"
+    "A mother usually has two cubs, and they weigh less than a pound at birth",
+    "In the coldest places it then spends five to eight months in its den"
    ],
    "sources": [
-    "https://www.nps.gov/katm/blogs/Bear-Hibernation.htm",
+    "https://www.nps.gov/kefj/learn/nature/brown-bear.htm",
     "https://livescience.com/1833-grizzly-bears-rub-trees.html"
-   ]
+   ],
+   "not": "black bear|polar|panda|koala|sloth bear|grizzled"
   },
   {
    "kind": "seen",
@@ -263,7 +272,8 @@
    ],
    "sources": [
     "https://www.nationalgeographic.com/animals/article/raccoon-climbing-building-intelligence-facts-animals"
-   ]
+   ],
+   "not": "raccoon dog|red panda"
   },
   {
    "kind": "seen",
@@ -283,7 +293,8 @@
    ],
    "sources": [
     "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
-   ]
+   ],
+   "not": "food|cook|market|grill"
   },
   {
    "kind": "seen",
@@ -328,7 +339,8 @@
    ],
    "sources": [
     "https://www.audubon.org/news/11-fun-facts-about-owls"
-   ]
+   ],
+   "not": "burrowing"
   },
   {
    "kind": "seen",
@@ -372,7 +384,8 @@
    "sources": [
     "https://www.nationalgeographic.com/animals/article/goats-animal-behavior-climbing-videos-spd",
     "https://livescience.com/52540-goat-facts.html"
-   ]
+   ],
+   "not": "ibex|chamois"
   },
   {
    "kind": "seen",
@@ -436,7 +449,8 @@
    "sources": [
     "https://earthsky.org/earth/how-fast-can-a-wet-dog-shake-dry/",
     "https://www.nature.com/articles/nature.2012.11177"
-   ]
+   ],
+   "not": "wolf|fox|prairie dog|seal"
   },
   {
    "kind": "seen",
@@ -451,13 +465,13 @@
     "Harbor seals spend about half their time on land",
     "They can dive to about 500 feet, and a dive to 1,460 feet has been recorded",
     "They can stay under for up to 30 minutes, but most dives last less than 3",
-    "In a deep dive the heart slows from about 80 to 120 beats a minute to as few as 3 or 4",
     "They breathe out before a deep dive and live on the oxygen stored in their body",
     "Pups can swim right away but often ride on their mother's back"
    ],
    "sources": [
     "https://nationalzoo.si.edu/animals/harbor-seal"
-   ]
+   ],
+   "not": "sea lion|elephant seal|fur seal|monk|leopard|walrus|navy"
   },
   {
    "kind": "seen",
@@ -474,12 +488,12 @@
     "Each roar tells the others who is calling and whose land it is",
     "Cubs weigh about 3 pounds at birth and stay hidden for 4 to 6 weeks",
     "Females in a pride often have cubs around the same time, so the cubs have playmates",
-    "Cubs born in a pride are twice as likely to survive as cubs of a lioness on her own",
     "Males start to grow a mane at about 1 year"
    ],
    "sources": [
     "https://animals.sandiegozoo.org/node/101"
-   ]
+   ],
+   "not": "sea lion|mountain lion|tiger|leopard|statue"
   },
   {
    "kind": "seen",
@@ -500,7 +514,8 @@
    ],
    "sources": [
     "content/stories.json (elephant-calf, elephant-aunts)"
-   ]
+   ],
+   "not": "elephant seal"
   },
   {
    "kind": "seen",
@@ -542,7 +557,8 @@
    ],
    "sources": [
     "content/stories.json (orangutan-mother)"
-   ]
+   ],
+   "not": "gorilla|chimp"
   }
  ]
 }

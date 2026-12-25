@@ -357,9 +357,11 @@ def clip_rank(query: str, text: str, lately: bool, story: bool) -> tuple:
     return missing + old, lively
 
 
-def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False) -> list[dict]:
+def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False,
+            fits=lambda text: True) -> list[dict]:
     """Watched shots of this animal. Empty when nobody can look or there is too little footage.
-    `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip."""
+    `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip.
+    `fits`: a stricter check of a clip's own tags, for species that look alike (sea otter, river otter)."""
     queries = list(dict.fromkeys(queries))
     key = (tuple(sorted(queries)), portrait, story)
     if key in _libs:
@@ -385,7 +387,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     end = time.time() + POOL_SECONDS
     rows = []
     for q in dict.fromkeys([*queries, *extra]):
-        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)
+        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q) and fits(c.get("text", ""))
                  and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
         rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
     if story and len({c["id"] for row in rows for _, c in row}) < size:       # rare animal: Wikimedia Commons as well
@@ -473,9 +475,11 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
 
 
 FACT_RULE = """
-A line may also explain the animal (a number, how long, why). That is an 8 when the picture shows the body part or the
-behaviour it is about, a 6 when the animal is just calmly there and nothing in the picture disagrees, and a 3 when the
-line tells about a moment (a dive, a birth, a hunt) that the viewer would expect to see and does not."""
+A line may also explain the animal (how much, how long, why). Score that line:
+8 when the picture shows the body part, the behaviour or the food it is about;
+6 when it is about the animal as a whole (its size, its name, its kind) and the picture simply shows that animal;
+3 when it is about another moment, place or season than the picture (a den, winter, a birth, a dive, sleep, a hunt),
+or about something in the animal's body or behaviour that this picture gives no hint of."""
 
 
 def judge(lines: list[dict], facts: bool = False) -> list[tuple[int, float, str]] | None:
