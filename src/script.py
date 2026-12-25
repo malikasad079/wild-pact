@@ -111,6 +111,9 @@ def insights_brief() -> str:
         lines.append("What animal Shorts with millions of views have in common: " + " ".join(viral))
     if data.get("top_words"):
         lines.append("Words that appear most in their best titles: " + ", ".join(data["top_words"][:15]))
+    from src.review import REVIEWS, openings
+    if own := openings(load_json(REVIEWS, {}).get("videos", [])):
+        lines.append(own)
     tips = _learned().get("tips")
     if tips:
         lines.append("Lessons from our own last week: " + " ".join(tips[:5]))
@@ -272,5 +275,7 @@ def remember(script: dict, video_id: str | None) -> None:
     used.append({k: script.get(k) for k in ("type", "topic", "theme", "kind", "format", "voice", "title", "created")}
                 | {k: script[k] for k in ("look", "angle") if script.get(k)}
                 | ({"stories": script["stories"]} if script.get("stories") else {})
+                | ({"check": script["check"]} if script.get("check") else {})
+                | ({"hook": str(script["lines"][0].get("text", ""))[:120]} if script.get("lines") else {})
                 | {"script": fingerprint(script), "video_id": video_id})
     save_json(USED, used[-400:])

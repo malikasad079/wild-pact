@@ -1,0 +1,81 @@
+"""Every video is looked at before the upload and reviewed after it is public."""
+import subprocess
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from src import match, pipeline, review, script as S
+from src.common import ffmpeg
+from src.render import NoFootage
+
+NOW = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+SCRIPT = {"title": "Snow monkeys", "slug": "snow", "footage_seed": ["snow monkey"],
+          "lines": [{"text": t} for t in ("These monkeys found a bath.", "One stepped in.", "The others watched her.", "Then all of them came.")]}
+
+
+def _pics(n=5, **bad):
+    return {"pictures": [{"n": i, "shows": "monkey in water", "animal_visible": True, "other_species": False, "contradicts": False,
+                          "text_cut_off": False} | bad.get(f"p{i}", {}) for i in range(1, n + 1)]}
+
+
+def test_only_real_problems_hold_a_short_back():
+    assert review._judge(_pics(), 5) == []
+    assert review._judge(_pics(p3={"contradicts": True}), 5) == []                            # one odd picture is no reason
+    assert "no animal" in review._judge(_pics(p1={"animal_visible": False}), 5)[0]            # the empty snowy forest
+    assert "2 of 4" in review._judge(_pics(p3={"contradicts": True}, p4={"other_species": True}), 5)[0]
+    with pytest.raises(ValueError):
+        review._judge(_pics(2), 5)
+
+
+def test_the_finished_video_is_shown_with_its_words(tmp_path, monkeypatch):
+    video = tmp_path / "v.mp4"
+    subprocess.run([ffmpeg(), "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=270x480:r=30:d=8", "-pix_fmt", "yuv420p", str(video)], check=True)
+    seen, answers = [], [_pics(p1={"animal_visible": False}), _pics()]
+    monkeypatch.setattr(match, "_eyes", lambda allow_groq=True: [("m", "u", "k")])
+    monkeypatch.setattr(match, "_off", {})
+
+    def chat(url, key, model, text, jpg):
+        import json
+        seen.append((text, jpg))
+        return json.dumps(answers[len(seen) - 1])
+    monkeypatch.setattr(match, "_chat", chat)
+    assert review.final_check(video, SCRIPT)["ok"] is True and len(seen) == 2                 # one mistaken look costs nothing
+    assert "5. Then all of them came." in seen[0][0] and seen[0][1][:2] == b"\xff\xd8"
+    monkeypatch.setattr(match, "_eyes", lambda allow_groq=True: [])
+    assert review.final_check(video, SCRIPT)["ok"] is None                                    # limit used up: upload anyway
+
+
+def test_a_bad_short_is_not_uploaded_and_another_script_is_taken(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "USED", tmp_path / "used.json")
+    monkeypatch.setattr(pipeline, "HELD", tmp_path / "held.json")
+    monkeypatch.setattr(pipeline, "_held_back", [])
+    monkeypatch.setattr(pipeline, "cleanup", lambda *a: None)
+    monkeypatch.setattr(review, "final_check", lambda *a: {"ok": False, "problems": ["the first picture shows no animal"]})
+    with pytest.raises(NoFootage, match="no animal"):
+        pipeline._look_once_more(dict(SCRIPT), {"video": tmp_path / "v.mp4"})
+    assert "no animal" in pipeline.held_back(SCRIPT)                                          # not rendered again tomorrow
+    pipeline._look_once_more({**SCRIPT, "title": "next"}, {"video": tmp_path / "v.mp4"})      # the day still gets its Short
+
+
+def _video(id_, privacy="public", at=None, script=None, **content):
+    return {"id": id_, "status": {"privacyStatus": privacy, "uploadStatus": "processed"} | ({"publishAt": at} if at else {}),
+            "contentDetails": content, "script": script}
+
+
+def test_faults_on_youtube():
+    late, soon = (NOW - timedelta(hours=5)).isoformat(), (NOW + timedelta(hours=5)).isoformat()
+    bad = review.faults([_video("ok"), _video("draft", "private"), _video("late", "private", late), _video("a", "private", soon, "s1"),
+                         _video("b", "private", soon, "s1"), _video("age", contentRating={"ytRating": "ytAgeRestricted"})], NOW)
+    assert set(bad) == {"late", "b", "age"} and len(bad["b"]) == 2
+
+
+def test_numbers_are_judged_against_our_own_shorts():
+    rows = [{"id": str(i), "title": f"t{i}", "hook": f"h{i}", "type": "short", "views": 500, "stayed": s, "avg_viewed_pct": 60,
+             "published": (NOW - timedelta(days=9)).isoformat()} for i, s in enumerate((20, 38, 40, 42, 60))]
+    rows.append({**rows[4], "id": "new", "published": NOW.isoformat()})
+    review.verdicts(rows, NOW)
+    assert [r.get("verdict") for r in rows] == ["weak", "usual", "usual", "usual", "strong", None]
+    tips = review.openings(rows)
+    assert tips.index("h4") < tips.index("swiped away") < tips.index("h0")
+    text = review.report(rows, {"0": ["blocked"]}, {"subscribers": 14, "watch_hours": 2.5, "shorts_views": 9400}, {}, NOW)
+    assert "14 of 1,000 subscribers" in text and "8,000 watch hours" in text and "| too early |" in text
