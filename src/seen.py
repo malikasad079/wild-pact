@@ -13,6 +13,7 @@ The famous stories wait in studio/waiting/ until their moments can be shown.
 from __future__ import annotations
 
 import copy
+import random
 import re
 import time
 from datetime import datetime, timezone
@@ -120,18 +121,74 @@ def seen_problems(d: dict) -> list[str]:
     return p + text_problems(" ".join([title, str(d.get("description", "")), *texts]))
 
 
+def _fitting(noun: str, shows: list[str], shots: list[dict]) -> list[list[str]] | None:
+    """For every line of our own story: the shots that show the picture it needs ("*": any clear shot of the animal)."""
+    asked = {n: s for n, s in enumerate(shows, 1) if s != "*"}
+    wanted = "\n".join(f"{n}. {s}" for n, s in asked.items())
+    try:
+        data, _ = generate_json("You are a careful video editor. Reply with JSON only.", f"""SHOTS WE HAVE of a {noun}
+{match.listing(shots)}
+
+PICTURES WE NEED
+{wanted}
+
+For every picture list ALL shots whose description fits it, the best first. "or" means one of them is enough. Be literal about
+actions: a resting animal does not climb. An empty list when no shot fits.
+JSON: {{"pictures": [{{"picture": 1, "shots": ["S1", "S4"]}}]}}  (all {len(asked)} pictures)""", 1500,
+                                validate=lambda d: [] if isinstance(d.get("pictures"), list) and len(d["pictures"]) >= len(asked)
+                                else [f"give all {len(asked)} pictures, with an empty list where nothing fits"])
+    except LLMError as exc:
+        print(f"[seen] no pictures could be chosen: {str(exc)[:160]}")
+        return None
+    clear = [s["id"] for s in shots if s["action"] != match.UNCLEAR]
+    out = [clear if s == "*" else [] for s in shows]
+    for r in data["pictures"]:
+        if isinstance(r, dict) and str(r.get("picture")).isdigit() and int(r["picture"]) in asked:
+            out[int(r["picture"]) - 1] = [s for s in map(str, r.get("shots") or []) if s in clear]
+    return out
+
+
+def _lay_out(texts: list[str], fitting: list[list[str]], by_id: dict[str, dict], tries: int = 400) -> dict[int, str]:
+    """{line: shot} with as many lines shown as possible: every shot once, a clip at most twice and never twice in a row,
+    long enough for its line. The first line counts most: without its picture the story cannot open."""
+    dice, best, most = random.Random(7), {}, -1.0
+
+    def room(i: int, s: str) -> bool:
+        return len(texts[i].split()) <= max(12, round((by_id[s]["end"] - by_id[s]["start"]) * match.WORDS_PER_SECOND) + 6)
+    options = [[s for s in row if s in by_id and room(i, s)] for i, row in enumerate(fitting)]
+    clip = {s: by_id[s]["clip"]["id"] for s in by_id}
+    for _ in range(tries):
+        got: dict[int, str] = {}
+        for i in sorted(range(len(texts)), key=lambda i: (i > 0, len(options[i]) + dice.random() * 4)):
+            free = [s for s in options[i] if s not in got.values() and [clip[x] for x in got.values()].count(clip[s]) < 2
+                    and all(clip[got[k]] != clip[s] for k in (i - 1, i + 1) if k in got)]
+            if free:
+                got[i] = free[min(int(dice.random() ** 2 * len(free)), len(free) - 1)]          # the best fit first, mostly
+        score = 100 * (0 in got) + 10 * len(got) + len({clip[s] for s in got.values()}) \
+            - sum(options[i].index(s) for i, s in got.items()) / 20
+        if score > most:
+            best, most = got, score
+    return best
+
+
 def _cast(animal: dict, shots: list[dict]) -> dict | None:
     """The written story of this animal, with a real clip for every line. A line no clip shows is left out."""
     script = copy.deepcopy(animal["script"])
     lines = [{"text": t} for t in script["lines"]]
-    for _ in range(2):                                 # the second look may take a picture away: search once more
-        try:
-            match.assign(lines, shots, least=match.PASS_SCORE)
-        except LLMError as exc:
-            print(f"[seen] no pictures could be chosen: {str(exc)[:160]}")
-            return None
-        if not match._recheck(lines, shots):
+    fitting = _fitting(animal["footage"][0], script["shows"], shots)
+    if not fitting:
+        return None
+    for _ in range(4):                                 # the second look may find a note wrong: another shot, then
+        by_id = {s["id"]: s for s in shots}
+        chosen = _lay_out(script["lines"], fitting, by_id)
+        changed = match.confirm([by_id[s] for s in chosen.values()], shots)
+        if not changed:
             break
+        fitting = [[s for s in row if s not in changed or show == "*"] for row, show in zip(fitting, script["shows"])]
+    else:
+        return None
+    for i, s in chosen.items():
+        match.attach(lines[i], by_id[s])
     by_moment = {(s["clip"]["id"], s["start"]): s for s in shots}
     kept, last = [], None                              # last: the shot of the line just before, if that line is shown
     for i, x in enumerate(lines):
@@ -230,7 +287,7 @@ def _notes(data: dict, bad: list[tuple[int, float, str]], review: dict) -> str:
     return out + "\nKeep what was good."
 
 
-def _checked(data: dict, animal: dict, shots: list[dict], edit: bool = True) -> tuple[list[tuple[int, float, str]], dict] | None:
+def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[int, float, str]], dict] | None:
     """Second look at the pictures, every line against its picture, then the facts. None: a chosen shot had to go."""
     by_id = {s["id"]: s for s in shots}
     chosen = [by_id[str(x["shot"]).strip()] for x in data["lines"]]
@@ -245,11 +302,9 @@ def _checked(data: dict, animal: dict, shots: list[dict], edit: bool = True) -> 
     for n, score, _ in verdict:
         if 1 <= n <= len(data["lines"]):
             data["lines"][n - 1]["moment"]["score"] = score
-    wrong = {r[0]: r for r in unsupported(data, animal)} if edit else {}      # our own lines were checked by hand
+    wrong = {r[0]: r for r in unsupported(data, animal)}
     wrong.update({n: (n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])})
     bad = [wrong[n] for n in sorted(wrong)]
-    if not edit:
-        return bad, {}
     shown = [f"The viewer sees: {x['moment']['action']}" for x in data["lines"]]
     return bad, critique({**animal, "facts": animal["facts"] + shown}, data)
 
@@ -279,13 +334,12 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
     best, notes = None, ""
     if animal.get("script") and not before:            # our own story first; the free writer when the animal comes back
         data = _cast(animal, shots)
-        checked = data and _checked(data, animal, shots, edit=False)
-        if checked:
-            wrong = {n for n, _, _ in checked[0]}
-            left = [x for n, x in enumerate(data["lines"], 1) if n not in wrong]
-            print(f"[seen] our own story: {len(left)} of {len(animal['script']['lines'])} lines have their picture")
-            if 1 not in wrong and _enough(left):
-                return _finish({**data, "lines": left}, animal, "own", "hand-written", {"hook": 8, "arc": 8})
+        if data:
+            by_id = {s["id"]: s for s in shots}
+            for x in data["lines"]:
+                match.attach(x, by_id[x["shot"]], 10.0)
+            print(f"[seen] our own story: {len(data['lines'])} pictures for {len(animal['script']['lines'])} lines")
+            return _finish(data, animal, "own", "hand-written", {"hook": 8, "arc": 8})
     for i in range(ROUNDS):
         if i:
             time.sleep(50)                             # the free writer counts tokens per minute

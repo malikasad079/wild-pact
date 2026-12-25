@@ -43,6 +43,17 @@
      1,
      6,
      7
+    ],
+    "shows": [
+     "holds or carries something, or floats on its back",
+     "floats",
+     "floats on its back",
+     "eats or holds food",
+     "eats",
+     "swims or floats in the water",
+     "*",
+     "grooms, rubs or scratches its fur",
+     "eats, or floats on its back"
     ]
    }
   },
@@ -86,6 +97,16 @@
      1,
      2,
      4
+    ],
+    "shows": [
+     "holds or eats bamboo",
+     "holds or eats bamboo",
+     "eats",
+     "eats",
+     "holds or eats bamboo",
+     "sits",
+     "climbs, plays or walks",
+     "eats or holds bamboo"
     ]
    }
   },
@@ -129,6 +150,17 @@
      3,
      5,
      7
+    ],
+    "shows": [
+     "eats, holds something or searches the ground",
+     "digs, runs, or searches the ground",
+     "eats or holds food",
+     "*",
+     "*",
+     "searches the ground or eats",
+     "digs or searches the ground",
+     "*",
+     "digs, eats or holds food"
     ]
    }
   },
@@ -173,6 +205,16 @@
      1,
      5,
      6
+    ],
+    "shows": [
+     "walks",
+     "walks",
+     "walks",
+     "walks or stands",
+     "walks",
+     "walks",
+     "walks",
+     "walks"
     ]
    }
   },
@@ -216,6 +258,16 @@
     "goes_on": [
      1,
      4
+    ],
+    "shows": [
+     "head and neck are visible",
+     "head and neck are visible",
+     "reaches for or eats leaves",
+     "eats or uses its tongue",
+     "eats, or a close view of the head",
+     "eats leaves or drinks",
+     "stands, walks or lies calmly",
+     "*"
     ]
    }
   },
@@ -259,6 +311,17 @@
     "goes_on": [
      2,
      4
+    ],
+    "shows": [
+     "*",
+     "*",
+     "feeds in the water",
+     "has its head down in the water",
+     "feeds or walks in the water",
+     "stands or walks with its legs visible",
+     "stands, on one leg or two",
+     "two or more flamingos together",
+     "*"
     ]
    }
   },
@@ -299,6 +362,17 @@
     "goes_on": [
      1,
      7
+    ],
+    "shows": [
+     "hovers or flies",
+     "hovers or flies",
+     "hovers or flies",
+     "hovers or flies",
+     "hovers at or feeds from a flower or feeder",
+     "feeds from a flower or feeder",
+     "flies",
+     "flies",
+     "hovers or flies"
     ]
    }
   },
@@ -342,6 +416,17 @@
     "goes_on": [
      1,
      4
+    ],
+    "shows": [
+     "*",
+     "a clear view of the head and beak",
+     "stands on a cliff, rocks or grass",
+     "stands or walks on grass or the ground",
+     "*",
+     "flies, or flaps its wings",
+     "carries fish, swims, dives or flies",
+     "*",
+     "*"
     ]
    }
   },
@@ -382,6 +467,17 @@
     ],
     "goes_on": [
      1
+    ],
+    "shows": [
+     "*",
+     "*",
+     "*",
+     "sits, stands or swims in water",
+     "is in the water",
+     "two or more capybaras together",
+     "two or more capybaras together",
+     "rests, sits or stands calmly",
+     "is in the water"
     ]
    }
   },
@@ -429,6 +525,17 @@
      1,
      2,
      7
+    ],
+    "shows": [
+     "eats or sniffs the ground",
+     "eats or sniffs the ground or leaves",
+     "eats, or stands among plants",
+     "sniffs, or lifts or lowers its nose",
+     "a clear view of the body, standing or walking",
+     "walks or runs",
+     "*",
+     "eats, sniffs the ground, or shows its body",
+     "eats or sniffs the ground"
     ]
    }
   },
@@ -469,6 +576,16 @@
     ],
     "goes_on": [
      2
+    ],
+    "shows": [
+     "hangs, climbs or rests",
+     "eats, or hangs among leaves",
+     "hangs or rests",
+     "climbs or moves",
+     "holds on to a branch",
+     "a close view of the fur or body",
+     "climbs",
+     "climbs or moves"
     ]
    }
   },
@@ -511,6 +628,16 @@
      2,
      5,
      6
+    ],
+    "shows": [
+     "uses its paws",
+     "uses its paws, or a close view of it",
+     "*",
+     "reaches for, holds or searches something",
+     "holds or eats food, or is at water",
+     "holds or eats food",
+     "climbs, plays or searches",
+     "uses its paws, or looks around"
     ]
    }
   },
@@ -551,6 +678,16 @@
     "goes_on": [
      1,
      5
+    ],
+    "shows": [
+     "moves its arms",
+     "moves its arms",
+     "slides or moves over a rock, coral or the sea floor",
+     "*",
+     "*",
+     "*",
+     "moves or explores",
+     "moves its arms"
     ]
    }
   },
@@ -595,6 +732,17 @@
      2,
      3,
      6
+    ],
+    "shows": [
+     "stands or moves with its body visible",
+     "the tail is visible, or it moves slowly",
+     "moves slowly, eats or stands with the tail on the ground",
+     "moves or stands",
+     "jumps or hops",
+     "jumps or hops",
+     "jumps or hops",
+     "a joey in the pouch or next to its mother",
+     "moves slowly, stands or eats"
     ]
    }
   },
@@ -639,6 +787,17 @@
      2,
      4,
      6
+    ],
+    "shows": [
+     "a clear view of the face",
+     "a clear view of the face or eyes",
+     "looks straight ahead",
+     "turns its head",
+     "turns its head or looks around",
+     "sits still and looks",
+     "looks around or turns its head",
+     "looks at the camera or turns its head",
+     "a clear view of the face"
     ]
    }
   },
@@ -682,6 +841,17 @@
      2,
      4,
      6
+    ],
+    "shows": [
+     "*",
+     "*",
+     "a clear view of the skin or body",
+     "*",
+     "*",
+     "a clear view of the eye or head",
+     "eats, shoots its tongue or looks for food",
+     "holds on to or climbs a branch",
+     "*"
     ]
    }
   },
@@ -726,6 +896,17 @@
     "goes_on": [
      2,
      5
+    ],
+    "shows": [
+     "stands near, on or under a tree or bush, or climbs",
+     "climbs, or stands on something high",
+     "climbs, stands high up, or eats leaves",
+     "a young goat walks, runs or jumps",
+     "eats",
+     "eats or chews",
+     "looks at the camera, or a close view of the head",
+     "two or more goats, or a goat on a farm",
+     "climbs, jumps or stands on something"
     ]
    }
   },
@@ -768,6 +949,17 @@
     "goes_on": [
      3,
      5
+    ],
+    "shows": [
+     "lies, sleeps or sits",
+     "sleeps or lies",
+     "kneads, or lies on something soft",
+     "lies, or a kitten",
+     "a clear view of the face and whiskers",
+     "walks, squeezes through or sniffs something",
+     "licks itself",
+     "jumps, runs or plays",
+     "lies, sleeps or sits"
     ]
    }
   },
@@ -809,6 +1001,17 @@
      2,
      5,
      6
+    ],
+    "shows": [
+     "ducklings swim",
+     "ducklings swim behind or next to a grown duck",
+     "ducklings swim",
+     "ducklings swim",
+     "ducklings swim with a grown duck",
+     "two or more ducklings swim",
+     "ducklings swim",
+     "ducklings stay close together",
+     "ducklings swim"
     ]
    }
   },
@@ -852,6 +1055,17 @@
     "goes_on": [
      5,
      7
+    ],
+    "shows": [
+     "shakes itself, or is wet or in water",
+     "is in water, or runs into it",
+     "is wet, or comes out of the water",
+     "swims, or is wet",
+     "shakes itself",
+     "shakes itself, or stands wet or dry",
+     "a small dog, or a dog that shakes or runs",
+     "*",
+     "shakes itself, or comes towards the camera"
     ]
    }
   },
@@ -894,6 +1108,17 @@
      2,
      5,
      6
+    ],
+    "shows": [
+     "lies or rests",
+     "lies or rests on land",
+     "swims or is in the water",
+     "swims or dives",
+     "its head above the water, or a close view of the face",
+     "swims",
+     "swims under water, or dives",
+     "a pup, or two seals together",
+     "lies or rests"
     ]
    }
   },
@@ -937,6 +1162,17 @@
      3,
      6,
      7
+    ],
+    "shows": [
+     "lies or rests",
+     "lies, rests or sleeps",
+     "cubs play, run or walk",
+     "two or more cubs, or cubs with a lioness",
+     "a male lion with a mane",
+     "a male lion, roaring, yawning or with its mouth open or looking up",
+     "a male lion, or a lion that roars",
+     "a lion that stands, walks or looks out over the land",
+     "lies or rests"
     ]
    }
   },
@@ -979,6 +1215,17 @@
     "goes_on": [
      4,
      6
+    ],
+    "shows": [
+     "a young elephant moves its trunk, or its trunk is visible",
+     "a young elephant",
+     "a young elephant next to a grown one",
+     "a young elephant stands or walks",
+     "a young elephant walks, plays or uses its trunk",
+     "a young elephant with others",
+     "two or more elephants together",
+     "several elephants close together",
+     "a young elephant, its trunk visible"
     ]
    }
   },
@@ -1021,6 +1268,17 @@
      2,
      3,
      5
+    ],
+    "shows": [
+     "*",
+     "a young meerkat, or meerkats together",
+     "digs, eats or carries something",
+     "eats, or holds something",
+     "two or more meerkats together",
+     "two or more meerkats together",
+     "stands and watches, or looks around",
+     "*",
+     "stands upright or looks around"
     ]
    }
   },
@@ -1063,6 +1321,17 @@
     "goes_on": [
      3,
      5
+    ],
+    "shows": [
+     "a baby holds on to its mother, or sits with her",
+     "a baby with its mother",
+     "climbs, or is in a tree",
+     "eats, or holds food",
+     "in a tree or among branches",
+     "a mother with a baby",
+     "a mother with a baby, or a grown orangutan",
+     "a baby with its mother",
+     "a baby with its mother"
     ]
    }
   }

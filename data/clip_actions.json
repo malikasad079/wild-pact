@@ -2694,22 +2694,13 @@
       {
         "start": 0.0,
         "end": 10.04,
-        "action": "Two brown bears stand on a path, one with head down sniffing the ground",
+        "action": "Two brown bears stand on a path, both with heads down sniffing the ground",
         "energy": "slow",
         "at": [
           0.1,
           0.95
-        ]
-      },
-      {
-        "start": 10.04,
-        "end": 18.07,
-        "action": "Two brown bears stand close together, both with heads down eating from the ground",
-        "energy": "slow",
-        "at": [
-          0.1,
-          0.95
-        ]
+        ],
+        "ok": true
       }
     ]
   },
@@ -3078,6 +3069,212 @@
           0.15,
           0.85
         ]
+      }
+    ]
+  },
+  "pixabay-240356": {
+    "t": 1798196427,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.9,
+        "action": "Grizzly bear stands on a log, holding a smaller log with its front paws",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-240357": {
+    "t": 1798196415,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.09,
+        "action": "Grizzly bear stands still facing left, turning its head slightly downward",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 6.09,
+        "end": 9.14,
+        "action": "Grizzly bear lowers its head further down and to the left",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-217745": {
+    "t": 1798196393,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.6,
+        "action": "Brown bear walks through tall grass with its head lowered",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 4.6,
+        "end": 9.2,
+        "action": "Brown bear stands in grass, lifting its head to look around",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-198545": {
+    "t": 1798196381,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.55,
+        "action": "Grizzly bear stands in grass with head lowered to the ground",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "start": 2.55,
+        "end": 7.64,
+        "action": "Grizzly bear walks slowly from right to left across the grassy field",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-390235": {
+    "t": 1798196363,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "action": "Grizzly bear walks steadily through shallow river water, moving from right to left.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-26930": {
+    "t": 1798196124,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.75,
+        "action": "Bear lies resting its head on a large log, looking forward",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 8.75,
+        "end": 20.41,
+        "action": "Bear opens its mouth wide and extends its tongue out",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 20.41,
+        "end": 26.24,
+        "action": "Bear closes its mouth and rests its head on the log",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-126703": {
+    "t": 1798196111,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.0,
+        "action": "Bear swims in water, holding a fish in its paw and mouth",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-294950": {
+    "t": 1798196070,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.77,
+        "action": "Grizzly bear swims through water, moving its head and body forward",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.85
+        ]
+      },
+      {
+        "start": 6.77,
+        "end": 20.32,
+        "action": "Grizzly bear stands in water, head and shoulders visible above surface",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.65
+        ]
+      }
+    ]
+  },
+  "pixabay-174267": {
+    "t": 1798196016,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 19.86,
+        "end": 35.75,
+        "action": "Two brown bears stand in water facing each other with minimal movement",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.7
+        ],
+        "ok": true
       }
     ]
   }

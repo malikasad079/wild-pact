@@ -107,7 +107,8 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 
 ## Story Shorts are written from the clips (`src/seen.py`, since 25 Dec 2026)
 * The daily story picks one of the animals in `content/animals.json` and watches its clips. The first time, it tells our own
-  `script` for that animal: a line no clip shows is left out (`goes_on`: lines that only make sense after the one before).
+  `script` for that animal: `shows` says which picture each line needs (`*`: any clear one), and a
+  line no clip shows is left out (`goes_on`: lines that only make sense after the one before).
 * When the animal comes back, the free writer makes a new story in which every line names its clip. Lines may only use what the clip shows and the facts listed there (each with
   its source page). A line that does not match its picture is rewritten, then cut; a wrong first line or an invented
   fact means another animal. An animal rests for 14 other stories.

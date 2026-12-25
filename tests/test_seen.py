@@ -102,21 +102,35 @@ def test_a_picture_that_is_another_animal_costs_the_draft(studio, monkeypatch):
     assert d["lines"][2]["moment"]["clip"]["id"] == "c8"
 
 
+def _pictures(monkeypatch, rows):
+    """The editor's answer: which shots show each line."""
+    monkeypatch.setattr(seen, "_fitting", lambda noun, shows, shots: copy.deepcopy(rows))
+
+
 def test_our_own_story_goes_first_and_keeps_only_lines_with_a_clip(studio, monkeypatch):
     own = {**next(a for a in seen.animals() if a["id"] == OTTER), "script": {
-        "title": "This Otter Carries Its Hammer", "hook_text": "POCKET", "question": "?", "lines": [*TEXTS, "It dives to the moon."]}}
+        "title": "This Otter Carries Its Hammer", "hook_text": "POCKET", "question": "?", "shows": ["*"] * 8,
+        "lines": [*TEXTS, "It dives to the moon."]}}
     monkeypatch.setattr(seen, "animals", lambda: [own])
-
-    def assign(lines, shots, least):
-        for x, s in zip(lines[:7], shots):
-            match.attach(x, s, 9.0)
-    monkeypatch.setattr(match, "assign", assign)
-    studio["bad"] = [[3]]
+    _pictures(monkeypatch, [["S1", "S2"], ["S1"], ["S2", "S3"], ["S4"], ["S4", "S5"], ["S6"], ["S7"], []])
     d = seen.write_seen_short(OTTER)
-    assert not studio["prompts"] and [x["text"] for x in d["lines"]] == [t for t in TEXTS if t != TEXTS[2]]
+    assert not studio["prompts"] and [x["text"] for x in d["lines"]] == TEXTS     # the hook left S1 to line 2
     monkeypatch.setattr(seen, "_told", lambda: [{"kind": "seen", "topic": OTTER, "title": "This Otter Carries Its Hammer"}])
-    studio["bad"] = [[]]
     assert seen.write_seen_short(OTTER)["title"] == _draft()["title"]        # already told: a new story
+
+
+def test_a_note_that_was_wrong_costs_that_picture(studio, monkeypatch):
+    animal = {**seen.animals()[0], "script": {"title": "t", "hook_text": "h", "question": "?", "lines": TEXTS, "shows": ["eats"] * 7}}
+    _pictures(monkeypatch, [["S1", "S9"], ["S2"], ["S3"], ["S4"], ["S5"], ["S6"], ["S7"]])
+    looks = iter([{"S1"}, set()])
+    monkeypatch.setattr(match, "confirm", lambda chosen, every: next(looks))
+    assert seen._cast(animal, _shots())["lines"][0]["shot"] == "S9"
+
+
+def test_the_editor_lists_the_shots_for_each_picture(monkeypatch):
+    monkeypatch.setattr(seen, "generate_json", lambda s, u, n, validate=None: (
+        {"pictures": [{"picture": 1, "shots": ["S2", "S99"]}, {"picture": 3, "shots": []}]}, "x"))
+    assert seen._fitting("otter", ["eats", "*", "climbs"], _shots(2)) == [["S2"], ["S1", "S2"], []]
 
 
 def test_a_bent_fact_is_cut(studio):
@@ -162,6 +176,7 @@ def test_the_fact_bank_is_complete_and_clean():
     for a in bank:
         assert a["kind"] == "seen" and a["sources"] and len(a["facts"]) >= 4 and len(a["footage"]) == 3
         assert not text_problems(" ".join([a["title_seed"], *a["facts"]])), a["id"]
+        assert len(a["script"]["shows"]) == len(a["script"]["lines"])
         s = {**a["script"], "lines": [{"text": x} for x in a["script"]["lines"]]}
         assert not number_problems(s, a) + seen.seen_problems(s), a["id"]
     assert number_problems({"title": "99 otters", "lines": []}, bank[0])
@@ -189,11 +204,8 @@ def test_a_line_that_goes_on_stays_on_the_picture_or_leaves_with_its_line(studio
     animal = {**seen.animals()[0], "script": {"title": "t", "hook_text": "h", "question": "?", "lines": [f"{w} words that make this line long enough to keep."
               for w in "a b c d e f g h".split()], "goes_on": [1, 4]}}
 
-    def assign(lines, shots, least):
-        for i, x in enumerate(lines):
-            if i not in (1, 3):                              # nothing shows line 2 and line 4
-                match.attach(x, shots[i], 9.0)
-    monkeypatch.setattr(match, "assign", assign)
+    animal["script"]["shows"] = ["*"] * 8
+    _pictures(monkeypatch, [[] if i in (1, 3) else [f"S{i + 1}"] for i in range(8)])         # nothing shows line 2 and line 4
     monkeypatch.setattr(seen, "KEEP_LINES", 5)
     texts = [x["text"][:1] + str(len(x["text"].split())) for x in seen._cast(animal, _shots())["lines"]]
     assert texts == ["a20", "c10", "f10", "g10", "h10"]
