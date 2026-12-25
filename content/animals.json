@@ -345,34 +345,34 @@
     "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
    ],
    "script": {
-    "title": "This Bird Does What No Other Animal With a Spine Can 😮",
-    "hook_text": "IT CAN'T STOP",
+    "title": "This Tiny Bird Can Fly 20 Hours Without a Stop 😮",
+    "hook_text": "NO STOPS",
     "question": "Have you ever seen one in real life?",
     "lines": [
-     "This bird is standing still. In the air.",
+     "This tiny bird is taking a break. It has earned it.",
+     "In straight flight, a ruby-throat beats its wings about 70 times. Every second.",
+     "It can stop in the air, and just stay there.",
      "No other animal with a backbone can keep that up.",
-     "You can hardly see the wings, and there is a reason.",
-     "In straight flight, a ruby-throat beats them about 70 times. Every second.",
-     "It needs that, because a flower does not come with a seat.",
-     "Out comes a long tongue shaped like a tube, and up goes the nectar.",
-     "Then it does another trick. It can fly backwards.",
-     "Upside down too, if it has to.",
-     "And then it stands still again. In the air."
+     "It can fly backwards. Upside down, too, if it has to.",
+     "Behind that beak is a long tongue shaped like a tube, made for nectar.",
+     "And then there is the big trip: across the Gulf of Mexico.",
+     "18 to 20 hours in the air, without a single stop.",
+     "So if you see one on a branch, let it sit."
     ],
     "goes_on": [
-     1,
+     3,
      7
     ],
     "shows": [
-     "hovers or flies",
-     "hovers or flies",
-     "hovers or flies",
-     "hovers or flies",
-     "hovers at or feeds from a flower or feeder",
-     "feeds from a flower or feeder",
-     "flies",
-     "flies",
-     "hovers or flies"
+     "sits, perches or looks around",
+     "*",
+     "*",
+     "*",
+     "*",
+     "a clear view of the head or beak",
+     "*",
+     "*",
+     "sits, perches or looks around"
     ]
    }
   },
@@ -898,9 +898,9 @@
      5
     ],
     "shows": [
-     "stands near, on or under a tree or bush, or climbs",
-     "climbs, or stands on something high",
-     "climbs, stands high up, or eats leaves",
+     "stands near a tree or bush, eats leaves, or climbs",
+     "climbs, or stands on a rock, a tree or something high",
+     "climbs, stands high up, or eats",
      "a young goat walks, runs or jumps",
      "eats",
      "eats or chews",

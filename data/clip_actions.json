@@ -1495,7 +1495,8 @@
         "start": 0.0,
         "end": 9.2,
         "action": "Goat stands on rock, lowers head to sniff and nibble the rock surface",
-        "energy": "slow"
+        "energy": "slow",
+        "ok": true
       },
       {
         "start": 9.2,
@@ -1510,16 +1511,11 @@
     "by": "test runs 22-23 Dec",
     "moments": [
       {
-        "start": 0.0,
-        "end": 4.6,
-        "action": "Goat stands on a rock, head up, looking to the left",
-        "energy": "still"
-      },
-      {
         "start": 4.6,
         "end": 20.9,
-        "action": "Goat lowers its head to the rock surface, sniffing or grazing",
-        "energy": "slow"
+        "action": "Goat stands on a rock with its head lowered, then lifts its head slightly.",
+        "energy": "still",
+        "ok": true
       }
     ]
   },
@@ -1626,20 +1622,9 @@
       {
         "start": 0.0,
         "end": 6.6,
-        "action": "Goat stands near tree, lowers head to sniff ground, then turns away",
-        "energy": "slow"
-      },
-      {
-        "start": 6.6,
-        "end": 8.8,
-        "action": "Goat walks left across the dirt ground, head held high",
-        "energy": "lively"
-      },
-      {
-        "start": 8.8,
-        "end": 13.3,
-        "action": "Goat stands still, then lowers head to eat from a log",
-        "energy": "slow"
+        "action": "Goat stands near a tree, turns its head, and then lowers it to sniff the ground.",
+        "energy": "slow",
+        "ok": true
       }
     ]
   },
@@ -4780,6 +4765,281 @@
         "at": [
           0.1,
           0.85
+        ]
+      }
+    ]
+  },
+  "commons-25541023": {
+    "t": 1798198968,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.7,
+        "action": "a flamingo stands in the water and lowers its head toward the water surface",
+        "energy": "slow",
+        "at": [
+          0.19,
+          0.27
+        ]
+      },
+      {
+        "start": 6.7,
+        "end": 13.41,
+        "action": "a flamingo in the water bends its neck down to feed in the water",
+        "energy": "slow",
+        "at": [
+          0.19,
+          0.27
+        ]
+      },
+      {
+        "start": 13.41,
+        "end": 20.11,
+        "action": "a flamingo in the water lowers its head and neck toward the water surface",
+        "energy": "slow",
+        "at": [
+          0.19,
+          0.27
+        ]
+      }
+    ]
+  },
+  "commons-25541512": {
+    "t": 1798198954,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.7,
+        "action": "several flamingos stand and wade in the water near a wooden fence",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 11.7,
+        "end": 23.41,
+        "action": "flamingos in the water move their heads and bodies near the fence",
+        "energy": "lively",
+        "at": [
+          0.02,
+          0.96
+        ]
+      },
+      {
+        "start": 23.41,
+        "end": 35.11,
+        "action": "flamingos continue to wade and move around in the water near the fence",
+        "energy": "lively",
+        "at": [
+          0.02,
+          0.96
+        ]
+      }
+    ]
+  },
+  "commons-25541114": {
+    "t": 1798198913,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.2,
+        "action": "a pink flamingo stands in the water near a wooden platform and looks down",
+        "energy": "still",
+        "at": [
+          0.8,
+          1.0
+        ]
+      },
+      {
+        "start": 7.2,
+        "end": 14.4,
+        "action": "a pink flamingo stands in the water near a wooden platform and lowers its head",
+        "energy": "slow",
+        "at": [
+          0.7,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-29297170": {
+    "t": 1798198862,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 21.18,
+        "end": 33.89,
+        "action": "Flamingos are swimming in a pond, with occasional splashes from individual birds moving their wings.",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.9
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "commons-29297226": {
+    "t": 1798198833,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.04,
+        "action": "Flamingos stand in water, several dipping heads to feed",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 9.04,
+        "end": 18.08,
+        "action": "Flamingos wade in water, dipping beaks into the surface",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 18.08,
+        "end": 27.12,
+        "action": "Flamingos splash and flap wings while moving through water",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-9945": {
+    "t": 1798198715,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.24,
+        "action": "White goat stands in grass, lowers head to graze on green vegetation",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.8
+        ]
+      },
+      {
+        "start": 11.24,
+        "end": 13.49,
+        "action": "White goat lifts head from grass, chewing with mouth slightly open",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.9
+        ]
+      },
+      {
+        "start": 13.49,
+        "end": 20.24,
+        "action": "White goat lowers head again to graze on grass in the field",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-84922": {
+    "t": 1798198701,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 26.27,
+        "action": "Goats stand and walk on a grassy slope while others lie down nearby",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 26.27,
+        "end": 39.4,
+        "action": "A brown goat lowers its head to graze on the grass",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "pixabay-39662": {
+    "t": 1798198690,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.36,
+        "action": "A brown goat stands on a rocky slope, turning its head to look at the camera.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.4
+        ]
+      },
+      {
+        "start": 7.36,
+        "end": 17.17,
+        "action": "The brown goat stands still on the rocks, facing left with its head turned away.",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.35
+        ]
+      },
+      {
+        "start": 17.17,
+        "end": 22.08,
+        "action": "The brown goat stands on the rocky ground, turning its head back to face the camera.",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.45
+        ]
+      }
+    ]
+  },
+  "pixabay-108577": {
+    "t": 1798198677,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-223371": {
+    "t": 1798198662,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-315372": {
+    "t": 1798198631,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.97,
+        "action": "Goat leans over wooden fence, chewing green grass held in mouth",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
         ]
       }
     ]
