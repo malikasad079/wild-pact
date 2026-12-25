@@ -156,20 +156,31 @@ def _frame_problems(d: dict, facts: dict) -> list[str]:
         " ".join(str(d.get(k, "")) for k in ("title", "intro", "outro", "description")))
 
 
-def _recent_stories() -> set[str]:
-    recent = {s for u in [u for u in load_json(USED, []) if u.get("type") == "long"][-3:] for s in u.get("stories") or []}
+def told_stories() -> set[str]:
+    """Every story that was in a video, Short or long, or is in a plan that waits: it is never told a second time."""
+    used = load_json(USED, [])
+    told = {s for u in used for s in [u.get("topic"), *(u.get("stories") or [])] if s}
     for f in plans():
-        recent |= set(load_json(f, {}).get("script", {}).get("stories") or [])
-    return recent
+        told |= set(load_json(f, {}).get("script", {}).get("stories") or [])
+    return told
+
+
+def new_stories() -> list[dict]:
+    """Stories nobody heard from us yet, true ones first. The free writer's own ideas (data/fresh_stories.json) only count
+    when they name a source: a true story must be authentic."""
+    from src.story import FRESH, _bank
+    told = told_stories()
+    bank = _bank()["stories"] + [s for s in load_json(FRESH, []) if s.get("facts") and s.get("footage") and s.get("sources")]
+    left = [s for s in bank if s["id"] not in told]
+    random.shuffle(left)
+    return sorted(left, key=lambda s: s["kind"] == "journey")
 
 
 def write_script() -> tuple[dict, list[list[dict]]]:
     """(script, clip pool per chapter). Stories without enough real footage are skipped before writing."""
-    from src.story import FRESH, STORY_SYSTEM, _bank
-    bank = _bank()["stories"] + [s for s in load_json(FRESH, []) if s.get("facts") and s.get("footage")]
-    recent = _recent_stories()
-    order = random.sample(bank, len(bank))
-    order.sort(key=lambda s: (s["id"] in recent, s["kind"] == "journey"))    # unused true stories first
+    from src.story import STORY_SYSTEM
+    order = new_stories()
+    print(f"[plan] {len(order)} stories left that were never told")
     chapters, pools, told, taken, species, misses = [], [], [], set(), set(), 0
     for story in order:
         if len(chapters) >= CHAPTERS or misses >= MAX_MISSES:
@@ -191,7 +202,8 @@ def write_script() -> tuple[dict, list[list[dict]]]:
         species.add(animal)
         taken |= {c["id"] for c in pool}
     if len(chapters) < CHAPTERS - 1:
-        raise LLMError(f"only {len(chapters)} usable chapters")
+        raise LLMError(f"only {len(chapters)} usable chapters from {len(order)} untold stories: a story is told once, so "
+                       "content/stories.json needs new ones")
     facts = {"kind": "true", "facts": [f for s in told for f in s["facts"]] + [f"{n} stories" for n in
                                                                               (len(told), CHAPTERS)]}
     user = f"""These {len(chapters)} true animal stories are the chapters of one long YouTube video, in this order:
@@ -386,7 +398,8 @@ def make_plan() -> Path:
     seo.prepare(script)                                                        # the PC has no LLM key for this
     path = PLANS / f"{datetime.now(timezone.utc):%Y%m%d-%H%M%S}_{script['slug']}.json"
     save_json(path, {"created": script["created"], "script": script})
-    mark_used([c["id"] for p in pools for c in p])                             # the daily Shorts pick other clips
+    mark_used([c["id"] for c in [*(c for ch in script["chapters"] for x in ch["lines"] for c in x["clips"]),
+                                 *script["intro_clips"], *script["outro_clips"]]])        # no other video shows these
     if queued:
         DONE.mkdir(parents=True, exist_ok=True)
         queued[2].replace(DONE / queued[2].name)

@@ -235,6 +235,7 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         return 0
     _look_once_more(script, res)
     from src.upload import description, upload
+    script["clips"] = [c["id"] for c in res["credits"]]
     vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
     remember(script, vid)
     if queue_file:
@@ -374,6 +375,9 @@ def main() -> int:
                 from src.upload import hold_back, scheduled_for
                 global replacing
                 replacing = a.replace
+                from src import footage                     # its good clips may be shown again: the faulty video goes private
+                footage.again_for = {c for u in load_json(DATA / "used_topics.json", []) if u.get("video_id") == replacing
+                                     for c in u.get("clips") or []}
                 at = scheduled_for(a.replace)
                 done = do_short(False, a.topic, True, a.story, a.classic, slot=at or free_short_slot())
                 try:

@@ -79,7 +79,8 @@ What it adds over the old renderer, modelled on the top editors:
   and power words have their own. Words never change size, so nothing jumps.
 * **A template of its own for every Short** (`src/look.py`): layout, colours, font, caption style, opening title, scene
   change, picture grade, sound effects, lead instrument and cutting pace. Whatever the last Shorts used rests, and no
-  combination ever comes twice (the look is saved in `data/used_topics.json`). Stories written by the AI also change
+  combination ever comes twice (the look is saved in `data/used_topics.json`). Long videos have wide templates of their
+  own, with chapter titles and a thumbnail to match (`src/look_long.py`). Stories written by the AI also change
   the way they are told (`ANGLES` in `src/story.py`). The narrator, the WILD PACT mark and still captions stay.
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
@@ -121,6 +122,13 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
+
+## Nothing twice (since 25 Dec 2026)
+* **A clip is shown in one video only**, for good (`data/seen_clips.json`, `footage.find_clips`). Too few new clips of an animal means
+  another animal. The one exception: the remake of a faulty video may show that video's own clips again.
+* **A story is told once**, Shorts and long videos together (`longform.told_stories`, `script.made_before`). Long videos use 6-7
+  stories each, so `content/stories.json` needs new ones regularly; the planner stops rather than telling one again.
+* **Authentic**: true stories come with facts from a source. The free writer's own ideas without a source are not used in long videos.
 
 ## Story Shorts are written from the clips (`src/seen.py`, since 25 Dec 2026)
 * The daily story picks one of the animals in `content/animals.json` and watches its clips. The first time, it tells our own
@@ -211,7 +219,7 @@ Settings: `config/channel.json` -> `seo`.
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
-`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never reuses a clip for 60 days.
+`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never shows a clip in a second video.
 `src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
 `config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`).
 Every line is trimmed, set to the same loudness and its long pauses shortened with soft joins; a video whose narration

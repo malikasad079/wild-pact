@@ -36,7 +36,6 @@ SEEN_ACTIONS = DATA / "clip_actions.json"
 KEEP = 1500                     # remembered clips (oldest forgotten first)
 POOL = 14                       # clips watched for one Short
 POOL_SECONDS = 270
-FRESH_DAYS = 21
 MIN_SHOTS = 6                   # fewer different moments than this: not enough to write a script from
 MIN_MOMENT = 1.2
 WORDS_PER_SECOND = 2.7
@@ -343,18 +342,18 @@ def action_rank(text: str) -> int:
     return 0 if LIVELY.search(text) else 1 if MILD.search(text) else 2
 
 
-def clip_rank(query: str, text: str, lately: bool, story: bool) -> tuple:
-    """Lowest first. `lately`: shown in the last weeks, so only taken when little else is left. In a story, a clip that
-    shows exactly what is told (macaque + hot + spring) comes before any other view of the animal, even when seen before:
+def clip_rank(query: str, text: str, story: bool) -> tuple:
+    """Lowest first. In a story, a clip that
+    shows exactly what is told (macaque + hot + spring) comes before any other view of the animal:
     on 24 Dec 2026 the snow monkey story used none of the 8 bathing clips, because a long video had planned them."""
     text, words = text.lower().replace("-", " "), query.lower().split()
     missing = sum(w.rstrip("s") not in text for w in words)
-    lively, old = action_rank(text), 5 if lately else 0
+    lively = action_rank(text)
     if not story:
-        return lively + old, missing
+        return lively, missing
     if len(words) >= 3 and not missing:
-        return -1, old, lively
-    return missing + old, lively
+        return -1, lively
+    return missing, lively
 
 
 def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False,
@@ -378,11 +377,8 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     extra = [f"{noun} {a}" for a in ACTIONS] if noun and not story else []
     breeds = {b.lower() for b in BREED.findall(" ".join(queries))} if story else set()
 
-    fresh = time.time() - FRESH_DAYS * 86400
-    lately = {cid for cid, t in _seen().items() if t > fresh}
-
     def rank(q: str, clip: dict) -> tuple:
-        return clip_rank(q, clip.get("text", ""), clip["id"] in lately, story)
+        return clip_rank(q, clip.get("text", ""), story)
     places = [w for w in dict.fromkeys(" ".join(queries).lower().split()) if w in PLACES][:2] if story else []
     pool: list[dict] = []
     tried: set[str] = set()                                   # two searches often find the same clip
@@ -392,9 +388,10 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
         clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q) and fits(c.get("text", ""))
                  and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
         rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
+    shown = _seen()
     if story and len({c["id"] for row in rows for _, c in row}) < size:       # rare animal: Wikimedia Commons as well
         for q in queries[:6]:
-            rows.append([(q, c) for c in search_commons(q, portrait) if relevant(c, q) and right_animal(c, q)
+            rows.append([(q, c) for c in search_commons(q, portrait) if c["id"] not in shown and relevant(c, q) and right_animal(c, q)
                          and 3 <= (c["dur"] or 5) <= 120])
     print(f"[match] clips to choose from: {len({c['id'] for row in rows for _, c in row})}")
     # one from every search in turn, the most fitting first
