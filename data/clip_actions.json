@@ -3277,5 +3277,1511 @@
         "ok": true
       }
     ]
+  },
+  "commons-10666718": {
+    "t": 1798198105,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.6,
+        "action": "two giraffes walk together past a white container in an enclosure",
+        "energy": "slow",
+        "at": [
+          0.11,
+          0.46
+        ]
+      },
+      {
+        "start": 5.8,
+        "end": 17.4,
+        "action": "two giraffes stand still near a white container and a fence",
+        "energy": "still",
+        "at": [
+          0.38,
+          0.94
+        ]
+      },
+      {
+        "start": 11.6,
+        "end": 23.2,
+        "action": "two giraffes walk across a sandy area near a white container",
+        "energy": "slow",
+        "at": [
+          0.01,
+          0.76
+        ]
+      },
+      {
+        "start": 17.4,
+        "end": 29.0,
+        "action": "two giraffes walk through a sandy enclosure near a metal gate",
+        "energy": "slow",
+        "at": [
+          0.01,
+          0.58
+        ]
+      },
+      {
+        "start": 23.2,
+        "end": 34.8,
+        "action": "two giraffes stand near a metal gate and a white container",
+        "energy": "still",
+        "at": [
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "start": 29.0,
+        "end": 40.6,
+        "action": "a giraffe stands close to a white container in the enclosure",
+        "energy": "still",
+        "at": [
+          0.11,
+          0.24
+        ]
+      },
+      {
+        "start": 34.8,
+        "end": 46.4,
+        "action": "a giraffe stands facing the camera in a sandy enclosure",
+        "energy": "still",
+        "at": [
+          0.48,
+          0.53
+        ]
+      },
+      {
+        "start": 40.6,
+        "end": 52.2,
+        "action": "two giraffes stand close together in a sandy enclosure",
+        "energy": "still",
+        "at": [
+          0.72,
+          0.99
+        ]
+      }
+    ]
+  },
+  "commons-25352202": {
+    "t": 1798198087,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.82,
+        "action": "a giraffe walks forward across the enclosure towards the right side of the frame",
+        "energy": "slow"
+      },
+      {
+        "start": 1.91,
+        "end": 5.73,
+        "action": "the giraffe continues walking forward through the enclosure towards the right side",
+        "energy": "slow"
+      },
+      {
+        "start": 3.82,
+        "end": 7.64,
+        "action": "the giraffe walks forward and turns its head slightly towards the left side",
+        "energy": "slow"
+      },
+      {
+        "start": 5.73,
+        "end": 9.56,
+        "action": "the giraffe stands still and looks directly towards the camera lens",
+        "energy": "still"
+      },
+      {
+        "start": 7.64,
+        "end": 11.47,
+        "action": "the giraffe looks towards the left side of the frame in a close-up",
+        "energy": "still"
+      }
+    ]
+  },
+  "commons-29898605": {
+    "t": 1798198074,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.33,
+        "action": "two giraffes stand near a metal fence in an enclosure",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.45
+        ]
+      },
+      {
+        "start": 5.17,
+        "end": 15.5,
+        "action": "a giraffe reaches its head down toward a metal fence",
+        "energy": "slow",
+        "at": [
+          0.65,
+          0.88
+        ]
+      },
+      {
+        "start": 10.33,
+        "end": 31.0,
+        "action": "a giraffe stretches its neck to reach a thin stick",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 25.84,
+        "end": 36.17,
+        "action": "a giraffe pulls its head back from a thin stick",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "start": 31.0,
+        "end": 46.51,
+        "action": "a giraffe looks around amidst green trees and foliage",
+        "energy": "still",
+        "at": [
+          0.5,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-102295028": {
+    "t": 1798198064,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.17,
+        "action": "two giraffes stand near a fence while a third giraffe walks past them towards the right",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      },
+      {
+        "start": 2.17,
+        "end": 4.33,
+        "action": "two giraffes stand near a fence while a third giraffe walks past them towards the right",
+        "energy": "slow",
+        "at": [
+          0.07,
+          0.97
+        ]
+      }
+    ]
+  },
+  "commons-159821463": {
+    "t": 1798198056,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.47,
+        "action": "a giraffe stands in the grass and turns its head to the right",
+        "energy": "slow",
+        "at": [
+          0.45,
+          1.0
+        ]
+      },
+      {
+        "start": 1.47,
+        "end": 4.4,
+        "action": "a giraffe stands in the grass and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.23,
+          1.0
+        ]
+      },
+      {
+        "start": 2.94,
+        "end": 4.4,
+        "action": "a giraffe stands in the grass and turns its head to the right",
+        "energy": "slow",
+        "at": [
+          0.58,
+          0.66
+        ]
+      },
+      {
+        "start": 4.4,
+        "end": 5.87,
+        "action": "a giraffe stands in the grass and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.73,
+          0.88
+        ]
+      },
+      {
+        "start": 5.87,
+        "end": 7.34,
+        "action": "a giraffe stands in the grass and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.11,
+          0.22
+        ]
+      },
+      {
+        "start": 7.34,
+        "end": 8.81,
+        "action": "a giraffe stands in the grass and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.42,
+          0.53
+        ]
+      }
+    ]
+  },
+  "commons-116929135": {
+    "t": 1798198033,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.57,
+        "action": "a giraffe looks towards the bushes on the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "start": 3.57,
+        "end": 7.15,
+        "action": "a giraffe moves its head towards the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.98
+        ]
+      }
+    ]
+  },
+  "commons-106425334": {
+    "t": 1798198021,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.82,
+        "action": "a giraffe stands still in a grassy field near some trees and bushes",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.45
+        ]
+      },
+      {
+        "start": 4.82,
+        "end": 9.65,
+        "action": "a giraffe walks through the grassy field past some trees and bushes",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.93
+        ]
+      }
+    ]
+  },
+  "commons-159416825": {
+    "t": 1798198010,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.34,
+        "action": "a giraffe leans down to eat food from the ground in a grassy field",
+        "energy": "slow",
+        "at": [
+          0.11,
+          0.88
+        ]
+      }
+    ]
+  },
+  "commons-125079768": {
+    "t": 1798197998,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.72,
+        "action": "two giraffes stand near a fence and a tree in an enclosure",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-159416777": {
+    "t": 1798197987,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.44,
+        "action": "a giraffe walks through the dry grass in a savanna landscape with trees in the background",
+        "energy": "slow",
+        "at": [
+          0.16,
+          0.92
+        ]
+      }
+    ]
+  },
+  "commons-188213398": {
+    "t": 1798197980,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-63808329": {
+    "t": 1798197961,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.36,
+        "action": "a giraffe reaches its head into the branches of a tree to eat leaves",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.85
+        ]
+      },
+      {
+        "start": 10.36,
+        "end": 17.27,
+        "action": "a giraffe pulls its head away from the tree and stands upright",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.5
+        ]
+      },
+      {
+        "start": 17.27,
+        "end": 24.18,
+        "action": "a giraffe reaches its head back into the tree branches to eat",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.85
+        ]
+      },
+      {
+        "start": 24.18,
+        "end": 31.09,
+        "action": "a giraffe pulls its head out of the tree and looks up",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-178649547": {
+    "t": 1798197944,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-142219192": {
+    "t": 1798197921,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.56,
+        "action": "a giraffe walks through tall dry grass in a field towards the right side",
+        "energy": "slow",
+        "at": [
+          0.16,
+          0.54
+        ]
+      },
+      {
+        "start": 2.28,
+        "end": 6.84,
+        "action": "a giraffe continues walking through the tall grass towards the right side",
+        "energy": "slow",
+        "at": [
+          0.49,
+          0.87
+        ]
+      },
+      {
+        "start": 4.56,
+        "end": 9.12,
+        "action": "a giraffe walks through the tall grass towards the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.23,
+          0.83
+        ]
+      },
+      {
+        "start": 6.84,
+        "end": 11.4,
+        "action": "a giraffe walks through the tall grass towards the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.19,
+          0.56
+        ]
+      },
+      {
+        "start": 9.12,
+        "end": 13.68,
+        "action": "a giraffe walks through the tall grass towards the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.53,
+          0.9
+        ]
+      }
+    ]
+  },
+  "commons-76525761": {
+    "t": 1798197901,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.44,
+        "action": "two giraffes stand in a grassy field near some bushes",
+        "energy": "still",
+        "at": [
+          0.22,
+          0.6
+        ]
+      },
+      {
+        "start": 13.44,
+        "end": 20.16,
+        "action": "two giraffes stand in a grassy field near some bushes",
+        "energy": "still",
+        "at": [
+          0.83,
+          0.91
+        ]
+      },
+      {
+        "start": 20.16,
+        "end": 26.88,
+        "action": "three giraffes stand in a grassy field near some bushes",
+        "energy": "still",
+        "at": [
+          0.11,
+          0.29
+        ]
+      },
+      {
+        "start": 26.88,
+        "end": 40.32,
+        "action": "three giraffes walk through a grassy field near some bushes",
+        "energy": "slow",
+        "at": [
+          0.42,
+          0.83
+        ]
+      },
+      {
+        "start": 40.32,
+        "end": 47.04,
+        "action": "two giraffes stand in a grassy field near some bushes",
+        "energy": "still",
+        "at": [
+          0.03,
+          0.21
+        ]
+      },
+      {
+        "start": 47.04,
+        "end": 60.48,
+        "action": "two giraffes stand in a grassy field near some bushes",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "commons-75353555": {
+    "t": 1798197886,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.33,
+        "action": "several flamingos stand in the water near the edge of the frame",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.98
+        ]
+      },
+      {
+        "start": 7.33,
+        "end": 17.09,
+        "action": "a group of flamingos stand together in the water",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-135531353": {
+    "t": 1798197876,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.05,
+        "action": "several pink flamingos swim and wade through the water in a pond",
+        "energy": "slow",
+        "at": [
+          0.7,
+          0.97
+        ]
+      },
+      {
+        "start": 11.05,
+        "end": 22.11,
+        "action": "flamingos walk and stand in the shallow water of the pond",
+        "energy": "slow",
+        "at": [
+          0.7,
+          0.93
+        ]
+      },
+      {
+        "start": 22.11,
+        "end": 33.16,
+        "action": "flamingos walk, stand, and flap their wings in the water",
+        "energy": "lively",
+        "at": [
+          0.7,
+          0.93
+        ]
+      }
+    ]
+  },
+  "commons-25541231": {
+    "t": 1798197847,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.05,
+        "action": "a pink flamingo leans down to feed in the water at the center of the frame",
+        "energy": "slow",
+        "at": [
+          0.6,
+          0.85
+        ]
+      },
+      {
+        "start": 0.0,
+        "end": 10.05,
+        "action": "a white flamingo stands still in the water on the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.84,
+          0.91
+        ]
+      },
+      {
+        "start": 10.05,
+        "end": 20.09,
+        "action": "a pink flamingo leans down to feed in the water at the center of the frame",
+        "energy": "slow",
+        "at": [
+          0.6,
+          0.85
+        ]
+      },
+      {
+        "start": 10.05,
+        "end": 20.09,
+        "action": "a white flamingo stands still in the water on the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.84,
+          0.91
+        ]
+      },
+      {
+        "start": 20.09,
+        "end": 30.14,
+        "action": "a pink flamingo leans down to feed in the water at the center of the frame",
+        "energy": "slow",
+        "at": [
+          0.65,
+          0.85
+        ]
+      },
+      {
+        "start": 20.09,
+        "end": 30.14,
+        "action": "a white flamingo stands still in the water on the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.82,
+          0.92
+        ]
+      }
+    ]
+  },
+  "commons-61331559": {
+    "t": 1798197828,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.29,
+        "action": "several pink flamingos stand together on the dark ground near green bushes and water.",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.2
+        ]
+      },
+      {
+        "start": 13.29,
+        "end": 26.58,
+        "action": "the pink flamingos stand still on the ground amidst green vegetation and water.",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.2
+        ]
+      },
+      {
+        "start": 26.58,
+        "end": 39.87,
+        "action": "the pink flamingos remain standing on the ground near the bushes and water.",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.2
+        ]
+      }
+    ]
+  },
+  "commons-61331640": {
+    "t": 1798197814,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 21.66,
+        "action": "several pink flamingos stand or walk in the water near green plants and a wooden walkway",
+        "energy": "slow",
+        "at": [
+          0.45,
+          0.92
+        ]
+      },
+      {
+        "start": 21.66,
+        "end": 43.31,
+        "action": "flamingos stand in the water and walk near the edge of the pond and vegetation",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 43.31,
+        "end": 64.97,
+        "action": "flamingos stand and walk through the shallow water near the grassy bank and wooden structure",
+        "energy": "slow",
+        "at": [
+          0.13,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-25541337": {
+    "t": 1798197795,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.68,
+        "action": "two pink flamingos stand in shallow water and lean their heads down toward a food tray",
+        "energy": "slow",
+        "at": [
+          0.12,
+          0.87
+        ]
+      },
+      {
+        "start": 18.68,
+        "end": 42.03,
+        "action": "two pink flamingos stand in shallow water, one leaning toward the food tray and one looking away",
+        "energy": "slow",
+        "at": [
+          0.34,
+          0.87
+        ]
+      }
+    ]
+  },
+  "commons-60742277": {
+    "t": 1798197783,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.25,
+        "action": "several pink flamingos stand or wade in the water near the edge of a bank",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      },
+      {
+        "start": 5.25,
+        "end": 10.51,
+        "action": "flamingos stand in the water and move their heads slightly near the shore",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.95
+        ]
+      },
+      {
+        "start": 10.51,
+        "end": 15.76,
+        "action": "flamingos stand in the water and walk slowly through the shallow water",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-29297177": {
+    "t": 1798197749,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.6,
+        "action": "pink flamingos stand in shallow water near a concrete edge and greenery",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 7.6,
+        "end": 10.14,
+        "action": "a pink flamingo spreads its wings wide while standing in the water",
+        "energy": "lively",
+        "at": [
+          0.05,
+          0.78
+        ]
+      },
+      {
+        "start": 10.14,
+        "end": 17.74,
+        "action": "pink flamingos stand and move their heads in the shallow water",
+        "energy": "slow",
+        "at": [
+          0.34,
+          0.98
+        ]
+      },
+      {
+        "start": 17.74,
+        "end": 22.81,
+        "action": "pink flamingos stand in the water and move their bodies around",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-82883846": {
+    "t": 1798197737,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.68,
+        "action": "a pink flamingo stands in the shallow water looking around the marshy area",
+        "energy": "still",
+        "at": [
+          0.18,
+          0.22
+        ]
+      },
+      {
+        "start": 13.68,
+        "end": 22.81,
+        "action": "a pink flamingo bends its neck down toward the water in the marsh",
+        "energy": "slow",
+        "at": [
+          0.18,
+          0.53
+        ]
+      },
+      {
+        "start": 22.81,
+        "end": 31.93,
+        "action": "a pink flamingo stands upright in the shallow water looking towards the left",
+        "energy": "still"
+      },
+      {
+        "start": 31.93,
+        "end": 41.05,
+        "action": "a pink flamingo stands in the water and then bends its neck down",
+        "energy": "slow",
+        "at": [
+          0.51,
+          0.91
+        ]
+      }
+    ]
+  },
+  "commons-64959955": {
+    "t": 1798197716,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 33.76,
+        "action": "several pink flamingos stand or wade in the shallow water near a rock wall",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.98
+        ]
+      },
+      {
+        "start": 33.76,
+        "end": 56.27,
+        "action": "a flamingo walks through the water while others stand nearby in the enclosure",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.65
+        ]
+      },
+      {
+        "start": 56.27,
+        "end": 67.53,
+        "action": "multiple pink flamingos stand in the water and on the ground near rocks",
+        "energy": "still",
+        "at": [
+          0.68,
+          1.0
+        ]
+      },
+      {
+        "start": 67.53,
+        "end": 90.04,
+        "action": "a flamingo walks through the water near other flamingos standing in the enclosure",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.65
+        ]
+      },
+      {
+        "start": 90.04,
+        "end": 101.29,
+        "action": "many pink flamingos stand or walk on the ground and in the water",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-100215631": {
+    "t": 1798197690,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.39,
+        "action": "Flamingos stand in a shallow water pool, some with legs lifted, in a snowy enclosure",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-78012292": {
+    "t": 1798197684,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.58,
+        "action": "several pink flamingos stand in the shallow water near the edge of a wooded area",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.97
+        ]
+      },
+      {
+        "start": 5.58,
+        "end": 11.15,
+        "action": "several pink flamingos stand in the shallow water near the edge of a wooded area",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.97
+        ]
+      }
+    ]
+  },
+  "commons-61848239": {
+    "t": 1798197668,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.03,
+        "action": "Flamingos stand in water and on land, some dip heads to feed",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-61848253": {
+    "t": 1798197660,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.55,
+        "action": "Flamingos stand on muddy ground, some with heads in water, others looking around",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-180672": {
+    "t": 1798197443,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.36,
+        "action": "Hummingbird perches on a wire fence, facing forward, then turns its head to the right.",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 3.36,
+        "end": 10.07,
+        "action": "Hummingbird perches on a wire fence, tilting its head upward and looking up.",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      }
+    ]
+  },
+  "pixabay-16296": {
+    "t": 1798197441,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-80158": {
+    "t": 1798197434,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.67,
+        "action": "a hummingbird sits still on a thin branch against a green background",
+        "energy": "still",
+        "at": [
+          0.58,
+          0.77
+        ]
+      },
+      {
+        "start": 4.67,
+        "end": 9.34,
+        "action": "a hummingbird sits on a branch and turns its head to the right",
+        "energy": "slow",
+        "at": [
+          0.55,
+          0.79
+        ]
+      }
+    ]
+  },
+  "pixabay-16299": {
+    "t": 1798197425,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.39,
+        "action": "Hummingbird perches motionless on the corner of a stone pillar",
+        "energy": "still",
+        "at": [
+          0.45,
+          0.55
+        ]
+      }
+    ]
+  },
+  "pixabay-92601": {
+    "t": 1798197419,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 22.04,
+        "action": "A hummingbird perches on a curved branch, shifting its head and body slightly while remaining in place.",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-92604": {
+    "t": 1798197409,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 4.49,
+        "end": 6.74,
+        "action": "The hummingbird is perched on a branch and remains mostly still throughout the entire sequence.",
+        "energy": "still",
+        "at": [
+          0.75,
+          0.95
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-348669": {
+    "t": 1798197395,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.14,
+        "action": "Hummingbird perches on a branch, facing left with beak raised",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.6
+        ]
+      },
+      {
+        "start": 3.14,
+        "end": 9.41,
+        "action": "Hummingbird turns its head to the right and looks down",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.65
+        ]
+      },
+      {
+        "start": 9.41,
+        "end": 15.69,
+        "action": "Hummingbird faces left again, raising its beak upward",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.6
+        ]
+      },
+      {
+        "start": 15.69,
+        "end": 18.82,
+        "action": "Hummingbird turns its head to the right, looking down",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.65
+        ]
+      },
+      {
+        "start": 18.82,
+        "end": 28.23,
+        "action": "Hummingbird remains perched on the branch, facing right",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.65
+        ]
+      }
+    ]
+  },
+  "pixabay-84863": {
+    "t": 1798197392,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.74,
+        "action": "Hummingbird perches on a curved branch with wings blurred from movement",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.25
+        ],
+        "ok": true
+      },
+      {
+        "start": 1.74,
+        "end": 15.62,
+        "action": "Hummingbird sits still on the curved branch, occasionally shifting its head",
+        "energy": "still",
+        "at": [
+          0.45,
+          0.55
+        ]
+      }
+    ]
+  },
+  "pixabay-361712": {
+    "t": 1798197381,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.32,
+        "action": "Hummingbird perches on a thin branch, facing right with head turned back",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "start": 11.32,
+        "end": 22.64,
+        "action": "Hummingbird perches on branch, extending long beak forward to the right",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "start": 22.64,
+        "end": 33.97,
+        "action": "Hummingbird perches on branch, beak extended forward, body slightly shifted",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.4
+        ]
+      }
+    ]
+  },
+  "pixabay-148373": {
+    "t": 1798197366,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.07,
+        "action": "Hummingbird perches on a metal wire fence, turning its head to look around",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-92979": {
+    "t": 1798197363,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 25.05,
+        "action": "A hummingbird perches on a curved branch, turning its head to look around",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.55
+        ]
+      }
+    ]
+  },
+  "pixabay-92978": {
+    "t": 1798197354,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.78,
+        "action": "Hummingbird perches on a curved branch, facing right with beak extended",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.25
+        ]
+      },
+      {
+        "start": 2.78,
+        "end": 5.57,
+        "action": "Hummingbird spreads wings and tail feathers while perched on the branch",
+        "energy": "lively",
+        "at": [
+          0.45,
+          0.55
+        ],
+        "ok": true
+      },
+      {
+        "start": 5.57,
+        "end": 25.05,
+        "action": "Hummingbird sits perched on the branch, turning its head to look around",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-84861": {
+    "t": 1798197339,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.03,
+        "action": "A hummingbird perches on a thin, curved branch, turning its head slightly.",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-361704": {
+    "t": 1798197334,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 40.7,
+        "action": "A hummingbird perches on a bare branch, tilting its head up and down slightly.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "pixabay-263460": {
+    "t": 1798197328,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.07,
+        "action": "A green hummingbird perches on a thin branch, tilting its head and beak upward.",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.65
+        ]
+      }
+    ]
+  },
+  "pixabay-21324": {
+    "t": 1798197318,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.02,
+        "action": "Hummingbird perches motionless on a stone post, facing right",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-92600": {
+    "t": 1798197313,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.03,
+        "action": "Hummingbird perches on a curved branch, turning its head and opening its beak slightly",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-190276": {
+    "t": 1798197289,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.79,
+        "action": "Raccoon sits on grass, head up, looking down at its front paws",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.75
+        ]
+      },
+      {
+        "start": 3.79,
+        "end": 11.37,
+        "action": "Raccoon lowers its head to the grass, resting its snout near the ground",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.75
+        ]
+      }
+    ]
+  },
+  "pixabay-30232": {
+    "t": 1798197284,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.6,
+        "action": "Raccoon stands upright on a wooden platform, reaching up toward a hanging feeder.",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.45
+        ]
+      },
+      {
+        "start": 10.6,
+        "end": 31.81,
+        "action": "Raccoon stands on a lower level, reaching into a wire cage feeder with its paws.",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-81448": {
+    "t": 1798197275,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.8,
+        "action": "Raccoon climbs down between two tree trunks, reaching down with front paws",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.85
+        ]
+      },
+      {
+        "start": 5.8,
+        "end": 11.61,
+        "action": "Raccoon sits in a tree hollow, holding food with paws and eating",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-314637": {
+    "t": 1798197270,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.17,
+        "action": "Raccoon stands on a mossy log, looking forward and slightly to the side",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.75
+        ]
+      },
+      {
+        "start": 3.17,
+        "end": 9.5,
+        "action": "Raccoon lowers its head to sniff and investigate the surface of the log",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.85
+        ]
+      }
+    ]
   }
 }

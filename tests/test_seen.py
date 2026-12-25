@@ -142,7 +142,7 @@ def test_a_bent_fact_is_cut(studio):
 def test_a_dull_story_only_goes_out_when_no_animal_gives_a_better_one(studio, monkeypatch):
     tried = []
     monkeypatch.setattr(seen, "_from_clips", lambda a, angle: tried.append(a["id"]) or
-                        {"id": a["id"], "review": {"hook": [4, 5, 8][len(tried) - 1], "arc": 8}})
+                        {"id": a["id"], "review": {"hook": [4, 5, 8, 9][len(tried) - 1], "arc": 8}})
     assert seen.write_seen_short()["id"] == tried[2] and len(set(tried)) == 3
     tried.clear()
     monkeypatch.setattr(seen, "_from_clips", lambda a, angle: tried.append(1) or {"review": {"hook": 6 - len(tried), "arc": 5}})
@@ -166,8 +166,28 @@ def test_an_animal_rests_and_is_not_the_one_of_yesterday(monkeypatch):
     told = [{"type": "short", "kind": "seen", "topic": OTTER, "title": "x"}] + \
         [{"type": "short", "kind": "funny", "topic": "goat-parkour", "title": "This Goat"}] * 3
     monkeypatch.setattr(seen, "load_json", lambda p, d: told if p == seen.USED else __import__("json").loads(p.read_text()))
+    monkeypatch.setattr(seen, "_watched", lambda a: 0)
     ids = {a["id"] for a in seen.pick_animal()}
     assert OTTER not in ids and "goat-climb" not in ids and len(ids) > 15
+
+
+def test_an_animal_whose_clips_were_watched_before_goes_first(monkeypatch):
+    notes = {f"c{i}": {"moments": [{"action": "a giraffe eats leaves"}]} for i in range(9)}
+    notes |= {f"b{i}": {"moments": [{"action": "a black bear climbs"}]} for i in range(9)}          # not a brown bear
+    monkeypatch.setattr(seen, "load_json", lambda p, d: [] if p == seen.USED else notes if p == match.SEEN_ACTIONS
+                        else __import__("json").loads(p.read_text()))
+    monkeypatch.setattr(seen.demand, "choose", lambda pool, **k: pool)
+    assert [a["id"] for a in seen.pick_animal()] == ["giraffe-height"]
+
+
+def test_calm_clips_are_enough_for_our_own_story(studio, monkeypatch):
+    own = {**seen.animals()[0], "script": {"title": "t", "hook_text": "h", "question": "?", "lines": TEXTS, "shows": ["*"] * 7}}
+    monkeypatch.setattr(seen, "animals", lambda: [own])
+    monkeypatch.setattr(match, "library", lambda q, **k: [{**s, "energy": "still"} for s in _shots()])
+    _pictures(monkeypatch, [[f"S{i}"] for i in range(1, 8)])
+    assert len(seen.write_seen_short(OTTER)["lines"]) == 7
+    _pictures(monkeypatch, [[]] * 7)
+    assert seen.write_seen_short(OTTER) is None and not studio["prompts"]
 
 
 def test_the_fact_bank_is_complete_and_clean():
@@ -195,7 +215,7 @@ def test_the_daily_story_comes_from_the_clips_and_the_famous_ones_wait(monkeypat
     monkeypatch.setattr(seen.demand, "choose", lambda pool, **k: pool[0])
     monkeypatch.setattr("src.story.write_story_short", lambda story, **k: story)
     pipeline.do_short(True)
-    assert made[1]["kind"] == "seen"
+    assert made[1]["kind"] == "seen" and made[1]["provider"] == "hand-written" and not any(x.get("moment") for x in made[1]["lines"])
     pipeline.do_short(True, story="hachiko")               # asked for by hand: told
     assert made[2]["id"] == "hachiko"
 

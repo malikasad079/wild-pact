@@ -358,16 +358,18 @@ def clip_rank(query: str, text: str, lately: bool, story: bool) -> tuple:
 
 
 def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False,
-            fits=lambda text: True) -> list[dict]:
+            fits=lambda text: True, remembered: bool = False) -> list[dict]:
     """Watched shots of this animal. Empty when nobody can look or there is too little footage.
     `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip.
-    `fits`: a stricter check of a clip's own tags, for species that look alike (sea otter, river otter)."""
+    `fits`: a stricter check of a clip's own tags, for species that look alike (sea otter, river otter).
+    `remembered`: when nobody can look any more today, clips watched on an earlier day are still good."""
     queries = list(dict.fromkeys(queries))
     key = (tuple(sorted(queries)), portrait, story)
     if key in _libs:
         return _libs[key]
     _libs[key] = []
-    if not can_see():
+    known = load_json(SEEN_ACTIONS, {}) if remembered else {}
+    if not can_see() and not known:
         return []
     from src.footage import _seen, download, find_clips, relevant, search_commons
     from src.longform import _noun, clear_picture, right_animal
@@ -403,6 +405,8 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
         if clip["id"] in tried:
             continue
         tried.add(clip["id"])
+        if known and clip["id"] not in known and not can_see():
+            continue
         path = download(clip)
         if not path or not clear_picture(path):
             continue
@@ -411,7 +415,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
             continue
         moments = watch(clip, path, q)
         if moments is None:
-            if can_see():
+            if can_see() or known:
                 continue                           # no clear answer about this clip: try the next one
             break                                  # the free quotas ran out: work with what has been watched
         if not found:                              # the detector missed the animal: fine if the model says where it is

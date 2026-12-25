@@ -29,6 +29,7 @@ WORDS = (75, 100)                  # ~30-38 s: our 32 s Shorts were watched most
 MIN_WORDS, MAX_WORDS = 68, 108
 KEEP_WORDS, KEEP_LINES = 55, 5     # after cutting lines: still a story?
 SEARCH_SECONDS = 900               # looking for an animal we can show, before the plain way is used
+READY_CLIPS = 8                    # watched clips that make an animal ready to be told
 REST = 14                          # an animal comes back after this many other stories at the earliest
 ROUNDS = 3
 GOOD = 6                           # editor's score for hook and arc: a duller story is only used when no animal gives a better one
@@ -54,7 +55,15 @@ def pick_animal(animal_id: str | None = None, skip: set[str] = frozenset()) -> d
     lately = " ".join(f"{u.get('topic', '')} {u.get('title', '')}" for u in told[-3:]).lower()
     fresh = [a for a in pool if a["id"] not in resting]
     other = [a for a in fresh if a["footage"][0].split()[-1] not in lately]
-    return demand.choose(other or fresh or pool)
+    ready = [a for a in other if _watched(a) >= READY_CLIPS]        # costs nothing of the free looks of today
+    return demand.choose(ready or other or fresh or pool)
+
+
+def _watched(animal: dict) -> int:
+    """Clips of this animal that were watched on an earlier day (data/clip_actions.json)."""
+    noun = re.compile(rf"\b{re.escape(animal['footage'][0].split()[-1])}", re.I)
+    return sum(any(noun.search(m["action"]) and fits({"not": animal.get("not")}, m["action"]) for m in c.get("moments", []))
+               for c in load_json(match.SEEN_ACTIONS, {}).values())
 
 
 def fits(animal: dict, text: str) -> bool:
@@ -206,8 +215,12 @@ def _cast(animal: dict, shots: list[dict]) -> dict | None:
             print(f"[seen] no clip shows: {x['text']}")
     if not kept or not kept[0]["text"].startswith(lines[0]["text"]) or not _enough(kept):
         return None
+    return _described(animal, script, kept)
+
+
+def _described(animal: dict, script: dict, lines: list[dict]) -> dict:
     noun = animal["footage"][0]
-    return {**script, "lines": kept, "description": f"{animal['title_seed']}. {animal['facts'][0]}. True facts about the {noun}, "
+    return {**script, "lines": lines, "description": f"{animal['title_seed']}. {animal['facts'][0]}. True facts about the {noun}, "
             "shown with real wildlife footage.", "hashtags": ["#animals", "#wildlife", "#" + re.sub(r"\W", "", noun)],
             "tags": [noun, f"{noun} facts", *animal["footage"][1:], "animals", "wildlife", "animal facts", "nature",
                      "amazing animals", "animal behavior", "wild animals"], "thumbnail_text": script["hook_text"]}
@@ -320,15 +333,15 @@ def _honest(review: dict) -> bool:
 def _from_clips(animal: dict, angle: str) -> dict | None:
     """None: this animal cannot be shown well today."""
     try:
-        shots = [s for s in match.library(animal["footage"], fits=lambda text: fits(animal, text))
+        shots = [s for s in match.library(animal["footage"], fits=lambda text: fits(animal, text), remembered=True)
                  if fits({"not": animal.get("not")}, s["action"])]
     except Exception as exc:  # noqa: BLE001
         print(f"[seen] clips could not be watched: {str(exc)[:160]}")
         return None
     clips = {s["clip"]["id"] for s in shots}
     lively = {s["clip"]["id"] for s in shots if s["energy"] == "lively"}
-    if len(clips) < KEEP_LINES or len(lively) < match.MIN_LIVELY:
-        print(f"[seen] '{animal['id']}': {len(clips)} clips, {len(lively)} where something happens: not enough")
+    if len(clips) < KEEP_LINES:
+        print(f"[seen] '{animal['id']}': only {len(clips)} clips")
         return None
     before = [u["title"] for u in _told() if u.get("topic") == animal["id"]][-4:]
     best, notes = None, ""
@@ -340,6 +353,10 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
                 match.attach(x, by_id[x["shot"]], 10.0)
             print(f"[seen] our own story: {len(data['lines'])} pictures for {len(animal['script']['lines'])} lines")
             return _finish(data, animal, "own", "hand-written", {"hook": 8, "arc": 8})
+        return None                                    # our story cannot be shown: another animal, before a weaker story
+    if len(lively) < match.MIN_LIVELY:
+        print(f"[seen] '{animal['id']}': only {len(lively)} clips where something happens, not enough for a new story")
+        return None
     for i in range(ROUNDS):
         if i:
             time.sleep(50)                             # the free writer counts tokens per minute
@@ -382,7 +399,8 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
 def _finish(data: dict, animal: dict, angle: str, provider: str, review: dict) -> dict:
     for i, x in enumerate(data["lines"]):
         x["beat"] = "hook" if not i else "payoff" if i == len(data["lines"]) - 1 else "struggle"
-    match.report(data["lines"])
+    if any(x.get("moment") for x in data["lines"]):
+        match.report(data["lines"])
     data.update({"kind": "seen", "topic": animal["id"], "angle": angle, "format": "story_seen", "voice": pick_voice(),
                  "footage_seed": animal["footage"], "provider": provider, "type": "short", "hook": data["lines"][0]["text"],
                  "illustrative": False, "review": review, "slug": slugify(data["title"]),
@@ -390,11 +408,20 @@ def _finish(data: dict, animal: dict, angle: str, provider: str, review: dict) -
     return data
 
 
+def own_story(animal: dict) -> dict | None:
+    """Our own story with clips searched by the animal's name, for a day when no story could be matched line by line."""
+    if not animal.get("script") or any(u.get("topic") == animal["id"] for u in _told()):
+        return None
+    script, noun = animal["script"], animal["footage"][0]
+    lines = [{"text": t, "footage": noun} for t in script["lines"]]
+    return _finish(_described(animal, script, lines), animal, "own", "hand-written", {})
+
+
 def write_seen_short(animal_id: str | None = None) -> dict | None:
     """The day's story, or None when nothing can be watched or no animal gives a story that matches its pictures."""
     end, tried, plain = time.time() + SEARCH_SECONDS, set(), []
-    for _ in range(1 if animal_id else 3):
-        if not match.can_see() or time.time() > end:
+    for _ in range(1 if animal_id else 4):
+        if time.time() > end:
             break
         animal = pick_animal(animal_id, tried)
         if not animal:

@@ -123,6 +123,9 @@ def _story_script(story_id: str | None) -> dict:
                 break
             story = pick()
     from src.match import guide
+    from src.seen import own_story
+    if story["kind"] == "seen" and (ours := own_story(story)):
+        return ours
     try:
         return write_story_short(story, extra=guide(story["footage"]) if C.get("storyVisual") == "footage" else "")
     except LLMError as exc:          # a risky or unwritable story: try a different one before giving up

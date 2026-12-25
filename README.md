@@ -115,7 +115,8 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * **The famous stories wait in `studio/waiting/`** (Magawa, the crow mask, Shirley and Jenny...): no free clip shows their
   moments. Move a file back to `studio/queue/` when its scenes can be shown, and it goes out next. Your own scripts in
   `studio/queue/` still go first. Without a queue there is no "next story" line on screen, so nothing is promised.
-* If nothing can be watched (free AI used up), a plain story about one of the same animals goes out.
+* Animals whose clips were watched on an earlier day go first, so a day without free AI left still gets matched pictures.
+  If no story can be matched, one of our own stories goes out with clips searched by the animal's name.
 * Back to the old way: `"storySource": "bank"` in `config/channel.json`.
 
 ## No breaks in the picture (`src/smooth.py`, since 22 Dec 2026)
