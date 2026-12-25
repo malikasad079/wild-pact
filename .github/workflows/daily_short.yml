@@ -38,6 +38,10 @@ on:
         description: "Optional id of a scheduled Short to replace (it stays on the channel as private)"
         type: string
         default: ""
+      hold:
+        description: "Optional id of a scheduled video that must not go public (stays private). Makes no Short"
+        type: string
+        default: ""
       funny:
         description: "Which Shorts: both (default), story only, or funny only"
         type: choice
@@ -86,8 +90,13 @@ jobs:
       - name: Tests
         id: tests
         run: pytest -q tests
+      - name: Hold back a scheduled video
+        if: inputs.hold != ''
+        env:
+          HOLD: ${{ inputs.hold }}
+        run: python -m src.pipeline --hold "$HOLD"
       - name: Make and schedule today's Short
-        if: inputs.funny != 'funny'
+        if: inputs.funny != 'funny' && inputs.hold == ''
         env:
           TOPIC: ${{ inputs.topic }}
           STORY: ${{ inputs.story }}
@@ -102,7 +111,7 @@ jobs:
           [ "${{ inputs.classic }}" = "true" ] && ARGS+=(--classic)
           python -m src.pipeline "${ARGS[@]}"
       - name: Save memory after the story Short
-        if: success() && inputs.dry_run != true && inputs.funny != 'funny'
+        if: success() && inputs.dry_run != true && inputs.funny != 'funny' && inputs.hold == ''
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -113,7 +122,7 @@ jobs:
           echo "::error::the used stories could not be saved"; exit 1
       - name: Make and schedule tomorrow's funny animal Short
         id: funny
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' }}
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' && inputs.funny != 'story' && inputs.hold == '' }}
         env:
           SEED: ${{ inputs.funny_seed }}
         run: |

@@ -283,8 +283,13 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     ap.add_argument("--story", help="story id from content/stories.json")
     ap.add_argument("--replace", help="id of a scheduled Short: upload a new one for its slot, then keep the old one private")
+    ap.add_argument("--hold", help="id of a scheduled video that must not go public (it stays private); makes nothing")
     ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
+    if a.hold:
+        from src.upload import hold_back
+        hold_back(a.hold)
+        return 0
     if a.short or a.long or a.funny:
         from src.common import free_space
         try:

@@ -253,14 +253,35 @@ def scheduled_for(video_id: str) -> datetime:
 
 
 def hold_back(video_id: str) -> None:
-    """Cancel a scheduled video's publishing: it stays on the channel as private, nothing is deleted."""
+    """Cancel a scheduled video's publishing: it stays on the channel as private, nothing is deleted.
+
+    YouTube keeps the old schedule when a private video is only saved as private again (25 Dec 2026), so it is unlisted
+    for a moment, which drops the schedule, and then private."""
+    import time
     yt = client()
+
+    def status() -> dict:
+        return yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    if status().get("privacyStatus") == "public":
+        raise RuntimeError(f"{video_id} is already public, left as it is")
+    try:
+        if status().get("publishAt"):
+            _set_privacy(yt, video_id, "unlisted")
+    finally:
+        _set_privacy(yt, video_id, "private")
+    for wait in (0, 3, 10):                                  # YouTube may answer with the old state for a moment
+        time.sleep(wait)
+        left = status()
+        if not left.get("publishAt") and left.get("privacyStatus") == "private":
+            print(f"[upload] {video_id} will not go public any more (kept as private)")
+            return
+    raise RuntimeError(f"{video_id} is still {left.get('privacyStatus')}, scheduled for {left.get('publishAt')}: "
+                       "set it to private by hand in YouTube Studio")
+
+
+def _set_privacy(yt, video_id: str, privacy: str) -> None:
     yt.videos().update(part="status", body={"id": video_id, "status": {
-        "privacyStatus": "private", "selfDeclaredMadeForKids": CONFIG["madeForKids"]}}).execute()
-    left = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
-    if left.get("publishAt") or left.get("privacyStatus") != "private":
-        raise RuntimeError(f"{video_id} is still scheduled: set it to private by hand in YouTube Studio")
-    print(f"[upload] {video_id} will not go public any more (kept as private)")
+        "privacyStatus": privacy, "selfDeclaredMadeForKids": CONFIG["madeForKids"]}}).execute()
 
 
 def published_since(hours: float, max_seconds: int, min_seconds: int = 0) -> list[dict]:
