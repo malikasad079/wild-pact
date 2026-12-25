@@ -119,14 +119,18 @@ def test_no_footage_means_another_animal_not_a_wrong_picture(monkeypatch):
     assert pipeline.do_funny(True, seed="goat-parkour") == 0 and made == ["goat-parkour", None]
 
 
-def test_seen_clip_of_the_right_animal_is_reused_when_new_ones_run_out(monkeypatch):
+def test_a_clip_is_never_shown_in_a_second_video(monkeypatch):
     from src import footage
     clips = [{"id": f"p-{i}", "text": "goat", "w": 1080, "h": 1920, "dur": 8} for i in range(3)]
-    monkeypatch.setattr(footage, "_seen", lambda: {"p-0": 50.0, "p-1": 10.0})
+    monkeypatch.setattr(footage, "load_json", lambda p, d: {"p-0": 50.0, "p-1": 10.0, "c-0": 1.0})          # years old
     monkeypatch.setattr(footage, "search_pexels", lambda q, p: list(clips))
     monkeypatch.setattr(footage, "search_pixabay", lambda q, p: [])
-    assert [c["id"] for c in footage.find_clips("goat", True, need=3)] == ["p-2", "p-1", "p-0"]
-    assert [c["id"] for c in footage.find_clips("goat", True, need=3, exclude={"p-2"})] == ["p-1", "p-0"]
+    monkeypatch.setattr(footage, "search_commons", lambda q, p: [{**clips[0], "id": "c-0"}, {**clips[0], "id": "c-1"}])
+    assert [c["id"] for c in footage.find_clips("goat", True, need=3)] == ["p-2"]
+    assert [c["id"] for c in footage.find_clips("goat", True, need=3, exclude={"p-2"})] == ["c-1"]     # the next library
+    assert footage.find_clips("goat", True, need=3, exclude={"p-2", "c-1"}) == []
+    monkeypatch.setattr(footage, "again_for", {"p-1"})                       # the remake of a faulty video may show it
+    assert {c["id"] for c in footage.find_clips("goat", True, need=3)} == {"p-1", "p-2"}
 
 
 def test_a_clean_draft_survives_a_busy_writer(monkeypatch):

@@ -277,5 +277,6 @@ def remember(script: dict, video_id: str | None) -> None:
                 | ({"stories": script["stories"]} if script.get("stories") else {})
                 | ({"check": script["check"]} if script.get("check") else {})
                 | ({"hook": str(script["lines"][0].get("text", ""))[:120]} if script.get("lines") else {})
+                | ({"clips": script["clips"]} if script.get("clips") else {})
                 | {"script": fingerprint(script), "video_id": video_id})
     save_json(USED, used[-400:])

@@ -105,6 +105,13 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
 
+## Nothing twice (since 25 Dec 2026)
+* **A clip is shown in one video only**, for good (`data/seen_clips.json`, `footage.find_clips`). Too few new clips of an animal means
+  another animal. The one exception: the remake of a faulty video may show that video's own clips again.
+* **A story is told once**, Shorts and long videos together (`longform.told_stories`, `script.made_before`). Long videos use 6-7
+  stories each, so `content/stories.json` needs new ones regularly; the planner stops rather than telling one again.
+* **Authentic**: true stories come with facts from a source. The free writer's own ideas without a source are not used in long videos.
+
 ## Story Shorts are written from the clips (`src/seen.py`, since 25 Dec 2026)
 * The daily story picks one of the animals in `content/animals.json` and watches its clips. The first time, it tells our own
   `script` for that animal: `shows` says which picture each line needs (`*`: any clear one), and a
@@ -194,7 +201,7 @@ Settings: `config/channel.json` -> `seo`.
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
-`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never reuses a clip for 60 days.
+`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never shows a clip in a second video.
 `src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
 `config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`).
 Every line is trimmed, set to the same loudness and its long pauses shortened with soft joins; a video whose narration
