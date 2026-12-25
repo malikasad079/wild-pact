@@ -132,7 +132,7 @@ jobs:
           [ -n "$SEED" ] && ARGS+=(--seed "$SEED")
           python -m src.pipeline "${ARGS[@]}"
       - name: Dry-run contact sheet (12 stills + audio per render on the 'previews' branch, overwritten each time)
-        if: ${{ !cancelled() && inputs.dry_run == true }}
+        if: ${{ !cancelled() && inputs.dry_run == true && inputs.hold == '' }}
         run: |
           mkdir -p prev
           for f in output/shorts/*.mp4; do
@@ -148,7 +148,7 @@ jobs:
           git checkout -q --orphan previews && git rm -rqf --cached . && git add -f prev
           git commit -qm "preview $(date -u +%FT%H%M)" && git push -qf origin previews
       - name: Dry-run preview (kept 1 day, then GitHub deletes it)
-        if: ${{ !cancelled() && inputs.dry_run == true }}
+        if: ${{ !cancelled() && inputs.dry_run == true && inputs.hold == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: preview-short

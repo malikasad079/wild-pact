@@ -37,6 +37,7 @@ def test_the_old_one_is_held_back_only_after_the_new_upload(monkeypatch):
     monkeypatch.setattr(upload, "scheduled_for", lambda v: at)
     monkeypatch.setattr(upload, "hold_back", lambda v: steps.append(("hold", v)))
     monkeypatch.setattr(pipeline, "do_short", lambda *a, slot=None, **k: steps.append(("new", slot)) or 0)
+    monkeypatch.setattr(pipeline, "replacing", None)         # main() sets it; put back after the test
     monkeypatch.setattr("src.common.free_space", lambda *a, **k: None)
     monkeypatch.setattr(sys, "argv", ["p", "--short", "--replace", "old"])
     assert pipeline.main() == 0 and steps == [("new", at), ("hold", "old")]

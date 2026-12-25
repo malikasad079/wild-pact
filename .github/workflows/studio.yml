@@ -27,6 +27,10 @@ on:
         description: "Release time UTC, e.g. 2026-12-24T21:00:00Z (empty = 30 min from now)"
         type: string
         default: ""
+      instead_of:
+        description: "Only when an earlier video of this same script has a problem: its video id"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -66,12 +70,14 @@ jobs:
           FILE: ${{ inputs.script_file }}
           TEXT: ${{ inputs.script_text }}
           WHEN: ${{ inputs.publish_at }}
+          INSTEAD: ${{ inputs.instead_of }}
         run: |
           ARGS=()
           if [ -n "$FILE" ]; then ARGS+=("$FILE"); else ARGS+=(--text "$TEXT"); fi
           [ "${{ inputs.long }}" = "true" ] && ARGS+=(--long)
           [ "${{ inputs.upload }}" = "true" ] && ARGS+=(--upload)
           [ -n "$WHEN" ] && ARGS+=(--publish-at "$WHEN")
+          [ -n "$INSTEAD" ] && ARGS+=(--instead-of "$INSTEAD")
           python -m src.studio "${ARGS[@]}"
       - name: Contact sheet (12 stills on the 'previews' branch, overwritten each time)
         if: inputs.upload != true

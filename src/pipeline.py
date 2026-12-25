@@ -133,12 +133,21 @@ def _story_script(story_id: str | None) -> dict:
         return write_story_short(pick())
 
 
+replacing: str | None = None             # the faulty scheduled Short this run makes again (--replace)
+
+
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
              classic: bool = False, slot: datetime | None = None) -> int:
     from src.render import NoFootage, render_short
     slot = slot or next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
         return 0
+    if replacing and not story and not topic:        # the same script again: allowed only because its video has a problem
+        from src.script import USED, load_json
+        from src.studio import script_of
+        if old := script_of(replacing):
+            return _finish_short(old[0], slot, dry, render_short, old[1])
+        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing), None)
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         from src.studio import next_queued
         waiting: set[str] = set()
@@ -191,7 +200,11 @@ def _come_back(script: dict, queue_file) -> None:
 
 def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_file=None, strict: bool = True) -> int:
     from src.match import align
+    from src.render import NoFootage
+    from src.script import made_before
     _come_back(script, queue_file)
+    if not dry and (old := made_before(script, replacing)):
+        raise NoFootage(f"this script is already a video ({old}), one script is one video")      # callers take another one
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
@@ -313,6 +326,8 @@ def main() -> int:
                 return do_funny(a.dry_run, a.force, a.seed)
             if a.short and a.replace and not a.dry_run:
                 from src.upload import hold_back, scheduled_for
+                global replacing
+                replacing = a.replace
                 done = do_short(False, a.topic, True, a.story, a.classic, slot=scheduled_for(a.replace))
                 try:
                     hold_back(a.replace)            # only after the new one is safely uploaded

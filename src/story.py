@@ -72,7 +72,7 @@ def pick_story(kind: str | None = None, story_id: str | None = None) -> dict:
         if hit:
             return hit[0]
     used = load_json(USED, [])
-    recent = {u.get("topic") for u in used[-60:]}
+    recent = {u.get("topic") for u in used}                   # every story we ever told
     weights = {**bank.get("kinds", {}), **load_json(DATA / "learned.json", {}).get("story_weights", {})}
     have = {s["kind"] for s in pool}
     weights = {k: w for k, w in weights.items() if k in have}

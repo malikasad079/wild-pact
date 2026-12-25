@@ -353,6 +353,7 @@ def test_next_queued_picks_the_right_slot_and_survives_an_empty_queue(tmp_path, 
     from src import studio
     monkeypatch.setattr(studio, "QUEUE", tmp_path / "queue")
     monkeypatch.setattr(studio, "DONE", tmp_path / "done")
+    monkeypatch.setattr("src.script.USED", tmp_path / "used.json")                       # nothing told yet
     assert studio.next_queued(funny=True) is None               # no folder (git drops empty ones)
     studio.QUEUE.mkdir()
     assert studio.next_queued(funny=False) is None
