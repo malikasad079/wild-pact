@@ -4,12 +4,15 @@ Before, a famous story was written first and clips were searched for it afterwar
 spring while the picture showed one in a tree. Here the order is turned around:
   1. pick an animal from content/animals.json (animals that free clips show well, with facts read at a named source);
   2. watch its clips and list what the animal really does in each (match.library);
-  3. write one small story in which every line names its clip, using only those facts and what the clips show;
+  3. our own story about the animal (its `script`), written about things clips show, gets a real clip for every line;
+     lines without one are left out. If too little is left, or the animal comes back later, the free writer makes a new
+     story in which every line names its clip, using only those facts and what the clips show;
   4. a second look at the chosen clips, a check of every line against its picture, and the strict editor for the facts.
 The famous stories wait in studio/waiting/ until their moments can be shown.
 """
 from __future__ import annotations
 
+import copy
 import re
 import time
 from datetime import datetime, timezone
@@ -23,7 +26,7 @@ from src.story import ANGLES, STORY_SYSTEM, critique, number_problems, pick_angl
 ANIMALS = ROOT / "content" / "animals.json"
 WORDS = (75, 100)                  # ~30-38 s: our 32 s Shorts were watched most
 MIN_WORDS, MAX_WORDS = 68, 108
-KEEP_WORDS, KEEP_LINES = 55, 6     # after cutting lines: still a story?
+KEEP_WORDS, KEEP_LINES = 55, 5     # after cutting lines: still a story?
 SEARCH_SECONDS = 900               # looking for an animal we can show, before the plain way is used
 REST = 14                          # an animal comes back after this many other stories at the earliest
 ROUNDS = 3
@@ -117,6 +120,46 @@ def seen_problems(d: dict) -> list[str]:
     return p + text_problems(" ".join([title, str(d.get("description", "")), *texts]))
 
 
+def _cast(animal: dict, shots: list[dict]) -> dict | None:
+    """The written story of this animal, with a real clip for every line. A line no clip shows is left out."""
+    script = copy.deepcopy(animal["script"])
+    lines = [{"text": t} for t in script["lines"]]
+    for _ in range(2):                                 # the second look may take a picture away: search once more
+        try:
+            match.assign(lines, shots, least=match.PASS_SCORE)
+        except LLMError as exc:
+            print(f"[seen] no pictures could be chosen: {str(exc)[:160]}")
+            return None
+        if not match._recheck(lines, shots):
+            break
+    by_moment = {(s["clip"]["id"], s["start"]): s for s in shots}
+    kept, last = [], None                              # last: the shot of the line just before, if that line is shown
+    for i, x in enumerate(lines):
+        m, goes_on = x.get("moment"), i in script.get("goes_on", [])
+        shot = m and by_moment.get((m["clip"]["id"], m["start"]))
+        if goes_on and not last:
+            shot = None                                # "So it needs that" makes no sense without the line before it
+        elif shot:
+            kept.append({"shot": shot["id"], "text": x["text"]})
+        elif goes_on and (len(kept[-1]["text"].split()) + len(x["text"].split())) / match.WORDS_PER_SECOND <= last["end"] - last["start"]:
+            kept[-1]["text"] += " " + x["text"]        # same thought, same picture
+            shot = last
+        last = shot
+        if not shot:
+            print(f"[seen] no clip shows: {x['text']}")
+    if not kept or not kept[0]["text"].startswith(lines[0]["text"]) or not _enough(kept):
+        return None
+    noun = animal["footage"][0]
+    return {**script, "lines": kept, "description": f"{animal['title_seed']}. {animal['facts'][0]}. True facts about the {noun}, "
+            "shown with real wildlife footage.", "hashtags": ["#animals", "#wildlife", "#" + re.sub(r"\W", "", noun)],
+            "tags": [noun, f"{noun} facts", *animal["footage"][1:], "animals", "wildlife", "animal facts", "nature",
+                     "amazing animals", "animal behavior", "wild animals"], "thumbnail_text": script["hook_text"]}
+
+
+def _enough(lines: list[dict]) -> bool:
+    return len(lines) >= KEEP_LINES and sum(len(x["text"].split()) for x in lines) >= KEEP_WORDS
+
+
 def _prompt(animal: dict, shots: list[dict], angle: str, before: list[str]) -> str:
     noun = animal["footage"][0]
     facts = "\n".join(f"- {f}" for f in animal["facts"])
@@ -187,7 +230,7 @@ def _notes(data: dict, bad: list[tuple[int, float, str]], review: dict) -> str:
     return out + "\nKeep what was good."
 
 
-def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[int, float, str]], dict] | None:
+def _checked(data: dict, animal: dict, shots: list[dict], edit: bool = True) -> tuple[list[tuple[int, float, str]], dict] | None:
     """Second look at the pictures, every line against its picture, then the facts. None: a chosen shot had to go."""
     by_id = {s["id"]: s for s in shots}
     chosen = [by_id[str(x["shot"]).strip()] for x in data["lines"]]
@@ -202,9 +245,11 @@ def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[in
     for n, score, _ in verdict:
         if 1 <= n <= len(data["lines"]):
             data["lines"][n - 1]["moment"]["score"] = score
-    wrong = {r[0]: r for r in unsupported(data, animal)}
+    wrong = {r[0]: r for r in unsupported(data, animal)} if edit else {}      # our own lines were checked by hand
     wrong.update({n: (n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])})
     bad = [wrong[n] for n in sorted(wrong)]
+    if not edit:
+        return bad, {}
     shown = [f"The viewer sees: {x['moment']['action']}" for x in data["lines"]]
     return bad, critique({**animal, "facts": animal["facts"] + shown}, data)
 
@@ -232,6 +277,15 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
         return None
     before = [u["title"] for u in _told() if u.get("topic") == animal["id"]][-4:]
     best, notes = None, ""
+    if animal.get("script") and not before:            # our own story first; the free writer when the animal comes back
+        data = _cast(animal, shots)
+        checked = data and _checked(data, animal, shots, edit=False)
+        if checked:
+            wrong = {n for n, _, _ in checked[0]}
+            left = [x for n, x in enumerate(data["lines"], 1) if n not in wrong]
+            print(f"[seen] our own story: {len(left)} of {len(animal['script']['lines'])} lines have their picture")
+            if 1 not in wrong and _enough(left):
+                return _finish({**data, "lines": left}, animal, "own", "hand-written", {"hook": 8, "arc": 8})
     for i in range(ROUNDS):
         if i:
             time.sleep(50)                             # the free writer counts tokens per minute
@@ -265,9 +319,13 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
     good = [x for n, x in enumerate(data["lines"], 1) if n not in wrong]
     if wrong:                                          # a line its picture does not show is cut, never shown anyway
         print(f"[seen] cut {len(wrong)} line(s) their picture does not show")
-        if 1 in wrong or len(good) < KEEP_LINES or sum(len(x["text"].split()) for x in good) < KEEP_WORDS:
+        if 1 in wrong or not _enough(good):
             return None
         data["lines"] = good
+    return _finish(data, animal, angle, provider, review)
+
+
+def _finish(data: dict, animal: dict, angle: str, provider: str, review: dict) -> dict:
     for i, x in enumerate(data["lines"]):
         x["beat"] = "hook" if not i else "payoff" if i == len(data["lines"]) - 1 else "struggle"
     match.report(data["lines"])
