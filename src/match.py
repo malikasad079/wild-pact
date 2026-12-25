@@ -357,15 +357,19 @@ def clip_rank(query: str, text: str, lately: bool, story: bool) -> tuple:
     return missing + old, lively
 
 
-def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False) -> list[dict]:
+def library(queries: list[str], portrait: bool = True, size: int = POOL, story: bool = False,
+            fits=lambda text: True, remembered: bool = False) -> list[dict]:
     """Watched shots of this animal. Empty when nobody can look or there is too little footage.
-    `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip."""
+    `story`: one particular animal is told about, so its breed and its setting (snow...) come before a lively clip.
+    `fits`: a stricter check of a clip's own tags, for species that look alike (sea otter, river otter).
+    `remembered`: when nobody can look any more today, clips watched on an earlier day are still good."""
     queries = list(dict.fromkeys(queries))
     key = (tuple(sorted(queries)), portrait, story)
     if key in _libs:
         return _libs[key]
     _libs[key] = []
-    if not can_see():
+    known = load_json(SEEN_ACTIONS, {}) if remembered else {}
+    if not can_see() and not known:
         return []
     from src.footage import _seen, download, find_clips, relevant, search_commons
     from src.longform import _noun, clear_picture, right_animal
@@ -385,7 +389,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
     end = time.time() + POOL_SECONDS
     rows = []
     for q in dict.fromkeys([*queries, *extra]):
-        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q)
+        clips = [c for c in find_clips(q, portrait, need=40) if right_animal(c, q) and fits(c.get("text", ""))
                  and (not breeds or any(b in c.get("text", "").lower() for b in breeds))]
         rows.append([(q, c) for c in sorted(clips, key=lambda c: rank(q, c))])
     if story and len({c["id"] for row in rows for _, c in row}) < size:       # rare animal: Wikimedia Commons as well
@@ -401,6 +405,8 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
         if clip["id"] in tried:
             continue
         tried.add(clip["id"])
+        if known and clip["id"] not in known and not can_see():
+            continue
         path = download(clip)
         if not path or not clear_picture(path):
             continue
@@ -409,7 +415,7 @@ def library(queries: list[str], portrait: bool = True, size: int = POOL, story: 
             continue
         moments = watch(clip, path, q)
         if moments is None:
-            if can_see():
+            if can_see() or known:
                 continue                           # no clear answer about this clip: try the next one
             break                                  # the free quotas ran out: work with what has been watched
         if not found:                              # the detector missed the animal: fine if the model says where it is
@@ -472,14 +478,23 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
     return p
 
 
-def judge(lines: list[dict]) -> list[tuple[int, float, str]] | None:
-    """(line number, score 0-10, what is wrong) for every line; None when the checker is not available."""
+FACT_RULE = """
+A line may also explain the animal (how much, how long, why). Score that line:
+8 when the picture shows the body part, the behaviour or the food it is about;
+6 when it is about the animal as a whole (its size, its name, its kind) and the picture simply shows that animal;
+3 when it is about another moment, place or season than the picture (a den, winter, a birth, a dive, sleep, a hunt),
+or about something in the animal's body or behaviour that this picture gives no hint of."""
+
+
+def judge(lines: list[dict], facts: bool = False) -> list[tuple[int, float, str]] | None:
+    """(line number, score 0-10, what is wrong) for every line; None when the checker is not available.
+    `facts`: the voice also explains the animal (how long, how much, why), over a picture of what it explains."""
     pairs = "\n".join(f"{i}. VOICE: {x['text']}\n   PICTURE: {x['moment']['action']}"
                       for i, x in enumerate(lines, 1) if x.get("moment"))
     user = f"""For each pair, does the picture show what the voice says at that moment?
 10 = the picture shows exactly that. 7 = the voice adds a joke or a thought, and the picture fits it.
 4 = the voice names an action or object the picture does not show. 0 = the picture shows the opposite.
-Jokes, opinions and feelings are fine; claimed ACTIONS, PLACES, OBJECTS and other animals must be visible.
+Jokes, opinions and feelings are fine; claimed ACTIONS, PLACES, OBJECTS and other animals must be visible.{FACT_RULE if facts else ''}
 
 {pairs}
 

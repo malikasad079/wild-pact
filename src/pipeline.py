@@ -111,18 +111,26 @@ def _story_script(story_id: str | None) -> dict:
     from src.common import CONFIG as C
     from src.llm import LLMError
     from src.story import pick_story, write_story_short
-    story = pick_story(story_id=story_id)
+    from src.seen import pick_animal
+    pick = pick_story
+    if C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
+        def pick(story_id=None):         # the famous stories wait: a plain story about an animal our clips do show
+            return pick_animal(story_id)
+    story = pick(story_id=story_id)
     if not story_id and C.get("storyVisual") == "footage":
         for _ in range(3):
             if _has_footage(story):
                 break
-            story = pick_story()
+            story = pick()
     from src.match import guide
+    from src.seen import own_story
+    if story["kind"] == "seen" and (ours := own_story(story)):
+        return ours
     try:
         return write_story_short(story, extra=guide(story["footage"]) if C.get("storyVisual") == "footage" else "")
     except LLMError as exc:          # a risky or unwritable story: try a different one before giving up
         print(f"[short] story '{story['id']}' rejected ({exc}); trying another")
-        return write_story_short(pick_story())
+        return write_story_short(pick())
 
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
@@ -143,6 +151,14 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
             except NoFootage as exc:                 # stays in the queue; today gets the next one
                 print(f"[short] {queued[1].name}: {exc}; telling another story today")
                 waiting.add(queued[1].name)
+        if CONFIG.get("storySource") == "clips":
+            from src.seen import pick_animal, write_seen_short
+            script = write_seen_short(story) if not story or pick_animal(story) else None
+            if script:
+                try:
+                    return _finish_short(script, slot, dry, render_short)
+                except NoFootage as exc:
+                    print(f"[short] {exc}; telling another story today")
         for attempt in range(3):
             try:
                 return _finish_short(_story_script(story if not attempt else None), slot, dry, render_short,

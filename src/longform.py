@@ -110,7 +110,8 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
             data, provider = generate_json(STORY_SYSTEM, user, 2500, validate=lambda d: _chapter_problems(d, story))
         except LLMError as exc:
             print(f"[plan] '{story['id']}' not written: {str(exc)[:300]}")
-            if "429" in str(exc):                 # the daily Shorts share this free quota: never use up what is left
+            if re.search(r"groq\S* HTTP 429", str(exc)):        # the main writer itself, not only its stand-in. The
+                # daily Shorts share this free quota: never use up what is left
                 raise QuotaUsed("the free script writer has reached its limit; the next scheduled run tries again")
             return None
         time.sleep(LLM_PAUSE)

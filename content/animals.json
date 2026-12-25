@@ -1,0 +1,1339 @@
+{
+ "_doc": "Animals that free clips show well, for the daily story Short (src/seen.py). The script is written from the clips; these facts, each read on the page in 'sources' (25 Dec 2026), are the only ones it may use. Add an animal: id, title_seed, footage (first phrase = the animal), 4-8 facts, sources. 'not' / 'must' (optional): words that the clip's own tags or our notes about it may not / must have, for look-alike species. Prefer facts about what a viewer can see. 'script': our own story, told the first time.",
+ "animals": [
+  {
+   "kind": "seen",
+   "id": "sea-otter-day",
+   "title_seed": "How a sea otter gets through a day on the open water",
+   "footage": [
+    "sea otter",
+    "sea otter swimming",
+    "sea otter eating"
+   ],
+   "facts": [
+    "Sea otters have no blubber: they rely on dense, water-resistant fur to stay warm",
+    "Their fur has up to 1,000,000 hairs per square inch",
+    "They spend much of each day grooming, which traps warm air against the skin",
+    "They eat about 25 percent of their body weight every day",
+    "They crack open crabs, mussels, clams and urchins with a rock while floating",
+    "A loose patch of skin under the arm works as a pocket for food and the rock",
+    "To avoid drifting apart they wrap themselves in seaweed and rest together in a raft"
+   ],
+   "sources": [
+    "https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week"
+   ],
+   "must": "sea otter|sea|ocean|kelp|marine|coast",
+   "not": "river otter|clawed|giant otter|eurasian",
+   "script": {
+    "title": "This Otter Carries Its Hammer Under Its Arm 🦦",
+    "hook_text": "POCKET FOR A ROCK",
+    "question": "What would you keep in an armpit pocket?",
+    "lines": [
+     "This animal keeps a hammer in its armpit.",
+     "The hammer is a rock. The pocket is a loose fold of skin.",
+     "It floats on its back, and its chest becomes the dinner table.",
+     "Clams, crabs, mussels. One good hit, and lunch is open.",
+     "It has to eat a quarter of its own weight, every single day.",
+     "Because this body has no blubber. In cold sea water.",
+     "All it has is fur, up to a million hairs on every square inch.",
+     "So it brushes that coat for hours, to keep the warm air in.",
+     "Then it eats again. Good thing it never puts down that hammer."
+    ],
+    "goes_on": [
+     1,
+     6,
+     7
+    ],
+    "shows": [
+     "holds or carries something, or floats on its back",
+     "floats",
+     "floats on its back",
+     "eats or holds food",
+     "eats",
+     "swims or floats in the water",
+     "*",
+     "grooms, rubs or scratches its fur",
+     "eats, or floats on its back"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "panda-bamboo",
+   "title_seed": "A giant panda's day is mostly one long meal",
+   "footage": [
+    "giant panda",
+    "panda eating",
+    "panda climbing"
+   ],
+   "facts": [
+    "A giant panda eats for about 12 of every 24 hours",
+    "It takes about 28 pounds of bamboo a day to satisfy one",
+    "Pandas pluck the stalks with elongated wrist bones that work rather like thumbs",
+    "They often eat sitting down with their hind legs stretched out",
+    "Pandas are skilled tree climbers and efficient swimmers",
+    "A newborn cub is blind and weighs only about 5 ounces",
+    "Cubs cannot crawl until they are about three months old"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/mammals/facts/giant-panda"
+   ],
+   "not": "red panda|costume",
+   "script": {
+    "title": "This Panda Has a Thumb That Is Not a Thumb 🐼",
+    "hook_text": "NOT A THUMB",
+    "question": "Could you eat the same thing for 12 hours a day?",
+    "lines": [
+     "Look at that paw. That is not a thumb.",
+     "It is a wrist bone that grew long enough to work like one.",
+     "And it needs it, because this is not a snack.",
+     "A panda eats for twelve hours. Every day.",
+     "About 28 pounds of bamboo, one stalk at a time.",
+     "That is why it eats sitting down, legs out, like someone on a sofa.",
+     "Don't let that fool you. It climbs trees, and it swims well too.",
+     "But there is always more bamboo, so back goes that thumb that isn't one."
+    ],
+    "goes_on": [
+     1,
+     2,
+     4
+    ],
+    "shows": [
+     "holds or eats bamboo",
+     "holds or eats bamboo",
+     "eats",
+     "eats",
+     "holds or eats bamboo",
+     "sits",
+     "climbs, plays or walks",
+     "eats or holds bamboo"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "squirrel-nuts",
+   "title_seed": "The squirrel in the park runs a sorting system for its nuts",
+   "footage": [
+    "squirrel",
+    "squirrel eating",
+    "squirrel nut"
+   ],
+   "facts": [
+    "Fox squirrels store at least 3,000 to 10,000 nuts a year",
+    "Researchers at UC Berkeley followed 45 fox squirrels for two years",
+    "They gave the squirrels almonds, pecans, hazelnuts and walnuts and mapped where each nut was buried",
+    "Squirrels fed in one place often buried each kind of nut in its own area",
+    "The researchers compared it to putting things in folders, and said it may help the squirrels remember",
+    "The findings were published in 2017"
+   ],
+   "sources": [
+    "https://www.sciencedaily.com/releases/2017/09/170913192952.htm"
+   ],
+   "not": "ground squirrel|flying squirrel|chipmunk|marmot",
+   "script": {
+    "title": "Squirrels Sort Their Nuts Better Than You Sort Your Files 🐿️",
+    "hook_text": "IT HAS FOLDERS",
+    "question": "Are you more organised than a squirrel?",
+    "lines": [
+     "This squirrel is more organised than your phone.",
+     "It looks like panic. Grab a nut, run, dig, repeat.",
+     "But in one year a fox squirrel hides at least three thousand nuts.",
+     "So how does it ever find them again?",
+     "Researchers in Berkeley followed 45 of them for two years, and mapped every nut.",
+     "Almonds here. Walnuts there. Hazelnuts somewhere else.",
+     "Squirrels that were fed in one spot often gave each kind its own area.",
+     "Like folders, buried in a park.",
+     "So that is not panic. That is somebody filing."
+    ],
+    "goes_on": [
+     3,
+     5,
+     7
+    ],
+    "shows": [
+     "eats, holds something or searches the ground",
+     "digs, runs, or searches the ground",
+     "eats or holds food",
+     "*",
+     "*",
+     "searches the ground or eats",
+     "digs or searches the ground",
+     "*",
+     "digs, eats or holds food"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "penguin-waddle",
+   "title_seed": "The funniest walk in nature is a clever way to save energy",
+   "footage": [
+    "penguin",
+    "gentoo penguin",
+    "penguins walking"
+   ],
+   "facts": [
+    "Walking costs a penguin about twice as much energy as other animals of its size",
+    "In 2000 researchers let emperor penguins walk over a platform that measures force, and found that the waddle itself saves energy",
+    "Gentoo penguins are the fastest birds under water: up to about 36 km/h",
+    "They can dive down to about 200 metres",
+    "They build their nests from pebbles and old feathers",
+    "Pairs usually stay together and raise two chicks a year",
+    "Chicks stay in the nest for about one month, then gather in groups called creches"
+   ],
+   "sources": [
+    "https://ukaht.org/latest-news/2024/22-interesting-facts-about-gentoo-penguins/",
+    "https://www.colorado.edu/today/2000/12/19/penguin-waddling-conserves-energy-according-research-team-findings"
+   ],
+   "not": "puffin|statue|toy",
+   "script": {
+    "title": "Why Penguins Walk Like That Is Smarter Than It Looks 🐧",
+    "hook_text": "NOT CLUMSY",
+    "question": "Who walks like this in your family?",
+    "lines": [
+     "Everybody laughs at this walk. The penguin is winning.",
+     "Left, right, left, right. It looks like a mistake.",
+     "And walking really is hard for it: twice the energy other animals its size need.",
+     "So researchers let penguins walk over a platform that measures every push.",
+     "You would think the wobble is the problem.",
+     "It was the solution. The waddle saves energy.",
+     "So all that rocking from side to side is not clumsy at all.",
+     "So go ahead and laugh. It has a long way to walk."
+    ],
+    "goes_on": [
+     1,
+     5,
+     6
+    ],
+    "shows": [
+     "walks",
+     "walks",
+     "walks",
+     "walks or stands",
+     "walks",
+     "walks",
+     "walks",
+     "walks"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "giraffe-height",
+   "title_seed": "Everything about being a giraffe is harder at that height",
+   "footage": [
+    "giraffe",
+    "giraffe eating",
+    "giraffe walking"
+   ],
+   "facts": [
+    "An adult male giraffe can reach about 5.5 metres",
+    "Its neck is more than 2 metres long but has seven bones, the same number as yours",
+    "Its tongue can be about 50 centimetres long, and the dark colour may protect it from sunburn",
+    "Giraffes sleep only about 30 minutes a day, or less",
+    "They get most of their water from leaves and drink only every few days",
+    "A newborn drops about 1.5 metres to the ground because the mother gives birth standing up",
+    "A calf usually stands within 30 minutes and can run with its mother within hours",
+    "Over a short distance a giraffe can run about 35 miles per hour"
+   ],
+   "sources": [
+    "https://bristolzoo.org.uk/news/7-amazing-facts-about-giraffes",
+    "https://www.discoverwildlife.com/animal-facts/mammals/giraffes-facts"
+   ],
+   "script": {
+    "title": "You Have as Many Neck Bones as a Giraffe 🦒",
+    "hook_text": "SAME NECK AS YOU?",
+    "question": "Would you want to be this tall for a day?",
+    "lines": [
+     "You and this giraffe have the same number of neck bones.",
+     "Seven. Only its neck is more than two metres long.",
+     "Up there it has the whole menu to itself.",
+     "And a tongue of about 50 centimetres to pull the leaves in.",
+     "The tongue is dark, maybe so it does not get sunburned.",
+     "All those leaves are its water bottle too. It drinks only every few days.",
+     "And it sleeps about 30 minutes a day. Or less.",
+     "Up to 5.5 metres tall, half an hour of sleep, and seven neck bones. Like you."
+    ],
+    "goes_on": [
+     1,
+     4
+    ],
+    "shows": [
+     "head and neck are visible",
+     "head and neck are visible",
+     "reaches for or eats leaves",
+     "eats or uses its tongue",
+     "eats, or a close view of the head",
+     "eats leaves or drinks",
+     "stands, walks or lies calmly",
+     "*"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "flamingo-pink",
+   "title_seed": "A flamingo is not born pink, it eats its way there",
+   "footage": [
+    "flamingo",
+    "flamingos",
+    "flamingo water"
+   ],
+   "facts": [
+    "Flamingos get their pink from the pigments in their food, such as algae and brine shrimp",
+    "Chicks take several years to turn pink",
+    "They filter their food out of the water with their heads upside down",
+    "What looks like a backward knee is really the ankle",
+    "They can stand on one leg long enough to fall asleep, which may save energy",
+    "Both parents build a mud nest for one large egg and feed the chick a liquid called crop milk",
+    "A group of flamingos is called a flamboyance"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+   ],
+   "not": "float|inflatable|toy",
+   "script": {
+    "title": "Flamingos Are Not Born Pink. They Eat Pink. 🦩",
+    "hook_text": "NOT BORN PINK",
+    "question": "What colour would you be from your favourite food?",
+    "lines": [
+     "This bird is this colour because of its lunch.",
+     "No flamingo is born pink.",
+     "The colour is in the food: algae and tiny shrimp.",
+     "So it puts its head in the water upside down, and filters out dinner.",
+     "Meal after meal, for years, until the feathers turn.",
+     "And that knee that bends the wrong way? That is its ankle.",
+     "It can stand on one leg so well that it falls asleep like that.",
+     "A whole group of them is called a flamboyance.",
+     "Quite a name, for birds that are simply what they eat."
+    ],
+    "goes_on": [
+     2,
+     4
+    ],
+    "shows": [
+     "*",
+     "*",
+     "feeds in the water",
+     "has its head down in the water",
+     "feeds or walks in the water",
+     "stands or walks with its legs visible",
+     "stands, on one leg or two",
+     "two or more flamingos together",
+     "*"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "hummingbird-hover",
+   "title_seed": "A hummingbird stays still by never stopping",
+   "footage": [
+    "hummingbird",
+    "hummingbird flower",
+    "hummingbird flying"
+   ],
+   "facts": [
+    "Hummingbirds are the only animals with a backbone that can keep hovering",
+    "They can also fly backward and upside down",
+    "A ruby-throated hummingbird beats its wings about 70 times a second in straight flight",
+    "They draw up nectar with a long tongue shaped like a tube",
+    "Ruby-throated hummingbirds can fly 18 to 20 hours without a stop across the Gulf of Mexico"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+   ],
+   "script": {
+    "title": "This Tiny Bird Can Fly 20 Hours Without a Stop 😮",
+    "hook_text": "NO STOPS",
+    "question": "Have you ever seen one in real life?",
+    "lines": [
+     "This tiny bird is taking a break. It has earned it.",
+     "In straight flight, a ruby-throat beats its wings about 70 times. Every second.",
+     "It can stop in the air, and just stay there.",
+     "No other animal with a backbone can keep that up.",
+     "It can fly backwards. Upside down, too, if it has to.",
+     "Behind that beak is a long tongue shaped like a tube, made for nectar.",
+     "And then there is the big trip: across the Gulf of Mexico.",
+     "18 to 20 hours in the air, without a single stop.",
+     "So if you see one on a branch, let it sit."
+    ],
+    "goes_on": [
+     3,
+     7
+    ],
+    "shows": [
+     "sits, perches or looks around",
+     "*",
+     "*",
+     "*",
+     "*",
+     "a clear view of the head or beak",
+     "*",
+     "*",
+     "sits, perches or looks around"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "puffin-beak",
+   "title_seed": "A puffin wears its bright beak for one season only",
+   "footage": [
+    "puffin",
+    "puffins",
+    "puffin flying"
+   ],
+   "facts": [
+    "The puffin's beak fades to grey in winter and gets its colour back in spring",
+    "Puffins flap up to 400 times a minute and can fly at about 55 miles an hour",
+    "They can dive to about 200 feet but usually stay under for only 20 to 30 seconds",
+    "They can carry 10 to 12 fish home from one trip",
+    "They nest in burrows about three feet under the ground",
+    "A pair raises a single egg a year",
+    "Perhaps 60 percent of the world's Atlantic puffins nest in Iceland"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/birds/facts/atlantic-puffin",
+    "https://www.countryfile.com/animal-facts/birds/puffin-facts"
+   ],
+   "script": {
+    "title": "The Puffin's Famous Beak Is Only There for Summer",
+    "hook_text": "SUMMER BEAK",
+    "question": "What would you only wear for one season?",
+    "lines": [
+     "That beak is a summer outfit.",
+     "In winter it fades to grey. In spring the colour comes back.",
+     "Just in time for the season on the cliffs.",
+     "The house is less fancy: a burrow, about three feet under the ground.",
+     "One egg a year. One chick to feed.",
+     "So it flies out to sea, flapping up to 400 times a minute.",
+     "It dives, and can bring home ten or twelve fish in one trip.",
+     "All of that in the best clothes it owns.",
+     "Because when winter comes, the beak goes grey again."
+    ],
+    "goes_on": [
+     1,
+     4
+    ],
+    "shows": [
+     "*",
+     "a clear view of the head and beak",
+     "stands on a cliff, rocks or grass",
+     "stands or walks on grass or the ground",
+     "*",
+     "flies, or flaps its wings",
+     "carries fish, swims, dives or flies",
+     "*",
+     "*"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "capybara-water",
+   "title_seed": "The world's biggest rodent lives like it is on holiday",
+   "footage": [
+    "capybara",
+    "capybara water",
+    "capybara swimming"
+   ],
+   "facts": [
+    "The capybara is the largest rodent in the world: about 1.3 metres long and more than 60 kilograms",
+    "It can hold its breath under water for up to five minutes",
+    "Capybaras usually live in herds of about 10 to 20",
+    "In the dry season groups of about 30 can form",
+    "A mother has two to eight pups and feeds them until they are about three months old",
+    "Young capybaras stay with the group until they are about one year old"
+   ],
+   "sources": [
+    "https://www.nhm.ac.uk/discover/things-you-might-not-know-about-capybaras.html"
+   ],
+   "script": {
+    "title": "The Biggest Rodent on Earth Is Also the Calmest",
+    "hook_text": "GIANT RODENT",
+    "question": "Could you be this calm for one day?",
+    "lines": [
+     "This is a rodent. Yes, like a mouse.",
+     "Except this one weighs more than 60 kilograms.",
+     "It is the largest rodent in the world, and look how it uses that.",
+     "There it sits, in the water.",
+     "It can even stay under for up to five minutes.",
+     "It is hardly ever alone. Ten or twenty of them usually live together.",
+     "The little ones stay with the group until they are about a year old.",
+     "So nobody is in a hurry, and nobody is on their own.",
+     "Not bad, for a cousin of the mouse."
+    ],
+    "goes_on": [
+     1
+    ],
+    "shows": [
+     "*",
+     "*",
+     "*",
+     "sits, stands or swims in water",
+     "is in the water",
+     "two or more capybaras together",
+     "two or more capybaras together",
+     "rests, sits or stands calmly",
+     "is in the water"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "bear-hungry",
+   "title_seed": "A brown bear has a few months to eat enough for the whole winter",
+   "footage": [
+    "brown bear",
+    "grizzly bear",
+    "bear eating"
+   ],
+   "facts": [
+    "In summer and early autumn a brown bear eats 80 to 90 pounds of food a day",
+    "It gains three to six pounds of fat a day in that time",
+    "About 75 percent of its food is plants; the rest is fish, insects and other animals",
+    "Bears can smell something more than a mile away",
+    "The hump on its shoulders sets it apart from the black bear",
+    "Over a short distance it can run about 35 miles an hour",
+    "Bears rub their backs on trees to leave their scent, and adult males do it most",
+    "A mother usually has two cubs, and they weigh less than a pound at birth",
+    "In the coldest places it then spends five to eight months in its den"
+   ],
+   "sources": [
+    "https://www.nps.gov/kefj/learn/nature/brown-bear.htm",
+    "https://livescience.com/1833-grizzly-bears-rub-trees.html"
+   ],
+   "not": "black bear|polar|panda|koala|sloth bear|grizzled",
+   "script": {
+    "title": "This Bear Eats 90 Pounds a Day and It's Mostly Salad 🐻",
+    "hook_text": "90 POUNDS A DAY",
+    "question": "What would you eat first?",
+    "lines": [
+     "This bear can eat 90 pounds of food today.",
+     "And most of it is salad.",
+     "About 75 percent of what a brown bear eats is plants.",
+     "Its nose finds the rest, from more than a mile away.",
+     "That hump on its shoulders tells you it is no black bear.",
+     "It looks slow. Over a short distance it can run 35 miles an hour.",
+     "But today is not about running. Today is about fat.",
+     "Up to six pounds of it, every day, before the cold comes.",
+     "So let it eat. It still has some of those 90 pounds to go."
+    ],
+    "goes_on": [
+     1,
+     2,
+     7
+    ],
+    "shows": [
+     "eats or sniffs the ground",
+     "eats or sniffs the ground or leaves",
+     "eats, or stands among plants",
+     "sniffs, or lifts or lowers its nose",
+     "a clear view of the body, standing or walking",
+     "walks or runs",
+     "*",
+     "eats, sniffs the ground, or shows its body",
+     "eats or sniffs the ground"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "sloth-slow",
+   "title_seed": "The sloth turned being slow into a way to live",
+   "footage": [
+    "sloth",
+    "sloth climbing",
+    "sloth tree"
+   ],
+   "facts": [
+    "A sloth runs on about 40 to 45 percent of the energy you would expect for its weight",
+    "It sleeps about 15 hours a day",
+    "Its claws are 3 to 4 inches long",
+    "It climbs down from its tree only about once a week, to go to the toilet",
+    "Sloths can swim, with a kind of doggy paddle",
+    "Algae grow in the grooves of their fur",
+    "They eat leaves, fruit and fresh green shoots, and get much of their water from their food"
+   ],
+   "sources": [
+    "https://www.nationalzoo.si.edu/node/11358"
+   ],
+   "script": {
+    "title": "Being This Slow Is a Superpower 🦥",
+    "hook_text": "SLOW ON PURPOSE",
+    "question": "Are you a sloth or a squirrel in the morning?",
+    "lines": [
+     "This is not laziness. This is a plan.",
+     "It eats leaves, fruit and fresh green shoots.",
+     "And it runs on less than half of what an animal its weight should need.",
+     "Every move costs something, so every move is slow.",
+     "Look at those claws. Three to four inches long, made for hanging on.",
+     "Its fur is so well settled that algae grow in it.",
+     "And about once a week it climbs all the way down, just to use the toilet.",
+     "Then back up, slowly. That is the plan."
+    ],
+    "goes_on": [
+     2
+    ],
+    "shows": [
+     "hangs, climbs or rests",
+     "eats, or hangs among leaves",
+     "hangs or rests",
+     "climbs or moves",
+     "holds on to a branch",
+     "a close view of the fur or body",
+     "climbs",
+     "climbs or moves"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "raccoon-hands",
+   "title_seed": "A raccoon sees the world with its hands",
+   "footage": [
+    "raccoon",
+    "raccoon eating",
+    "raccoon climbing"
+   ],
+   "facts": [
+    "A raccoon's paws have four to five times more sensory cells than those of most mammals",
+    "About 75 percent of the part of its brain that handles the senses is used for touch",
+    "In 2017 researchers showed raccoons that stones dropped in a tube of water bring a marshmallow within reach",
+    "Two of the eight raccoons repeated the trick, and a third simply tipped the tube over",
+    "In June 2018 a raccoon climbed a 25-storey building in St. Paul, Minnesota",
+    "A mother raccoon was filmed teaching her young to climb a tree, putting it back again and again"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/raccoon-climbing-building-intelligence-facts-animals"
+   ],
+   "not": "raccoon dog|red panda",
+   "script": {
+    "title": "Raccoons Don't Look. They Feel. 🦝",
+    "hook_text": "IT SEES WITH HANDS",
+    "question": "Has a raccoon ever outsmarted you?",
+    "lines": [
+     "Watch the hands. That is where this raccoon does its thinking.",
+     "Those paws have four to five times more sensors than most mammals have.",
+     "And most of the brain that handles its senses works for touch. 75 percent.",
+     "So it reaches in, and it feels what you would have to look at.",
+     "Give it a tube of water with a marshmallow floating too low.",
+     "Researchers did, in 2017, and showed that stones bring the marshmallow up.",
+     "Two of the eight copied the trick. A third just tipped the tube over.",
+     "Now think of your bin, and look at those hands again."
+    ],
+    "goes_on": [
+     2,
+     5,
+     6
+    ],
+    "shows": [
+     "uses its paws",
+     "uses its paws, or a close view of it",
+     "*",
+     "reaches for, holds or searches something",
+     "holds or eats food, or is at water",
+     "holds or eats food",
+     "climbs, plays or searches",
+     "uses its paws, or looks around"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "octopus-arms",
+   "title_seed": "An octopus keeps most of its nerve cells in its arms",
+   "footage": [
+    "octopus",
+    "octopus underwater",
+    "octopus swimming"
+   ],
+   "facts": [
+    "An octopus has three hearts",
+    "Two of them serve the gills and the third serves the rest of the body",
+    "About two-thirds of its nerve cells are in its arms",
+    "The common octopus is said to have about 500 million nerve cells",
+    "Octopuses are known for solving problems"
+   ],
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+   ],
+   "not": "food|cook|market|grill",
+   "script": {
+    "title": "An Octopus Thinks With Its Arms 🐙",
+    "hook_text": "IT THINKS IN ARMS",
+    "question": "Which part would you want a second brain in?",
+    "lines": [
+     "This animal keeps most of its nerve cells in its arms.",
+     "Two-thirds of them. Not in the head. In there.",
+     "So when an arm slides over a rock, it is not just reaching. It is finding out.",
+     "The common octopus has about 500 million nerve cells to work with.",
+     "It also has three hearts.",
+     "Two for the gills, and a third for all the rest.",
+     "No wonder it is known for solving problems.",
+     "It does not have to think about its arms. They are doing the thinking."
+    ],
+    "goes_on": [
+     1,
+     5
+    ],
+    "shows": [
+     "moves its arms",
+     "moves its arms",
+     "slides or moves over a rock, coral or the sea floor",
+     "*",
+     "*",
+     "*",
+     "moves or explores",
+     "moves its arms"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "kangaroo-tail",
+   "title_seed": "A kangaroo has a fifth leg and most people never notice",
+   "footage": [
+    "kangaroo",
+    "kangaroo jumping",
+    "kangaroo joey"
+   ],
+   "facts": [
+    "When a kangaroo moves slowly it uses its tail like a fifth leg",
+    "The tail gives as much push as the front and hind legs together",
+    "Kangaroos usually hop at about 25 kilometres an hour and can reach 60",
+    "They can clear more than 8 metres in a single leap",
+    "They cannot hop backwards",
+    "A newborn joey is only about 2.5 centimetres long",
+    "It grows in the pouch for 120 to 400 days, depending on the species",
+    "A kangaroo that senses danger thumps the ground to warn the others"
+   ],
+   "sources": [
+    "https://www.discoverwildlife.com/mammals/kangaroo-facts"
+   ],
+   "script": {
+    "title": "Kangaroos Have a Fifth Leg and Nobody Told You 🦘",
+    "hook_text": "COUNT THE LEGS",
+    "question": "Did you count five?",
+    "lines": [
+     "Count this kangaroo's legs again. You missed one.",
+     "Look at the tail when it moves slowly.",
+     "It puts it on the ground and pushes.",
+     "That push is as strong as the front and hind legs together.",
+     "When it is in a hurry, it takes off.",
+     "More than eight metres in a single leap.",
+     "Sixty kilometres an hour, if it has to. But never backwards.",
+     "And the baby rides along in the pouch, for at least 120 days.",
+     "Then it slows down, and there it is again. The fifth leg."
+    ],
+    "goes_on": [
+     2,
+     3,
+     6
+    ],
+    "shows": [
+     "stands or moves with its body visible",
+     "the tail is visible, or it moves slowly",
+     "moves slowly, eats or stands with the tail on the ground",
+     "moves or stands",
+     "jumps or hops",
+     "jumps or hops",
+     "jumps or hops",
+     "a joey in the pouch or next to its mother",
+     "moves slowly, stands or eats"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "owl-eyes",
+   "title_seed": "An owl cannot move its eyes, so it moves everything else",
+   "footage": [
+    "owl",
+    "owl face",
+    "owl flying"
+   ],
+   "facts": [
+    "An owl's eyes are shaped like tubes and cannot move",
+    "It can turn its neck 270 degrees instead",
+    "Many owls have uneven ears, which help them tell where a sound comes from",
+    "A barn owl can eat up to 1,000 mice a year and swallows them whole",
+    "A northern hawk owl can spot a vole up to half a mile away",
+    "Not all owls hoot: barn owls hiss and eastern screech-owls whinny like horses",
+    "A group of owls is called a parliament"
+   ],
+   "sources": [
+    "https://www.audubon.org/news/11-fun-facts-about-owls"
+   ],
+   "not": "burrowing",
+   "script": {
+    "title": "This Owl Can't Move Its Eyes. At All. 🦉",
+    "hook_text": "EYES STUCK",
+    "question": "What would you do with a neck like that?",
+    "lines": [
+     "This owl cannot look at you sideways. It is not possible.",
+     "Its eyes are shaped like tubes, and they are stuck.",
+     "No rolling, no glancing. Straight ahead, forever.",
+     "So the neck does the work. It turns 270 degrees.",
+     "That is most of a full circle, without moving its feet.",
+     "And while it stares, it listens. Many owls have uneven ears.",
+     "That helps them tell where a sound comes from.",
+     "So when it turns its whole head to you, be flattered.",
+     "It cannot do it any other way."
+    ],
+    "goes_on": [
+     2,
+     4,
+     6
+    ],
+    "shows": [
+     "a clear view of the face",
+     "a clear view of the face or eyes",
+     "looks straight ahead",
+     "turns its head",
+     "turns its head or looks around",
+     "sits still and looks",
+     "looks around or turns its head",
+     "looks at the camera or turns its head",
+     "a clear view of the face"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "chameleon-colour",
+   "title_seed": "A chameleon does not change colour to hide",
+   "footage": [
+    "chameleon",
+    "chameleon eating",
+    "chameleon walking"
+   ],
+   "facts": [
+    "It is a misconception that chameleons change colour to match what is around them",
+    "Special cells in the layers of the skin let them change colour quickly",
+    "Brighter males are more dominant and more attractive to females",
+    "Each eye moves on its own, so a chameleon can look in two directions at once",
+    "Its tongue can stretch to about twice the length of its body",
+    "Large toes help it to hold on to branches"
+   ],
+   "sources": [
+    "https://www.livescience.com/51061-chameleon.html"
+   ],
+   "script": {
+    "title": "Chameleons Don't Change Colour to Hide 🦎",
+    "hook_text": "IT'S NOT HIDING",
+    "question": "Which colour would you show today?",
+    "lines": [
+     "This chameleon is not hiding from you.",
+     "Everybody thinks the colours are for blending in. That is a myth.",
+     "Special cells in its skin change the colour, and they do it fast.",
+     "And the brightest males are the bosses.",
+     "So it is less like camouflage, and more like shouting.",
+     "Each eye moves on its own. It can look at you and at lunch.",
+     "Lunch does not have a chance: the tongue is about twice as long as the body.",
+     "It holds on to the branch, and it waits.",
+     "Not hiding. Showing off."
+    ],
+    "goes_on": [
+     1,
+     2,
+     4,
+     6
+    ],
+    "shows": [
+     "*",
+     "*",
+     "a clear view of the skin or body",
+     "*",
+     "*",
+     "a clear view of the eye or head",
+     "eats, shoots its tongue or looks for food",
+     "holds on to or climbs a branch",
+     "*"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "goat-climb",
+   "title_seed": "Some goats look at a tree and see lunch",
+   "footage": [
+    "goat",
+    "goat climbing",
+    "baby goat"
+   ],
+   "facts": [
+    "In Morocco goats climb argan trees up to 30 feet high to eat the fruit",
+    "They may stay up in the trees for up to six hours",
+    "Kids are walking within minutes of birth",
+    "A goat's stomach has four parts",
+    "Food takes about 11 to 15 hours to pass through a goat",
+    "Goats see best at the edges of their view, not in the middle",
+    "People have kept goats for around 9,000 years"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/goats-animal-behavior-climbing-videos-spd",
+    "https://livescience.com/52540-goat-facts.html"
+   ],
+   "not": "ibex|chamois",
+   "script": {
+    "title": "In Morocco, Goats Really Do Grow on Trees 🐐",
+    "hook_text": "TREE GOATS",
+    "question": "What is the highest place you have climbed for food?",
+    "lines": [
+     "This goat looks at a tree and sees a restaurant.",
+     "In Morocco goats climb up to 30 feet, for the fruit on top.",
+     "And they stay for up to six hours. That is a long lunch.",
+     "The training starts early. A kid walks within minutes of being born.",
+     "The food goes into a stomach with four parts.",
+     "And it takes at least eleven hours to get through.",
+     "Its eyes see best at the edges, so it knows you are there.",
+     "People have kept goats for about 9,000 years.",
+     "And in all that time, nobody has managed to keep them on the ground."
+    ],
+    "goes_on": [
+     2,
+     5
+    ],
+    "shows": [
+     "stands near a tree or bush, eats leaves, or climbs",
+     "climbs, or stands on a rock, a tree or something high",
+     "climbs, stands high up, or eats",
+     "a young goat walks, runs or jumps",
+     "eats",
+     "eats or chews",
+     "looks at the camera, or a close view of the head",
+     "two or more goats, or a goat on a farm",
+     "climbs, jumps or stands on something"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "cat-nap",
+   "title_seed": "What a cat is really doing when it looks like it does nothing",
+   "footage": [
+    "cat",
+    "cat playing",
+    "kitten"
+   ],
+   "facts": [
+    "Cats sleep about 12 to 18 hours a day, and kittens and older cats usually need more",
+    "Cats have the same sleep stage in which people dream",
+    "Kneading starts when kittens nurse: it helps the milk flow",
+    "Why grown cats still knead is a mystery, but it is linked to feeling good",
+    "A cat's whiskers are roughly as wide as its body, which helps it judge if it fits through a gap",
+    "Tiny backward hooks on the tongue pull out loose fur",
+    "Cats can jump about five to six times their body length"
+   ],
+   "sources": [
+    "https://www.countryfile.com/pets/cat-facts"
+   ],
+   "script": {
+    "title": "What Your Cat Is Really Doing All Day 😺",
+    "hook_text": "BUSY SLEEPING",
+    "question": "How many hours does your cat sleep?",
+    "lines": [
+     "This cat is busy. It just does not look like it.",
+     "It sleeps 12 to 18 hours a day, and it has the kind of sleep people dream in.",
+     "When it kneads a blanket, it does what it did as a kitten.",
+     "Back then, kneading helped the milk come.",
+     "Those whiskers are about as wide as its body.",
+     "They tell it whether it will fit, before it gets stuck.",
+     "And the tongue is a brush, full of tiny hooks.",
+     "Then, out of nowhere, it can jump five times its own length.",
+     "And after that, of course, it is busy again."
+    ],
+    "goes_on": [
+     3,
+     5
+    ],
+    "shows": [
+     "lies, sleeps or sits",
+     "sleeps or lies",
+     "kneads, or lies on something soft",
+     "lies, or a kitten",
+     "a clear view of the face and whiskers",
+     "walks, squeezes through or sniffs something",
+     "licks itself",
+     "jumps, runs or plays",
+     "lies, sleeps or sits"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "duckling-line",
+   "title_seed": "Ducklings swim in a line because it is a free ride",
+   "footage": [
+    "duckling",
+    "ducklings swimming",
+    "duck family"
+   ],
+   "facts": [
+    "Researchers at the University of Strathclyde worked out in 2021 why ducklings swim in a row behind their mother",
+    "At one sweet spot behind her the waves push the duckling forward",
+    "From the third duckling on, the waves hardly slow the ducklings down",
+    "Each duckling passes the waves on to the one behind it"
+   ],
+   "sources": [
+    "https://www.strath.ac.uk/whystrathclyde/news/2021/ridingthewaveskeepsducksinarow/",
+    "https://strathprints.strath.ac.uk/id/eprint/78035"
+   ],
+   "script": {
+    "title": "Ducklings Swim in a Line for a Very Clever Reason 🦆",
+    "hook_text": "FREE RIDE",
+    "question": "Who do you swim behind?",
+    "lines": [
+     "These ducklings are cheating.",
+     "They swim in a line behind their mother, and it looks like good manners.",
+     "It is not manners. It is a free ride.",
+     "Researchers in Scotland worked out why in 2021.",
+     "Behind her there is one sweet spot, where her waves push the duckling forward.",
+     "It passes those waves on to the next one.",
+     "And from the third duckling on, the water hardly slows them down.",
+     "So nobody wants to leave the line.",
+     "Would you, if your mother made the waves carry you?"
+    ],
+    "goes_on": [
+     2,
+     5,
+     6
+    ],
+    "shows": [
+     "ducklings swim",
+     "ducklings swim behind or next to a grown duck",
+     "ducklings swim",
+     "ducklings swim",
+     "ducklings swim with a grown duck",
+     "two or more ducklings swim",
+     "ducklings swim",
+     "ducklings stay close together",
+     "ducklings swim"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "dog-shake",
+   "title_seed": "A wet dog's shake is better engineering than it looks",
+   "footage": [
+    "dog",
+    "dog water",
+    "dog shaking"
+   ],
+   "facts": [
+    "Researchers at Georgia Tech filmed 16 kinds of animals shaking off water, dogs included, with high-speed cameras",
+    "A furry animal can shake itself about 70 percent dry in a fraction of a second",
+    "The smaller the animal, the faster it has to shake",
+    "A mouse shakes about 27 times a second and a grizzly bear about four",
+    "Wet fur keeps in little warmth, so in cold weather drying off fast can be a matter of life and death",
+    "The findings were published in 2012"
+   ],
+   "sources": [
+    "https://earthsky.org/earth/how-fast-can-a-wet-dog-shake-dry/",
+    "https://www.nature.com/articles/nature.2012.11177"
+   ],
+   "not": "wolf|fox|prairie dog|seal",
+   "script": {
+    "title": "The Physics of a Wet Dog Is Better Than You Think 🐶",
+    "hook_text": "70% DRY, INSTANTLY",
+    "question": "How far from your wet dog do you stand?",
+    "lines": [
+     "This dog has a better dryer than you.",
+     "First, it gets as wet as it possibly can.",
+     "Wet fur hardly keeps you warm, so now the clock is running.",
+     "Researchers filmed 16 kinds of animals doing what comes next.",
+     "One shake, a fraction of a second, and most of the water is gone.",
+     "About 70 percent dry, just like that.",
+     "The smaller you are, the faster you have to shake.",
+     "A mouse does it 27 times a second. A grizzly bear only four.",
+     "And a dog? It does it right next to you."
+    ],
+    "goes_on": [
+     5,
+     7
+    ],
+    "shows": [
+     "shakes itself, or is wet or in water",
+     "is in water, or runs into it",
+     "is wet, or comes out of the water",
+     "swims, or is wet",
+     "shakes itself",
+     "shakes itself, or stands wet or dry",
+     "a small dog, or a dog that shakes or runs",
+     "*",
+     "shakes itself, or comes towards the camera"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "harbor-seal",
+   "title_seed": "The seal lying on the beach is resting from an extreme sport",
+   "footage": [
+    "seal",
+    "seal beach",
+    "seal swimming"
+   ],
+   "facts": [
+    "Harbor seals spend about half their time on land",
+    "They can dive to about 500 feet, and a dive to 1,460 feet has been recorded",
+    "They can stay under for up to 30 minutes, but the average dive lasts less than 3",
+    "They breathe out before a deep dive and live on the oxygen stored in their body",
+    "Pups can swim right away but often ride on their mother's back"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/animals/harbor-seal"
+   ],
+   "not": "sea lion|elephant seal|fur seal|monk|leopard|walrus|navy",
+   "script": {
+    "title": "This Seal Looks Lazy. It Is Recovering. 🦭",
+    "hook_text": "NOT LAZY",
+    "question": "Would you rather have the beach or the dive?",
+    "lines": [
+     "This seal is not lazy. It is on a break.",
+     "It spends about half of its time on land, doing exactly this.",
+     "The other half is the job.",
+     "A harbor seal can dive to about 500 feet.",
+     "It does not take a deep breath first. It breathes out.",
+     "And then it lives on the oxygen stored in its body.",
+     "Up to 30 minutes, although the average is under three.",
+     "The pups can swim right away, and often ride on their mother's back.",
+     "So let it lie there. It has earned the beach."
+    ],
+    "goes_on": [
+     2,
+     5,
+     6
+    ],
+    "shows": [
+     "lies or rests",
+     "lies or rests on land",
+     "swims or is in the water",
+     "swims or dives",
+     "its head above the water, or a close view of the face",
+     "swims",
+     "swims under water, or dives",
+     "a pup, or two seals together",
+     "lies or rests"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "lion-rest",
+   "title_seed": "The king of the savanna is mostly lying down",
+   "footage": [
+    "lion",
+    "lion cubs",
+    "lioness"
+   ],
+   "facts": [
+    "Lions can spend up to 21 of 24 hours resting",
+    "A roar can be heard up to 3 miles away",
+    "Each roar tells the others who is calling and whose land it is",
+    "Cubs weigh about 3 pounds at birth and stay hidden for 4 to 6 weeks",
+    "Females in a pride often have cubs around the same time, so the cubs have playmates",
+    "Males start to grow a mane at about 1 year"
+   ],
+   "sources": [
+    "https://animals.sandiegozoo.org/node/101"
+   ],
+   "not": "sea lion|mountain lion|tiger|leopard|statue",
+   "script": {
+    "title": "The King of the Savanna Has a Very Easy Schedule 🦁",
+    "hook_text": "21 HOURS OFF",
+    "question": "Would you take this job?",
+    "lines": [
+     "The king is at work. This is the work.",
+     "A lion can spend up to 21 of 24 hours resting.",
+     "The cubs did not get that message.",
+     "Lionesses often have them around the same time, so there is always somebody to play with.",
+     "At about one year old, the boys start growing a mane.",
+     "And then there is the voice.",
+     "One roar carries up to three miles.",
+     "It says who is calling, and whose land this is.",
+     "After that, the king goes back to work."
+    ],
+    "goes_on": [
+     3,
+     6,
+     7
+    ],
+    "shows": [
+     "lies or rests",
+     "lies, rests or sleeps",
+     "cubs play, run or walk",
+     "two or more cubs, or cubs with a lioness",
+     "a male lion with a mane",
+     "a male lion, roaring, yawning or with its mouth open or looking up",
+     "a male lion, or a lion that roars",
+     "a lion that stands, walks or looks out over the land",
+     "lies or rests"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "elephant-calf-trunk",
+   "title_seed": "A baby elephant has a trunk and no idea how to use it",
+   "footage": [
+    "baby elephant",
+    "elephant calf",
+    "elephant family"
+   ],
+   "facts": [
+    "An elephant calf is born after almost 22 months, the longest pregnancy of any land animal",
+    "It weighs about 100 kg at birth and can stand within hours",
+    "Aunts, sisters and older calves help the mother, called allomothers",
+    "When danger comes, adults form a circle with the young in the middle",
+    "Calves learn to use their trunk slowly and often trip over it at first",
+    "They stay close, touch the calf with their trunks and come when it calls"
+   ],
+   "sources": [
+    "content/stories.json (elephant-calf, elephant-aunts)"
+   ],
+   "not": "elephant seal",
+   "script": {
+    "title": "Baby Elephants Trip Over Their Own Trunk 🐘",
+    "hook_text": "WHAT IS THIS THING?",
+    "question": "What took you longest to learn?",
+    "lines": [
+     "This calf has a trunk, and no idea what to do with it.",
+     "It weighed about 100 kilos on the day it was born.",
+     "Its mother carried it for almost 22 months. No land animal waits longer.",
+     "It can stand within hours. The trunk takes a lot more time.",
+     "It is slow to learn, and it often trips over it.",
+     "But it is never alone with the problem.",
+     "Aunts, sisters and older calves all help the mother.",
+     "And if there is danger, the grown-ups make a circle, with the little ones inside.",
+     "So there is time to work out what this thing is for."
+    ],
+    "goes_on": [
+     4,
+     6
+    ],
+    "shows": [
+     "a young elephant moves its trunk, or its trunk is visible",
+     "a young elephant",
+     "a young elephant next to a grown one",
+     "a young elephant stands or walks",
+     "a young elephant walks, plays or uses its trunk",
+     "a young elephant with others",
+     "two or more elephants together",
+     "several elephants close together",
+     "a young elephant, its trunk visible"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "meerkat-watch",
+   "title_seed": "Meerkats teach their children to handle scorpions",
+   "footage": [
+    "meerkat",
+    "meerkats",
+    "meerkat pup"
+   ],
+   "facts": [
+    "Scientists from the University of Cambridge published in 2006 that wild meerkats teach their pups",
+    "Pups under 90 days old cannot find their own prey and beg for food",
+    "Older helpers bring them scorpions, a normal meerkat meal",
+    "Helpers kill the prey or remove the sting for the youngest pups",
+    "As the begging calls get older, helpers hand over more and more live prey",
+    "Helpers watch the pup, nudge the prey back to it and fetch it if it escapes"
+   ],
+   "sources": [
+    "content/stories.json (meerkat-school)"
+   ],
+   "script": {
+    "title": "Meerkats Teach Their Pups to Handle Scorpions",
+    "hook_text": "SCORPION SCHOOL",
+    "question": "Who taught you the most dangerous thing you can do?",
+    "lines": [
+     "Meerkat pups learn to eat scorpions. In steps.",
+     "A small pup cannot find its own food, so it begs.",
+     "And the older ones bring it a scorpion.",
+     "For the youngest, the sting comes off first.",
+     "As the pups get older, their begging sounds different.",
+     "That is the sign. Now the helpers hand over more live ones.",
+     "They stay and watch. If lunch runs away, they bring it back.",
+     "Scientists published it in 2006: wild animals, really teaching.",
+     "So the one standing there is not just looking around. School is on."
+    ],
+    "goes_on": [
+     2,
+     3,
+     5
+    ],
+    "shows": [
+     "*",
+     "a young meerkat, or meerkats together",
+     "digs, eats or carries something",
+     "eats, or holds something",
+     "two or more meerkats together",
+     "two or more meerkats together",
+     "stands and watches, or looks around",
+     "*",
+     "stands upright or looks around"
+    ]
+   }
+  },
+  {
+   "kind": "seen",
+   "id": "orangutan-school",
+   "title_seed": "A young orangutan stays in school for years",
+   "footage": [
+    "orangutan",
+    "orangutan baby",
+    "orangutan tree"
+   ],
+   "facts": [
+    "Orangutans live in the rainforests of Borneo and Sumatra",
+    "A baby clings to its mother day and night for years",
+    "It stays with her for about seven or eight years, longer than any other animal except humans",
+    "She teaches it which fruits are safe and where to find them through the seasons",
+    "Every night she builds a new nest of branches in the trees",
+    "Because of this, orangutan mothers have a baby only about every eight years"
+   ],
+   "sources": [
+    "content/stories.json (orangutan-mother)"
+   ],
+   "not": "gorilla|chimp",
+   "script": {
+    "title": "This Baby Stays With Its Mother for Eight Years 🧡",
+    "hook_text": "8 YEARS TOGETHER",
+    "question": "How long did you stay with your parents?",
+    "lines": [
+     "This baby is holding on, and it will not let go for years.",
+     "Seven or eight years with its mother. Only humans stay longer.",
+     "There is a lot to learn up here.",
+     "Which fruit is safe, and where it grows in each season.",
+     "And every night she builds a new bed, out of branches, in the trees.",
+     "She does it all with someone hanging on to her.",
+     "That is why she has a baby only about every eight years.",
+     "One child at a time. All of her attention.",
+     "No wonder it is holding on."
+    ],
+    "goes_on": [
+     3,
+     5
+    ],
+    "shows": [
+     "a baby holds on to its mother, or sits with her",
+     "a baby with its mother",
+     "climbs, or is in a tree",
+     "eats, or holds food",
+     "in a tree or among branches",
+     "a mother with a baby",
+     "a mother with a baby, or a grown orangutan",
+     "a baby with its mother",
+     "a baby with its mother"
+    ]
+   }
+  }
+ ]
+}
