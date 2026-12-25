@@ -32,6 +32,8 @@ Script format (plain text; everything except the lines is optional):
 
 A [footage phrase] at the end of a line picks the clips for it. Without one, the animal named in the line (or
 the `animal:` header, or the previous line's) is used. Long paragraphs are split into one sentence per scene.
+AI pictures made by our own free model: `scenes: auto` (only where no real clip fits), `scenes: all`, or
+[scene: what the picture shows] after a line, plus a `character:` header with the animal's looks (src/scenes.py).
 A .json file in the pipeline's own format is accepted too.
 """
 from __future__ import annotations
@@ -47,7 +49,7 @@ from src.common import CONFIG, ROOT, WORK, save_json, slugify
 from src.script import made_before
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
-           "type", "thumbnail", "footage", "teaser"}
+           "type", "thumbnail", "footage", "teaser", "scenes", "character", "motion"}
 FOOTAGE_TAG = re.compile(r"\s*[\[{]\s*(?:footage\s*:\s*)?([^\]}]+?)\s*[\]}]\s*$", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 ANIMALS = sorted({
@@ -126,6 +128,9 @@ def parse_script(text: str, long: bool = False) -> dict:
         line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line)        # bullets / numbering
         tag = FOOTAGE_TAG.search(line)
         query = tag.group(1).strip() if tag else None
+        scene = None
+        if query and query.lower().startswith("scene:"):               # an AI picture made for this line (src/scenes.py)
+            scene, query = query[6:].strip(), None
         if tag:
             line = line[:tag.start()].strip()
         for k, sent in enumerate(_scenes(line, short)):
@@ -137,7 +142,7 @@ def parse_script(text: str, long: bool = False) -> dict:
             q = query if k == 0 and query else last_animal             # a [tag] is for its own line only
             if not _animal_in(q) and last_animal != "wildlife":
                 q = f"{last_animal.split()[-1]} {q}"                   # "[train station]" -> "dog train station"
-            chapters[-1]["lines"].append({"text": sent, "footage": q})
+            chapters[-1]["lines"].append({"text": sent, "footage": q, **({"scene": scene} if scene else {})})
     chapters = [c for c in chapters if c["lines"]]
     if not chapters:
         raise ValueError("the script has no lines to narrate")
@@ -155,6 +160,9 @@ def parse_script(text: str, long: bool = False) -> dict:
         "hashtags": [h if h.startswith("#") else f"#{h}" for h in re.split(r"[,\s]+", meta.get("hashtags", "")) if h],
         "question": meta.get("question") or None,
         "teaser": meta.get("teaser") or None,
+        "scenes": (meta.get("scenes") or "").lower() or None,    # auto | all | off (src/scenes.py)
+        "character": meta.get("character") or None,
+        "motion": (meta.get("motion") or "").lower() or None,    # on = our own scenes really move (slow, src/motion.py)
         "description": meta.get("description") or "",
         "footage_seed": list(dict.fromkeys([seed_animal, *(x["footage"] for x in all_lines)]))[:4],
     }
@@ -277,7 +285,11 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None, inst
         print(f"   {x['text']}  [{x['footage']}]")
     if script["type"] != "long":
         from src.match import align
-        align(script)
+        from src.scenes import MAX_NEW, paint, ready
+        # every line gets a picture: no clips to watch
+        if not (script.get("scenes") == "all" and ready() and len(script["lines"]) <= MAX_NEW):
+            align(script)
+        paint(script, WORK / script["slug"])
     res = render_long(script) if script["type"] == "long" else render_short(script)
     print(f"[studio] rendered {res['video']} ({res['duration']:.1f}s)")
     save_json(Path(res["video"]).with_suffix(".json"), script)
@@ -301,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--long", action="store_true", help="16:9 long video instead of a Short")
     ap.add_argument("--mood", choices=["emotional", "playful", "tense", "epic"])
     ap.add_argument("--voice")
+    ap.add_argument("--scenes", choices=["auto", "all", "off"], help="AI pictures by our own model (src/scenes.py)")
     ap.add_argument("--upload", action="store_true", help="upload to Wild Pact after rendering")
     ap.add_argument("--publish-at", help="ISO time (UTC) to release, e.g. 2026-12-24T21:00:00Z")
     ap.add_argument("--instead-of", help="id of the faulty video of this same script that this one replaces")
@@ -312,6 +325,11 @@ def main(argv: list[str] | None = None) -> int:
     script = parse_script(text, long=a.long)
     if a.mood:
         script["mood"] = a.mood
+    if a.scenes:
+        script["scenes"] = a.scenes
+        if a.scenes == "off":
+            for x in script.get("lines", []):
+                x.pop("scene", None)
     if a.voice:
         script["voice"] = a.voice
     issues = problems(script)

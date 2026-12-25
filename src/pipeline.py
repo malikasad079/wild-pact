@@ -222,6 +222,8 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
     if not dry and not replacing and (why := held_back(script)):
         raise NoFootage(f"held back earlier: {why}")            # the same clips would only be rendered and refused again
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
+    from src.scenes import fill
+    fill(script)                        # our own scenes for lines no clip shows; a line without one is left out
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
                                              for x in script["lines"]))

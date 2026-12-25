@@ -63,7 +63,7 @@ concurrency:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 75     # two Shorts, ~8-14 min each (clips are watched first)
+    timeout-minutes: 140    # two Shorts, ~8-14 min each, + up to 60 for a scene of our own (src/motion.py)
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}

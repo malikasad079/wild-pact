@@ -108,14 +108,16 @@ def _too_dark(shot: Path) -> bool:
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
                 shot_len: float, workdir: Path, gap: float = 0.10,
                 chosen: list[list[dict]] | None = None,
-                moments: list[dict | None] | None = None, grade: str = GRADE) -> tuple[list[Path], list[Path], list[dict]]:
+                moments: list[dict | None] | None = None, grade: str = GRADE,
+                pictures: list[str | None] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
-    `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py)."""
+    `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py).
+    `pictures`: an AI picture made for the line (src/scenes.py), shown with a slow camera move."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
     shot_queries: list[str] = []
-    n, clock = 0, 0.0
+    n, clock, move = 0, 0.0, 0
 
     def frames(sec: float) -> int:
         """Exact frame count up to the shot's end on the video's clock, so cuts never drift away from the voice."""
@@ -127,6 +129,22 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
+        if pictures and pictures[idx]:
+            from src.illustrate import animate
+            again = idx and pictures[idx - 1] == pictures[idx]
+            move = move + 1 if again else idx                  # push in, pull out, pans: never the same move twice
+            out, a = workdir / f"shot{n:03d}.mp4", workdir / f"amb{n:03d}.wav"
+            if str(pictures[idx]).endswith(".mp4"):
+                from src.motion import play
+                play(Path(pictures[idx]), span, w, h, out, frames(span))
+            else:
+                animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
+            _silence(span, a)
+            shots.append(out)
+            ambi.append(a)
+            shot_queries.append("")                            # nothing for the framing report to check
+            n += 1
+            continue
         moment = moments[idx] if moments else None
         path = download(moment["clip"]) if moment else None
         began, moment_mark = clock, 0.0
@@ -640,6 +658,8 @@ def story_tag(script: dict) -> tuple[str, str] | None:
             big = series[script["kind"]] + (f" #{script['episode']}" if script.get("episode") else "")
         if script.get("visual") == "illustrated":
             return big, "AI-generated visuals"
+        if script.get("ai_scenes"):
+            return big, "AI-generated visuals" if script["ai_scenes"] == "all" else "Some scenes are AI-generated"
         return big, "Illustrative footage" if script.get("illustrative") else ""
     return None
 
@@ -723,7 +743,8 @@ def render_short(script: dict) -> dict:
         shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], w, h,
                                            script.get("shot_len", 1.8) * look["pace"], work, gap=0.06,
                                            grade=looks.GRADES[look["grade"]],
-                                           moments=[x.get("moment") for x in script["lines"]])
+                                           moments=[x.get("moment") for x in script["lines"]],
+                                           pictures=[x.get("picture") for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),

@@ -100,6 +100,18 @@
     "long": "True Animal Stories (Full Episodes)",
     "funny": "Funny Animals 😂"
   },
+  "scenes": {
+    "_note": "Our own picture model (src/scenes.py), used by Studio scripts only. mode: off = only where a script asks for it, auto = lines no real clip fits, all = every line.",
+    "mode": "off",
+    "width": 576,
+    "height": 1024,
+    "steps": 4,
+    "maxPictures": 5,
+    "maxMoving": 2,
+    "perStory": 0,
+    "_perStoryNote": "Daily story Shorts: at most this many lines that no real clip shows get a moving scene of our own (0 = off, such lines are left out). weeklyMinutes stops the drawing for the rest of the week.",
+    "weeklyMinutes": 180
+  },
   "storySource": "clips",
   "_storySourceNote": "clips = the daily story Short is written from what the animal does in our clips (src/seen.py, content/animals.json). bank = the old way: famous stories from content/stories.json, clips searched afterwards.",
   "storyVisual": "footage",

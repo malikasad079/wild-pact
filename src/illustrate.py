@@ -127,9 +127,9 @@ MOVES = [
 ]
 
 
-def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int) -> None:
+def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int, frames: int = 0) -> None:
     """Ken Burns camera move on a still: upscale 2x first so the motion is smooth, not jittery."""
-    frames = max(2, int(round(dur * 30)))
+    frames = frames or max(2, int(round(dur * 30)))
     z, x, y = (s.format(n=frames) for s in MOVES[move % len(MOVES)])
     vf = (f"scale={w * 2}:{h * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w * 2}:{h * 2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,"
