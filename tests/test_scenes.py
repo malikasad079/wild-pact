@@ -146,7 +146,7 @@ def test_failed_scene_takes_its_line_and_what_follows_from_it(monkeypatch, tmp_p
     monkeypatch.setattr(scenes, "install", lambda: False)
     s = {"slug": "s", "lines": [{"text": "one", "moment": {}}, {"text": "two", "scene": "x"},
                                 {"text": "so three", "goes_on": True, "moment": {}}, {"text": "four", "moment": {}}]}
-    scenes.fill(s, tmp_path)
+    scenes.fill(s)
     assert [x["text"] for x in s["lines"]] == ["one", "four"]
 
 

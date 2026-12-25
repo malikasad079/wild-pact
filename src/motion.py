@@ -5,7 +5,9 @@ runner: 30 minutes for one clip, so a daily story gets one at most. The clip is 
 """
 from __future__ import annotations
 
+import hashlib
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -31,6 +33,11 @@ def ready(home: Path) -> bool:
 def film(picture: Path, what: str, out: Path, seed: int, home: Path, exe: Path) -> Path | None:
     """The picture as the first frame of a short clip. None when it failed."""
     f, raw = files(home), out.with_suffix(".avi")
+    kept = home / "pictures" / f"{hashlib.sha1(picture.read_bytes() + what.encode()).hexdigest()[:20]}.mp4"
+    if kept.exists():                                        # a retry of the same video, never another one
+        shutil.copy(kept, out)
+        print(f"[motion] {out.name} was made before")
+        return out
     cmd = [str(exe), "-M", "vid_gen", "--diffusion-model", str(f["model"]), "--t5xxl", str(f["text"]), "--tae", str(f["vae"]),
            "-i", str(picture), "-p", f"{what.rstrip('. ')}. Realistic wildlife documentary footage, slow natural movement, "
            "steady telephoto camera", "--sampling-method", "lcm", "--steps", "3", "--cfg-scale", "1",
@@ -47,6 +54,8 @@ def film(picture: Path, what: str, out: Path, seed: int, home: Path, exe: Path) 
         return None
     same_light(raw, picture, out)
     raw.unlink(missing_ok=True)
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(out, kept)
     print(f"[motion] {out.name} in {time.time() - began:.0f} s: {what[:80]}")
     return out
 

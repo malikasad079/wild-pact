@@ -42,6 +42,7 @@ def test_a_scene_with_a_mistake_or_unchecked_is_not_shown(monkeypatch, tmp_path)
 
 def test_daily_story_shows_only_checked_moving_scenes(monkeypatch, tmp_path):
     monkeypatch.setattr(scenes, "_drew", [])
+    monkeypatch.setattr(scenes, "WORK", tmp_path)
     monkeypatch.setattr(scenes, "install", lambda: True)
     monkeypatch.setattr(scenes, "ready", lambda *a: True)
     monkeypatch.setattr(scenes, "draw", lambda text, out, seed: out)
@@ -49,6 +50,6 @@ def test_daily_story_shows_only_checked_moving_scenes(monkeypatch, tmp_path):
     for real, texts in ((True, ["one", "two"]), (False, ["one"])):
         monkeypatch.setattr(motion, "looks_real", lambda *a, real=real: real)
         s = {"slug": "s", "footage_seed": ["goat"], "lines": [{"text": "one", "moment": {"score": 9}}, {"text": "two", "scene": "A goat climbs"}]}
-        scenes.fill(s, tmp_path)
+        scenes.fill(s)
         assert [x["text"] for x in s["lines"]] == texts and bool(s.get("synthetic")) is real
     assert scenes.per_story() == 0                     # one story a run

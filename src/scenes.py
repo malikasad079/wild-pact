@@ -3,7 +3,7 @@
     scenes: auto      only lines no real clip fits get an AI picture (header of a Studio script)
     scenes: all       every line gets one
     [scene: ...]      after a line: exactly this picture, whatever `scenes` says
-    motion: on        the first two pictures become moving clips (src/motion.py), the others get a slow camera move
+    motion: on        two pictures, the animal's first, become moving clips (src/motion.py), the others get a slow camera move
     character: ...    how the animal looks, repeated in every picture so it stays the same animal
 
 FLUX.2 klein 4B (Apache 2.0, commercial use allowed) draws the picture through stable-diffusion.cpp on plain CPU cores;
@@ -12,8 +12,8 @@ the lines are shown with real clips, as before. A video with even one AI picture
 altered-content label and says so on screen and in the description.
 
 Careful with GitHub: its runners are meant for software work, so drawing is limited on purpose. At most `maxPictures` a
-video, only when somebody starts a Studio run (never on a schedule), and studio.yml stops drawing after `weeklyMinutes`
-of Studio runs in 7 days. A picture that was drawn once is kept and not drawn again.
+Studio video and `perStory` a daily story. Both stop drawing after `weeklyMinutes` in 7 days (studio.yml counts its own
+runs, the daily Shorts count in data/scenes.json). A picture that was drawn once is kept and not drawn again.
 """
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ import time
 import zlib
 from pathlib import Path
 
-from src.common import CONFIG, DATA, ROOT, load_json, save_json
-from src.illustrate import STYLE
 from src import motion
+from src.common import CONFIG, DATA, ROOT, WORK, load_json, save_json
+from src.illustrate import STYLE
 
 SET = CONFIG.get("scenes", {})
 WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)), int(SET.get("steps", 4))
@@ -152,6 +152,9 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
         print("[scenes] the models are not installed here: real clips are used")
         return 0
     describe(script, chosen)
+    texts = list(dict.fromkeys(prompt(script, x["scene"]) for x in chosen))[:MAX_NEW]
+    # Studio: the animal moves first, people in the background can stay a picture. Daily: only moving scenes are shown.
+    films = set(texts if daily else sorted(texts, key=lambda t: t.endswith(PLAIN))[:MAX_MOVING]) if moving else set()
     made: dict[str, Path | None] = {}
     began = time.time()
     work.mkdir(parents=True, exist_ok=True)
@@ -160,8 +163,9 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
         if text not in made:
             if len(made) >= MAX_NEW:
                 continue
-            made[text] = picture = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
-            if picture and moving and (daily or sum(1 for p in made.values() if p and p.suffix == ".mp4") < MAX_MOVING):                       # daily: only a scene that moves and was checked is shown
+            made[text] = picture = draw(text, work / f"scene{len(made):02d}.png",
+                                                zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
+            if picture and text in films:
                 clip = motion.film(picture, x["scene"], picture.with_suffix(".mp4"), zlib.crc32(text.encode()) % 10 ** 6,
                                    home(), _files()["exe"])
                 if daily and (not clip or not motion.looks_real(clip, script["footage_seed"][0], x["scene"])):
@@ -212,14 +216,14 @@ def install() -> bool:
     return ready(True)
 
 
-def fill(script: dict, work: Path) -> None:
+def fill(script: dict) -> None:
     """Daily story: draw the scenes it asks for. A line whose scene failed is left out, with the lines that need it."""
     if not any(x.get("scene") for x in script.get("lines") or []):
         return
     try:
         if install():
             _drew.append(script["slug"])
-            paint(script, work, daily=True)
+            paint(script, WORK / script["slug"], daily=True)
     except Exception as exc:  # noqa: BLE001  (our own scenes must never cost us the daily video)
         print(f"[scenes] skipped: {str(exc)[:200]}")
     kept, lost = [], False
