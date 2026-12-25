@@ -230,3 +230,18 @@ def test_long_captions_leave_no_lone_last_word(tmp_path):
     captions_ass([Line(text, tmp_path, 4.0, words)], [0.0], 1920, 1080, tmp_path / "c.ass", short=False)
     caps = [l.split(",,0,0,0,,")[1] for l in (tmp_path / "c.ass").read_text().splitlines() if l.startswith("Dialogue")]
     assert caps == ["One two three four", "five six seven.", "Yes it is."]
+
+
+def test_a_long_video_only_tells_stories_nobody_heard(monkeypatch, tmp_path):
+    from src import story
+    bank = [{"id": i, "kind": k, "facts": ["f"], "footage": ["dog"]} for i, k in
+            (("short", "true"), ("long", "true"), ("planned", "true"), ("salmon", "journey"), ("new", "true"))]
+    ideas = [{**bank[0], "id": "no-source"}, {**bank[0], "id": "sourced", "sources": ["https://example.org"]}]
+    used = [{"type": "short", "topic": "short"}, {"type": "long", "stories": ["long"]}] + [{"type": "short", "topic": None}] * 90
+    longform.save_json(tmp_path / "plan.json", {"script": {"stories": ["planned"]}})
+    files = {longform.USED: used, story.FRESH: ideas, tmp_path / "plan.json": {"script": {"stories": ["planned"]}}}
+    monkeypatch.setattr(longform, "load_json", lambda p, d: files.get(p, d))
+    monkeypatch.setattr(longform, "plans", lambda: [tmp_path / "plan.json"])
+    monkeypatch.setattr(story, "_bank", lambda: {"stories": bank})
+    ids = [s["id"] for s in longform.new_stories()]
+    assert set(ids) == {"new", "sourced", "salmon"} and ids[-1] == "salmon"

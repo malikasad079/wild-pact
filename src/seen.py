@@ -60,10 +60,12 @@ def pick_animal(animal_id: str | None = None, skip: set[str] = frozenset()) -> d
 
 
 def _watched(animal: dict) -> int:
-    """Clips of this animal that were watched on an earlier day (data/clip_actions.json)."""
+    """Clips of this animal that were watched on an earlier day (data/clip_actions.json) and are not in a video yet."""
+    from src.footage import _seen
+    shown = _seen()
     noun = re.compile(rf"\b{re.escape(animal['footage'][0].split()[-1])}", re.I)
     return sum(any(noun.search(m["action"]) and fits({"not": animal.get("not")}, m["action"]) for m in c.get("moments", []))
-               for c in load_json(match.SEEN_ACTIONS, {}).values())
+               for cid, c in load_json(match.SEEN_ACTIONS, {}).items() if cid not in shown)
 
 
 def fits(animal: dict, text: str) -> bool:

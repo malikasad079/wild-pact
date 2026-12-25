@@ -306,10 +306,9 @@ def test_sheet_can_show_only_one_moment(tmp_path):
 def test_the_clip_that_shows_the_story_comes_first():
     """The snow monkeys of 24 Dec 2026 never got into their bath."""
     bath = "Japanese macaque, snow monkey, hot-spring, onsen, bathing"
-    rows = [("macaque", "macaque, tree", False), ("macaque hot spring", bath, True), ("macaque hot spring", "macaque, rock", False)]
+    rows = [("macaque", "macaque, tree"), ("macaque hot spring", bath), ("macaque hot spring", "macaque, rock")]
     best = min(rows, key=lambda r: match.clip_rank(*r, True))
     assert best[1] == bath
-    assert match.clip_rank("macaque", "macaque, tree", False, True) < match.clip_rank("macaque", "macaque, tree", True, True)
 
 
 def test_a_macaque_story_never_searches_for_any_monkey():

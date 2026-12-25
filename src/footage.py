@@ -25,7 +25,7 @@ CLIPS.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "WildPactBot/1.0 (https://github.com/malikasad079/wild-pact; low-volume, 1 video/day)"}
 MAX_BYTES = 80 * 1024 * 1024
 MAX_SECONDS = 120               # a clip that trickles in would hold up the whole video
-REUSE_DAYS = 60
+again_for: set[str] = set()      # clips of the faulty video that this run makes again (pipeline --replace)
 
 
 def _get_json(url: str, headers: dict | None = None) -> dict:
@@ -35,13 +35,13 @@ def _get_json(url: str, headers: dict | None = None) -> dict:
 
 
 def _seen() -> dict:
-    data = load_json(SEEN, {})
-    cutoff = time.time() - REUSE_DAYS * 86400
-    return {k: v for k, v in data.items() if v > cutoff}
+    """Every clip that was in one of our videos, or was refused for one. Kept for good: a clip is never shown in a second
+    video (Asad, 25 Dec 2026), only in the remake of a video that had a problem."""
+    return {k: v for k, v in load_json(SEEN, {}).items() if k not in again_for}
 
 
 def mark_used(clip_ids: list[str]) -> None:
-    data = _seen()
+    data = load_json(SEEN, {})
     for cid in clip_ids:
         data[cid] = time.time()
     save_json(SEEN, data)
@@ -197,28 +197,26 @@ def relevant(clip: dict, query: str) -> bool:
 
 def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | None = None) -> list[dict]:
     """Up to `need` unused clips for a query; falls back to broader words (animal name only)."""
-    seen, exclude, again = _seen(), exclude or set(), []
+    exclude = (exclude or set()) | set(_seen())
     queries = [query]
     first = query.split()[0]
     if first != query:
         queries.append(first)
     for q in queries:
-        found = search_pexels(q, portrait) + search_pixabay(q, portrait)
-        if not found:
-            found = search_commons(q, portrait)
-        found = [c for c in found if c["id"] not in exclude and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
+        found: list[dict] = []
+        for search in (lambda: search_pexels(q, portrait) + search_pixabay(q, portrait), lambda: search_commons(q, portrait)):
+            found = [c for c in search() if c["id"] not in exclude and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
+            if found:                 # Wikimedia Commons only when the others have nothing new
+                break
         random.shuffle(found)
         # prefer clips already in the right orientation and at least 720p
         # best match first ("border collie" before just "collie"), then the right orientation
         words = [w.rstrip("s") for w in q.lower().split()]
         found.sort(key=lambda c: (-sum(w in c.get("text", "").lower() for w in words),
                                   (c["h"] > c["w"]) != portrait, min(c["w"], c["h"]) < 720))
-        new = [c for c in found if c["id"] not in seen]
-        again += [c for c in found if c["id"] in seen]
-        if new:                       # too few new clips: the right animal shown before beats a wrong animal
-            again.sort(key=lambda c: seen[c["id"]])
-            return (new + again)[:need]
-    return sorted(again, key=lambda c: seen[c["id"]])[:need]
+        if found:
+            return found[:need]
+    return []                         # callers tell about another animal
 
 
 def download(clip: dict) -> Path | None:
