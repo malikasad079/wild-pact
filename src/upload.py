@@ -246,26 +246,30 @@ def video_status(video_id: str) -> str:
     return items[0]["status"]["uploadStatus"] if items else "missing"
 
 
-def scheduled_for(video_id: str) -> datetime:
-    """When a private, scheduled video goes public. Raises for any other video: only those may be replaced."""
+def scheduled_for(video_id: str) -> datetime | None:
+    """When a private, scheduled video goes public; None for a public one, whose replacement needs a slot of its own.
+    Raises for any other video: only those two may be replaced."""
     items = client().videos().list(part="status", id=video_id).execute().get("items", [])
+    if items and items[0]["status"].get("privacyStatus") == "public":
+        return None
     at = items[0]["status"].get("publishAt") if items else None
     if not at or items[0]["status"].get("privacyStatus") != "private":
-        raise RuntimeError(f"{video_id} is not a scheduled video, nothing is replaced")
+        raise RuntimeError(f"{video_id} is neither scheduled nor public, nothing is replaced")
     return datetime.fromisoformat(at.replace("Z", "+00:00"))
 
 
-def hold_back(video_id: str) -> None:
+def hold_back(video_id: str, public_too: bool = False) -> None:
     """Cancel a scheduled video's publishing: it stays on the channel as private, nothing is deleted.
 
     YouTube keeps the old schedule when a private video is only saved as private again (25 Dec 2026), so it is unlisted
-    for a moment, which drops the schedule, and then private."""
+    for a moment, which drops the schedule, and then private. A public video is only taken off the channel with
+    `public_too`, which is for the owner's decision to replace it: its views stay with the hidden video."""
     import time
     yt = client()
 
     def status() -> dict:
         return yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
-    if status().get("privacyStatus") == "public":
+    if status().get("privacyStatus") == "public" and not public_too:
         raise RuntimeError(f"{video_id} is already public, left as it is")
     try:
         if status().get("publishAt"):
