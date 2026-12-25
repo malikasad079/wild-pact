@@ -282,6 +282,7 @@ def main() -> int:
     ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     ap.add_argument("--story", help="story id from content/stories.json")
+    ap.add_argument("--replace", help="id of a scheduled Short: upload a new one for its slot, then keep the old one private")
     ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
     if a.short or a.long or a.funny:
@@ -289,6 +290,14 @@ def main() -> int:
         try:
             if a.funny:
                 return do_funny(a.dry_run, a.force, a.seed)
+            if a.short and a.replace and not a.dry_run:
+                from src.upload import hold_back, scheduled_for
+                done = do_short(False, a.topic, True, a.story, a.classic, slot=scheduled_for(a.replace))
+                try:
+                    hold_back(a.replace)            # only after the new one is safely uploaded
+                except Exception as exc:  # noqa: BLE001  (the new one is up: its story must still be saved as used)
+                    print(f"::error::the old Short is still scheduled as well: {str(exc)[:200]}")
+                return done
             return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:
             if not a.dry_run and not a.long:   # long videos clean up themselves, only after YouTube confirms

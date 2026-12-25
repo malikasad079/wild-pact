@@ -148,3 +148,17 @@ def test_lessons_from_public_hits_reach_the_writer():
     lessons = weekly.load_json(weekly.ROOT / "content" / "viral_lessons.json", {})["lessons"]
     assert weekly.script_tips(lessons) == lessons and not text_problems(" ".join(lessons))
     assert lessons[0] in insights_brief()
+
+
+def test_a_short_never_opens_on_a_landscape(monkeypatch):
+    """Snow monkeys, 24 Dec 2026: the first line got a snowy forest without a monkey."""
+    from src import match
+    assert _opening(monkeypatch, 200, [None] * 5, "snow") < 0.5 < _opening(monkeypatch, 200, [None] * 5, "snow monkey")
+    def shot(i, query): return {"id": i, "clip": {"id": i, "query": query}, "start": 0.0, "end": 5.0, "energy": "slow", "action": i}
+    shots = [shot("S1", "snow"), shot("S2", "macaque"), shot("S3", "macaque")]
+    lines = [{"text": f"line {n}", "footage": "snow monkey"} for n in range(3)]
+    monkeypatch.setattr(match, "generate_json", lambda *a, **k: (
+        {"lines": [{"line": 1, "shot": "S1", "score": 8}, {"line": 2, "shot": "S1", "score": 8}, {"line": 3, "shot": "S2", "score": 8}]}, ""))
+    match.assign(lines, shots)
+    assert "moment" not in lines[0] and lines[0]["footage"] == "snow monkey"
+    assert lines[1]["moment"]["clip"]["id"] == "S1"                            # further on a landscape is fine
