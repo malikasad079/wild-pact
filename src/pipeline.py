@@ -41,6 +41,20 @@ def next_short_slot() -> datetime:
     return _slot(1, sch["shortPublishUtc"])
 
 
+def free_short_slot() -> datetime:
+    """The first story slot without a Short, for the new version of a public video. That day's own run then finds the
+    slot taken and makes nothing, so a remake costs no extra video."""
+    from src.upload import published_since
+    taken = [datetime.fromisoformat(v["when"].replace("Z", "+00:00")) for v in published_since(24 * 8, 180)]
+    sch, now = CONFIG["schedule"], datetime.now(timezone.utc)
+    for ahead in range(7):
+        friday = (now + timedelta(days=ahead)).strftime("%A") == "Friday"
+        slot = _slot(ahead, sch["fridayShortPublishUtc" if friday else "shortPublishUtc"])
+        if slot - now > timedelta(minutes=45) and all(abs(t - slot) > timedelta(hours=3) for t in taken):
+            return slot
+    raise RuntimeError("every story slot of the next week is taken")
+
+
 def next_long_slot() -> datetime:
     sch = CONFIG["schedule"]
     for ahead in range(0, 8):
@@ -341,7 +355,7 @@ def main() -> int:
     ap.add_argument("--topic", help="kind|topic|footage,words[|format] for a hand-picked Short")
     ap.add_argument("--force", action="store_true", help="skip the once-a-day guard")
     ap.add_argument("--story", help="story id from content/stories.json")
-    ap.add_argument("--replace", help="id of a scheduled Short: upload a new one for its slot, then keep the old one private")
+    ap.add_argument("--replace", help="id of a scheduled or public Short with a problem: upload a new one, then make the old one private")
     ap.add_argument("--hold", help="id of a scheduled video that must not go public (it stays private); makes nothing")
     ap.add_argument("--classic", action="store_true", help="old fact-style Short instead of a story")
     a = ap.parse_args()
@@ -358,11 +372,12 @@ def main() -> int:
                 from src.upload import hold_back, scheduled_for
                 global replacing
                 replacing = a.replace
-                done = do_short(False, a.topic, True, a.story, a.classic, slot=scheduled_for(a.replace))
+                at = scheduled_for(a.replace)
+                done = do_short(False, a.topic, True, a.story, a.classic, slot=at or free_short_slot())
                 try:
-                    hold_back(a.replace)            # only after the new one is safely uploaded
+                    hold_back(a.replace, public_too=at is None)            # only after the new one is safely uploaded
                 except Exception as exc:  # noqa: BLE001  (the new one is up: its story must still be saved as used)
-                    print(f"::error::the old Short is still scheduled as well: {str(exc)[:200]}")
+                    print(f"::error::the old Short is still public or scheduled as well: {str(exc)[:200]}")
                 return done
             return do_short(a.dry_run, a.topic, a.force, a.story, a.classic) if a.short else do_long(a.dry_run, a.theme)
         finally:

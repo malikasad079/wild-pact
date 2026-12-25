@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       replace:
-        description: "Optional id of a scheduled Short to replace (it stays on the channel as private)"
+        description: "Optional id of a scheduled or public Short with a problem: makes it again, the old one becomes private"
         type: string
         default: ""
       hold:
