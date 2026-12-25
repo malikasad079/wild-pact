@@ -25,7 +25,7 @@ import time
 import zlib
 from pathlib import Path
 
-from src.common import CONFIG
+from src.common import CONFIG, DATA, ROOT, load_json, save_json
 from src.illustrate import STYLE
 
 SET = CONFIG.get("scenes", {})
@@ -33,6 +33,7 @@ WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)),
 MAX_NEW = int(SET.get("maxPictures", 5))        # per video, 3 to 8 minutes each on a GitHub runner
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
+LEDGER = DATA / "scenes.json"                    # minutes spent drawing, for the weekly limit
 
 
 def home() -> Path:
@@ -107,7 +108,7 @@ def prompt(script: dict, scene: str) -> str:
 
 
 def draw(text: str, out: Path, seed: int) -> Path | None:
-    """One picture; the same words and seed always give the same picture."""
+    """One picture. The seed comes from the video and the words: a retry gets its picture back, no other video ever does."""
     f = _files()
     began = time.time()
     kept = home() / "pictures" / f"{hashlib.sha1(f'{text}|{seed}|{WIDTH}x{HEIGHT}|{STEPS}'.encode()).hexdigest()[:20]}.png"
@@ -148,19 +149,69 @@ def paint(script: dict, work: Path) -> int:
         return 0
     describe(script, chosen)
     made: dict[str, Path | None] = {}
+    began = time.time()
     work.mkdir(parents=True, exist_ok=True)
     for x in chosen:
         text = prompt(script, x["scene"])
         if text not in made:
             if len(made) >= MAX_NEW:
                 continue
-            made[text] = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(text.encode()) % 10 ** 6)
+            made[text] = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
         if made[text]:
             x["picture"] = str(made[text])
             x.pop("moment", None)
+    _note(script["slug"], time.time() - began, len(made))
     done = sum(1 for x in lines if x.get("picture"))
     if done:
         script["synthetic"] = True                      # YouTube's altered-content label (src/upload.py)
         script["ai_scenes"] = "all" if done == len(lines) else "some"
     print(f"[scenes] AI pictures for {done} of {len(lines)} lines")
     return done
+
+
+def per_story() -> int:
+    """How many scenes a daily story may draw today: 0 when switched off or when this week's minutes are used."""
+    most = int(SET.get("perStory", 0))
+    return most if most and can_install() and drawn_minutes() < float(SET.get("weeklyMinutes", 180)) else 0
+
+
+def can_install() -> bool:
+    return ready() or os.getenv("GITHUB_ACTIONS") == "true"
+
+
+def drawn_minutes(days: int = 7) -> float:
+    return sum(r["minutes"] for r in load_json(LEDGER, []) if time.time() - r["t"] < days * 86400)
+
+
+def _note(slug: str, seconds: float, count: int) -> None:
+    rows = load_json(LEDGER, []) + [{"t": int(time.time()), "slug": slug, "minutes": round(seconds / 60, 1), "scenes": count}]
+    save_json(LEDGER, rows[-200:])
+
+
+def install() -> bool:
+    """The model is fetched only on the day a story needs it (about 15 seconds on GitHub)."""
+    if not ready() and can_install():
+        r = subprocess.run(["bash", str(ROOT / "scripts" / "get_scene_model.sh")], capture_output=True, text=True,
+                           env={**os.environ, "SCENE_HOME": str(home())})
+        if r.returncode:
+            print(f"[scenes] the picture model could not be installed: {(r.stderr or r.stdout)[-200:]}")
+    return ready()
+
+
+def fill(script: dict, work: Path) -> None:
+    """Daily story: draw the scenes it asks for. A line whose scene failed is left out, with the lines that need it."""
+    if not any(x.get("scene") for x in script.get("lines") or []):
+        return
+    try:
+        if install():
+            paint(script, work)
+    except Exception as exc:  # noqa: BLE001  (our own scenes must never cost us the daily video)
+        print(f"[scenes] skipped: {str(exc)[:200]}")
+    kept, lost = [], False
+    for x in script["lines"]:
+        lost = bool(x.get("scene") and not x.get("picture")) or (lost and bool(x.get("goes_on")))
+        if lost:
+            print(f"[scenes] left out: {x['text']}")
+        else:
+            kept.append(x)
+    script["lines"] = kept

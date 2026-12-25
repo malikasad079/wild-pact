@@ -125,3 +125,46 @@ def test_no_descriptions_for_lines_over_the_limit(monkeypatch, tmp_path):
     monkeypatch.setattr(scenes, "MAX_NEW", 1)
     s = _script()
     assert scenes.paint(s, tmp_path) == 1 and "scene" not in s["lines"][1] and "scene" not in s["lines"][2]
+
+
+def test_story_scene_words_and_limits(monkeypatch):
+    from src import seen
+    monkeypatch.setattr(scenes, "per_story", lambda: 2)
+    real, own = {"shot": "S1", "text": "a"}, {"scene": "x", "text": "b"}
+    assert seen._drawn("climbs, or stands on something high", "goat", [real]) == "A wild goat climbs, in its natural habitat"
+    assert seen._drawn("a young goat walks, runs or jumps", "goat", [real]).startswith("A young goat walks")
+    assert seen._drawn("eats or holds food", "sea otter", [real]).startswith("A wild sea otter eats,")
+    assert seen._drawn("*", "goat", [real]) is None and seen._drawn("climbs", "goat", []) is None
+    assert seen._drawn("climbs", "goat", [real, own]) is None                       # never two in a row
+    assert seen._drawn("climbs", "goat", [real, own, real, own, real]) is None      # at most two
+    monkeypatch.setattr(scenes, "per_story", lambda: 0)
+    assert seen._drawn("climbs", "goat", [real]) is None
+
+
+def test_failed_scene_takes_its_line_and_what_follows_from_it(monkeypatch, tmp_path):
+    monkeypatch.setattr(scenes, "install", lambda: False)
+    s = {"slug": "s", "lines": [{"text": "one", "moment": {}}, {"text": "two", "scene": "x"},
+                                {"text": "so three", "goes_on": True, "moment": {}}, {"text": "four", "moment": {}}]}
+    scenes.fill(s, tmp_path)
+    assert [x["text"] for x in s["lines"]] == ["one", "four"]
+
+
+def test_weekly_minutes_stop_the_drawing(monkeypatch, tmp_path):
+    monkeypatch.setattr(scenes, "LEDGER", tmp_path / "scenes.json")
+    monkeypatch.setattr(scenes, "can_install", lambda: True)
+    monkeypatch.setitem(scenes.SET, "perStory", 2)
+    monkeypatch.setitem(scenes.SET, "weeklyMinutes", 30)
+    assert scenes.per_story() == 2
+    scenes._note("a", 31 * 60, 3)
+    assert scenes.per_story() == 0
+
+
+def test_two_videos_never_share_a_picture(monkeypatch, tmp_path):
+    seeds = []
+    monkeypatch.setattr(scenes, "ready", lambda: True)
+    monkeypatch.setattr(scenes, "draw", lambda text, out, seed: seeds.append(seed) or out)
+    for slug in ("one", "two", "one"):
+        s = _script()
+        s["scenes"], s["slug"] = None, slug
+        scenes.paint(s, tmp_path)
+    assert seeds[0] != seeds[1] and seeds[0] == seeds[2]

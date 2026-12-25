@@ -107,6 +107,8 @@
     "height": 1024,
     "steps": 4,
     "maxPictures": 5,
+    "perStory": 2,
+    "_perStoryNote": "Daily story Shorts: at most this many lines that no real clip shows get a scene of our own (0 = off, such lines are left out). weeklyMinutes stops the drawing for the rest of the week.",
     "weeklyMinutes": 180
   },
   "storySource": "clips",

@@ -18,7 +18,7 @@ import re
 import time
 from datetime import datetime, timezone
 
-from src import demand, match
+from src import demand, match, scenes
 from src.common import ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
 from src.script import USED, insights_brief, pick_voice, text_problems
@@ -30,6 +30,7 @@ MIN_WORDS, MAX_WORDS = 68, 108
 KEEP_WORDS, KEEP_LINES = 55, 5     # after cutting lines: still a story?
 SEARCH_SECONDS = 900               # looking for an animal we can show, before the plain way is used
 READY_CLIPS = 8                    # watched clips that make an animal ready to be told
+DRAWN_SECONDS = 6.0                # a scene of our own can stay this long
 REST = 14                          # an animal comes back after this many other stories at the earliest
 ROUNDS = 3
 GOOD = 6                           # editor's score for hook and arc: a duller story is only used when no animal gives a better one
@@ -201,27 +202,46 @@ def _cast(animal: dict, shots: list[dict]) -> dict | None:
     by_moment = {(s["clip"]["id"], s["start"]): s for s in shots}
     kept, last = [], None                              # last: the shot of the line just before, if that line is shown
     for i, x in enumerate(lines):
+        needs_before = i in script.get("goes_on", [])
         m, goes_on = x.get("moment"), i in script.get("goes_on", [])
         shot = m and by_moment.get((m["clip"]["id"], m["start"]))
         if goes_on and not last:
             shot = None                                # "So it needs that" makes no sense without the line before it
         elif shot:
-            kept.append({"shot": shot["id"], "text": x["text"]})
+            kept.append({"shot": shot["id"], "text": x["text"], **({"goes_on": True} if needs_before else {})})
         elif goes_on and (len(kept[-1]["text"].split()) + len(x["text"].split())) / match.WORDS_PER_SECOND <= last["end"] - last["start"]:
             kept[-1]["text"] += " " + x["text"]        # same thought, same picture
             shot = last
+        elif scene := _drawn(script["shows"][i], animal["footage"][0], kept):
+            kept.append({"scene": scene, "text": x["text"], "footage": animal["footage"][0],
+                         **({"goes_on": True} if needs_before else {})})
+            shot = {"start": 0.0, "end": DRAWN_SECONDS}
+            print(f"[seen] our own scene for: {x['text']}")
         last = shot
         if not shot:
             print(f"[seen] no clip shows: {x['text']}")
-    if not kept or not kept[0]["text"].startswith(lines[0]["text"]) or not _enough(kept):
+    if not kept or not kept[0]["text"].startswith(lines[0]["text"]) or not _enough([x for x in kept if x.get("shot")]):
         return None
     return _described(animal, script, kept)
+
+
+def _drawn(shows: str, animal: str, kept: list[dict]) -> str | None:
+    """What our own scene maker shows for a line no clip shows (src/scenes.py). Real clips stay the rule: never the first
+    line, never two in a row, at most a few in a Short."""
+    if shows == "*" or not kept or kept[-1].get("scene") or sum(1 for x in kept if x.get("scene")) >= scenes.per_story():
+        return None
+    first = re.split(r",\s*(?:or\b)?|\s+or\s+", shows)[0].strip()          # "climbs, or stands on something high"
+    if re.search(rf"\b{re.escape(animal.split()[-1])}s?\b", first):
+        return f"{first[:1].upper()}{first[1:]}, in its natural habitat"
+    if re.match(r"(a|an|the|its|head|two)\b", first):                      # "a clear view of the head"
+        return f"A wild {animal}, {first}, in its natural habitat"
+    return f"A wild {animal} {first}, in its natural habitat"
 
 
 def _described(animal: dict, script: dict, lines: list[dict]) -> dict:
     noun = animal["footage"][0]
     return {**script, "lines": lines, "description": f"{animal['title_seed']}. {animal['facts'][0]}. True facts about the {noun}, "
-            "shown with real wildlife footage.", "hashtags": ["#animals", "#wildlife", "#" + re.sub(r"\W", "", noun)],
+            + ("shown with real wildlife footage." if not any(x.get("scene") for x in lines) else "shown with wildlife footage and scenes of our own."), "hashtags": ["#animals", "#wildlife", "#" + re.sub(r"\W", "", noun)],
             "tags": [noun, f"{noun} facts", *animal["footage"][1:], "animals", "wildlife", "animal facts", "nature",
                      "amazing animals", "animal behavior", "wild animals"], "thumbnail_text": script["hook_text"]}
 
@@ -350,7 +370,8 @@ def _from_clips(animal: dict, angle: str) -> dict | None:
         if data:
             by_id = {s["id"]: s for s in shots}
             for x in data["lines"]:
-                match.attach(x, by_id[x["shot"]], 10.0)
+                if x.get("shot"):
+                    match.attach(x, by_id[x["shot"]], 10.0)
             print(f"[seen] our own story: {len(data['lines'])} pictures for {len(animal['script']['lines'])} lines")
             return _finish(data, animal, "own", "hand-written", {"hook": 8, "arc": 8})
         return None                                    # our story cannot be shown: another animal, before a weaker story
