@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src import framing, look as looks
+from src import framing, look as looks, look_long as wide
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.smooth import FPS, SLOWEST, breaks
@@ -154,7 +154,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             clock = began
         if clock != began:
             continue
-        key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces]
+        key = [[c["id"] for c in ready_made], round(piece_dur, 3), pieces, w, h, grade]
         made = [workdir / f"shot{n + p:03d}.json" for p in range(pieces)]
         if ready_made and all(m.exists() for m in made):       # made before a break in this long video: keep it
             old = [json.loads(m.read_text(encoding="utf-8")) for m in made]
@@ -431,17 +431,18 @@ def _escaped(path: Path) -> str:
     return path.resolve().as_posix().replace(":", r"\:")
 
 
-def _dressed(look: dict, cuts: list[float], ass: Path, workdir: Path) -> tuple[str, list[str]]:
+def _dressed(look: dict, cuts: list[float], ass: Path, workdir: Path, short: bool = True) -> tuple[str, list[str]]:
     """Filter chain that sets the picture in its layout: picture -> scene changes -> frame -> text. ([frame] = the PNG)"""
-    x, y, w, h = looks.LAYOUTS[look["layout"]]["win"]
+    style = looks if short else wide
+    x, y, w, h = style.LAYOUTS[look["layout"]]["win"]
     vf = "tpad=stop_mode=clone:stop_duration=2"
-    if (w, h) != (looks.W, looks.H):
-        vf += f",pad={looks.W}:{looks.H}:{x}:{y}"
+    if (w, h) != (style.W, style.H):
+        vf += f",pad={style.W}:{style.H}:{x}:{y}"
     changes = workdir / "changes.ass"
-    if looks.write_changes(look, cuts, changes):
+    if style.write_changes(look, cuts, changes):
         vf += f",ass='{_escaped(changes)}'"
     text = f"ass='{_escaped(ass)}':fontsdir='{_escaped(looks.FONTS)}'"
-    png = looks.frame(look, workdir / "frame.png")
+    png = style.frame(look, workdir / "frame.png")
     if not png:
         return f"{vf},{text}", []
     return f"{vf}[pic];[pic][frame]overlay=0:0,{text}", ["-i", str(png)]
@@ -451,7 +452,7 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
              workdir: Path, short: bool, gap: float = 0.10, cards: list[tuple[float, str]] | None = None,
              hook_text: str = "", tag: tuple[str, str] | None = None, mood: str | None = None,
              seed: str = "", next_up: str = "", look: dict | None = None) -> Path:
-    """`look`: the template of this Short (src/look.py); without one, the plain style of the long videos."""
+    """`look`: the template of this video (src/look.py for Shorts, src/look_long.py for long ones); None = plain style."""
     # narration track with tiny breaths between lines
     pieces, offsets, t = [], [], 0.0
     silence = workdir / "gap.wav"
@@ -475,13 +476,16 @@ def assemble(lines: list[Line], shots: list[Path], ambi: list[Path], w: int, h: 
     amb = workdir / "ambience.wav"
     _concat(ambi, amb, workdir, reencode_audio=True)
     ass = workdir / "captions.ass"
-    if look:
+    if look and not short:
+        wide.write_text(look, lines, offsets, ass, tag, cards)
+        vf, frame_in = _dressed(look, [c[0] for c in cards or []], ass, workdir, short=False)
+    elif look:
         looks.write_text(look, lines, offsets, ass, hook_text, tag, next_up)
         vf, frame_in = _dressed(look, offsets[1:], ass, workdir)
     else:
         captions_ass(lines, offsets, w, h, ass, short, hook_text, tag, next_up)
         vf, frame_in = f"tpad=stop_mode=clone:stop_duration=2,ass='{_escaped(ass)}'", []
-    if cards:
+    if cards and not look:
         for start, txt in cards:                                   # chapter titles (long videos)
             safe = txt.replace("'", "").replace(":", " ")
             size = min(96, int(w * 0.86 / (0.68 * max(1, len(safe)))))          # long titles stay inside the frame
@@ -555,15 +559,17 @@ def frame_problems(video: Path, png: Path) -> list[str]:
     if not png.exists():
         return []
     from PIL import Image
-    small = Image.open(png).convert("RGBA").resize((108, 192))
+    img = Image.open(png).convert("RGBA")
+    w, h = img.width // 10, img.height // 10
+    small = img.resize((w, h))
     want, solid = np.asarray(small)[..., :3].astype(int), np.asarray(small)[..., 3] == 255
     if solid.mean() < 0.05:                                  # only thin lines: nothing to compare
         return []
     r = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{max(0.0, duration(video) - 0.8):.2f}", "-i", str(video),
-                        "-frames:v", "1", "-vf", "scale=108:192", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
-    if len(r.stdout) != 108 * 192 * 3:
+                        "-frames:v", "1", "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    if len(r.stdout) != w * h * 3:
         return []
-    got = np.frombuffer(r.stdout, np.uint8).reshape(192, 108, 3).astype(int)
+    got = np.frombuffer(r.stdout, np.uint8).reshape(h, w, 3).astype(int)
     off = float(np.median(np.abs(got - want).mean(2)[solid]))
     return [f"the coloured frame is lost before the end (off by {off:.0f})"] if off > 14 else []
 
@@ -592,7 +598,7 @@ def quality_check(video: Path, voice: Path, short: bool, max_pause: float = 0.6,
     return problems
 
 
-def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | None:
+def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int, look: dict | None = None) -> Path | None:
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageEnhance
         tmp = out.with_suffix(".frame.jpg")
@@ -601,6 +607,10 @@ def thumbnail(frame_src: Path, text: str, out: Path, w: int, h: int) -> Path | N
              "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", str(tmp)])
         img = ImageEnhance.Contrast(Image.open(tmp).convert("RGB")).enhance(1.15)
         img = ImageEnhance.Color(img).enhance(1.25)
+        if look:
+            wide.thumbnail(look, img, text).save(out, quality=92)
+            tmp.unlink(missing_ok=True)
+            return out
         draw = ImageDraw.Draw(img)
         font = None
         for f in ("C:/Windows/Fonts/ariblk.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -727,6 +737,11 @@ def render_short(script: dict) -> dict:
 def render_long(script: dict) -> dict:
     work = WORK / script["slug"]
     work.mkdir(parents=True, exist_ok=True)
+    saved = work / "look.json"                 # a render that was cut off goes on in the same look, whatever came out since
+    look = script["look"] = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else wide.pick(script)
+    saved.write_text(json.dumps(look), encoding="utf-8")
+    print(f"[look] {wide.describe(look)}")
+    window = wide.LAYOUTS[look["layout"]]["win"]
     texts, queries, chapter_at_line = [script["intro"]], [script.get("intro_footage") or "wildlife"], {}
     for c in script["chapters"]:
         if c.get("heading"):                       # studio scripts may have no chapter titles
@@ -740,7 +755,8 @@ def render_long(script: dict) -> dict:
     seeds = [q.split()[0] for q in queries]
     chosen = [script.get("intro_clips") or [], *(x.get("clips") or [] for c in script["chapters"] for x in c["lines"]),
               script.get("outro_clips") or []]
-    shots, ambi, credits = build_shots(lines, queries, seeds, 1920, 1080, 5.0, work, gap=0.25, chosen=chosen)
+    shots, ambi, credits = build_shots(lines, queries, seeds, *window[2:], 5.0 * look["pace"], work, gap=0.25, chosen=chosen,
+                                       grade=looks.GRADES[look["grade"]])
     t, cards, chapters = 0.0, [], []
     for i, ln in enumerate(lines):
         if i in chapter_at_line:
@@ -749,10 +765,11 @@ def render_long(script: dict) -> dict:
         t += ln.dur + 0.25
     out = OUT / "long" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1920, 1080, out, work, short=False, gap=0.25, cards=cards, tag=story_tag(script),
-             mood=mood_for(script), seed=script["slug"])
-    problems = quality_check(out, work / "voice.wav", short=False)
+             mood=mood_for(script), seed=script["slug"], look=look)
+    problems = quality_check(out, work / "voice.wav", short=False, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""), out.with_suffix(".jpg"), 1280, 720)
+    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""),
+                      out.with_suffix(".jpg"), 1280, 720, look)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
             "captions": _cues(lines, 0.25)}

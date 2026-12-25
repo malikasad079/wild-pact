@@ -90,8 +90,9 @@ def _playful(script: dict) -> bool:
     return script.get("kind") == "funny" or str(script.get("format", "")).startswith("funny")
 
 
-def history() -> list[dict]:
-    return [u["look"] for u in load_json(USED, []) if isinstance(u.get("look"), dict)]
+def history(kind: str = "short") -> list[dict]:
+    """Looks of earlier videos, oldest first: "short" or "long" (src/look_long.py), which have their own templates."""
+    return [u["look"] for u in load_json(USED, []) if isinstance(u.get("look"), dict) and u.get("type", "short") == kind]
 
 
 def least_recent(options, used: list, rnd: random.Random):
@@ -277,10 +278,11 @@ class Pen:
         return _metrics(self.font)[2] * em
 
 
-HEAD = f"""[Script Info]
+def head(w: int = W, h: int = H) -> str:
+    return f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
+PlayResX: {w}
+PlayResY: {h}
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 
@@ -510,14 +512,14 @@ def write_text(look: dict, lines: list, offsets: list[float], out: Path, hook_te
         events += caps.strip(off + chunk[0][0], groups[-1][2])
     for off, chunk, end in groups:
         events += caps.events(chunk, off, end)
-    out.write_text(HEAD + "\n".join(events) + "\n", encoding="utf-8")
+    out.write_text(head() + "\n".join(events) + "\n", encoding="utf-8")
 
 
 # ---------------------------------------------------------------- scene changes
-def change_events(look: dict, cuts: list[float]) -> list[str]:
+def change_events(look: dict, cuts: list[float], win: tuple[int, int, int, int] | None = None) -> list[str]:
     """What happens at a cut to the next line. Everything stays inside the picture and hides the cut at its middle."""
     kind, pal = look["change"], PALETTES[look["palette"]]
-    x, y, w, h = LAYOUTS[look["layout"]]["win"]
+    x, y, w, h = win or LAYOUTS[look["layout"]]["win"]
     clip, out = f"\\clip({x},{y},{x + w},{y + h})", []
     colour = min(pal["ground"], pal["ink"], key=luminance)          # the dark one: a bright full screen would glare
     for n, t in enumerate(cuts):
@@ -560,7 +562,7 @@ def change_events(look: dict, cuts: list[float]) -> list[str]:
 def write_changes(look: dict, cuts: list[float], out: Path) -> bool:
     events = change_events(look, cuts)
     if events:
-        out.write_text(HEAD + "\n".join(events) + "\n", encoding="utf-8")
+        out.write_text(head() + "\n".join(events) + "\n", encoding="utf-8")
     return bool(events)
 
 
@@ -575,32 +577,32 @@ def _paw(d, x: float, y: float, s: float, fill) -> None:
         d.ellipse((x + s * (dx - .17), y + s * (dy - .22), x + s * (dx + .17), y + s * (dy + .22)), fill=fill)
 
 
-def _ground(d, pal: dict, pattern: str) -> None:
+def _ground(d, pal: dict, pattern: str, w: int = W, h: int = H) -> None:
     import math
     fill = _mix(pal["ground"], pal["ink"], 0.10)
-    d.rectangle((0, 0, W, H), fill=rgb(pal["ground"]))
+    d.rectangle((0, 0, w, h), fill=rgb(pal["ground"]))
     if pattern == "dots":
-        for j, y in enumerate(range(20, H, 54)):
-            for x in range(20 + 27 * (j % 2), W, 54):
+        for j, y in enumerate(range(20, h, 54)):
+            for x in range(20 + 27 * (j % 2), w, 54):
                 d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=fill)
     elif pattern == "stripes":
-        for x in range(-H, W, 92):
-            d.polygon([(x, H), (x + 38, H), (x + 38 + H, 0), (x + H, 0)], fill=fill)
+        for x in range(-h, w, 92):
+            d.polygon([(x, h), (x + 38, h), (x + 38 + h, 0), (x + h, 0)], fill=fill)
     elif pattern == "grid":
-        for x in range(0, W, 72):
-            d.line((x, 0, x, H), fill=fill, width=3)
-        for y in range(0, H, 72):
-            d.line((0, y, W, y), fill=fill, width=3)
+        for x in range(0, w, 72):
+            d.line((x, 0, x, h), fill=fill, width=3)
+        for y in range(0, h, 72):
+            d.line((0, y, w, y), fill=fill, width=3)
     elif pattern == "paws":
-        for j, y in enumerate(range(50, H, 130)):
-            for x in range(60 + 85 * (j % 2), W + 60, 170):
+        for j, y in enumerate(range(50, h, 130)):
+            for x in range(60 + 85 * (j % 2), w + 60, 170):
                 _paw(d, x, y, 44, fill)
     elif pattern == "waves":
-        for y in range(0, H + 60, 60):
-            d.line([(x, y + 14 * math.sin(x / 48)) for x in range(-10, W + 20, 10)], fill=fill, width=7)
+        for y in range(0, h + 60, 60):
+            d.line([(x, y + 14 * math.sin(x / 48)) for x in range(-10, w + 20, 10)], fill=fill, width=7)
     elif pattern == "rings":
         for r in range(80, 2300, 80):
-            d.ellipse((W - r, H * .72 - r, W + r, H * .72 + r), outline=fill, width=7)
+            d.ellipse((w - r, h * .72 - r, w + r, h * .72 + r), outline=fill, width=7)
 
 
 def frame(look: dict, out: Path) -> Path | None:
