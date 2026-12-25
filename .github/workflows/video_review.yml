@@ -1,0 +1,42 @@
+name: Wild Pact review of every video
+
+# Every morning: is every published video really public, who stayed, what brought subscribers, how far is monetization.
+# No AI, about 5 of the 10,000 free YouTube units, under 2 minutes. Result: reports/videos.md and data/reviews.json.
+# It only fails (and GitHub sends a mail) when a video has a real problem on YouTube.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wild-pact-short      # shares the data/ files with the daily Shorts
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+      CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m src.pipeline --review
+      - name: Save the review
+        run: |
+          git config user.name "wild-pact-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/reviews.json data/retention.json reports/videos.md
+          git commit -qm "review of every video $(date -u +%F)" || { echo "nothing to save"; exit 0; }
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          echo "::error::the review could not be saved"; exit 1
+      - name: Tell the owner when a video has a real problem
+        run: python -c "import json,sys; f=json.load(open('data/reviews.json'))['faults']; print(f or 'no problems'); sys.exit(bool(f))"

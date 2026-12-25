@@ -18,9 +18,9 @@ from __future__ import annotations
 import argparse
 import shutil
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from src.common import CONFIG, OUT, WORK, save_json
+from src.common import CONFIG, DATA, OUT, WORK, load_json, save_json
 from src.script import remember, write_long, write_short
 
 
@@ -205,6 +205,8 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
     _come_back(script, queue_file)
     if not dry and (old := made_before(script, replacing)):
         raise NoFootage(f"this script is already a video ({old}), one script is one video")      # callers take another one
+    if not dry and not replacing and (why := held_back(script)):
+        raise NoFootage(f"held back earlier: {why}")            # the same clips would only be rendered and refused again
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"
@@ -215,6 +217,7 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         _seo_preview(script, res)
         save_json(res["video"].with_suffix(".json"), script)
         return 0
+    _look_once_more(script, res)
     from src.upload import description, upload
     vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
     remember(script, vid)
@@ -223,6 +226,32 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         mark_done(queue_file)
     cleanup(res["video"], WORK / script["slug"])
     return 0
+
+
+HELD = DATA / "held_back.json"
+HELD_DAYS = 14                       # after that there may be other clips
+_held_back: list[str] = []           # a run holds back one Short at most: a daily video matters more than a doubtful picture
+
+
+def held_back(script: dict) -> str | None:
+    """Why this script's finished Short was refused in the last two weeks."""
+    from src.script import fingerprint
+    old = load_json(HELD, {}).get(fingerprint(script))
+    return old["why"] if old and date.today() - date.fromisoformat(old["day"]) < timedelta(days=HELD_DAYS) else None
+
+
+def _look_once_more(script: dict, res: dict) -> None:
+    """The finished Short is looked at before the upload, because a public video can never be swapped."""
+    from src.render import NoFootage
+    from src.review import final_check
+    script["check"] = final_check(res["video"], script, res.get("captions"))
+    if script["check"]["ok"] is False and not _held_back:
+        from src.script import fingerprint
+        why = "; ".join(script["check"]["problems"])
+        _held_back.append(script["title"])
+        save_json(HELD, load_json(HELD, {}) | {fingerprint(script): {"day": str(date.today()), "title": script["title"], "why": why}})
+        cleanup(res["video"], WORK / script["slug"])
+        raise NoFootage(f"the finished Short is not good enough: {why}")
 
 
 def _seo_preview(script: dict, res: dict) -> None:
@@ -305,6 +334,7 @@ def main() -> int:
     ap.add_argument("--funny", action="store_true", help="funny animal Short for the second daily slot")
     ap.add_argument("--seed", help="seed id from content/funny.json for --funny")
     ap.add_argument("--weekly", action="store_true")
+    ap.add_argument("--review", action="store_true", help="review every published video by its numbers (no AI)")
     ap.add_argument("--banner", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--theme")
@@ -339,6 +369,10 @@ def main() -> int:
             if not a.dry_run and not a.long:   # long videos clean up themselves, only after YouTube confirms
                 # uploaded (or failed): leave no clips, renders or temp files behind
                 free_space()
+    if a.review:
+        from src.review import run
+        run()
+        return 0
     if a.weekly:
         from src.weekly import run
         run()
