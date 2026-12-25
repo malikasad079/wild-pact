@@ -11,7 +11,12 @@ class _Yt:
     def __init__(self, status): self.status, self.reply = status, None
     def videos(self): return self
     def list(self, **kw): self.reply = {"items": [{"status": dict(self.status)}]}; return self
-    def update(self, part, body): self.status = dict(body["status"]); self.reply = {}; return self
+    def update(self, part, body):                             # as YouTube does: private -> private keeps the schedule
+        new = dict(body["status"])
+        if new["privacyStatus"] == self.status["privacyStatus"] == "private" and "publishAt" in self.status:
+            new["publishAt"] = self.status["publishAt"]
+        self.status, self.reply = new, {}
+        return self
     def execute(self): return self.reply
 
 
