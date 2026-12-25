@@ -363,5 +363,48 @@
       "title": "on"
     },
     "video_id": "XjzNEO5O9xA"
+  },
+  {
+    "type": "short",
+    "topic": "giraffe-height",
+    "theme": null,
+    "kind": "seen",
+    "format": "story_seen",
+    "voice": "en-US-ChristopherNeural",
+    "title": "You Have as Many Neck Bones as a Giraffe 🦒",
+    "created": "2026-12-25T22:03:14.567985+00:00",
+    "look": {
+      "layout": "line",
+      "palette": "moss",
+      "font": "poppins",
+      "captions": "outline",
+      "opening": "poster",
+      "change": "cut",
+      "grade": "natural",
+      "pattern": "rings",
+      "sound": "quiet",
+      "lead": "pluck",
+      "pace": 0.86,
+      "group": "story",
+      "title": "off"
+    },
+    "angle": "own",
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "You and this giraffe have the same number of neck bones.",
+    "clips": [
+      "pixabay-249458",
+      "pixabay-112363",
+      "pixabay-256964",
+      "pixabay-191520",
+      "pixabay-103957",
+      "pixabay-120998",
+      "pixabay-388012",
+      "pixabay-94170"
+    ],
+    "script": "9fbe5b77f3f4",
+    "video_id": "azrZgOJE9a0"
   }
 ]
