@@ -101,11 +101,20 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * **Wrong clips stay out.** Other species, lifeless animals, and lab or cage footage are left out (`match.suits`).
 * **Not enough on film? Another animal.** A comedy needs 3 clips where something happens, a story
   needs 5 different clips of its animal (or breed). Otherwise the script waits in the queue and the next one goes out.
-* **Queue order** (`studio/queue/`, by file name): stories whose main actions free clips can show come first (bathing
-  monkeys, cats, penguins); the ones nobody filmed for free (a goldfish driving) or with few clips of the breed come last.
 * **Long videos**: the planner on GitHub does the same per chapter and stores the seconds in the plan for the PC.
 * The log prints `[match] score | line <- what the picture shows`. Without keys, quota or enough clips it falls back
   to searching by animal name, so a video is never lost.
+
+## Story Shorts are written from the clips (`src/seen.py`, since 25 Dec 2026)
+* The daily story picks one of the animals in `content/animals.json`, watches its clips, and writes one small story in which
+  every line names the clip it is said over. Lines may only use what the clip shows and the facts listed there (each with
+  its source page). A line that does not match its picture is rewritten, then cut; a wrong first line or an invented
+  fact means another animal. An animal rests for 14 other stories.
+* **The famous stories wait in `studio/waiting/`** (Magawa, the crow mask, Shirley and Jenny...): no free clip shows their
+  moments. Move a file back to `studio/queue/` when its scenes can be shown, and it goes out next. Your own scripts in
+  `studio/queue/` still go first. Without a queue there is no "next story" line on screen, so nothing is promised.
+* If nothing can be watched (free AI used up), a plain story about one of the same animals goes out.
+* Back to the old way: `"storySource": "bank"` in `config/channel.json`.
 
 ## No breaks in the picture (`src/smooth.py`, since 22 Dec 2026)
 Every clip is scanned once for frozen seconds, black moments and hidden cuts, and shots are placed between them, in
@@ -139,8 +148,8 @@ clip of an animal, that day's Short is about another animal: a wrong animal is n
 The log ends with `[framing] animal clearly in frame in N of M shots`. Without the detector, the sharpest area is used.
 
 ## Genius Pets & Trained Animals, search-led topics, reasons to come back
-* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit between the other
-  scripts in `studio/queue/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
+* `pet` and `trained` stories (Chaser, Magawa the hero rat, driving goldfish, why cats meow...) sit in
+  `studio/waiting/` and in `content/stories.json`. Like `true` stories they may only use the listed facts.
 * `src/demand.py` checks YouTube's search autocomplete: ideas people search for are picked more often, the writer gets
   the real searches, and the weekly review turns the questions people ask about pets into new stories.
 * The series is numbered on screen ("Genius animals #3"), has its own playlist, and every story ends by naming the

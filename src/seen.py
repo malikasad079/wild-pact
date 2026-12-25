@@ -1,0 +1,242 @@
+"""Story Shorts written from the clips (since 25 Dec 2026, Asad's choice).
+
+Before, a famous story was written first and clips were searched for it afterwards: the voice told of a monkey in a hot
+spring while the picture showed one in a tree. Here the order is turned around:
+  1. pick an animal from content/animals.json (animals that free clips show well, with facts read at a named source);
+  2. watch its clips and list what the animal really does in each (match.library);
+  3. write one small story in which every line names its clip, using only those facts and what the clips show;
+  4. a second look at the chosen clips, a check of every line against its picture, and the strict editor for the facts.
+The famous stories wait in studio/waiting/ until their moments can be shown.
+"""
+from __future__ import annotations
+
+import re
+import time
+from datetime import datetime, timezone
+
+from src import demand, match
+from src.common import ROOT, load_json, slugify
+from src.llm import LLMError, generate_json
+from src.script import USED, insights_brief, pick_voice, text_problems
+from src.story import ANGLES, STORY_SYSTEM, critique, number_problems, pick_angle
+
+ANIMALS = ROOT / "content" / "animals.json"
+WORDS = (75, 100)                  # ~30-38 s: our 32 s Shorts were watched most
+MIN_WORDS, MAX_WORDS = 68, 108
+KEEP_WORDS, KEEP_LINES = 55, 6     # after cutting lines: still a story?
+SEARCH_SECONDS = 900               # looking for an animal we can show, before the plain way is used
+REST = 14                          # an animal comes back after this many other stories at the earliest
+ROUNDS = 3
+
+
+def animals() -> list[dict]:
+    return load_json(ANIMALS, {}).get("animals", [])
+
+
+def _told() -> list[dict]:
+    return [u for u in load_json(USED, []) if u.get("type") == "short"]
+
+
+def pick_animal(animal_id: str | None = None, skip: set[str] = frozenset()) -> dict | None:
+    """One that rested, and is not the animal of the last few Shorts (the funny ones included)."""
+    pool = [a for a in animals() if a["id"] not in skip]
+    if animal_id:
+        return next((a for a in pool if a["id"] == animal_id), None)
+    if not pool:
+        return None
+    told = _told()
+    resting = {u.get("topic") for u in [u for u in told if u.get("kind") == "seen"][-REST:]}
+    lately = " ".join(f"{u.get('topic', '')} {u.get('title', '')}" for u in told[-3:]).lower()
+    fresh = [a for a in pool if a["id"] not in resting]
+    other = [a for a in fresh if a["footage"][0].split()[-1] not in lately]
+    return demand.choose(other or fresh or pool)
+
+
+def seen_problems(d: dict) -> list[str]:
+    lines = d.get("lines") or []
+    texts = [str(x.get("text", "")) for x in lines]
+    words = sum(len(t.split()) for t in texts)
+    p = []
+    if not KEEP_LINES <= len(lines) <= 9:
+        p.append(f"use {KEEP_LINES + 1} to 9 lines")
+    if words > MAX_WORDS:
+        p.append(f"narration is {words} words, the limit is {WORDS[1]}: cut about {words - WORDS[1] + 5} words")
+    elif words < MIN_WORDS:
+        p.append(f"narration is {words} words, it must be {WORDS[0]}-{WORDS[1]}: add about {WORDS[0] + 5 - words} words")
+    title, hook = str(d.get("title", "")), texts[0] if texts else ""
+    if not 20 <= len(title) <= 70:
+        p.append("title must be 20-70 characters")
+    if len(hook.split()) > 13:
+        p.append("the hook line must be 12 words or fewer")
+    if re.match(r"\s*(did you know|have you ever|meet |this is the story|once upon|in this video|here is|here's|today)", hook, re.I):
+        p.append("the hook opens slowly: open on what the animal is doing or trying to do")
+    if not 1 <= len(str(d.get("hook_text", "")).split()) <= 5:
+        p.append("hook_text must be 1-5 words")
+    if re.search(r"\b(subscribe|like (and|&|\+|for|if|this)|comment below|follow (for|us|me))", " ".join(texts), re.I):
+        p.append("no like/subscribe/comment requests in the narration")
+    if re.search(r"\b(clip|footage|video|camera|shot shows)\b", " ".join(texts), re.I):
+        p.append("never talk about the clip or the camera: tell the story")
+    first = [re.sub(r"\W+$", "", (t.split() or [""])[0].lower()) for t in texts]
+    if any(a == b == c for a, b, c in zip(first, first[1:], first[2:])):
+        p.append("three lines in a row start with the same word: vary them")
+    return p + text_problems(" ".join([title, str(d.get("description", "")), *texts]))
+
+
+def _prompt(animal: dict, shots: list[dict], angle: str, before: list[str]) -> str:
+    noun = animal["footage"][0]
+    facts = "\n".join(f"- {f}" for f in animal["facts"])
+    earlier = ("\nWe already published these about this animal, so open on something else: " + " | ".join(before)) if before else ""
+    return f"""Write the voice-over of a YouTube Short (30-38 seconds read aloud) about a {noun}, for real footage that is
+already filmed. Idea: {animal['title_seed']}
+
+THE SHOTS WE HAVE (id, length, what the animal really does in it):
+{match.listing(shots)}
+
+TRUE FACTS, the only facts you may use:
+{facts}
+
+Way of telling: {ANGLES[angle]}{earlier}
+
+Most important rule: the voice and the picture must match. For every line first choose a shot, then write what that shot
+shows, or a fact that explains exactly what the viewer sees there (the fur fact while it grooms, the climbing fact while it
+climbs). Never tell about an action, object, place or other animal that the shot does not show. Leave out every fact no
+shot fits.
+
+Make it ONE small story, not a list of facts:
+- Hook (max 12 words) on the most surprising lively shot: what the animal is doing or trying to do right now.
+- By line 2 the animal has a goal or a problem that its real life gives it, and the viewer wants to know how it goes.
+- Then one step after another ("So", "But", "And that is why"), each line making the next one needed.
+- The most surprising fact comes late, over the shot that shows it best. The last line answers the hook and flows
+  straight back into line 1, so the Short loops.
+- The shots show different animals of the same kind: write "this {noun}", "it", "they", never a name, an age, a place, a
+  relationship or an event that is not in the facts. Don't claim what it did before or will do after the shot.
+- 7-9 lines, {WORDS[0]}-{WORDS[1]} words in total. Short spoken sentences, warm and cinematic, plain words a 12-year-old and a
+  70-year-old both enjoy. Each line fits its shot: about 2.5 words per second of the shot.
+- "shot": the id of that line's shot. Every line gets a different shot; two lines in a row never use the same clip.
+- "hook_text": 2-5 words shown huge on screen for 2 seconds (not the words of the hook).
+- Title: 25-60 characters, a curiosity gap that the video really answers and shows. The animal early, no colon, max one emoji.
+- "question": one opinion question for the comments.
+- Description: 2-3 sentences rich in words people search (animal, behaviour). No hashtags in it.
+- "hashtags": 3. 12-16 lowercase tags. Never use the words educational, study, lesson.
+{demand.brief(animal)}
+{insights_brief()}
+
+JSON shape:
+{{"title": "...", "hook_text": "2-5 WORDS", "lines": [{{"shot": "S1", "text": "..."}}], "question": "...",
+  "description": "...", "hashtags": ["#animals", "#..", "#.."], "tags": ["..."], "thumbnail_text": "2-4 WORDS"}}"""
+
+
+def _notes(data: dict, bad: list[tuple[int, float, str]], review: dict) -> str:
+    out = "\n\nYour last draft was:\n" + "\n".join(f"{n}. ({x['shot']}) {x['text']}" for n, x in enumerate(data["lines"], 1))
+    if bad:
+        out += "\nThese lines do NOT match their picture: " + "; ".join(
+            f"line {n}: {why or 'the shot does not show it'}" for n, _, why in bad) + \
+            ". Rewrite them about what their shot really shows, or choose another shot."
+    fixes = [*(f"remove, it is not in the facts: {x}" for x in review.get("invented") or []),
+             *(f"remove this policy risk: {x}" for x in review.get("policy_risks") or []), *(review.get("fixes") or [])[:3]]
+    if fixes:
+        out += "\nAn editor also asks: " + "; ".join(map(str, fixes)) + ". Never answer that with a fact or an action you were not given."
+    return out + "\nKeep what was good."
+
+
+def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[int, float, str]], dict] | None:
+    """Second look at the pictures, every line against its picture, then the facts. None: a chosen shot had to go."""
+    by_id = {s["id"]: s for s in shots}
+    chosen = [by_id[str(x["shot"]).strip()] for x in data["lines"]]
+    match.confirm(chosen, shots)                       # corrects wrong notes in place, removes other animals
+    if any(s not in shots for s in chosen):
+        return None
+    for x, s in zip(data["lines"], chosen):
+        match.attach(x, s)
+    verdict = match.judge(data["lines"], facts=True)
+    if verdict is None:
+        return None
+    for n, score, _ in verdict:
+        if 1 <= n <= len(data["lines"]):
+            data["lines"][n - 1]["moment"]["score"] = score
+    bad = [(n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])]
+    shown = [f"The viewer sees: {x['moment']['action']}" for x in data["lines"]]
+    return bad, critique({**animal, "facts": animal["facts"] + shown}, data)
+
+
+def _honest(review: dict) -> bool:
+    return not review.get("invented") and not review.get("policy_risks")
+
+
+def _from_clips(animal: dict, angle: str) -> dict | None:
+    """None: this animal cannot be shown well today."""
+    try:
+        shots = list(match.library(animal["footage"]))
+    except Exception as exc:  # noqa: BLE001
+        print(f"[seen] clips could not be watched: {str(exc)[:160]}")
+        return None
+    clips = {s["clip"]["id"] for s in shots}
+    lively = {s["clip"]["id"] for s in shots if s["energy"] == "lively"}
+    if len(clips) < KEEP_LINES or len(lively) < match.MIN_LIVELY:
+        print(f"[seen] '{animal['id']}': {len(clips)} clips, {len(lively)} where something happens: not enough")
+        return None
+    before = [u["title"] for u in _told() if u.get("topic") == animal["id"]][-4:]
+    best, notes = None, ""
+    for i in range(ROUNDS):
+        if i:
+            time.sleep(50)                             # the free writer counts tokens per minute
+        try:
+            data, provider = generate_json(
+                STORY_SYSTEM, _prompt(animal, shots, angle, before) + notes, 2200,
+                validate=lambda d: seen_problems(d) + match.shot_problems(d.get("lines") or [], shots)
+                + number_problems(d, animal))
+        except LLMError as exc:
+            print(f"[seen] draft {i + 1} failed: {str(exc)[:300]}")
+            if best:
+                break
+            continue
+        checked = _checked(data, animal, shots)
+        if not checked:
+            print(f"[seen] draft {i + 1}: a picture turned out to be something else, or could not be checked")
+            continue
+        bad, review = checked
+        print(f"[seen] draft {i + 1}: {data['title']} | {len(data['lines']) - len(bad)} of {len(data['lines'])} lines match "
+              f"| { {k: review.get(k) for k in ('hook', 'arc', 'accuracy')} } invented={review.get('invented')}")
+        rank = (not _honest(review), len(bad), -float(review.get("hook", 0)) - float(review.get("arc", 0)))
+        if best is None or rank < best[0]:
+            best = (rank, data, provider, review, bad)
+        if not bad and _honest(review) and min(review.get("hook", 9), review.get("arc", 9)) >= 7:
+            break
+        notes = _notes(data, bad, review)
+    if not best or not _honest(best[3]):
+        return None
+    _, data, provider, review, bad = best
+    wrong = {n for n, _, _ in bad}
+    good = [x for n, x in enumerate(data["lines"], 1) if n not in wrong]
+    if wrong:                                          # a line its picture does not show is cut, never shown anyway
+        print(f"[seen] cut {len(wrong)} line(s) their picture does not show")
+        if 1 in wrong or len(good) < KEEP_LINES or sum(len(x["text"].split()) for x in good) < KEEP_WORDS:
+            return None
+        data["lines"] = good
+    for i, x in enumerate(data["lines"]):
+        x["beat"] = "hook" if not i else "payoff" if i == len(data["lines"]) - 1 else "struggle"
+    match.report(data["lines"])
+    data.update({"kind": "seen", "topic": animal["id"], "angle": angle, "format": "story_seen", "voice": pick_voice(),
+                 "footage_seed": animal["footage"], "provider": provider, "type": "short", "hook": data["lines"][0]["text"],
+                 "illustrative": False, "review": review, "slug": slugify(data["title"]),
+                 "created": datetime.now(timezone.utc).isoformat(), "shot_len": 3.4, "max_seconds": 42.0})
+    return data
+
+
+def write_seen_short(animal_id: str | None = None) -> dict | None:
+    """The day's story, or None when nothing can be watched or no animal gives a story that matches its pictures."""
+    end, tried = time.time() + SEARCH_SECONDS, set()
+    for _ in range(1 if animal_id else 3):
+        if not match.can_see() or time.time() > end:
+            break
+        animal = pick_animal(animal_id, tried)
+        if not animal:
+            break
+        tried.add(animal["id"])
+        angle = pick_angle()
+        print(f"[seen] {animal['id']}, way of telling: {angle}")
+        script = _from_clips(animal, angle)
+        if script:
+            return script
+        print(f"[seen] '{animal['id']}' gives no matching story today")
+    return None

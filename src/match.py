@@ -472,14 +472,21 @@ def shot_problems(lines: list[dict], shots: list[dict]) -> list[str]:
     return p
 
 
-def judge(lines: list[dict]) -> list[tuple[int, float, str]] | None:
-    """(line number, score 0-10, what is wrong) for every line; None when the checker is not available."""
+FACT_RULE = """
+A line may also explain the animal (a number, how long, why). That is an 8 when the picture shows the body part or the
+behaviour it is about, a 6 when the animal is just calmly there and nothing in the picture disagrees, and a 3 when the
+line tells about a moment (a dive, a birth, a hunt) that the viewer would expect to see and does not."""
+
+
+def judge(lines: list[dict], facts: bool = False) -> list[tuple[int, float, str]] | None:
+    """(line number, score 0-10, what is wrong) for every line; None when the checker is not available.
+    `facts`: the voice also explains the animal (how long, how much, why), over a picture of what it explains."""
     pairs = "\n".join(f"{i}. VOICE: {x['text']}\n   PICTURE: {x['moment']['action']}"
                       for i, x in enumerate(lines, 1) if x.get("moment"))
     user = f"""For each pair, does the picture show what the voice says at that moment?
 10 = the picture shows exactly that. 7 = the voice adds a joke or a thought, and the picture fits it.
 4 = the voice names an action or object the picture does not show. 0 = the picture shows the opposite.
-Jokes, opinions and feelings are fine; claimed ACTIONS, PLACES, OBJECTS and other animals must be visible.
+Jokes, opinions and feelings are fine; claimed ACTIONS, PLACES, OBJECTS and other animals must be visible.{FACT_RULE if facts else ''}
 
 {pairs}
 

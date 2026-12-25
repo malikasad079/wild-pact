@@ -1,0 +1,548 @@
+{
+ "_doc": "Animals that free clips show well, for the daily story Short (src/seen.py). The script is written from the clips; these facts, each read on the page in 'sources' (25 Dec 2026), are the only ones it may use. Add an animal: id, title_seed, footage (first phrase = the animal), 4-8 facts, sources.",
+ "animals": [
+  {
+   "kind": "seen",
+   "id": "sea-otter-day",
+   "title_seed": "How a sea otter gets through a day on the open water",
+   "footage": [
+    "sea otter",
+    "otter swimming",
+    "otter eating"
+   ],
+   "facts": [
+    "Sea otters have no blubber: they rely on dense, water-resistant fur to stay warm",
+    "Their fur has up to 1,000,000 hairs per square inch",
+    "They spend much of each day grooming, which traps warm air against the skin",
+    "They eat about 25 percent of their body weight every day",
+    "They crack open crabs, mussels, clams and urchins with a rock while floating",
+    "A loose patch of skin under the arm works as a pocket for food and the rock",
+    "To avoid drifting apart they wrap themselves in seaweed and rest together in a raft"
+   ],
+   "sources": [
+    "https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "panda-bamboo",
+   "title_seed": "A giant panda's day is mostly one long meal",
+   "footage": [
+    "giant panda",
+    "panda eating",
+    "panda climbing"
+   ],
+   "facts": [
+    "A giant panda eats for about 12 of every 24 hours",
+    "It takes about 28 pounds of bamboo a day to satisfy one",
+    "Pandas pluck the stalks with elongated wrist bones that work rather like thumbs",
+    "They often eat sitting down with their hind legs stretched out",
+    "Pandas are skilled tree climbers and efficient swimmers",
+    "A newborn cub is blind and weighs only about 5 ounces",
+    "Cubs cannot crawl until they are about three months old"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/mammals/facts/giant-panda"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "squirrel-nuts",
+   "title_seed": "The squirrel in the park runs a sorting system for its nuts",
+   "footage": [
+    "squirrel",
+    "squirrel eating",
+    "squirrel nut"
+   ],
+   "facts": [
+    "Fox squirrels store at least 3,000 to 10,000 nuts a year",
+    "Researchers at UC Berkeley followed 45 fox squirrels for two years",
+    "They gave the squirrels almonds, pecans, hazelnuts and walnuts and mapped where each nut was buried",
+    "Squirrels fed in one place often buried each kind of nut in its own area",
+    "The researchers compared it to putting things in folders, and said it may help the squirrels remember",
+    "The findings were published in 2017"
+   ],
+   "sources": [
+    "https://www.sciencedaily.com/releases/2017/09/170913192952.htm"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "gentoo-penguin",
+   "title_seed": "The penguin that waddles on land is the fastest bird under water",
+   "footage": [
+    "penguin",
+    "gentoo penguin",
+    "penguins walking"
+   ],
+   "facts": [
+    "Gentoo penguins are the fastest birds under water: up to about 36 km/h",
+    "They can dive down to about 200 metres",
+    "In a deep dive their heart slows from 80 to 100 beats a minute to about 20",
+    "They build their nests from pebbles and old feathers",
+    "Pairs usually stay together and raise two chicks a year",
+    "Chicks stay in the nest for about one month, then gather in groups called creches"
+   ],
+   "sources": [
+    "https://ukaht.org/latest-news/2024/22-interesting-facts-about-gentoo-penguins/"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "giraffe-height",
+   "title_seed": "Everything about being a giraffe is harder at that height",
+   "footage": [
+    "giraffe",
+    "giraffe eating",
+    "giraffe walking"
+   ],
+   "facts": [
+    "An adult male giraffe can reach about 5.5 metres",
+    "Its neck is more than 2 metres long but has seven bones, the same number as yours",
+    "Its tongue can be about 50 centimetres long, and the dark colour may protect it from sunburn",
+    "Giraffes sleep only about 30 minutes a day, or less",
+    "They get most of their water from leaves and drink only every few days",
+    "A newborn drops about 1.5 metres to the ground because the mother gives birth standing up",
+    "A calf usually stands within 30 minutes and can run with its mother within hours",
+    "Over a short distance a giraffe can run about 35 miles per hour"
+   ],
+   "sources": [
+    "https://bristolzoo.org.uk/news/7-amazing-facts-about-giraffes",
+    "https://www.discoverwildlife.com/animal-facts/mammals/giraffes-facts"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "flamingo-pink",
+   "title_seed": "A flamingo is not born pink, it eats its way there",
+   "footage": [
+    "flamingo",
+    "flamingos",
+    "flamingo water"
+   ],
+   "facts": [
+    "Flamingos get their pink from the pigments in their food, such as algae and brine shrimp",
+    "Chicks take several years to turn pink",
+    "They filter their food out of the water with their heads upside down",
+    "What looks like a backward knee is really the ankle",
+    "They can stand on one leg long enough to fall asleep, which may save energy",
+    "Both parents build a mud nest for one large egg and feed the chick a liquid called crop milk",
+    "A group of flamingos is called a flamboyance"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "hummingbird-hover",
+   "title_seed": "A hummingbird stays still by never stopping",
+   "footage": [
+    "hummingbird",
+    "hummingbird flower",
+    "hummingbird flying"
+   ],
+   "facts": [
+    "Hummingbirds are the only animals with a backbone that can keep hovering",
+    "They can also fly backward and upside down",
+    "A ruby-throated hummingbird beats its wings about 70 times a second in straight flight",
+    "They draw up nectar with a long tongue shaped like a tube",
+    "Their normal body temperature is about 105 degrees Fahrenheit",
+    "On a cold night they can drop into torpor, a deep sleep in which the body almost shuts down to save energy",
+    "Ruby-throated hummingbirds can fly 18 to 20 hours without a stop across the Gulf of Mexico"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "puffin-beak",
+   "title_seed": "A puffin wears its bright beak for one season only",
+   "footage": [
+    "puffin",
+    "puffins",
+    "puffin flying"
+   ],
+   "facts": [
+    "The puffin's beak fades to grey in winter and gets its colour back in spring",
+    "Puffins flap up to 400 times a minute and can fly at about 55 miles an hour",
+    "They can dive to about 200 feet but usually stay under for only 20 to 30 seconds",
+    "They can carry 10 to 12 fish home from one trip",
+    "They nest in burrows about three feet under the ground",
+    "A pair raises a single egg a year",
+    "Perhaps 60 percent of the world's Atlantic puffins nest in Iceland"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/birds/facts/atlantic-puffin",
+    "https://www.countryfile.com/animal-facts/birds/puffin-facts"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "capybara-water",
+   "title_seed": "The world's biggest rodent lives like it is on holiday",
+   "footage": [
+    "capybara",
+    "capybara water",
+    "capybara swimming"
+   ],
+   "facts": [
+    "The capybara is the largest rodent in the world: about 1.3 metres long and more than 60 kilograms",
+    "It can hold its breath under water for up to five minutes",
+    "Capybaras usually live in herds of about 10 to 20",
+    "In the dry season groups of about 30 can form",
+    "A mother has two to eight pups and feeds them until they are about three months old",
+    "Young capybaras stay with the group until they are about one year old"
+   ],
+   "sources": [
+    "https://www.nhm.ac.uk/discover/things-you-might-not-know-about-capybaras.html"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "bear-winter",
+   "title_seed": "A brown bear has one summer to get ready for a winter without food",
+   "footage": [
+    "brown bear",
+    "bear eating",
+    "bear walking"
+   ],
+   "facts": [
+    "In the Katmai region of Alaska most bears enter their dens in October and November",
+    "In the den a bear does not eat, drink or go to the toilet",
+    "It takes about 1 breath a minute, and its heart beats 8 to 10 times a minute",
+    "It can still burn more than 4,000 calories a day",
+    "By spring a bear can lose up to 33 percent of its weight",
+    "Bears rub their backs on trees to leave their scent, and adult males do it most",
+    "A researcher found that these marks may help males recognise each other and fight less"
+   ],
+   "sources": [
+    "https://www.nps.gov/katm/blogs/Bear-Hibernation.htm",
+    "https://livescience.com/1833-grizzly-bears-rub-trees.html"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "sloth-slow",
+   "title_seed": "The sloth turned being slow into a way to live",
+   "footage": [
+    "sloth",
+    "sloth climbing",
+    "sloth tree"
+   ],
+   "facts": [
+    "A sloth runs on about 40 to 45 percent of the energy you would expect for its weight",
+    "It sleeps about 15 hours a day",
+    "Its claws are 3 to 4 inches long",
+    "It climbs down from its tree only about once a week, to go to the toilet",
+    "Sloths can swim, with a kind of doggy paddle",
+    "Algae grow in the grooves of their fur",
+    "They eat leaves, fruit and fresh green shoots, and get much of their water from their food"
+   ],
+   "sources": [
+    "https://www.nationalzoo.si.edu/node/11358"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "raccoon-hands",
+   "title_seed": "A raccoon sees the world with its hands",
+   "footage": [
+    "raccoon",
+    "raccoon eating",
+    "raccoon climbing"
+   ],
+   "facts": [
+    "A raccoon's paws have four to five times more sensory cells than those of most mammals",
+    "About 75 percent of the part of its brain that handles the senses is used for touch",
+    "In 2017 researchers showed raccoons that stones dropped in a tube of water bring a marshmallow within reach",
+    "Two of the eight raccoons repeated the trick, and a third simply tipped the tube over",
+    "In June 2018 a raccoon climbed a 25-storey building in St. Paul, Minnesota",
+    "A mother raccoon was filmed teaching her young to climb a tree, putting it back again and again"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/raccoon-climbing-building-intelligence-facts-animals"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "octopus-arms",
+   "title_seed": "An octopus keeps most of its nerve cells in its arms",
+   "footage": [
+    "octopus",
+    "octopus underwater",
+    "octopus swimming"
+   ],
+   "facts": [
+    "An octopus has three hearts",
+    "Two of them serve the gills and the third serves the rest of the body",
+    "About two-thirds of its nerve cells are in its arms",
+    "The common octopus is said to have about 500 million nerve cells",
+    "Octopuses are known for solving problems"
+   ],
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "kangaroo-tail",
+   "title_seed": "A kangaroo has a fifth leg and most people never notice",
+   "footage": [
+    "kangaroo",
+    "kangaroo jumping",
+    "kangaroo joey"
+   ],
+   "facts": [
+    "When a kangaroo moves slowly it uses its tail like a fifth leg",
+    "The tail gives as much push as the front and hind legs together",
+    "Kangaroos usually hop at about 25 kilometres an hour and can reach 60",
+    "They can clear more than 8 metres in a single leap",
+    "They cannot hop backwards",
+    "A newborn joey is only about 2.5 centimetres long",
+    "It grows in the pouch for 120 to 400 days, depending on the species",
+    "A kangaroo that senses danger thumps the ground to warn the others"
+   ],
+   "sources": [
+    "https://www.discoverwildlife.com/mammals/kangaroo-facts"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "owl-eyes",
+   "title_seed": "An owl cannot move its eyes, so it moves everything else",
+   "footage": [
+    "owl",
+    "owl face",
+    "owl flying"
+   ],
+   "facts": [
+    "An owl's eyes are shaped like tubes and cannot move",
+    "It can turn its neck 270 degrees instead",
+    "Many owls have uneven ears, which help them tell where a sound comes from",
+    "A barn owl can eat up to 1,000 mice a year and swallows them whole",
+    "A northern hawk owl can spot a vole up to half a mile away",
+    "Not all owls hoot: barn owls hiss and eastern screech-owls whinny like horses",
+    "A group of owls is called a parliament"
+   ],
+   "sources": [
+    "https://www.audubon.org/news/11-fun-facts-about-owls"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "chameleon-colour",
+   "title_seed": "A chameleon does not change colour to hide",
+   "footage": [
+    "chameleon",
+    "chameleon eating",
+    "chameleon walking"
+   ],
+   "facts": [
+    "It is a misconception that chameleons change colour to match what is around them",
+    "Special cells in the layers of the skin let them change colour quickly",
+    "Brighter males are more dominant and more attractive to females",
+    "Each eye moves on its own, so a chameleon can look in two directions at once",
+    "Its tongue can stretch to about twice the length of its body",
+    "Large toes help it to hold on to branches"
+   ],
+   "sources": [
+    "https://www.livescience.com/51061-chameleon.html"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "goat-climb",
+   "title_seed": "Some goats look at a tree and see lunch",
+   "footage": [
+    "goat",
+    "goat climbing",
+    "baby goat"
+   ],
+   "facts": [
+    "In Morocco goats climb argan trees up to 30 feet high to eat the fruit",
+    "They may stay up in the trees for up to six hours",
+    "Kids are walking within minutes of birth",
+    "A goat's stomach has four parts",
+    "Food takes about 11 to 15 hours to pass through a goat",
+    "Goats see best at the edges of their view, not in the middle",
+    "People have kept goats for around 9,000 years"
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/goats-animal-behavior-climbing-videos-spd",
+    "https://livescience.com/52540-goat-facts.html"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "cat-nap",
+   "title_seed": "What a cat is really doing when it looks like it does nothing",
+   "footage": [
+    "cat",
+    "cat playing",
+    "kitten"
+   ],
+   "facts": [
+    "Cats sleep about 12 to 18 hours a day, and kittens and older cats usually need more",
+    "Cats have the same sleep stage in which people dream",
+    "Kneading starts when kittens nurse: it helps the milk flow",
+    "Why grown cats still knead is a mystery, but it is linked to feeling good",
+    "A cat's whiskers are roughly as wide as its body, which helps it judge if it fits through a gap",
+    "Tiny backward hooks on the tongue pull out loose fur",
+    "Cats can jump about five to six times their body length"
+   ],
+   "sources": [
+    "https://www.countryfile.com/pets/cat-facts"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "duckling-line",
+   "title_seed": "Ducklings swim in a line because it is a free ride",
+   "footage": [
+    "duckling",
+    "ducklings swimming",
+    "duck family"
+   ],
+   "facts": [
+    "Researchers at the University of Strathclyde worked out in 2021 why ducklings swim in a row behind their mother",
+    "At one sweet spot behind her the waves push the duckling forward",
+    "From the third duckling on, the waves hardly slow the ducklings down",
+    "Each duckling passes the waves on to the one behind it"
+   ],
+   "sources": [
+    "https://www.strath.ac.uk/whystrathclyde/news/2021/ridingthewaveskeepsducksinarow/",
+    "https://strathprints.strath.ac.uk/id/eprint/78035"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "dog-shake",
+   "title_seed": "A wet dog's shake is better engineering than it looks",
+   "footage": [
+    "dog",
+    "dog water",
+    "dog shaking"
+   ],
+   "facts": [
+    "Researchers at Georgia Tech filmed 16 kinds of animals shaking off water, dogs included, with high-speed cameras",
+    "A furry animal can shake itself about 70 percent dry in a fraction of a second",
+    "The smaller the animal, the faster it has to shake",
+    "A mouse shakes about 27 times a second and a grizzly bear about four",
+    "Wet fur keeps in little warmth, so in cold weather drying off fast can be a matter of life and death",
+    "The findings were published in 2012"
+   ],
+   "sources": [
+    "https://earthsky.org/earth/how-fast-can-a-wet-dog-shake-dry/",
+    "https://www.nature.com/articles/nature.2012.11177"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "harbor-seal",
+   "title_seed": "The seal lying on the beach is resting from an extreme sport",
+   "footage": [
+    "seal",
+    "seal beach",
+    "seal swimming"
+   ],
+   "facts": [
+    "Harbor seals spend about half their time on land",
+    "They can dive to about 500 feet, and a dive to 1,460 feet has been recorded",
+    "They can stay under for up to 30 minutes, but most dives last less than 3",
+    "In a deep dive the heart slows from about 80 to 120 beats a minute to as few as 3 or 4",
+    "They breathe out before a deep dive and live on the oxygen stored in their body",
+    "Pups can swim right away but often ride on their mother's back"
+   ],
+   "sources": [
+    "https://nationalzoo.si.edu/animals/harbor-seal"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "lion-rest",
+   "title_seed": "The king of the savanna is mostly lying down",
+   "footage": [
+    "lion",
+    "lion cubs",
+    "lioness"
+   ],
+   "facts": [
+    "Lions can spend up to 21 of 24 hours resting",
+    "A roar can be heard up to 3 miles away",
+    "Each roar tells the others who is calling and whose land it is",
+    "Cubs weigh about 3 pounds at birth and stay hidden for 4 to 6 weeks",
+    "Females in a pride often have cubs around the same time, so the cubs have playmates",
+    "Cubs born in a pride are twice as likely to survive as cubs of a lioness on her own",
+    "Males start to grow a mane at about 1 year"
+   ],
+   "sources": [
+    "https://animals.sandiegozoo.org/node/101"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "elephant-calf-trunk",
+   "title_seed": "A baby elephant has a trunk and no idea how to use it",
+   "footage": [
+    "baby elephant",
+    "elephant calf",
+    "elephant family"
+   ],
+   "facts": [
+    "An elephant calf is born after almost 22 months, the longest pregnancy of any land animal",
+    "It weighs about 100 kg at birth and can stand within hours",
+    "Aunts, sisters and older calves help the mother, called allomothers",
+    "When danger comes, adults form a circle with the young in the middle",
+    "Calves learn to use their trunk slowly and often trip over it at first",
+    "They stay close, touch the calf with their trunks and come when it calls"
+   ],
+   "sources": [
+    "content/stories.json (elephant-calf, elephant-aunts)"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "meerkat-watch",
+   "title_seed": "Meerkats teach their children to handle scorpions",
+   "footage": [
+    "meerkat",
+    "meerkats",
+    "meerkat pup"
+   ],
+   "facts": [
+    "Scientists from the University of Cambridge published in 2006 that wild meerkats teach their pups",
+    "Pups under 90 days old cannot find their own prey and beg for food",
+    "Older helpers bring them scorpions, a normal meerkat meal",
+    "Helpers kill the prey or remove the sting for the youngest pups",
+    "As the begging calls get older, helpers hand over more and more live prey",
+    "Helpers watch the pup, nudge the prey back to it and fetch it if it escapes"
+   ],
+   "sources": [
+    "content/stories.json (meerkat-school)"
+   ]
+  },
+  {
+   "kind": "seen",
+   "id": "orangutan-school",
+   "title_seed": "A young orangutan stays in school for years",
+   "footage": [
+    "orangutan",
+    "orangutan baby",
+    "orangutan tree"
+   ],
+   "facts": [
+    "Orangutans live in the rainforests of Borneo and Sumatra",
+    "A baby clings to its mother day and night for years",
+    "It stays with her for about seven or eight years, longer than any other animal except humans",
+    "She teaches it which fruits are safe and where to find them through the seasons",
+    "Every night she builds a new nest of branches in the trees",
+    "Because of this, orangutan mothers have a baby only about every eight years"
+   ],
+   "sources": [
+    "content/stories.json (orangutan-mother)"
+   ]
+  }
+ ]
+}

@@ -75,6 +75,9 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += [("Real research, really published. " if script.get("kind") == "pet" else "True story. ")
                   + "The clips are real footage of the same species used to illustrate it, "
                   "not film of the actual animal.", ""]
+    elif script.get("kind") == "seen":
+        parts += ["Real animals, real wildlife footage and true facts about the species. "
+                  "The clips show different animals of the same kind.", ""]
     elif str(script.get("format", "")).startswith("story"):
         parts += ["A real species' real life journey, told as one animal's story with real wildlife footage.", ""]
     chapters = seo.valid_chapters(chapters)

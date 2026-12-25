@@ -43,7 +43,7 @@ ANGLES = {
 STORY_WORDS = (85, 110)            # ~34-42 s: room for an arc, still inside the length that worked for us
 STORY_MIN, STORY_MAX = 78, 120
 PASS = {"hook": 8, "arc": 8, "emotion": 7, "accuracy": 8}
-REAL = ("true", "trained", "pet", "pact")     # kinds that may only use the facts they are given
+REAL = ("true", "trained", "pet", "pact", "seen")     # kinds that may only use the facts they are given
 ILLUSTRATIVE = "Illustrative footage"
 
 STORY_SYSTEM = SYSTEM + (
@@ -356,7 +356,7 @@ def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 
     true = story["kind"] in REAL
     data.update({"kind": story["kind"], "topic": story["id"], "angle": angle, "format": "story_" + story["kind"],
                  "voice": pick_voice(), "footage_seed": story["footage"], "provider": provider, "type": "short",
-                 "hook": data["lines"][0]["text"], "illustrative": true, "review": best_review,
+                 "hook": data["lines"][0]["text"], "illustrative": true and story["kind"] != "seen", "review": best_review,
                  "slug": slugify(data["title"]), "created": datetime.now(timezone.utc).isoformat(),
                  "shot_len": 3.4, "max_seconds": 44.0})    # documentary pace: longer real scenes, fewer cuts
     if CONFIG.get("storyVisual", "illustrated") == "illustrated":
