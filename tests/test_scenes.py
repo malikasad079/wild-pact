@@ -19,7 +19,7 @@ def _fake_engine(monkeypatch, tmp_path, fail=()):
     def draw(text, out, seed):
         drawn.append(text)
         return None if len(drawn) in fail else Path(out)
-    monkeypatch.setattr(scenes, "ready", lambda: True)
+    monkeypatch.setattr(scenes, "ready", lambda *a: True)
     monkeypatch.setattr(scenes, "draw", draw)
     monkeypatch.setattr(scenes, "describe", lambda s, lines: [x.setdefault("scene", x["text"]) for x in lines])
     return drawn
@@ -110,7 +110,7 @@ def test_animal_is_only_described_when_it_is_in_the_picture():
 
 def test_a_retry_asks_for_the_same_pictures(monkeypatch, tmp_path):
     asked = []
-    monkeypatch.setattr(scenes, "ready", lambda: True)
+    monkeypatch.setattr(scenes, "ready", lambda *a: True)
     monkeypatch.setattr(scenes, "describe", lambda s, lines: [x.setdefault("scene", x["text"]) for x in lines])
     monkeypatch.setattr(scenes, "draw", lambda text, out, seed: asked.append((text, seed)) or out)
     for scores in ((1, 5), (5, 1)):                          # the real clips found can differ from run to run
@@ -137,6 +137,7 @@ def test_story_scene_words_and_limits(monkeypatch):
     assert seen._drawn("*", "goat", [real]) is None and seen._drawn("climbs", "goat", []) is None
     assert seen._drawn("climbs", "goat", [real, own]) is None                       # never two in a row
     assert seen._drawn("climbs", "goat", [real, own, real, own, real]) is None      # at most two
+    assert seen._drawn("climbs", "goat", [real], "word " * 14) is None                # longer than the clip
     monkeypatch.setattr(scenes, "per_story", lambda: 0)
     assert seen._drawn("climbs", "goat", [real]) is None
 
@@ -161,7 +162,7 @@ def test_weekly_minutes_stop_the_drawing(monkeypatch, tmp_path):
 
 def test_two_videos_never_share_a_picture(monkeypatch, tmp_path):
     seeds = []
-    monkeypatch.setattr(scenes, "ready", lambda: True)
+    monkeypatch.setattr(scenes, "ready", lambda *a: True)
     monkeypatch.setattr(scenes, "draw", lambda text, out, seed: seeds.append(seed) or out)
     for slug in ("one", "two", "one"):
         s = _script()

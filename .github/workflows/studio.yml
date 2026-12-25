@@ -49,7 +49,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 75    # AI pictures are drawn on the runner's own CPU
+    timeout-minutes: 170    # AI pictures are drawn on the runner's own CPU
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
@@ -107,7 +107,13 @@ jobs:
           restore-keys: scene-pictures-
       - name: Picture model
         if: steps.ai.outputs.want == 'true'
-        run: bash scripts/get_scene_model.sh
+        env:
+          FILE: ${{ inputs.script_file }}
+          TEXT: ${{ inputs.script_text }}
+        run: |
+          moving=""
+          if { [ -n "$FILE" ] && cat "$FILE" || echo "$TEXT"; } | grep -qiE '^motion: *(on|yes|true)|"motion": *"on"'; then moving=motion; fi
+          bash scripts/get_scene_model.sh $moving
       - name: Make the video
         env:
           SCENES: ${{ inputs.scenes }}
@@ -133,7 +139,7 @@ jobs:
           ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k preview_audio.mp3
           ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart preview.mp4
           cp "${f%.mp4}.json" preview.json || true
-          mkdir -p pictures && cp work/*/scene*.png pictures/ 2>/dev/null || true
+          mkdir -p pictures && cp work/*/scene*.png work/*/scene*.mp4 pictures/ 2>/dev/null || true
           git config user.name "wild-pact-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan previews && git rm -rqf --cached . && git add -f contact.jpg preview.json preview_audio.mp3 preview.mp4 pictures
           git commit -qm "studio preview $(date -u +%FT%H%M)" && git push -qf origin previews

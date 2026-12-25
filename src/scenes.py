@@ -3,6 +3,7 @@
     scenes: auto      only lines no real clip fits get an AI picture (header of a Studio script)
     scenes: all       every line gets one
     [scene: ...]      after a line: exactly this picture, whatever `scenes` says
+    motion: on        the first two pictures become moving clips (src/motion.py), the others get a slow camera move
     character: ...    how the animal looks, repeated in every picture so it stays the same animal
 
 FLUX.2 klein 4B (Apache 2.0, commercial use allowed) draws the picture through stable-diffusion.cpp on plain CPU cores;
@@ -27,10 +28,12 @@ from pathlib import Path
 
 from src.common import CONFIG, DATA, ROOT, load_json, save_json
 from src.illustrate import STYLE
+from src import motion
 
 SET = CONFIG.get("scenes", {})
 WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)), int(SET.get("steps", 4))
 MAX_NEW = int(SET.get("maxPictures", 5))        # per video, 3 to 8 minutes each on a GitHub runner
+MAX_MOVING = int(SET.get("maxMoving", 2))        # Studio scripts with "motion: on": 10 to 30 minutes each, the others zoom
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
 LEDGER = DATA / "scenes.json"                    # minutes spent drawing, for the weekly limit
@@ -46,8 +49,8 @@ def _files() -> dict[str, Path]:
     return {"exe": exe, "model": h / "model.gguf", "llm": h / "text.gguf", "vae": h / "vae.safetensors"}
 
 
-def ready() -> bool:
-    return all(f.exists() for f in _files().values())
+def ready(moving: bool = False) -> bool:
+    return all(f.exists() for f in _files().values()) and (not moving or motion.ready(home()))
 
 
 def wanted(line: dict, mode: str) -> bool:
@@ -133,7 +136,7 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
     return out
 
 
-def paint(script: dict, work: Path) -> int:
+def paint(script: dict, work: Path, daily: bool = False) -> int:
     """Gives lines their own picture (line["picture"]). Returns how many lines got one; a failed one keeps real clips."""
     mode = str(script.get("scenes") or SET.get("mode", "off")).lower()
     lines = script.get("lines") or []
@@ -144,8 +147,9 @@ def paint(script: dict, work: Path) -> int:
     chosen = chosen[:sum(1 for x in chosen if x.get("scene")) + max(0, MAX_NEW - len(asked))]
     if not chosen:
         return 0
-    if not ready():
-        print("[scenes] the picture model is not installed here: real clips are used")
+    moving = daily or str(script.get("motion", "")).lower() in ("on", "yes", "true")
+    if not ready(moving):
+        print("[scenes] the models are not installed here: real clips are used")
         return 0
     describe(script, chosen)
     made: dict[str, Path | None] = {}
@@ -156,7 +160,14 @@ def paint(script: dict, work: Path) -> int:
         if text not in made:
             if len(made) >= MAX_NEW:
                 continue
-            made[text] = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
+            made[text] = picture = draw(text, work / f"scene{len(made):02d}.png", zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
+            if picture and moving and (daily or sum(1 for p in made.values() if p and p.suffix == ".mp4") < MAX_MOVING):                       # daily: only a scene that moves and was checked is shown
+                clip = motion.film(picture, x["scene"], picture.with_suffix(".mp4"), zlib.crc32(text.encode()) % 10 ** 6,
+                                   home(), _files()["exe"])
+                if daily and (not clip or not motion.looks_real(clip, script["footage_seed"][0], x["scene"])):
+                    made[text] = None
+                elif clip:
+                    made[text] = clip
         if made[text]:
             x["picture"] = str(made[text])
             x.pop("moment", None)
@@ -169,9 +180,12 @@ def paint(script: dict, work: Path) -> int:
     return done
 
 
+_drew: list[str] = []
+
+
 def per_story() -> int:
     """How many scenes a daily story may draw today: 0 when switched off or when this week's minutes are used."""
-    most = int(SET.get("perStory", 0))
+    most = 0 if _drew else int(SET.get("perStory", 0))       # one try a run: a second story must not wait another hour
     return most if most and can_install() and drawn_minutes() < float(SET.get("weeklyMinutes", 180)) else 0
 
 
@@ -189,13 +203,13 @@ def _note(slug: str, seconds: float, count: int) -> None:
 
 
 def install() -> bool:
-    """The model is fetched only on the day a story needs it (about 15 seconds on GitHub)."""
-    if not ready() and can_install():
-        r = subprocess.run(["bash", str(ROOT / "scripts" / "get_scene_model.sh")], capture_output=True, text=True,
+    """The model is fetched only on the day a story needs it (about a minute on GitHub)."""
+    if not ready(True) and can_install():
+        r = subprocess.run(["bash", str(ROOT / "scripts" / "get_scene_model.sh"), "motion"], capture_output=True, text=True,
                            env={**os.environ, "SCENE_HOME": str(home())})
         if r.returncode:
             print(f"[scenes] the picture model could not be installed: {(r.stderr or r.stdout)[-200:]}")
-    return ready()
+    return ready(True)
 
 
 def fill(script: dict, work: Path) -> None:
@@ -204,7 +218,8 @@ def fill(script: dict, work: Path) -> None:
         return
     try:
         if install():
-            paint(script, work)
+            _drew.append(script["slug"])
+            paint(script, work, daily=True)
     except Exception as exc:  # noqa: BLE001  (our own scenes must never cost us the daily video)
         print(f"[scenes] skipped: {str(exc)[:200]}")
     kept, lost = [], False

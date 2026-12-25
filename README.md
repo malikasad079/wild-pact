@@ -91,9 +91,14 @@ ffmpeg adds a slow camera move. No service, no key, no daily picture limit; one 
   clip scores under 7). `character:` describes the animal, so it looks alike in every picture.
 * Without the model, or if a picture fails, the line gets a real clip as before.
 * Any AI picture sets YouTube's altered-content label, and the screen and description say so.
-* **Kept small on purpose:** GitHub's terms want its runners used for software work. So: max 5 pictures a video, only in Studio
-  runs somebody starts (never in the daily Shorts), one at a time, and no drawing after 180 Studio minutes in 7 days
-  (`scenes` in `config/channel.json`). A picture drawn once is kept. These limits lower the risk; they can't rule it out.
+* **Moving scenes (`src/motion.py`, since 25 Dec 2026):** a second open model (FastWan 2.2 5B, Apache 2.0) turns the picture into
+  two seconds in which the animal really moves. 30 minutes a clip on GitHub's slowest runner. Studio: header `motion: on` (first 2).
+* **Daily story Shorts:** a real clip always comes first. A line that no clip shows used to be left out; now one such line a Short
+  gets a moving scene of our own, never the first line. A free vision model must find no mistake in it; otherwise the line is left out as before.
+* **One scene, one video:** a scene is made for one video and never comes back in another.
+* **Kept small on purpose:** GitHub's terms want its runners used for software work. So: one scene a Short, 180 drawing minutes in
+  7 days for the daily Shorts and 180 Studio minutes in 7 days (`scenes` in `config/channel.json`, `data/scenes.json`; `perStory: 0`
+  switches it off). These limits lower the risk; they can't rule it out.
 * On your own computer there is no such limit: put the engine and models in `SCENE_HOME` (`scripts/get_scene_model.sh`).
 
 ## Written for every age (since 22 Dec 2026)

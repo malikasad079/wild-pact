@@ -33,6 +33,18 @@ get model.gguf unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.
 get text.gguf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf &
 get vae.safetensors Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors &
 wait
+if [ "${1:-}" = "motion" ]; then                            # the model that makes a picture move (src/motion.py), Apache 2.0
+  get motion_text.gguf city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf &
+  if [ ! -s "$HOME_DIR/motion.gguf" ]; then
+    get motion_full.safetensors FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/main/transformer/diffusion_pytorch_model.safetensors
+    "$HOME_DIR/engine/sd-cli" -M convert --diffusion-model "$HOME_DIR/motion_full.safetensors" --type q8_0 -o "$HOME_DIR/motion.part.gguf" | tail -1
+    mv "$HOME_DIR/motion.part.gguf" "$HOME_DIR/motion.gguf"; rm -f "$HOME_DIR/motion_full.safetensors"
+  fi
+  [ -s "$HOME_DIR/motion_vae.safetensors" ] || curl -sSfL --retry 4 -o "$HOME_DIR/motion_vae.safetensors" \
+    https://raw.githubusercontent.com/madebyollin/taehv/main/safetensors/taew2_2.safetensors     # small decoder (MIT)
+  wait
+  for f in motion.gguf motion_text.gguf motion_vae.safetensors; do [ -s "$HOME_DIR/$f" ] || { echo "missing $f"; exit 1; }; done
+fi
 for f in engine/sd-cli model.gguf text.gguf vae.safetensors; do [ -s "$HOME_DIR/$f" ] || { echo "missing $f"; exit 1; }; done
 ls -la "$HOME_DIR"
 "$HOME_DIR/engine/sd-cli" --version || true

@@ -134,7 +134,11 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             again = idx and pictures[idx - 1] == pictures[idx]
             move = move + 1 if again else idx                  # push in, pull out, pans: never the same move twice
             out, a = workdir / f"shot{n:03d}.mp4", workdir / f"amb{n:03d}.wav"
-            animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
+            if str(pictures[idx]).endswith(".mp4"):
+                from src.motion import play
+                play(Path(pictures[idx]), span, w, h, out, frames(span))
+            else:
+                animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
             _silence(span, a)
             shots.append(out)
             ambi.append(a)

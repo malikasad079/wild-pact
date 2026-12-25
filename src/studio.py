@@ -49,7 +49,7 @@ from src.common import CONFIG, ROOT, WORK, save_json, slugify
 from src.script import made_before
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
-           "type", "thumbnail", "footage", "teaser", "scenes", "character"}
+           "type", "thumbnail", "footage", "teaser", "scenes", "character", "motion"}
 FOOTAGE_TAG = re.compile(r"\s*[\[{]\s*(?:footage\s*:\s*)?([^\]}]+?)\s*[\]}]\s*$", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 ANIMALS = sorted({
@@ -162,6 +162,7 @@ def parse_script(text: str, long: bool = False) -> dict:
         "teaser": meta.get("teaser") or None,
         "scenes": (meta.get("scenes") or "").lower() or None,    # auto | all | off (src/scenes.py)
         "character": meta.get("character") or None,
+        "motion": (meta.get("motion") or "").lower() or None,    # on = our own scenes really move (slow, src/motion.py)
         "description": meta.get("description") or "",
         "footage_seed": list(dict.fromkeys([seed_animal, *(x["footage"] for x in all_lines)]))[:4],
     }
