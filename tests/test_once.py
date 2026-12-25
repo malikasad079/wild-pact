@@ -53,3 +53,30 @@ def test_an_unfinished_upload_does_not_block_the_script(used):
     a = _parsed("one", "An elephant waited nine years.")
     S.remember(a, None)
     assert S.made_before(a) is None
+
+
+def test_a_video_with_a_problem_may_be_made_again(used, monkeypatch, tmp_path):
+    """The one exception: the same script again, but only in place of its own faulty video."""
+    a = _parsed("one", "An elephant waited nine years.")
+    S.remember(a, "vid1")
+    S.remember(_parsed("two", "Another elephant went home."), "vid2")
+    assert S.made_before(a, instead_of="vid1") is None
+    assert S.made_before(a, instead_of="vid2") == "vid1"                         # another video's id opens nothing
+    monkeypatch.setattr(studio, "ROOT", tmp_path)
+    (tmp_path / "studio" / "done").mkdir(parents=True)
+    (tmp_path / "studio" / "done" / "1.txt").write_text(TEXT.format(id="one", line="An elephant waited nine years."))
+    made = []
+    monkeypatch.setattr(pipeline, "_finish_short", lambda s, slot, dry, r, f=None, *k: made.append((s["topic"], f.name)) or 0)
+    monkeypatch.setattr(pipeline, "replacing", "vid1")
+    pipeline.do_short(False, force=True, slot=datetime.now(timezone.utc))
+    assert made == [("one", "1.txt")] and studio.script_of("vid2") is None
+
+
+def test_the_replacement_passes_the_check_before_the_render(used, monkeypatch):
+    a = _parsed("one", "An elephant waited nine years.")
+    S.remember(a, "vid1")
+    monkeypatch.setattr("src.match.align", lambda *x: None)
+    monkeypatch.setattr(pipeline, "replacing", "vid1")
+    def render(_): raise RuntimeError("reached the render")
+    with pytest.raises(RuntimeError, match="reached the render"):
+        pipeline._finish_short(a, datetime.now(timezone.utc), False, render)

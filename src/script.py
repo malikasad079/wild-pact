@@ -255,15 +255,16 @@ def fingerprint(script: dict) -> str:
     return hashlib.sha1(" ".join(words).encode()).hexdigest()[:12] if words else ""
 
 
-def made_before(script: dict) -> str | None:
+def made_before(script: dict, instead_of: str | None = None) -> str | None:
     """One script, one video, to save the free limits: the id of the video already made from this script. A hand-written
-    story counts as told once its story id was used; the AI may come back to a subject, but only with new words."""
+    story counts as told once its story id was used; the AI may come back to a subject, but only with new words.
+
+    The one exception: `instead_of` names an earlier video of this same script that has a problem and is replaced."""
     mark, topic = fingerprint(script), script.get("topic")
-    for u in load_json(USED, []):
-        if u.get("video_id") and ((mark and u.get("script") == mark) or
-                                  (script.get("hand_written") and topic and u.get("topic") == topic)):
-            return u["video_id"]
-    return None
+    made = [u["video_id"] for u in load_json(USED, [])
+            if u.get("video_id") and ((mark and u.get("script") == mark) or
+                                      (script.get("hand_written") and topic and u.get("topic") == topic))]
+    return None if not made or instead_of in made else made[-1]
 
 
 def remember(script: dict, video_id: str | None) -> None:

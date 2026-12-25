@@ -237,6 +237,16 @@ def next_queued(funny: bool, skip: set[str] = frozenset()) -> tuple[dict, Path] 
     return None
 
 
+def script_of(video_id: str) -> tuple[dict, Path] | None:
+    """The hand-written script a video was made from, to make that video again when it has a problem."""
+    from src.script import USED, load_json
+    topic = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == video_id), None)
+    for f in sorted((ROOT / "studio").glob("*/*.txt")) if topic else []:
+        if re.search(rf"^story:\s*{re.escape(topic)}\s*$", f.read_text(encoding="utf-8"), re.M):
+            return parse_script(f.read_text(encoding="utf-8")), f
+    return None
+
+
 def mark_done(path: Path) -> None:
     DONE.mkdir(parents=True, exist_ok=True)
     path.replace(DONE / path.name)
@@ -256,11 +266,12 @@ def problems(script: dict) -> list[str]:
     return out
 
 
-def make(script: dict, upload: bool = False, publish_at: str | None = None) -> dict:
+def make(script: dict, upload: bool = False, publish_at: str | None = None, instead_of: str | None = None) -> dict:
     from src.render import render_long, render_short
     from src.soundtrack import mood_for
-    if upload and (old := made_before(script)):               # before anything is rendered: saves the free limits
-        raise SystemExit(f"this script is already a video ({old}): one script, one video. Change the script to make another")
+    if upload and (old := made_before(script, instead_of)):   # before anything is rendered: saves the free limits
+        raise SystemExit(f"this script is already a video ({old}): one script, one video. Only when that video has a problem: "
+                         f"--instead-of {old}")
     print(f"[studio] {script['title']} ({script['type']}, voice {script['voice']}, mood {mood_for(script)})")
     for x in script.get("lines") or [x for c in script["chapters"] for x in c["lines"]]:
         print(f"   {x['text']}  [{x['footage']}]")
@@ -292,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--voice")
     ap.add_argument("--upload", action="store_true", help="upload to Wild Pact after rendering")
     ap.add_argument("--publish-at", help="ISO time (UTC) to release, e.g. 2026-12-24T21:00:00Z")
+    ap.add_argument("--instead-of", help="id of the faulty video of this same script that this one replaces")
     ap.add_argument("--check", action="store_true", help="only parse and check the script, no render")
     a = ap.parse_args(argv)
     if not a.file and not a.text:
@@ -311,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.upload and any(p.startswith("remove banned") for p in issues):
         print("[studio] not uploading a script with banned words; fix the warnings above")
         return 2
-    make(script, a.upload, a.publish_at)
+    make(script, a.upload, a.publish_at, a.instead_of)
     return 0
 
 
