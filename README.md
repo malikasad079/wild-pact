@@ -97,10 +97,9 @@ ffmpeg adds a slow camera move. No service, no key, no daily picture limit; one 
 * **Daily story Shorts:** a real clip always comes first. A line that no clip shows used to be left out; now one such line a Short
   gets a moving scene of our own, never the first line. A free vision model must find no mistake in it; otherwise the line is left out as before.
 * **One scene, one video:** a scene is made for one video and never comes back in another.
-* **Kept small on purpose:** GitHub's terms want its runners used for software work. Drawing for the daily Shorts is off now (`perStory: 0`), because one moving
-  scene takes 35 to 40 runner minutes. Switched on (`perStory: 1`): one scene a Short, 180 drawing minutes in
-  7 days for the daily Shorts and 180 Studio minutes in 7 days (`scenes` in `config/channel.json`, `data/scenes.json`
-  switches it off). These limits lower the risk; they can't rule it out.
+* **Kept small on purpose:** GitHub's terms want its runners used for software work. Drawing for the daily Shorts is off
+  (`perStory: 0` in `config/channel.json`), because one moving scene takes 35 to 40 runner minutes. With `perStory: 1` it is one
+  scene a Short and at most 180 minutes in 7 days (`data/scenes.json`); Studio has its own 180. This lowers the risk, it can't rule it out.
 * On your own computer there is no such limit: put the engine and models in `SCENE_HOME` (`scripts/get_scene_model.sh`).
 
 ## Written for every age (since 22 Dec 2026)
