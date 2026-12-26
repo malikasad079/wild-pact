@@ -6,7 +6,7 @@
 3. Pushes the login + keys to GitHub Actions secrets of malikasad079/wild-pact (needs `gh auth login` done once).
 4. Uploads the channel banner.
 5. Registers Windows Task Scheduler jobs: long video Fri-Mon 20:30 (uploads for Sun/Tue 15:00 UTC),
-   plus the daily Short when PC mode is chosen (--pc-shorts).
+   reviews every night 23:00, plus the daily Short when PC mode is chosen (--pc-shorts).
 """
 from __future__ import annotations
 
@@ -101,6 +101,9 @@ def step_tasks(pc_shorts: bool) -> None:
         subprocess.run(["schtasks", "/Create", "/F", "/TN", name, "/SC", "WEEKLY", "/D", day, "/ST", "20:30",
                         "/TR", f'"{long_bat}"'], check=True)
         print(f"task '{name}' registered")
+    subprocess.run(["schtasks", "/Create", "/F", "/TN", "WildPact Review", "/SC", "DAILY", "/ST", "23:00",
+                    "/TR", f'"{ROOT / "scripts" / "run_review.bat"}"'], check=True)
+    print("task 'WildPact Review' registered (23:00)")
     if pc_shorts:
         for name, at in (("WildPact Short", "18:30"), ("WildPact Short late", "21:45"), ("WildPact Short noon", "12:00")):
             subprocess.run(["schtasks", "/Create", "/F", "/TN", name, "/SC", "DAILY", "/ST", at,

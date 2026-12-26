@@ -333,6 +333,18 @@ def do_long(dry: bool, theme: str | None) -> int:
     return 0
 
 
+def _review_unless_limit(run) -> int:
+    """At 23:00 YouTube's daily limit may be used up (it renews at 09:00 Stockholm time). Then nothing is saved and the
+    next night makes the review; that is no failure to mail the owner about."""
+    try:
+        run()
+    except Exception as exc:  # noqa: BLE001
+        if "quota" not in str(exc).lower():
+            raise
+        print("::warning::YouTube's daily limit is used up, the review is made the next night")
+    return 0
+
+
 def do_banner() -> int:
     from googleapiclient.http import MediaFileUpload
     from src.common import ROOT
@@ -399,12 +411,10 @@ def main() -> int:
                 free_space()
     if a.review:
         from src.review import run
-        run()
-        return 0
+        return _review_unless_limit(run)
     if a.weekly:
         from src.weekly import run
-        run()
-        return 0
+        return _review_unless_limit(run)
     if a.banner:
         return do_banner()
     ap.print_help()

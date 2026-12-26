@@ -1,4 +1,4 @@
-"""Weekly competitor comparison + self-improvement (runs Mondays on GitHub, ~3 min, ~315 API units).
+"""Weekly competitor comparison + self-improvement (runs Sunday night on GitHub, ~3 min, ~315 API units).
 
 1. Benchmarks top wildlife channels from public RSS feeds (no quota): views/day of their newest uploads,
    best titles, most common title words  -> data/competitor_insights.json (fed into every new script).
@@ -251,6 +251,8 @@ def run() -> str:
     try:
         mine = our_stats()
     except Exception as exc:  # noqa: BLE001
+        if "quota" in str(exc).lower():      # a review without our own numbers teaches nothing: leave it for the next night
+            raise
         print(f"[weekly] own stats unavailable: {exc}")
         mine = []
     try:
