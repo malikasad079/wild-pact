@@ -489,5 +489,53 @@
     ],
     "script": "e090e543cecc",
     "video_id": "CVdPTynkrc0"
+  },
+  {
+    "type": "short",
+    "topic": "togo",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "The Real Hero Dog Everyone Forgot 🐺❄️",
+    "created": "2026-12-26T13:14:05.932686+00:00",
+    "look": {
+      "layout": "header",
+      "palette": "jungle",
+      "font": "oswald",
+      "captions": "reveal",
+      "opening": "hollow",
+      "change": "shutter",
+      "grade": "cool",
+      "pattern": "stripes",
+      "sound": "whoosh",
+      "lead": "pluck",
+      "pace": 1.0,
+      "group": "story",
+      "title": "on"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "Balto got the statue.",
+    "clips": [
+      "nps-true-heart-of-winter-237",
+      "nps-true-heart-of-winter-64",
+      "nps-true-heart-of-winter-158",
+      "nps-true-heart-of-winter-543",
+      "nps-true-heart-of-winter-229",
+      "nps-true-heart-of-winter-355",
+      "nps-true-heart-of-winter-434",
+      "nps-true-heart-of-winter-555",
+      "nps-true-heart-of-winter-897",
+      "nps-true-heart-of-winter-535",
+      "nps-true-heart-of-winter-1121",
+      "nps-true-heart-of-winter-753",
+      "nps-true-heart-of-winter-998",
+      "nps-true-heart-of-winter-1125"
+    ],
+    "script": "939ddd976e13",
+    "video_id": "LbUFfbfmoro"
   }
 ]
