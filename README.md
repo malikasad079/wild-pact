@@ -10,7 +10,8 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup, +11:13 makes up a missed one), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
 | Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
-| Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
+| Review of every video | GitHub Actions `video_review.yml`, started by the PC (`run_review.py`) | every night 23:00 Stockholm; GitHub's own schedule is the backup | `reports/videos.md` |
+| Weekly competitor review | GitHub Actions `weekly_review.yml`, started the same way | Sunday night 23:00 Stockholm | `reports/weekly_DATE.md` |
 
 Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late afternoon (Friday 4 PM best) and long-form peaks
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
@@ -152,7 +153,7 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
 * **Every video is reviewed** (`src/review.py`), without Claude. Before the upload a free vision model looks at the finished
   Short (first picture, pictures against the words, subtitles); one that fails twice is not uploaded and the run takes another
-  script. Every morning `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
+  script. Every night `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
   subscribers) and writes `reports/videos.md`. The best and weakest openings go into every new script. Few views are no
   reason for a remake; a real fault is.
 * **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
