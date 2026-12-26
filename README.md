@@ -202,7 +202,8 @@ Settings: `config/channel.json` -> `seo`.
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
-`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never shows a clip in a second video.
+`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and hand-picked cuts of
+public-domain films (`content/free_films.json`), and never shows a clip in a second video.
 `src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
 `config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`).
 Every line is trimmed, set to the same loudness and its long pauses shortened with soft joins; a video whose narration

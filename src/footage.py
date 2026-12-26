@@ -2,6 +2,7 @@
 
 1. Pexels videos  (PEXELS_API_KEY, Pexels License: free for commercial use, no attribution needed)
 2. Pixabay videos (PIXABAY_API_KEY, Pixabay Content License: same)
+0. Hand-picked cuts of public-domain films (content/free_films.json), for animals stock libraries barely have
 3. Wikimedia Commons (no key; only CC0/CC-BY/CC-BY-SA clips, credited in the description)
 
 Every clip ID is remembered in data/seen_clips.json so the same shot is not reused for 60 days.
@@ -17,12 +18,14 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from src.common import DATA, WORK, load_json, save_json
+from src.common import DATA, ROOT, WORK, load_json, save_json
 
+FILMS = ROOT / "content" / "free_films.json"
 SEEN = DATA / "seen_clips.json"
 CLIPS = WORK / "clips"
 CLIPS.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "WildPactBot/1.0 (https://github.com/malikasad079/wild-pact; low-volume, 1 video/day)"}
+USER_AGENT = ["-user_agent", UA["User-Agent"]]          # for ffmpeg, web addresses only
 MAX_BYTES = 80 * 1024 * 1024
 MAX_SECONDS = 120               # a clip that trickles in would hold up the whole video
 again_for: set[str] = set()      # clips of the faulty video that this run makes again (pipeline --replace)
@@ -45,6 +48,35 @@ def mark_used(clip_ids: list[str]) -> None:
     for cid in clip_ids:
         data[cid] = time.time()
     save_json(SEEN, data)
+
+
+def search_films(query: str) -> list[dict]:
+    """Shots of this animal from public-domain films. The cut is part of the address (#t=start,end)."""
+    words = {w.rstrip("s").replace("huskie", "husky") for w in query.lower().split()}
+    out = []
+    for f in load_json(FILMS, {}).get("films", []):
+        if not words & set(f["asked_for"]):
+            continue
+        out += [{"id": f"{f['id']}-{int(a)}", "url": f"{f['url']}#t={a},{b}", "text": f"{f['animal']}: {text}", "w": f["w"], "h": f["h"],
+                 "dur": round(b - a, 1), "credit": f["credit"], "page": f["page"], "license": f["license"]} for a, b, text in f["cuts"]]
+    return out
+
+
+def _download_cut(clip: dict, dest: Path) -> Path | None:
+    """Only the wanted seconds of a long film, without its sound (narration, music)."""
+    import subprocess
+    from src.common import ffmpeg
+    url, cut = clip["url"].split("#t=")
+    a, b = map(float, cut.split(","))
+    try:
+        subprocess.run([ffmpeg(), "-loglevel", "error", "-y", *USER_AGENT, *(["-ss", str(a)] if a else []), "-i", url,
+                        "-t", f"{b - a:.2f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", str(dest)],
+                       check=True, capture_output=True, timeout=MAX_SECONDS)
+        return dest
+    except Exception as exc:  # noqa: BLE001
+        print(f"[footage] film cut failed {clip['id']}: {(getattr(exc, 'stderr', b'') or str(exc).encode())[-200:]!r}")
+        dest.unlink(missing_ok=True)
+        return None
 
 
 def search_pexels(query: str, portrait: bool) -> list[dict]:
@@ -204,8 +236,8 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
         queries.append(first)
     for q in queries:
         found: list[dict] = []
-        for search in (lambda: search_pexels(q, portrait) + search_pixabay(q, portrait), lambda: search_commons(q, portrait)):
-            found = [c for c in search() if c["id"] not in exclude and 3 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
+        for search in (lambda: search_films(q) + search_pexels(q, portrait) + search_pixabay(q, portrait), lambda: search_commons(q, portrait)):
+            found = [c for c in search() if c["id"] not in exclude and 2.4 <= (c["dur"] or 5) <= 120 and relevant(c, q)]
             if found:                 # Wikimedia Commons only when the others have nothing new
                 break
         random.shuffle(found)
@@ -220,10 +252,12 @@ def find_clips(query: str, portrait: bool, need: int = 1, exclude: set[str] | No
 
 
 def download(clip: dict) -> Path | None:
-    ext = ".webm" if ".webm" in clip["url"].lower() else ".mp4"
+    ext = ".mp4" if "#t=" in clip["url"] else ".webm" if ".webm" in clip["url"].lower() else ".mp4"
     dest = CLIPS / f"{clip['id']}{ext}"
     if dest.exists() and dest.stat().st_size > 10000:
         return dest
+    if "#t=" in clip["url"]:
+        return _download_cut(clip, dest)
     if clip["id"].startswith("commons-"):
         time.sleep(3)                     # Wikimedia asks bots to go slowly
     try:
