@@ -79,3 +79,17 @@ def test_numbers_are_judged_against_our_own_shorts():
     assert tips.index("h4") < tips.index("swiped away") < tips.index("h0")
     text = review.report(rows, {"0": ["blocked"]}, {"subscribers": 14, "watch_hours": 2.5, "shorts_views": 9400}, {}, NOW)
     assert "14 of 1,000 subscribers" in text and "8,000 watch hours" in text and "| too early |" in text
+
+
+def test_the_night_ends_with_decisions_for_the_next_scripts(monkeypatch):
+    def rows(kind, *scores):
+        return [{"id": f"{kind}{i}", "title": f"{kind}{i}", "type": "short", "kind": kind, "views": 500, "stayed": 40, "score": s,
+                 "verdict": "usual", "published": NOW.isoformat()} for i, s in enumerate(scores)]
+    videos = rows("true", 1.3, 1.2, 1.1) + rows("hunt", 0.3, 0.4, 0.5) + rows("ally", 2.0, 2.0)
+    assert review.leaning(videos) == {"true": 1.2, "hunt": 0.7}                               # two Shorts decide nothing
+    monkeypatch.setattr(review, "load_json", lambda *a: {"lean": review.leaning(videos)})
+    assert review.lean({"true": 1.0, "hunt": 1.0, "ally": 0.5}) == {"true": 1.2, "hunt": 0.7, "ally": 0.5}
+    goal = {"subscribers": 21, "views": 16600, "watch_hours": 0.0, "shorts_views": 5}
+    text = review.report(videos, {}, goal, {}, NOW, {"subscribers": 20, "views": 16000})
+    assert text.index("1. The channel") < text.index("2. The videos") < text.index("3. Decisions")
+    assert "(+1 since the last review)" in text and "+600" in text and '"hunt": less often' in text

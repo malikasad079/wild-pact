@@ -56,10 +56,11 @@ def _learned() -> dict:
 
 
 def pick_topic(kind: str | None = None) -> dict:
+    from src.review import lean
     bank = load_json(TOPICS, {})
     used = load_json(USED, [])
     recent = {u["topic"] for u in used[-40:]}
-    weights = {**bank.get("kinds", {}), **_learned().get("kind_weights", {})}
+    weights = lean({**bank.get("kinds", {}), **_learned().get("kind_weights", {})})
     if not kind:
         kinds = list(weights)
         kind = random.choices(kinds, weights=[weights[k] for k in kinds])[0]

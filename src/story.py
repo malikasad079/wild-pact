@@ -65,6 +65,7 @@ def _bank() -> dict:
 
 
 def pick_story(kind: str | None = None, story_id: str | None = None) -> dict:
+    from src.review import lean
     bank = _bank()
     pool = bank["stories"] + [s for s in load_json(FRESH, []) if s.get("facts") and s.get("footage")]
     if story_id:
@@ -75,7 +76,7 @@ def pick_story(kind: str | None = None, story_id: str | None = None) -> dict:
     recent = {u.get("topic") for u in used}                   # every story we ever told
     weights = {**bank.get("kinds", {}), **load_json(DATA / "learned.json", {}).get("story_weights", {})}
     have = {s["kind"] for s in pool}
-    weights = {k: w for k, w in weights.items() if k in have}
+    weights = lean({k: w for k, w in weights.items() if k in have})
     if not kind:
         kind = random.choices(list(weights), weights=list(weights.values()))[0]
     fresh = [s for s in pool if s["kind"] == kind and s["id"] not in recent] or \
