@@ -39,6 +39,7 @@ MIN_CLIPS = 6                      # a chapter with fewer real clips than this w
 POOL = 14
 POOL_SECONDS = 240                 # stop looking for more clips of one chapter after this, once it has enough
 MIN_ACCURACY, MIN_ARC = 9, 7
+DRAFTS = 2                         # a third draft was never better (26 Dec 2026) and costs the shared free requests
 LLM_PAUSE = 25                     # seconds between calls: the free tier counts tokens per minute
 
 
@@ -88,7 +89,7 @@ def write_chapter(story: dict) -> dict | None:
     from src.story import STORY_SYSTEM, critique
     true = story["kind"] != "journey"               # true, trained and pet stories: only the given facts
     notes, best = "", None
-    for draft in range(3):
+    for draft in range(DRAFTS):
         user = f"""Write ONE chapter of a long YouTube video: one animal story, 165-215 words, 10-15 lines.
 Story: {story['title_seed']}
 {'TRUE STORY. The only facts you may use' if true else 'Real species behaviour. Facts to build on'}:
@@ -110,6 +111,8 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
             data, provider = generate_json(STORY_SYSTEM, user, 2500, validate=lambda d: _chapter_problems(d, story))
         except LLMError as exc:
             print(f"[plan] '{story['id']}' not written: {str(exc)[:300]}")
+            if best:                                        # an earlier draft was true and complete: keep it
+                return best[1]
             if re.search(r"groq\S* HTTP 429", str(exc)):        # the main writer itself, not only its stand-in. The
                 # daily Shorts share this free quota: never use up what is left
                 raise QuotaUsed("the free script writer has reached its limit; the next scheduled run tries again")
