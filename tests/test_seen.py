@@ -255,3 +255,11 @@ def test_a_line_that_goes_on_stays_on_the_picture_or_leaves_with_its_line(studio
     monkeypatch.setattr(seen, "KEEP_LINES", 5)
     texts = [x["text"][:1] + str(len(x["text"].split())) for x in seen._cast(animal, _shots())["lines"]]
     assert texts == ["a20", "c10", "f10", "g10", "h10"]
+
+
+def test_a_draft_that_does_not_fit_its_pictures_is_not_checked_further(studio, monkeypatch):
+    checks = []
+    monkeypatch.setattr(seen, "unsupported", lambda d, a: checks.append(1) or [])
+    studio["bad"] = [[1, 2, 3, 4], []]
+    assert seen.write_seen_short(OTTER)["title"] == _draft()["title"]
+    assert len(studio["prompts"]) == 2 and len(checks) == 1      # the second draft fits: only that one is checked

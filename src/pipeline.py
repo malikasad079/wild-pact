@@ -271,8 +271,11 @@ def _look_once_more(script: dict, res: dict) -> None:
 
 
 def _seo_preview(script: dict, res: dict) -> None:
-    """Dry runs show the exact title, description and tags the upload would use."""
+    """Dry runs show the title, description and tags without the free AI's part (its title, translations): a test must
+    not use up the requests the real videos need."""
+    from src import seo
     from src.upload import description, tags_for, title_for
+    seo.prepare(script, ai=False)
     desc = description(script, res["credits"], res.get("chapters"))
     script["seo_preview"] = {"title": title_for(script), "description": desc, "tags": tags_for(script)}
     print(f"[seo] title: {script['seo_preview']['title']}\n[seo] tags: {', '.join(script['seo_preview']['tags'])}"

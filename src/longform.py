@@ -38,8 +38,9 @@ CHAPTER_WORDS = (150, 230)
 MIN_CLIPS = 6                      # a chapter with fewer real clips than this would look repetitive
 POOL = 14
 POOL_SECONDS = 240                 # stop looking for more clips of one chapter after this, once it has enough
-MIN_ACCURACY, MIN_ARC = 9, 7
+MIN_ACCURACY = 9
 DRAFTS = 2                         # a third draft was never better (26 Dec 2026) and costs the shared free requests
+CHAPTERS_KEPT = DATA / "long_chapters.json"      # finished chapters of a plan that was not completed: never written twice
 LLM_PAUSE = 25                     # seconds between calls: the free tier counts tokens per minute
 
 
@@ -88,7 +89,7 @@ def write_chapter(story: dict) -> dict | None:
     """One story as a chapter, checked by the story editor. None if it cannot be told without inventing things."""
     from src.story import STORY_SYSTEM, critique
     true = story["kind"] != "journey"               # true, trained and pet stories: only the given facts
-    notes, best = "", None
+    notes = ""
     for draft in range(DRAFTS):
         user = f"""Write ONE chapter of a long YouTube video: one animal story, 165-215 words, 10-15 lines.
 Story: {story['title_seed']}
@@ -111,8 +112,6 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
             data, provider = generate_json(STORY_SYSTEM, user, 2500, validate=lambda d: _chapter_problems(d, story))
         except LLMError as exc:
             print(f"[plan] '{story['id']}' not written: {str(exc)[:300]}")
-            if best:                                        # an earlier draft was true and complete: keep it
-                return best[1]
             if re.search(r"groq\S* HTTP 429", str(exc)):        # the main writer itself, not only its stand-in. The
                 # daily Shorts share this free quota: never use up what is left
                 raise QuotaUsed("the free script writer has reached its limit; the next scheduled run tries again")
@@ -128,16 +127,29 @@ JSON shape: {{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}
         if not bad and not review.get("skipped") and review.get("accuracy", 0) < MIN_ACCURACY:
             bad = [f"accuracy was {review.get('accuracy'):g}/10: cut every scene, feeling or detail the facts do not state"]
         if not bad and not review.get("skipped"):
-            chapter = {"heading": str(data["heading"]).strip(), "story": story["id"], "provider": provider,
-                       "seeds": story["footage"], "lines": [{"text": str(x["text"]).strip(),
-                                                             "footage": str(x["footage"]).strip()} for x in data["lines"]]}
-            if review.get("arc", 0) >= MIN_ARC:
-                return chapter
-            if best is None or review.get("arc", 0) > best[0]:                  # true but flat: try for a better telling
-                best = (review.get("arc", 0), chapter)
-            bad = [f"the story arc was {review.get('arc'):g}/10", *(review.get("fixes") or [])]
+            # true and complete is enough. Rewriting only for a better arc cost two requests a time and helped 2 of 11
+            # chapters (25-26 Dec 2026), never above 6/10
+            return {"heading": str(data["heading"]).strip(), "story": story["id"], "provider": provider,
+                    "seeds": story["footage"], "lines": [{"text": str(x["text"]).strip(),
+                                                          "footage": str(x["footage"]).strip()} for x in data["lines"]]}
         notes = "\n\nAn editor rejected your last draft. Fix all of this: " + "; ".join(map(str, bad))
-    return best[1] if best else None
+    return None
+
+
+def _kept_chapter(story: dict) -> dict | None:
+    """The chapter an earlier, unfinished plan already has for this story (only if its facts are still the same)."""
+    kept = load_json(CHAPTERS_KEPT, {}).get(story["id"])
+    return kept["chapter"] if kept and kept["facts"] == story["facts"] else None
+
+
+def _keep_chapter(story: dict, chapter: dict) -> None:
+    save_json(CHAPTERS_KEPT, load_json(CHAPTERS_KEPT, {}) | {story["id"]: {"facts": story["facts"], "chapter": chapter}})
+
+
+def _forget_chapters(ids: list[str]) -> None:
+    kept = load_json(CHAPTERS_KEPT, {})
+    if kept.keys() & set(ids):
+        save_json(CHAPTERS_KEPT, {k: v for k, v in kept.items() if k not in ids})
 
 
 def _frame_problems(d: dict, facts: dict) -> list[str]:
@@ -182,7 +194,7 @@ def new_stories() -> list[dict]:
 def write_script() -> tuple[dict, list[list[dict]]]:
     """(script, clip pool per chapter). Stories without enough real footage are skipped before writing."""
     from src.story import STORY_SYSTEM
-    order = new_stories()
+    order = sorted(new_stories(), key=lambda s: _kept_chapter(s) is None)       # finished chapters first
     print(f"[plan] {len(order)} stories left that were never told")
     chapters, pools, told, taken, species, misses = [], [], [], set(), set(), 0
     for story in order:
@@ -195,10 +207,15 @@ def write_script() -> tuple[dict, list[list[dict]]]:
         if len(pool) < MIN_CLIPS:
             print(f"[plan] '{story['id']}': only {len(pool)} clips, skipped")
             continue
-        chapter = write_chapter(story)
-        if not chapter:
-            misses += 1
-            continue
+        chapter = _kept_chapter(story)
+        if chapter:
+            print(f"[plan] '{story['id']}': chapter kept from an earlier run")
+        else:
+            chapter = write_chapter(story)
+            if not chapter:
+                misses += 1
+                continue
+            _keep_chapter(story, chapter)                # a plan that stops half-way costs its requests only once
         chapters.append(chapter)
         pools.append(pool)
         told.append(story)
@@ -401,6 +418,7 @@ def make_plan() -> Path:
     seo.prepare(script)                                                        # the PC has no LLM key for this
     path = PLANS / f"{datetime.now(timezone.utc):%Y%m%d-%H%M%S}_{script['slug']}.json"
     save_json(path, {"created": script["created"], "script": script})
+    _forget_chapters(script.get("stories") or [])
     mark_used([c["id"] for c in [*(c for ch in script["chapters"] for x in ch["lines"] for c in x["clips"]),
                                  *script["intro_clips"], *script["outro_clips"]]])        # no other video shows these
     if queued:
