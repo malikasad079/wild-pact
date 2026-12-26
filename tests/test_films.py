@@ -27,3 +27,18 @@ def test_only_the_wanted_seconds_without_sound(monkeypatch, tmp_path):
     path = footage.download({"id": "film-2", "url": f"{film}#t=2.0,4.5"})
     assert 2.3 < duration(path) < 2.7
     assert b"Audio" not in subprocess.run([ffmpeg(), "-i", str(path)], capture_output=True).stderr
+
+
+def test_a_script_can_name_the_exact_cut(monkeypatch):
+    from src import framing, match, script, studio
+    togo, path = studio.script_of("er-eXXkpl0M")
+    assert all(x["moment"]["clip"]["license"] == "Public domain" for x in togo["lines"]) and len(togo["lines"]) == 14
+    assert len({x["moment"]["clip"]["id"] for x in togo["lines"]}) == 14
+    old = path.read_text(encoding="utf-8").replace("[film ", "[husky ")
+    assert script.fingerprint(studio.parse_script(old)) == script.fingerprint(togo)          # still the same script
+    monkeypatch.setattr(match, "library", lambda *a, **k: 1 / 0)                              # no free AI is spent on choosing clips
+    match.align(togo, True)
+    track = {"w": 1280, "h": 720, "dur": 7.6, "points": [(1.0, (0.0, 0.2, 0.1, 0.5), 0.9), (5.0, (0.0, 0.2, 0.1, 0.5), 0.9)]}
+    p = framing.plan(track, 3, 1080, 1500, [], (0, 7.6), [0.3, 0.7], None, True)
+    assert 300 < p["path"][0][0] < 450 and not p["fit"]                                       # by hand, not the detector's corner
+    assert framing.plan(track, 3, 1080, 1500, [], (0, 7.6), [0, 1], None, True)["cw"] > 1100  # the whole crossing

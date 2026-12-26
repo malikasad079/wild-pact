@@ -58,8 +58,19 @@ def search_films(query: str) -> list[dict]:
         if not words & set(f["asked_for"]):
             continue
         out += [{"id": f"{f['id']}-{int(a)}", "url": f"{f['url']}#t={a},{b}", "text": f"{f['animal']}: {text}", "w": f["w"], "h": f["h"],
-                 "dur": round(b - a, 1), "credit": f["credit"], "page": f["page"], "license": f["license"]} for a, b, text in f["cuts"]]
+                 "dur": round(b - a, 1), "credit": f["credit"], "page": f["page"], "license": f["license"]} for a, b, text, *_ in f["cuts"]]
     return out
+
+
+def film_moment(number: int, query: str) -> dict:
+    """A cut chosen by hand in a script: "[film 897]" is the cut that starts at second 897, framed as the list says."""
+    for f in load_json(FILMS, {}).get("films", []):
+        for a, b, text, *at in f["cuts"]:
+            if int(a) == number:
+                clip = next(c for c in search_films(f["asked_for"][0]) if c["id"] == f"{f['id']}-{number}")
+                return {"clip": {**clip, "query": query}, "start": 0.0, "end": round(b - a, 1), "action": text,
+                        **({"at": at[0], "exact": True} if at else {})}
+    raise ValueError(f"there is no film cut {number} in content/free_films.json")
 
 
 def _download_cut(clip: dict, dest: Path) -> Path | None:

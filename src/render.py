@@ -33,14 +33,15 @@ class NoFootage(RuntimeError):
 
 
 def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
-          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0, grade: str = GRADE) -> None:
+          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0, grade: str = GRADE,
+          exact: bool = False) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     frames = frames or round(dur * FPS)
     slow = min(SLOWEST, max(1.0, (dur + 0.15) / max(0.5, total)))       # a little too short: slower, not twice
     real = dur / slow
     loop = ["-stream_loop", "-1"] if total < real + 0.1 else []
-    p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src))
+    p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src), exact)
     avoid.append(p["start"])
     chain = (f"setpts={slow:.4f}*(PTS-STARTPTS)," if slow > 1 else "") + framing.filters(p, dur, w, h, grade)
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src),
@@ -89,7 +90,7 @@ def _opening(src: Path, dur: float, w: int, h: int, workdir: Path, query: str, g
     test = workdir / "opening_test.mp4"
     try:
         _shot(src, dur, w, h, test, [], query, (moment["start"], moment["end"]) if moment else None,
-              moment.get("at") if moment else None, grade=grade)
+              moment.get("at") if moment else None, grade=grade, exact=bool(moment and moment.get("exact")))
         return framing.opening(test, query)
     except RuntimeError as exc:
         print(f"[opening] {src.name} could not be tested: {str(exc)[:100]}")
@@ -134,12 +135,12 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         first = idx == 0 and portrait and not ready_made       # the opening shot decides whether people swipe
         if path and first:
             moment_mark = _opening(path, min(span, framing.OPEN_SECONDS), w, h, workdir, query, grade, moment)
-            if moment_mark < framing.OPEN_OK:                  # weak: only used if the search finds nothing better
+            if moment_mark < framing.OPEN_OK and not moment.get("exact"):                  # weak: only used if the search finds nothing better
                 path = None
         for clip, path in [(moment["clip"], path)] if path else []:   # one unbroken shot of the action, for the whole line
             out = workdir / f"shot{n:03d}.mp4"
             _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
-                  moment.get("at"), frames(span), grade)
+                  moment.get("at"), frames(span), grade, bool(moment.get("exact")))
             if not _too_dark(out):
                 a = workdir / f"amb{n:03d}.wav"
                 _ambience(path, span, a) or _silence(span, a)
