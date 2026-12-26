@@ -154,7 +154,8 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
 * **Every video is reviewed** (`src/review.py`), without Claude. Before the upload a free vision model looks at the finished
   Short (first picture, pictures against the words, subtitles); one that fails twice is not uploaded and the run takes another
   script. Every night `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
-  subscribers) and writes `reports/videos.md`. The best and weakest openings go into every new script. Few views are no
+  subscribers) and writes `reports/videos.md` in this order: the channel, the videos, the decisions for the next
+  scripts (kinds of story that do well are picked more often, `review.leaning`). The best and weakest openings go into every new script. Few views are no
   reason for a remake; a real fault is.
 * **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
   not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.

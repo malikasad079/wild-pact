@@ -3,8 +3,10 @@
 1. Before the upload (final_check): one look at the finished Short by a free vision model. A public video's file can never
    be swapped on YouTube, so a fault has to be found here: no animal in the first picture, pictures that contradict the
    words, unreadable text. A Short that fails is not uploaded and the run takes another script.
-2. Every morning (run): each published video by its numbers and its state on YouTube, ~5 of the 10,000 free API units.
-   -> data/reviews.json (the script writer reads the best and weakest openings), reports/videos.md
+2. Every night (run), ~5 of the 10,000 free API units, in the owner's order: the channel (growth, way to monetization),
+   then each published video by its numbers and its state on YouTube, then the decisions for the next scripts.
+   -> data/reviews.json (the script writer reads the best and weakest openings and which kinds of story to lean to),
+   reports/videos.md
 """
 from __future__ import annotations
 
@@ -160,7 +162,7 @@ def verdicts(rows: list[dict], now: datetime) -> None:
 def progress(yt, ya) -> dict:
     """Subscribers, watch hours outside the Shorts feed (365 days) and Shorts views (90 days): what monetization counts."""
     stats = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
-    out = {"subscribers": int(stats.get("subscriberCount", 0))}
+    out = {"subscribers": int(stats.get("subscriberCount", 0)), "views": int(stats.get("viewCount", 0))}
     today = date.today()
 
     def total(metric: str, days: int, kinds: tuple[str, ...]) -> float:
@@ -184,6 +186,25 @@ def openings(rows: list[dict]) -> str:
             + ". Openings they swiped away: " + "; ".join(map(show, judged[-3:])) + ". Learn from the difference, never copy.")
 
 
+LEAN_FROM, LEAN = 3, (0.7, 1.4)       # judged Shorts a kind needs, and how far one night may lean
+
+
+def leaning(rows: list[dict]) -> dict[str, float]:
+    """{kind of story: factor for its chance to be next}. Worked out new every night from all judged Shorts, so it never
+    piles up; the weekly review still sets the weights themselves, and every kind keeps being tried."""
+    kinds: dict[str, list[float]] = {}
+    for r in rows:
+        if r.get("verdict") and r.get("score") and r.get("kind"):
+            kinds.setdefault(r["kind"], []).append(r["score"])
+    return {k: round(min(LEAN[1], max(LEAN[0], sum(v) / len(v))), 2) for k, v in kinds.items() if len(v) >= LEAN_FROM}
+
+
+def lean(weights: dict[str, float]) -> dict[str, float]:
+    """The weights a picker uses, moved by last night's decision."""
+    by = load_json(REVIEWS, {}).get("lean", {})
+    return {k: w * by.get(k, 1.0) for k, w in weights.items()}
+
+
 def run() -> int:
     from googleapiclient.discovery import build
     from src.upload import client
@@ -194,12 +215,12 @@ def run() -> int:
            yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute().get("items", [])]
     videos = yt.videos().list(part="snippet,status,contentDetails,statistics", id=",".join(ids)).execute().get("items", []) if ids else []
     used = {u.get("video_id"): u for u in load_json(DATA / "used_topics.json", [])}
-    numbers, goal = load_json(RETENTION, {}), {}
+    numbers, goal, before = load_json(RETENTION, {}), {}, load_json(REVIEWS, {}).get("progress", {})
     try:
         ya = build("youtubeAnalytics", "v2", credentials=yt._http.credentials, cache_discovery=False)
+        goal = progress(yt, ya)
         numbers.update(retention(ya))
         save_json(RETENTION, numbers)
-        goal = progress(yt, ya)
     except Exception as exc:  # noqa: BLE001
         print(f"[review] viewer numbers unavailable, using the last known ones: {str(exc)[:200]}")
     rows = []
@@ -214,8 +235,8 @@ def run() -> int:
                      **numbers.get(v["id"], {})})
     verdicts(rows, now)
     bad = faults(videos, now)
-    save_json(REVIEWS, {"updated": now.isoformat(), "progress": goal, "faults": bad, "videos": rows})
-    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now)
+    save_json(REVIEWS, {"updated": now.isoformat(), "progress": goal, "faults": bad, "lean": leaning(rows), "videos": rows})
+    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before)
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "videos.md").write_text(text, encoding="utf-8")
     print(text)
@@ -224,16 +245,27 @@ def run() -> int:
     return len(bad)
 
 
-def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime) -> str:
-    md = [f"# Every video, reviewed {now:%Y-%m-%d}", "", "## Needs a look",
-          *([f"- {titles.get(i, i)} (https://youtu.be/{i}): {'; '.join(p)}" for i, p in bad.items()] or ["- nothing"]), ""]
-    if goal:
-        md += ["## Way to monetization", *[
+def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime, before: dict | None = None) -> str:
+    md = [f"# Channel and videos, reviewed {now:%Y-%m-%d}", "", "## 1. The channel", ""]
+    if not goal:
+        md += ["- YouTube gave no channel numbers tonight", ""]
+    else:
+        def since(key: str) -> str:
+            return f" ({goal[key] - before[key]:+,} since the last review)" if before and key in before and key in goal else ""
+        if "views" in goal:
+            md.append(f"- {goal['views']:,} views in all{since('views')}")
+        md += [f"- {goal['subscribers']:,} subscribers{since('subscribers')}", "", "Way to monetization:", *[
             f"- {name}: {goal['subscribers']:,} of {subs:,} subscribers, and {goal['watch_hours']:,} of {hours:,} watch hours "
             f"(or {goal['shorts_views']:,} of {views:,} Shorts views in 90 days)" for name, (subs, hours, views) in GOALS.items()], ""]
-    md += ["## Published videos, newest first", "", "| Video | Views | Stayed | Watched | New subscribers | Verdict |", "|---|---|---|---|---|---|"]
+    md += ["## 2. The videos", "", "Needs a look:",
+           *([f"- {titles.get(i, i)} (https://youtu.be/{i}): {'; '.join(p)}" for i, p in bad.items()] or ["- nothing"]), "",
+           "Published, newest first:", "", "| Video | Views | Stayed | Watched | New subscribers | Verdict |", "|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: r["published"], reverse=True):
         stay, seen = (f"{r[k]:.0f}%" if k in r else "-" for k in ("stayed", "avg_viewed_pct"))
         title = r["title"].replace("|", "/")
         md.append(f"| [{title}](https://youtu.be/{r['id']}) | {r['views']:,} | {stay} | {seen} | {r.get('subs', '-')} | {r.get('verdict', 'too early')} |")
+    say = {k: "more often" if f > 1.05 else "less often" if f < 0.95 else "as before" for k, f in leaning(rows).items()}
+    md += ["", "## 3. Decisions for the next scripts", "",
+           *[f"- Stories of the kind \"{k}\": {s}" for k, s in say.items()],
+           f"- {openings(rows) or 'Too few videos with enough views to learn from their openings yet.'}"]
     return "\n".join(md) + "\n"
