@@ -406,5 +406,46 @@
     ],
     "script": "9fbe5b77f3f4",
     "video_id": "azrZgOJE9a0"
+  },
+  {
+    "type": "short",
+    "topic": "giraffe-height",
+    "theme": null,
+    "kind": "seen",
+    "format": "story_seen",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Why a 5.5 m Giraffe’s Height Is Its Toughest Challenge",
+    "created": "2026-12-26T11:10:17.448604+00:00",
+    "look": {
+      "layout": "footer",
+      "palette": "ember",
+      "font": "bitter",
+      "captions": "underline",
+      "opening": "typed",
+      "change": "dip",
+      "grade": "bright",
+      "pattern": "plain",
+      "sound": "swish",
+      "lead": "house",
+      "pace": 1.0,
+      "group": "story",
+      "title": "on"
+    },
+    "angle": "ending_first",
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "His neck has the same bones as yours—yet he towers.",
+    "clips": [
+      "pixabay-128547",
+      "pixabay-249458",
+      "pixabay-286263",
+      "pixabay-70861",
+      "pixabay-388012",
+      "pixabay-256964"
+    ],
+    "script": "d3c05fcf68b4",
+    "video_id": "yMnxnavgVBQ"
   }
 ]

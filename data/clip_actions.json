@@ -1,4 +1,215 @@
 {
+  "pixabay-128547": {
+    "t": 1798283295,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.2,
+        "action": "Giraffe stands still, eating leaves from a tall bundle of branches",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.8
+        ]
+      },
+      {
+        "start": 13.2,
+        "end": 30.8,
+        "action": "Giraffe stands still, eating leaves from a tall bundle of branches",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 30.8,
+        "end": 39.6,
+        "action": "Giraffe stands still, eating leaves from a tall bundle of branches",
+        "energy": "still",
+        "at": [
+          0.5,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-330479": {
+    "t": 1798283249,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.83,
+        "action": "Giraffe stands in profile facing left, head held steady near dry bushes",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 6.83,
+        "end": 15.36,
+        "action": "Giraffe turns its head to face the camera directly, standing still",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-70861": {
+    "t": 1798283225,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.42,
+        "action": "Giraffe extends its long dark tongue upward to touch leaves on a tree branch.",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ],
+        "ok": true
+      },
+      {
+        "start": 5.42,
+        "end": 10.83,
+        "action": "Giraffe lowers its head and licks its own muzzle with its tongue.",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-286263": {
+    "t": 1798283199,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.44,
+        "action": "Giraffe walks steadily across sandy ground towards a bush on the right",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-154239": {
+    "t": 1798283189,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.34,
+        "action": "Giraffe bends its neck down to eat grass on the ground",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.45
+        ]
+      }
+    ]
+  },
+  "pixabay-94446": {
+    "t": 1798283176,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.08,
+        "action": "Giraffe stands at a metal feeder, repeatedly pulling hay through the bars",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-218644": {
+    "t": 1798283150,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.15,
+        "action": "Giraffes stand and walk slowly near a waterhole in a dry landscape",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-85687": {
+    "t": 1798283144,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.9,
+        "action": "Giraffes stand in a grassy enclosure, with one bending its neck to touch another's back.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 11.9,
+        "end": 21.42,
+        "action": "A third giraffe enters the group from the left, and the animals shift their positions.",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-94447": {
+    "t": 1798283121,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.98,
+        "action": "Giraffe stands still, head held steady, facing left in a close-up view.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-180668": {
+    "t": 1798283105,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.5,
+        "action": "Giraffe walks slowly through a grassy field with mountains in the background",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
   "pixabay-300314": {
     "t": 1798280579,
     "by": "gemma-4-26b-a4b-it",
