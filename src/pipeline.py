@@ -373,13 +373,15 @@ def main() -> int:
         try:
             if a.funny:
                 return do_funny(a.dry_run, a.force, a.seed)
-            if a.short and a.replace and not a.dry_run:
+            if a.short and a.replace:
                 from src.upload import hold_back, scheduled_for
                 global replacing
                 replacing = a.replace
                 from src import footage                     # its good clips may be shown again: the faulty video goes private
                 footage.again_for = {c for u in load_json(DATA / "used_topics.json", []) if u.get("video_id") == replacing
                                      for c in u.get("clips") or []}
+                if a.dry_run:                               # a look at the new version first: nothing on the channel changes
+                    return do_short(True, a.topic, True, a.story, a.classic)
                 at = scheduled_for(a.replace)
                 done = do_short(False, a.topic, True, a.story, a.classic, slot=at or free_short_slot())
                 try:

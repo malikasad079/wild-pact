@@ -32,6 +32,8 @@ Script format (plain text; everything except the lines is optional):
 
 A [footage phrase] at the end of a line picks the clips for it. Without one, the animal named in the line (or
 the `animal:` header, or the previous line's) is used. Long paragraphs are split into one sentence per scene.
+"[film 897]" is one exact cut of a public-domain film, picked by hand in content/free_films.json. When a script has one,
+its other lines are searched by name, so give every line its own cut.
 A .json file in the pipeline's own format is accepted too.
 """
 from __future__ import annotations
@@ -44,6 +46,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from src.common import CONFIG, ROOT, WORK, save_json, slugify
+from src.footage import film_moment
 from src.script import made_before
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
@@ -137,6 +140,10 @@ def parse_script(text: str, long: bool = False) -> dict:
             q = query if k == 0 and query else last_animal             # a [tag] is for its own line only
             if not _animal_in(q) and last_animal != "wildlife":
                 q = f"{last_animal.split()[-1]} {q}"                   # "[train station]" -> "dog train station"
+            film = re.fullmatch(r"film (\d+)", query or "") if k == 0 else None
+            if film:                                                   # a cut picked by hand from a public-domain film
+                chapters[-1]["lines"].append({"text": sent, "footage": last_animal, "moment": film_moment(int(film[1]), last_animal)})
+                continue
             chapters[-1]["lines"].append({"text": sent, "footage": q})
     chapters = [c for c in chapters if c["lines"]]
     if not chapters:
