@@ -161,7 +161,8 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
         from src.studio import script_of
         if old := script_of(replacing):
             return _finish_short(old[0], slot, dry, render_short, old[1])
-        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing), None)
+        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing
+                      and u.get("kind") != "seen"), None)      # its own story had a problem with these clips: another animal
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         from src.studio import next_queued
         waiting: set[str] = set()

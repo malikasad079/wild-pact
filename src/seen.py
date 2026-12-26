@@ -54,6 +54,9 @@ def pick_animal(animal_id: str | None = None, skip: set[str] = frozenset()) -> d
     resting = {u.get("topic") for u in [u for u in told if u.get("kind") == "seen"][-REST:]}
     lately = " ".join(f"{u.get('topic', '')} {u.get('title', '')}" for u in told[-3:]).lower()
     fresh = [a for a in pool if a["id"] not in resting]
+    topics = {u.get("topic") for u in told}
+    fresh = [a for a in fresh if a.get("script") and a["id"] not in topics] or fresh       # our own untold stories first:
+    # the free writer's second story about an animal is weaker (giraffe, 26 Dec 2026)
     other = [a for a in fresh if a["footage"][0].split()[-1] not in lately]
     ready = [a for a in other if _watched(a) >= READY_CLIPS]        # costs nothing of the free looks of today
     return demand.choose(ready or other or fresh or pool)
