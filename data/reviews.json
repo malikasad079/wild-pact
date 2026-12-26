@@ -1,12 +1,23 @@
 {
-  "updated": "2026-12-25T16:16:04.999199+00:00",
+  "updated": "2026-12-26T14:17:27.504836+00:00",
   "progress": {
-    "subscribers": 19,
+    "subscribers": 20,
     "watch_hours": 0.0,
-    "shorts_views": 3917
+    "shorts_views": 4278
   },
   "faults": {},
   "videos": [
+    {
+      "id": "XjzNEO5O9xA",
+      "title": "One Monkey Discovered the Hot Spring. Now It's a Spa Day Forever ♨️🐒",
+      "published": "2026-12-25T22:00:01Z",
+      "type": "short",
+      "kind": "true",
+      "hook": null,
+      "check": null,
+      "views": 423,
+      "likes": 24
+    },
     {
       "id": "pzHUSs9QH0Y",
       "title": "Dog Zoomies Unleashed - Surf, Sand & Sudden Sprints 🐾",
@@ -15,8 +26,8 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 58,
-      "likes": 1
+      "views": 788,
+      "likes": 17
     },
     {
       "id": "OlyJsefP6Qo",
@@ -26,19 +37,8 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 2924,
-      "likes": 94
-    },
-    {
-      "id": "er-eXXkpl0M",
-      "title": "The Real Hero Dog Everyone Forgot 🐺❄️ | Togo True Story",
-      "published": "2026-12-23T21:00:23Z",
-      "type": "short",
-      "kind": "true",
-      "hook": null,
-      "check": null,
-      "views": 813,
-      "likes": 26
+      "views": 3490,
+      "likes": 108
     },
     {
       "id": "M3GL1vdKZhM",
@@ -48,8 +48,11 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 469,
-      "likes": 34
+      "views": 485,
+      "likes": 37,
+      "stayed": 17.7,
+      "avg_viewed_pct": 44.7,
+      "subs": 5
     },
     {
       "id": "sjlPeeemprg",
@@ -61,9 +64,11 @@
       "check": null,
       "views": 398,
       "likes": 10,
-      "stayed": 44.8,
-      "avg_viewed_pct": 53.1,
-      "subs": 0
+      "stayed": 45.6,
+      "avg_viewed_pct": 53.2,
+      "subs": 0,
+      "score": 1.21,
+      "verdict": "strong"
     },
     {
       "id": "Y1ADrHNfJMk",
@@ -73,12 +78,12 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 982,
+      "views": 984,
       "likes": 1,
-      "stayed": 20.8,
-      "avg_viewed_pct": 150.9,
+      "stayed": 22.0,
+      "avg_viewed_pct": 109.2,
       "subs": 1,
-      "score": 0.91,
+      "score": 0.93,
       "verdict": "usual"
     },
     {
@@ -89,12 +94,12 @@
       "kind": "journey",
       "hook": null,
       "check": null,
-      "views": 202,
+      "views": 203,
       "likes": 3,
-      "stayed": 21.2,
+      "stayed": 21.9,
       "avg_viewed_pct": 40.5,
       "subs": 2,
-      "score": 0.64,
+      "score": 0.65,
       "verdict": "weak"
     },
     {
@@ -107,10 +112,10 @@
       "check": null,
       "views": 342,
       "likes": 5,
-      "stayed": 27.9,
+      "stayed": 27.8,
       "avg_viewed_pct": 221.0,
       "subs": 0,
-      "score": 1.06,
+      "score": 1.05,
       "verdict": "usual"
     },
     {
@@ -121,12 +126,12 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 1150,
+      "views": 1151,
       "likes": 5,
-      "stayed": 34.3,
+      "stayed": 34.1,
       "avg_viewed_pct": 64.5,
       "subs": 1,
-      "score": 1.03,
+      "score": 1.02,
       "verdict": "usual"
     },
     {
@@ -142,7 +147,7 @@
       "stayed": 34.6,
       "avg_viewed_pct": 60.7,
       "subs": 0,
-      "score": 1.01,
+      "score": 1.02,
       "verdict": "usual"
     },
     {
@@ -185,7 +190,7 @@
       "stayed": 31.1,
       "avg_viewed_pct": 59.2,
       "subs": 0,
-      "score": 0.93,
+      "score": 0.94,
       "verdict": "usual"
     },
     {
@@ -217,7 +222,7 @@
       "stayed": 33.9,
       "avg_viewed_pct": 90.0,
       "subs": 0,
-      "score": 1.14,
+      "score": 1.15,
       "verdict": "usual"
     },
     {
