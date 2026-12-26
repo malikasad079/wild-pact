@@ -1,0 +1,469 @@
+{
+  "title": "The Real Hero Dog Everyone Forgot 🐺❄️",
+  "type": "short",
+  "hook_text": "THE REAL HERO",
+  "thumbnail_text": "THE REAL HERO",
+  "kind": "true",
+  "topic": "togo",
+  "mood": "epic",
+  "tags": [
+    "togo",
+    "togo the sled dog",
+    "serum run 1925",
+    "balto",
+    "siberian husky",
+    "true dog story",
+    "nome alaska"
+  ],
+  "hashtags": [
+    "#togo",
+    "#huskies",
+    "#truestory"
+  ],
+  "question": "Did you know Togo before today? Be honest 👀",
+  "teaser": "The real hero dog history forgot",
+  "footage_seed": [
+    "husky"
+  ],
+  "lines": [
+    {
+      "text": "Balto got the statue.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-237",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=237,241.4",
+          "text": "husky sled dog: two huskies running toward the camera on snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 4.4,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 4.4,
+        "action": "two huskies running toward the camera on snow",
+        "at": [
+          0.3,
+          0.74
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "Togo did the hardest part.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-64",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=64.3,69.2",
+          "text": "husky sled dog: husky face close, looking around in the snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 4.9,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 4.9,
+        "action": "husky face close, looking around in the snow",
+        "at": [
+          0.22,
+          0.72
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "1925, Nome, Alaska. An outbreak hits, and the medicine can only come by dog sled.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-158",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=158,166.8",
+          "text": "husky sled dog: husky team pulls a red sled through snowy bushes toward the camera",
+          "w": 1280,
+          "h": 720,
+          "dur": 8.8,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 8.8,
+        "action": "husky team pulls a red sled through snowy bushes toward the camera",
+        "at": [
+          0.48,
+          0.88
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "About 20 mushers, roughly 150 dogs, a 674-mile relay against time.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-543",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=543.5,552",
+          "text": "husky sled dog: many huskies in harness waiting together in the snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 8.5,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 8.5,
+        "action": "many huskies in harness waiting together in the snow",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "Togo is twelve years old.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-229",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=229.6,233.1",
+          "text": "husky sled dog: husky lying in the snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 3.5,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 3.5,
+        "action": "husky lying in the snow",
+        "at": [
+          0.28,
+          0.78
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "Basically a senior citizen.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-355",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=355.2,361.9",
+          "text": "husky sled dog: grey husky lying down on wooden boards",
+          "w": 1280,
+          "h": 720,
+          "dur": 6.7,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 6.7,
+        "action": "grey husky lying down on wooden boards",
+        "at": [
+          0.28,
+          0.72
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "He leads anyway.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-434",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=434.6,438.4",
+          "text": "husky sled dog: two huskies running up a snowy trail in evening light",
+          "w": 1280,
+          "h": 720,
+          "dur": 3.8,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 3.8,
+        "action": "two huskies running up a snowy trail in evening light",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "His team takes the longest, most dangerous stretch, about 260 miles there and back.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-555",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=555,564.8",
+          "text": "husky sled dog: husky team running from behind across snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 9.8,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 9.8,
+        "action": "husky team running from behind across snow",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "Then the shortcut: frozen, cracking sea ice, in a storm.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-897",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=897.6,905.2",
+          "text": "husky sled dog: husky team and sled crossing wet, broken river ice",
+          "w": 1280,
+          "h": 720,
+          "dur": 7.6,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 7.6,
+        "action": "husky team and sled crossing wet, broken river ice",
+        "at": [
+          0,
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "They make it across.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-535",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=535.3,540",
+          "text": "husky sled dog: husky team and sled crossing smooth lake ice",
+          "w": 1280,
+          "h": 720,
+          "dur": 4.7,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 4.7,
+        "action": "husky team and sled crossing smooth lake ice",
+        "at": [
+          0,
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "The serum reaches Nome in five and a half days.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-1121",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=1121.5,1124.9",
+          "text": "husky sled dog: husky team running toward the camera",
+          "w": 1280,
+          "h": 720,
+          "dur": 3.4,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 3.4,
+        "action": "husky team running toward the camera"
+      }
+    },
+    {
+      "text": "Balto ran the last leg and got the fame.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-753",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=753.6,758.6",
+          "text": "husky sled dog: husky team running through snow at sunset",
+          "w": 1280,
+          "h": 720,
+          "dur": 5.0,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 5.0,
+        "action": "husky team running through snow at sunset",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "But ask the mushers.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-998",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=998,1003.2",
+          "text": "husky sled dog: husky team and red sled passing on snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 5.2,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 5.2,
+        "action": "husky team and red sled passing on snow",
+        "at": [
+          0.32,
+          0.78
+        ],
+        "exact": true
+      }
+    },
+    {
+      "text": "Togo was the real hero.",
+      "footage": "husky",
+      "moment": {
+        "clip": {
+          "id": "nps-true-heart-of-winter-1125",
+          "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4#t=1125.4,1130.6",
+          "text": "husky sled dog: huskies in harness, faces close, in deep snow",
+          "w": 1280,
+          "h": 720,
+          "dur": 5.2,
+          "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+          "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+          "license": "Public domain",
+          "query": "husky"
+        },
+        "start": 0.0,
+        "end": 5.2,
+        "action": "huskies in harness, faces close, in deep snow",
+        "at": [
+          0.28,
+          0.76
+        ],
+        "exact": true
+      }
+    }
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "slug": "the-real-hero-dog-everyone-forgot",
+  "format": "story_true",
+  "illustrative": true,
+  "description": "Balto got the statue. Togo did the hardest part. 1925, Nome, Alaska. An outbreak hits, and the medicine can only come by dog sled.",
+  "visual": "footage",
+  "hand_written": true,
+  "created": "2026-12-26T13:08:12.288162+00:00",
+  "shot_len": 2.8,
+  "max_seconds": 45.2,
+  "next_up": "",
+  "look": {
+    "layout": "header",
+    "palette": "jungle",
+    "font": "oswald",
+    "captions": "reveal",
+    "opening": "hollow",
+    "change": "shutter",
+    "grade": "cool",
+    "pattern": "stripes",
+    "sound": "whoosh",
+    "lead": "pluck",
+    "pace": 1.0,
+    "group": "story",
+    "title": "on"
+  },
+  "seo": {
+    "primary": "togo true story",
+    "keywords": [
+      "husky dog",
+      "togo",
+      "togo true story",
+      "husky",
+      "togo story",
+      "togo dog real story",
+      "togo sled dog story",
+      "togo real story",
+      "togo story in hindi",
+      "husky howling",
+      "togo vs balto true story",
+      "true story of balto",
+      "husky talking",
+      "husky puppies",
+      "story of togo and balto",
+      "togo dog story",
+      "togo live",
+      "togo music",
+      "togo dog",
+      "husky screaming"
+    ],
+    "title": "The Real Hero Dog Everyone Forgot 🐺❄️ | Togo True Story"
+  },
+  "seo_preview": {
+    "title": "The Real Hero Dog Everyone Forgot 🐺❄️ | Togo True Story",
+    "description": "Balto got the statue. Togo did the hardest part. 1925, Nome, Alaska. An outbreak hits, and the medicine can only come by dog sled.\n\nTrue story. The clips are real footage of the same species used to illustrate it, not film of the actual animal.\n\n💬 Did you know Togo before today? Be honest 👀\n\n{PLAYLIST_LINE}\n🔔 Subscribe to Wild Pact for a new true animal story every day. 👉 https://www.youtube.com/@WildPactTV?sub_confirmation=1\n\nFootage: NPS Video / Mik Shain & Jayme Dittmar (Public domain)\n\n#togo #huskies #truestory #shorts",
+    "tags": [
+      "togo true story",
+      "husky dog",
+      "togo",
+      "husky",
+      "togo story",
+      "togo dog real story",
+      "togo the sled dog",
+      "serum run 1925",
+      "balto",
+      "siberian husky",
+      "true dog story",
+      "wild pact",
+      "animal stories",
+      "true animal stories",
+      "animals",
+      "wildlife",
+      "amazing animals",
+      "animal story",
+      "loyal animals",
+      "animal friendship",
+      "nature",
+      "wild animals"
+    ]
+  }
+}
