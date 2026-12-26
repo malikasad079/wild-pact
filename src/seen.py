@@ -132,6 +132,31 @@ def seen_problems(d: dict) -> list[str]:
     return p + text_problems(" ".join([title, str(d.get("description", "")), *texts]))
 
 
+# What a clip's description must say before it counts as showing the action. The free writer once took "walks slowly through
+# tall grass and bushes" for "eats leaves" (giraffe Short, 25 Dec 2026), so this is checked by plain code as well.
+DOES = {r"eats?|feeds?|chews?": r"\b(eat|ate\b|feed(?!er)|graz|brows|chew|nibbl|munch|pluck|gnaw|forag|peck|dip(s|ping)\b|bit(e|es|ing)\b)",
+        r"drinks?": r"\b(drink|sip|lap(s|ping)\b)",
+        r"tongue": r"\b(tongue|lick|eat|chew)",
+        r"reach(es)?": r"\b(reach|stretch|extend|grab|grasp)",
+        r"holds?|carr(y|ies)": r"\b(hold|held|carr|grip|grasp|clutch|clasp|cling|grab|manipulat|in (its|their) (mouth|beak|paws|hands))",
+        r"climbs?": r"\b(climb|clamber|scal(e|es|ing)\b)",
+        r"swims?|floats?|dives?": r"\b(swim|swam|float|paddl|glid|div(e|es|ing)\b|drift|surfac|underwater)",
+        r"digs?": r"\b(dig|burrow|scrap)",
+        r"licks?|grooms?|rubs?|scratch(es)?": r"\b(lick|groom|rub|scratch|preen)",
+        r"jumps?|hops?": r"\b(jump|hop(s|ping)?\b|leap|bound|spring)",
+        r"flies|flaps?": r"\b(fly|flies|flight|flap|soar|hover)",
+        r"sniffs?": r"\b(sniff|smell|nose|snout|forag|head (is )?(low|down)|lower(s|ing) (its|their) heads?)",
+        r"shakes?": r"\b(shak|shook)"}
+
+
+def _really(show: str, action: str) -> bool:
+    """Does the description of the shot name the action the picture needs? A picture that also allows a view or a calm animal
+    ("eats, or a close view of the head") needs no action."""
+    ways = [w for w in re.split(r",\s*(?:or\s+)?|\s+or\s+", show.lower()) if w.strip()]
+    needs = [[said for verb, said in DOES.items() if re.search(rf"\b({verb})\b", w)] for w in ways]
+    return not all(needs) or any(re.search(said, action.lower()) for way in needs for said in way)
+
+
 def _fitting(noun: str, shows: list[str], shots: list[dict]) -> list[list[str]] | None:
     """For every line of our own story: the shots that show the picture it needs ("*": any clear shot of the animal)."""
     asked = {n: s for n, s in enumerate(shows, 1) if s != "*"}
@@ -151,11 +176,13 @@ JSON: {{"pictures": [{{"picture": 1, "shots": ["S1", "S4"]}}]}}  (all {len(asked
     except LLMError as exc:
         print(f"[seen] no pictures could be chosen: {str(exc)[:160]}")
         return None
-    clear = [s["id"] for s in shots if s["action"] != match.UNCLEAR]
+    says = {s["id"]: s["action"] for s in shots}
+    clear = [s for s in says if says[s] != match.UNCLEAR]
     out = [clear if s == "*" else [] for s in shows]
     for r in data["pictures"]:
         if isinstance(r, dict) and str(r.get("picture")).isdigit() and int(r["picture"]) in asked:
-            out[int(r["picture"]) - 1] = [s for s in map(str, r.get("shots") or []) if s in clear]
+            n = int(r["picture"])
+            out[n - 1] = [s for s in map(str, r.get("shots") or []) if s in clear and _really(asked[n], says[s])]
     return out
 
 
