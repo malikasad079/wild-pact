@@ -156,6 +156,21 @@ def test_a_chapter_with_invented_details_is_never_used(monkeypatch):
     assert longform.write_chapter(s)["story"] == "x"
 
 
+def test_a_failed_second_draft_does_not_cost_the_good_first_one(monkeypatch):
+    from src import story
+    answers = iter([({"heading": "Two Clever Dogs", "lines": [{"text": "a", "footage": "dog"}]}, "test")])
+
+    def draft(*a, **k):
+        for d in answers:
+            return d
+        raise longform.LLMError("groq:openai/gpt-oss-120b: ['narration is 144 words']")
+    monkeypatch.setattr(longform, "generate_json", draft)
+    monkeypatch.setattr(longform.time, "sleep", lambda s: None)
+    monkeypatch.setattr(story, "critique", lambda *a: {"arc": 5, "accuracy": 10})
+    s = {"id": "x", "kind": "true", "title_seed": "t", "facts": ["f"], "footage": ["dog"]}
+    assert longform.write_chapter(s)["heading"] == "Two Clever Dogs"
+
+
 def test_queued_long_scripts_are_valid():
     from src.studio import parse_script, problems
     for f in longform.QUEUE.glob("*.json"):
