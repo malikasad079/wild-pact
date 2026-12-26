@@ -188,6 +188,15 @@ def test_an_animal_rests_and_is_not_the_one_of_yesterday(monkeypatch):
     assert OTTER not in ids and "goat-climb" not in ids and len(ids) > 15
 
 
+def test_an_untold_story_goes_before_an_animal_that_comes_back(monkeypatch):
+    ids = [a["id"] for a in seen.animals()]
+    told = [{"type": "short", "kind": "seen", "topic": i, "title": "x"} for i in ids[:-2]]          # two are left untold
+    monkeypatch.setattr(seen.demand, "choose", lambda pool, **k: pool)
+    monkeypatch.setattr(seen, "load_json", lambda p, d: told if p == seen.USED else __import__("json").loads(p.read_text()))
+    monkeypatch.setattr(seen, "_watched", lambda a: 0)
+    assert {a["id"] for a in seen.pick_animal()} <= set(ids[-2:])
+
+
 def test_an_animal_whose_clips_were_watched_before_goes_first(monkeypatch):
     notes = {f"c{i}": {"moments": [{"action": "a giraffe eats leaves"}]} for i in range(9)}
     notes |= {f"b{i}": {"moments": [{"action": "a black bear climbs"}]} for i in range(9)}          # not a brown bear
