@@ -447,5 +447,47 @@
     ],
     "script": "d3c05fcf68b4",
     "video_id": "yMnxnavgVBQ"
+  },
+  {
+    "type": "short",
+    "topic": "flamingo-pink",
+    "theme": null,
+    "kind": "seen",
+    "format": "story_seen",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Flamingos Are Not Born Pink. They Eat Pink. 🦩",
+    "created": "2026-12-26T11:17:43.143926+00:00",
+    "look": {
+      "layout": "full",
+      "palette": "slate",
+      "font": "anton",
+      "captions": "bar",
+      "opening": "ribbon",
+      "change": "blinds",
+      "grade": "vivid",
+      "pattern": "dots",
+      "sound": "tick",
+      "lead": "strings",
+      "pace": 1.15,
+      "group": "story",
+      "title": "off"
+    },
+    "angle": "own",
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "This bird is this colour because of its lunch.",
+    "clips": [
+      "pixabay-221316",
+      "pixabay-304021",
+      "pixabay-138263",
+      "pixabay-120394",
+      "pixabay-142016",
+      "pixabay-132669",
+      "pixabay-221316"
+    ],
+    "script": "e090e543cecc",
+    "video_id": "CVdPTynkrc0"
   }
 ]
