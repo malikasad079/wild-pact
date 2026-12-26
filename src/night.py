@@ -1,6 +1,7 @@
 """Are tonight's reviews still to do? The owner wants every channel and video review at night, from 11 PM.
 
   python src/night.py daily | weekly       # prints due=true or due=false (for $GITHUB_OUTPUT)
+  python src/night.py plan                 # due=true when the PC's next long video has no plan yet
 
 The owner's PC starts the reviews at 23:00 sharp (scripts/run_review.py). GitHub's own schedule is the backup for a PC
 that is off; it often starts hours late, so whichever comes second finds the review done and stops. A review that a
@@ -39,5 +40,17 @@ def last_review(kind: str) -> datetime | None:
         return None
 
 
+PLAN_NIGHTS = (4, 6)                                     # Friday and Sunday: the PC renders the evening after
+
+
+def plan_missing(now: datetime, plans: int) -> bool:
+    """long_plan.yml writes the plans on these two days, but its run can fail or start very late."""
+    now = now.astimezone(HOME)
+    evening = now.date() if now.time() >= START else now.date() - timedelta(days=1)
+    return not END <= now.time() < START and evening.weekday() in PLAN_NIGHTS and plans == 0
+
+
 if __name__ == "__main__":
-    print(f"due={str(due(sys.argv[1], datetime.now(HOME), last_review(sys.argv[1]))).lower()}")
+    what, clock = sys.argv[1], datetime.now(HOME)
+    yes = plan_missing(clock, len(list((DATA / "long_plans").glob("*.json")))) if what == "plan" else due(what, clock, last_review(what))
+    print(f"due={str(yes).lower()}")

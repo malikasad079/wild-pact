@@ -4,7 +4,7 @@ from datetime import datetime
 import pytest
 
 from src import pipeline, weekly
-from src.night import HOME, due
+from src.night import HOME, due, plan_missing
 
 
 def at(day: int, hour: int, minute: int = 0) -> datetime:      # December 2026; the 27th is a Sunday
@@ -43,3 +43,9 @@ def test_a_used_up_limit_saves_nothing_and_is_no_failure(monkeypatch):
     assert pipeline._review_unless_limit(weekly.run) == 0
     with pytest.raises(ValueError):
         pipeline._review_unless_limit(lambda: int("x"))
+
+
+def test_a_missing_long_video_plan_is_made_the_night_before_the_render():
+    assert plan_missing(at(27, 23), 0) and plan_missing(at(28, 4), 0) and plan_missing(at(25, 23), 0)
+    assert not plan_missing(at(27, 23), 1)                                      # there is one
+    assert not plan_missing(at(26, 23), 0) and not plan_missing(at(27, 14), 0)  # Saturday night, Sunday in the day
