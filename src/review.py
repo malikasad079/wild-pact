@@ -213,7 +213,7 @@ def run() -> int:
     up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [i["contentDetails"]["videoId"] for i in
            yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute().get("items", [])]
-    videos = yt.videos().list(part="snippet,status,contentDetails,statistics", id=",".join(ids)).execute().get("items", []) if ids else []
+    videos = yt.videos().list(part="snippet,status,contentDetails,statistics,localizations", id=",".join(ids)).execute().get("items", []) if ids else []
     used = {u.get("video_id"): u for u in load_json(DATA / "used_topics.json", [])}
     numbers, goal, before = load_json(RETENTION, {}), {}, load_json(REVIEWS, {}).get("progress", {})
     try:
@@ -236,7 +236,7 @@ def run() -> int:
     verdicts(rows, now)
     bad = faults(videos, now)
     save_json(REVIEWS, {"updated": now.isoformat(), "progress": goal, "faults": bad, "lean": leaning(rows), "videos": rows})
-    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before)
+    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before, coming(videos, used))
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "videos.md").write_text(text, encoding="utf-8")
     print(text)
@@ -245,7 +245,23 @@ def run() -> int:
     return len(bad)
 
 
-def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime, before: dict | None = None) -> str:
+def coming(videos: list[dict], used: dict) -> list[str]:
+    """What is waiting on YouTube for its release, soonest first, and the long video plans the PC can still make."""
+    from src.night import HOME
+    wait = sorted((v for v in videos if v["status"].get("publishAt") and v["status"].get("privacyStatus") != "public"),
+                  key=lambda v: v["status"]["publishAt"])
+    out = []
+    for v in wait:
+        ok = (used.get(v["id"], {}).get("check") or {}).get("ok")
+        langs = len([code for code in v.get("localizations") or {} if code != "en"])
+        out.append(f"- {_time(v['status']['publishAt']).astimezone(HOME):%a %d %b %H:%M} Stockholm: [{v['snippet']['title']}](https://youtu.be/{v['id']}), "
+                   f"look before upload: {'good' if ok else 'not good' if ok is False else 'none'}, {langs} other languages")
+    plans = sorted(p.stem.split("_", 1)[-1].replace("-", " ") for p in (DATA / "long_plans").glob("*.json"))
+    return (out or ["- nothing is waiting on YouTube"]) + [f"- long videos planned for the PC: {', '.join(plans) or 'none'}"]
+
+
+def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime, before: dict | None = None,
+           next_up: list[str] | None = None) -> str:
     md = [f"# Channel and videos, reviewed {now:%Y-%m-%d}", "", "## 1. The channel", ""]
     if not goal:
         md += ["- YouTube gave no channel numbers tonight", ""]
@@ -259,6 +275,7 @@ def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime,
             f"(or {goal['shorts_views']:,} of {views:,} Shorts views in 90 days)" for name, (subs, hours, views) in GOALS.items()], ""]
     md += ["## 2. The videos", "", "Needs a look:",
            *([f"- {titles.get(i, i)} (https://youtu.be/{i}): {'; '.join(p)}" for i, p in bad.items()] or ["- nothing"]), "",
+           *(["Coming up:", *next_up, ""] if next_up else []),
            "Published, newest first:", "", "| Video | Views | Stayed | Watched | New subscribers | Verdict |", "|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: r["published"], reverse=True):
         stay, seen = (f"{r[k]:.0f}%" if k in r else "-" for k in ("stayed", "avg_viewed_pct"))

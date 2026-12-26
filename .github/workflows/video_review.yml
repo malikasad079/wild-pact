@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # to start a missing long video plan
 
 concurrency:
   group: wild-pact-video-review      # not the Shorts' group: a review must never push a waiting Short out of the queue
@@ -41,6 +42,17 @@ jobs:
           else
             echo "due=true" | tee -a "$GITHUB_OUTPUT"
           fi
+      - name: Make the next long video's plan now if it is missing
+        if: steps.night.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 src/night.py plan | tee /tmp/plan
+          if grep -q due=true /tmp/plan; then
+            busy=$(gh run list --workflow long_plan.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+            [ "$busy" = "0" ] && gh workflow run long_plan.yml --ref main
+          fi
+          exit 0
       - uses: actions/setup-python@v5
         if: steps.night.outputs.due == 'true'
         with:

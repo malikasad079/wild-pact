@@ -93,3 +93,11 @@ def test_the_night_ends_with_decisions_for_the_next_scripts(monkeypatch):
     text = review.report(videos, {}, goal, {}, NOW, {"subscribers": 20, "views": 16000})
     assert text.index("1. The channel") < text.index("2. The videos") < text.index("3. Decisions")
     assert "(+1 since the last review)" in text and "+600" in text and '"hunt": less often' in text
+
+
+def test_the_review_lists_what_goes_public_next():
+    soon = [{**_video(i, "private", at), "snippet": {"title": i}, "localizations": {"en": {}, "de": {}, "fr": {}}}
+            for i, at in (("later", "2026-12-28T21:00:00Z"), ("first", "2026-12-27T15:00:00Z"))]
+    lines = review.coming([*soon, _video("out")], {"first": {"check": {"ok": True}}})
+    assert "Sun 27 Dec 16:00" in lines[0] and "good, 2 other languages" in lines[0] and "later" in lines[1]
+    assert "planned for the PC" in lines[-1] and "Coming up:" in review.report([], {}, {}, {}, NOW, None, lines)
