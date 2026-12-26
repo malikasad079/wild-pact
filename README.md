@@ -27,7 +27,7 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
   The weekly review adds new seeds to `data/fresh_stories.json`.
 * `src/story.py` writes the script, then a second LLM pass scores it like a strict editor (hook, arc, emotion, title,
   accuracy, invented details, policy risks). Below 8/8/7/8, or any invented detail or policy risk, it is rewritten
-  (3 drafts max; a story that still carries a policy risk is dropped for another one).
+  (2 drafts max; a story that still carries a policy risk is dropped for another one).
 * True stories show "TRUE STORY / Illustrative footage" on screen for 4 s and say so in the description, because the
   clips are real footage of the same species, not of that exact animal. No AI visuals, so `containsSyntheticMedia` stays false.
 * Videos go into series playlists ("True Animal Stories", "Wild Journeys") so viewers binge.
@@ -39,6 +39,12 @@ Shorts run on GitHub, long videos on the PC (owner's choice, 23 Dec 2026). This 
 GitHub runs are free and leave the private projects' minutes alone. If GitHub is ever down, `scripts/run_short.bat`
 makes the missing Shorts on the PC; it asks YouTube which slots are filled first and again right before the upload.
 It needs `GROQ_API_KEY` and `PIXABAY_API_KEY` in `.env` (`CF_ACCOUNT_ID` + `CF_API_TOKEN`: right-animal check).
+
+## Free AI requests (shared by every video: Groq gives 100 writing requests a day)
+* A true, complete chapter is written once. An unfinished long plan keeps its chapters in `data/long_chapters.json` for the next run.
+* A writer whose daily limit is reached is skipped for 15 minutes, and a correction gets the draft it has to correct.
+* A Short draft that doesn't fit its pictures is not fact-checked or scored. Test renders use no AI for titles and translations.
+* GitHub: this repo is public, so its runs cost none of the monthly minutes that private repos share.
 
 ## Long videos: planned on GitHub, made on the PC (since 22 Dec 2026)
 The PC has no API keys, so `long_plan.yml` does everything that needs one: it writes the script chapter by chapter,

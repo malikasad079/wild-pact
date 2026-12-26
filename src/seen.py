@@ -347,8 +347,12 @@ def _checked(data: dict, animal: dict, shots: list[dict]) -> tuple[list[tuple[in
     for n, score, _ in verdict:
         if 1 <= n <= len(data["lines"]):
             data["lines"][n - 1]["moment"]["score"] = score
+    unlike = {n: (n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])}
+    if not _enough([x for n, x in enumerate(data["lines"], 1) if n not in unlike]):
+        # too few lines fit their pictures: this draft can't be used, so nobody needs to check its facts or its style
+        return [unlike[n] for n in sorted(unlike)], {"hook": 0, "arc": 0}
     wrong = {r[0]: r for r in unsupported(data, animal)}
-    wrong.update({n: (n, s, why) for n, s, why in verdict if s < match.PASS_SCORE and 1 <= n <= len(data["lines"])})
+    wrong.update(unlike)
     bad = [wrong[n] for n in sorted(wrong)]
     shown = [f"The viewer sees: {x['moment']['action']}" for x in data["lines"]]
     return bad, critique({**animal, "facts": animal["facts"] + shown}, data)

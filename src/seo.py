@@ -246,8 +246,9 @@ def local_searches(locs: dict) -> dict[str, list[str]]:
 
 
 # ---------------------------------------------------------------- the package
-def prepare(script: dict) -> dict:
-    """Compute (once) script['seo'] = title, lead, tags, hashtags, localizations, keywords. Never raises."""
+def prepare(script: dict, ai: bool = True) -> dict:
+    """Compute (once) script['seo'] = title, lead, tags, hashtags, localizations, keywords. Never raises.
+    `ai`: False for test renders, which are never uploaded and need no free AI requests for titles and translations."""
     if script.get("seo") or not SEO.get("enabled", True):
         return script.get("seo") or {}
     try:
@@ -255,14 +256,15 @@ def prepare(script: dict) -> dict:
     except Exception as exc:  # noqa: BLE001
         print(f"[seo] keyword research skipped: {exc}")
         kw = {"primary": "", "keywords": []}
+    ai = ai and SEO.get("llm", True)
     pack: dict = {"primary": kw["primary"], "keywords": kw["keywords"]}
-    if SEO.get("llm", True) and kw["primary"]:
+    if ai and kw["primary"]:
         try:
             pack.update({k: v for k, v in _llm(script, kw).items() if k in ("title", "lead", "tags", "hashtags")})
         except Exception as exc:  # noqa: BLE001  (free LLMs all busy: keep the writer's metadata)
             print(f"[seo] LLM pass skipped: {str(exc)[:200]}")
     pack["title"] = best_title(script, pack)
-    if SEO.get("llm", True):
+    if ai:
         try:                                   # global reach: native titles + descriptions + local searches
             pack["localizations"] = _translate(script, pack)
             pack["local_keywords"] = local_searches(pack["localizations"])

@@ -314,8 +314,9 @@ def on_story_problems(d: dict, story: dict) -> list[str]:
     return p
 
 
-def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 3) -> dict:
+def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 2) -> dict:
     story = story or pick_story()
+    # two drafts: the third was the best in none of the logged runs (25-26 Dec 2026)
     best, best_review, notes, angle = None, None, "", pick_angle()
     print(f"[story] way of telling: {angle}")
     for r in range(rounds):
