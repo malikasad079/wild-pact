@@ -7,7 +7,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
 | Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
-| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
+| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup, +11:13 makes up a missed one), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
 | Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
 | Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |

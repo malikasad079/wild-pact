@@ -107,6 +107,9 @@ def already_scheduled(slot: datetime, max_seconds: int, window_hours: float | No
                 print(f"Already have one for {slot.date()}: {v['title']}")
                 return True
     except Exception as exc:  # noqa: BLE001  (never block on the guard)
+        if again and "quota" in str(exc).lower():      # nothing can be uploaded either: keep the free AI for a run that can
+            print("::warning::YouTube's free daily limit is used up; the next run fills this slot")
+            return True
         print(f"guard skipped: {exc}")
     return False
 

@@ -12,6 +12,7 @@ on:
   schedule:
     - cron: "13 17 * * *"     # main run
     - cron: "53 19 * * *"     # backup: GitHub sometimes drops scheduled runs; exits at once if today's Short exists
+    - cron: "13 11 * * *"     # makes up a slot missed yesterday (YouTube's daily limit renews at 08:00 UTC); else exits at once
   workflow_dispatch:
     inputs:
       dry_run:

@@ -45,6 +45,16 @@ def test_no_answer_from_youtube_means_no_video(monkeypatch):
         pc_short.free_slot("story", _t("2026-12-23T17:30:00"))
 
 
+def test_used_up_youtube_limit_starts_no_video(monkeypatch):
+    def full(*a, **k):
+        raise OSError("The request cannot be completed because you have exceeded your quota")
+    monkeypatch.setattr(upload, "published_since", full)
+    monkeypatch.setattr(upload, "taken", None)
+    slot = _t("2026-12-28T21:00:00")
+    assert pipeline.already_scheduled(slot, 180, window_hours=3)
+    assert not upload.taken()                    # a Short that is already finished still gets its try
+
+
 def test_slot_filled_during_the_render_stops_the_upload(tube, monkeypatch, tmp_path):
     from src import seo
     slot = _t("2026-12-24T21:00:00")
