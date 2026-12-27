@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:00:49.455375+00:00",
+  "updated": "2026-12-27T22:14:47.124926+00:00",
   "progress": {
     "subscribers": 20,
     "views": 16558,
@@ -26,8 +26,8 @@
         "ok": true,
         "problems": []
       },
-      "views": 6,
-      "likes": 0
+      "views": 17,
+      "likes": 1
     },
     {
       "id": "wB-cP59khY0",
@@ -51,7 +51,7 @@
         "ok": true,
         "problems": []
       },
-      "views": 250,
+      "views": 268,
       "likes": 5
     },
     {
@@ -62,7 +62,7 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 729,
+      "views": 731,
       "likes": 27,
       "stayed": 53.7,
       "avg_viewed_pct": 67.1,
@@ -154,7 +154,7 @@
       "kind": "journey",
       "hook": null,
       "check": null,
-      "views": 203,
+      "views": 204,
       "likes": 3,
       "stayed": 22.2,
       "avg_viewed_pct": 40.3,

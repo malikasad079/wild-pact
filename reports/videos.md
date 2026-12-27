@@ -2,7 +2,7 @@
 
 ## 1. The channel
 
-- 16,558 views in all
+- 16,558 views in all (+0 since the last review)
 - 20 subscribers (+0 since the last review)
 
 Way to monetization:
@@ -24,16 +24,16 @@ Published, newest first:
 
 | Video | Views | Stayed | Watched | New subscribers | Verdict |
 |---|---|---|---|---|---|
-| [The Real Hero Dog Everyone Forgot 🐺❄️ / Togo True Story](https://youtu.be/LbUFfbfmoro) | 6 | - | - | - | too early |
+| [The Real Hero Dog Everyone Forgot 🐺❄️ / Togo True Story](https://youtu.be/LbUFfbfmoro) | 17 | - | - | - | too early |
 | [8 True Animal Stories That Sound Completely Made Up](https://youtu.be/wB-cP59khY0) | 2 | - | - | - | too early |
-| [Flamingo Pink Secrets – They Eat Their Way to Pink 🦩](https://youtu.be/CVdPTynkrc0) | 250 | - | - | - | too early |
-| [One Monkey Discovered the Hot Spring. Now It's a Spa Day Forever ♨️🐒](https://youtu.be/XjzNEO5O9xA) | 729 | 54% | 67% | 1 | too early |
+| [Flamingo Pink Secrets – They Eat Their Way to Pink 🦩](https://youtu.be/CVdPTynkrc0) | 268 | - | - | - | too early |
+| [One Monkey Discovered the Hot Spring. Now It's a Spa Day Forever ♨️🐒](https://youtu.be/XjzNEO5O9xA) | 731 | 54% | 67% | 1 | too early |
 | [Dog Zoomies Unleashed - Surf, Sand & Sudden Sprints 🐾](https://youtu.be/pzHUSs9QH0Y) | 787 | 20% | 73% | 1 | too early |
 | [A Boy Fell Into the Gorilla Enclosure. She Walked Over. 🦍 / Binti Jua](https://youtu.be/OlyJsefP6Qo) | 3,718 | 51% | 87% | 3 | strong |
 | [Funny cats reveal what they’re REALLY thinking 🐱](https://youtu.be/M3GL1vdKZhM) | 505 | 15% | 44% | 6 | weak |
 | [POV: You're the Most Loyal Dog in History 🥺 / Hachiko True Story](https://youtu.be/sjlPeeemprg) | 399 | 47% | 53% | 1 | strong |
 | [This Goat Treats Every Rock Like a Boss Fight 😂](https://youtu.be/Y1ADrHNfJMk) | 983 | 22% | 106% | 1 | usual |
-| [Moonlit Beach: A Tiny Turtle’s Fight for Survival](https://youtu.be/d8FMe1-V5to) | 203 | 22% | 40% | 2 | weak |
+| [Moonlit Beach: A Tiny Turtle’s Fight for Survival](https://youtu.be/d8FMe1-V5to) | 204 | 22% | 40% | 2 | weak |
 | [The Tiny Tern That Races 70,000 km a Year](https://youtu.be/yXkGldWwNjQ) | 344 | 28% | 221% | 0 | usual |
 | [This Goat Thinks It's an Olympic Athlete 😂](https://youtu.be/zAUUfoh5X0Q) | 1,151 | 34% | 64% | 1 | usual |
 | [The Dog Who Guarded His Owner's Grave for 11 Years](https://youtu.be/kzU7Pntt3lg) | 422 | 34% | 61% | 0 | usual |
