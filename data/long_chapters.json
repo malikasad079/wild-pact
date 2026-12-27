@@ -137,5 +137,227 @@
         }
       ]
     }
+  },
+  "inky-octopus": {
+    "facts": [
+      "In 2014 a fisherman found an octopus in a crayfish pot near Napier, New Zealand, with scars and injured arms",
+      "He was taken to the National Aquarium of New Zealand",
+      "A naming competition chose the name Inky",
+      "Early in 2016 Inky got out of his tank",
+      "It is believed he slid into a drain pipe about 15 centimetres wide and 50 metres long that led to the sea",
+      "Another octopus, Blotchy, lived in the same tank and stayed",
+      "Inky was never found",
+      "His story became children's books"
+    ],
+    "chapter": {
+      "heading": "Inky the Escape Artist Octopus",
+      "story": "inky-octopus",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "octopus",
+        "octopus underwater",
+        "octopus swimming"
+      ],
+      "lines": [
+        {
+          "text": "A fisherman pulled a scarred octopus from a crayfish pot near Napier, New Zealand.",
+          "footage": "octopus underwater"
+        },
+        {
+          "text": "The creature, later named Inky, was taken to the National Aquarium of New Zealand.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "Inky shared a tank with another octopus called Blotchy, who stayed behind.",
+          "footage": "octopus underwater"
+        },
+        {
+          "text": "Early in 2016 the water level fell and the lid was slightly ajar.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "Inky slipped through a narrow opening, his soft body fitting the tiny gap.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "He found a drain pipe only fifteen centimeters wide, stretching fifty metres toward the sea.",
+          "footage": "octopus underwater"
+        },
+        {
+          "text": "The pipe was a secret tunnel, a hidden highway for a curious mind.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "As the water rushed, Inky was carried farther from the tank than any captive could imagine.",
+          "footage": "octopus underwater"
+        },
+        {
+          "text": "Back in the aquarium, staff watched the empty space where he had been.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "Blotchy remained, calm and unaware of his companion’s daring exit.",
+          "footage": "octopus underwater"
+        },
+        {
+          "text": "Inky was never recovered, but his story sparked children's books and wonder worldwide.",
+          "footage": "octopus swimming"
+        },
+        {
+          "text": "The mystery lives on, a reminder that even the smartest escape when opportunity appears.",
+          "footage": "octopus underwater"
+        }
+      ]
+    }
+  },
+  "cat-slow-blink": {
+    "facts": [
+      "In 2020 researchers from the universities of Sussex and Portsmouth tested the slow blink with pet cats",
+      "When owners narrowed their eyes and blinked slowly, their cats were more likely to do it back",
+      "Cats were also more likely to come closer to a stranger who slow blinked than to one with a neutral face",
+      "The movement works a little like a human smile that narrows the eyes",
+      "Anyone can try it: narrow your eyes at a relaxed cat, then close them for a couple of seconds"
+    ],
+    "chapter": {
+      "heading": "The Cat's Slow Blink",
+      "story": "cat-slow-blink",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "cat face",
+        "cat blinking",
+        "cat lying"
+      ],
+      "lines": [
+        {
+          "text": "A cat stares, eyes half‑closed, as a stranger decides to try a slow blink",
+          "footage": "cat face"
+        },
+        {
+          "text": "The person narrows their eyes, holds them gently, then releases after a few seconds",
+          "footage": "cat face"
+        },
+        {
+          "text": "The cat watches, ears perked, waiting to see if the gesture means safety",
+          "footage": "cat blinking"
+        },
+        {
+          "text": "A tiny pause passes, tension like waiting for a door to open",
+          "footage": "cat blinking"
+        },
+        {
+          "text": "Then the cat mirrors the movement, lids fluttering in a slow, calm rhythm",
+          "footage": "cat blinking"
+        },
+        {
+          "text": "The stranger feels a quiet connection, like sharing a secret smile with a child",
+          "footage": "cat face"
+        },
+        {
+          "text": "Researchers observed that this simple eye dance encourages cats to approach strangers",
+          "footage": "cat lying"
+        },
+        {
+          "text": "A hesitant cat steps forward, tail flicking, trusting the gentle signal",
+          "footage": "cat lying"
+        },
+        {
+          "text": "The moment feels like a child reaching out to a shy neighbor",
+          "footage": "cat lying"
+        },
+        {
+          "text": "Try it at home: narrow eyes, pause, release, watch the cat respond",
+          "footage": "cat face"
+        },
+        {
+          "text": "A simple blink can turn a stranger into a friend for a feline",
+          "footage": "cat blinking"
+        },
+        {
+          "text": "The cat settles back, eyes soft, as if saying thank you without words",
+          "footage": "cat lying"
+        }
+      ]
+    }
+  },
+  "elephant-aunts": {
+    "facts": [
+      "Elephant families are led by an experienced older female",
+      "Young females help to look after calves that are not their own",
+      "They stay close, touch the calf with their trunks and come when it calls",
+      "Helping also lets young females practise before they have a calf themselves",
+      "In Amboseli, Kenya, calves with more of these helpers survived better"
+    ],
+    "chapter": {
+      "heading": "Elephant Calf and Many Mothers",
+      "story": "elephant-aunts",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "elephant calf",
+        "elephant family",
+        "elephant herd"
+      ],
+      "lines": [
+        {
+          "text": "A tiny calf wobbles from a fallen log, trumpeting for help, in Amboseli.",
+          "footage": "elephant calf"
+        },
+        {
+          "text": "The matriarch steps forward, her eyes steady, guiding the herd like a seasoned captain.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "A young auntie rushes, trunk brushing the calf’s side, as if soothing a crying child.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "Another sister follows, her ears flared, answering the calf’s call without hesitation.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "The calf stumbles again, the ground slick with mud, and the helpers close in.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "Each trunk touch is a gentle reminder that safety comes from many, not one.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "The young females watch, learning the rhythm of protection before they bear their own.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "Predators linger at the edge, eyes sharp, raising the stakes for every step.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "The calf’s squeal rises, and the circle tightens, a living safety net.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "A sudden rustle makes the calf freeze; the mothers freeze too, tension thick as rope.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "When the danger passes, the calf sighs, and the helpers nudge it forward again.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "Researchers note calves with many helpers grow stronger, survive longer, like kids with many mentors.",
+          "footage": "elephant herd"
+        },
+        {
+          "text": "The matriarch watches, proud, knowing the next generation already knows how to care.",
+          "footage": "elephant family"
+        },
+        {
+          "text": "The calf finally stands tall, surrounded by trunks, ready to join the march.",
+          "footage": "elephant calf"
+        },
+        {
+          "text": "In that moment the herd feels like a family of friends sharing a warm blanket.",
+          "footage": "elephant herd"
+        }
+      ]
+    }
   }
 }

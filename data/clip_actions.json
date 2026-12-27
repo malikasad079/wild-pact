@@ -1,4 +1,2062 @@
 {
+  "commons-165965746": {
+    "t": 1798411715,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-165965591": {
+    "t": 1798411697,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.25,
+        "action": "the shorebird stands still on the sand looking around the beach area",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.21
+        ]
+      },
+      {
+        "start": 4.25,
+        "end": 6.38,
+        "action": "the shorebird flies away from the sand towards the right side of the frame",
+        "energy": "lively"
+      }
+    ]
+  },
+  "commons-165965561": {
+    "t": 1798411689,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.56,
+        "action": "a shorebird stands on the sand and looks around near some debris",
+        "energy": "still"
+      },
+      {
+        "start": 2.56,
+        "end": 5.13,
+        "action": "a shorebird stands on the sand and looks around near some debris",
+        "energy": "still"
+      }
+    ]
+  },
+  "commons-165965608": {
+    "t": 1798411681,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.55,
+        "action": "a shorebird stands still on the sand near some seaweed",
+        "energy": "still",
+        "at": [
+          0.9,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-165964569": {
+    "t": 1798411673,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.39,
+        "action": "a shorebird stands still on the sandy ground near some debris",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.85
+        ]
+      },
+      {
+        "start": 13.39,
+        "end": 26.78,
+        "action": "a shorebird stands on the sand looking around the beach",
+        "energy": "still",
+        "at": [
+          0.16,
+          0.86
+        ]
+      },
+      {
+        "start": 26.78,
+        "end": 40.17,
+        "action": "a shorebird stands on the sand near some small twigs",
+        "energy": "still",
+        "at": [
+          0.11,
+          0.47
+        ]
+      }
+    ]
+  },
+  "commons-165964845": {
+    "t": 1798411659,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-165964525": {
+    "t": 1798411647,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.13,
+        "action": "a shorebird stands still on the sand near some debris",
+        "energy": "still"
+      },
+      {
+        "start": 6.13,
+        "end": 12.26,
+        "action": "a shorebird walks across the sand near some debris",
+        "energy": "slow"
+      },
+      {
+        "start": 12.26,
+        "end": 18.39,
+        "action": "a shorebird walks across the sand near some debris",
+        "energy": "slow"
+      }
+    ]
+  },
+  "commons-186915721": {
+    "t": 1798411636,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-165964279": {
+    "t": 1798411619,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.49,
+        "action": "two shorebirds stand still on the sandy beach near some debris.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.55
+        ]
+      },
+      {
+        "start": 5.49,
+        "end": 16.48,
+        "action": "two shorebirds stand on the sand, one slightly moving its head.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.55
+        ]
+      }
+    ]
+  },
+  "commons-148511350": {
+    "t": 1798411605,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 22.42,
+        "action": "a shorebird walks across the dirt ground from the right towards the center of the frame",
+        "energy": "lively",
+        "at": [
+          0.85,
+          0.93
+        ]
+      },
+      {
+        "start": 22.42,
+        "end": 52.32,
+        "action": "a shorebird stands still on the dirt ground in the center of the frame",
+        "energy": "still",
+        "at": [
+          0.14,
+          0.85
+        ]
+      },
+      {
+        "start": 52.32,
+        "end": 67.26,
+        "action": "a shorebird stands still on the dirt ground facing towards the left side of the frame",
+        "energy": "still",
+        "at": [
+          0.75,
+          0.88
+        ]
+      }
+    ]
+  },
+  "commons-42307248": {
+    "t": 1798411578,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-178916392": {
+    "t": 1798411537,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-201899268": {
+    "t": 1798411489,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-14917537": {
+    "t": 1798411419,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.65,
+        "action": "An elephant walks through the grass and uses its trunk to reach for vegetation.",
+        "energy": "slow",
+        "at": [
+          0.12,
+          0.23
+        ]
+      },
+      {
+        "start": 9.65,
+        "end": 19.31,
+        "action": "An elephant walks forward while moving its trunk through the grassy area.",
+        "energy": "slow",
+        "at": [
+          0.11,
+          0.22
+        ]
+      },
+      {
+        "start": 19.31,
+        "end": 28.96,
+        "action": "An elephant walks across the ground while lowering its trunk toward the grass.",
+        "energy": "slow",
+        "at": [
+          0.12,
+          0.22
+        ]
+      }
+    ]
+  },
+  "commons-29761468": {
+    "t": 1798411404,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-81564354": {
+    "t": 1798411385,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.47,
+        "action": "an elephant stands in the water and begins to lift its head and body up",
+        "energy": "lively",
+        "at": [
+          0.53,
+          0.7
+        ]
+      },
+      {
+        "start": 0.74,
+        "end": 2.21,
+        "action": "the elephant stands up fully in the water and lifts its trunk upward",
+        "energy": "lively",
+        "at": [
+          0.53,
+          0.85
+        ]
+      },
+      {
+        "start": 1.47,
+        "end": 2.94,
+        "action": "the elephant stands in the water and turns its body toward the left side",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.85
+        ]
+      },
+      {
+        "start": 2.21,
+        "end": 3.68,
+        "action": "the elephant stands in the water and lowers its head toward the ground",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.45
+        ]
+      },
+      {
+        "start": 2.94,
+        "end": 4.42,
+        "action": "the elephant stands in the water and lowers its head further toward the mud",
+        "energy": "slow",
+        "at": [
+          0.45,
+          0.8
+        ]
+      }
+    ]
+  },
+  "commons-132228777": {
+    "t": 1798411374,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.04,
+        "action": "an elephant walks slowly across a dirt road towards the right side of the frame",
+        "energy": "slow"
+      },
+      {
+        "start": 6.04,
+        "end": 14.08,
+        "action": "the elephant turns its body and walks towards the left side of the frame",
+        "energy": "slow"
+      },
+      {
+        "start": 14.08,
+        "end": 18.11,
+        "action": "the elephant walks towards the right side of the frame on the dirt road",
+        "energy": "slow"
+      }
+    ]
+  },
+  "commons-179359440": {
+    "t": 1798411353,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.57,
+        "action": "An elephant stands behind a metal fence and looks towards the left side of the frame.",
+        "energy": "still",
+        "at": [
+          0.8,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-29761192": {
+    "t": 1798411318,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 26.96,
+        "action": "A large herd of elephants walks together through shallow water and across a rocky bank.",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-179436713": {
+    "t": 1798411302,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.46,
+        "action": "An elephant walks across the grassy field from left to right in the background.",
+        "energy": "slow",
+        "at": [
+          0.57,
+          0.97
+        ]
+      },
+      {
+        "start": 7.46,
+        "end": 14.93,
+        "action": "An elephant walks through the green vegetation towards the right side of the frame.",
+        "energy": "slow",
+        "at": [
+          0.17,
+          0.87
+        ]
+      },
+      {
+        "start": 14.93,
+        "end": 22.39,
+        "action": "An elephant walks across the field from left to right through the foliage.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.83
+        ]
+      }
+    ]
+  },
+  "commons-81567295": {
+    "t": 1798411286,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.02,
+        "action": "A herd of elephants walks through a muddy area near water under a bright sky.",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 2.02,
+        "end": 4.04,
+        "action": "Several elephants walk and stand together in a muddy landscape near a water source.",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-179359501": {
+    "t": 1798411278,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 22.67,
+        "action": "An elephant lies down on the ground inside a fenced enclosure near some food.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.5
+        ]
+      },
+      {
+        "start": 22.67,
+        "end": 40.8,
+        "action": "An elephant stands up and walks across the enclosure behind a metal fence.",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-199969491": {
+    "t": 1798411252,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-22223369": {
+    "t": 1798411236,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.03,
+        "action": "three elephants stand still in a grassy area near some trees and bushes",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.8
+        ]
+      },
+      {
+        "start": 10.03,
+        "end": 16.71,
+        "action": "the elephants walk across the dry grassy landscape from left to right",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.85
+        ]
+      },
+      {
+        "start": 16.71,
+        "end": 30.09,
+        "action": "the elephants continue walking through the savanna towards the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.65,
+          0.98
+        ]
+      }
+    ]
+  },
+  "commons-174570127": {
+    "t": 1798411220,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.3,
+        "action": "An elephant stands in the water of a river, looking towards the camera.",
+        "energy": "still",
+        "at": [
+          0.13,
+          0.84
+        ]
+      }
+    ]
+  },
+  "commons-174570128": {
+    "t": 1798411211,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.18,
+        "action": "An elephant walks through the water in a river from left to right.",
+        "energy": "slow",
+        "at": [
+          0.13,
+          0.84
+        ]
+      }
+    ]
+  },
+  "pixabay-35733": {
+    "t": 1798411129,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.02,
+        "action": "A tabby cat lies curled up on a wooden surface, resting its head on its paws.",
+        "energy": "still",
+        "at": [
+          0.14,
+          0.93
+        ]
+      }
+    ]
+  },
+  "commons-164943114": {
+    "t": 1798411110,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.79,
+        "action": "a calico cat lies on a brown floor and stretches its front paws forward",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 1.79,
+        "end": 3.59,
+        "action": "the calico cat lies on the floor and turns its head to the side",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-77366402": {
+    "t": 1798411089,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.06,
+        "action": "two cats lie together on a purple and teal bed, resting side by side",
+        "energy": "still",
+        "at": [
+          0.65,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-182227": {
+    "t": 1798411072,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.13,
+        "action": "a tabby cat looks towards the right side of the frame while remaining still",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-173507": {
+    "t": 1798411031,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 27.76,
+        "action": "a cat lies still and looks towards the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.93
+        ]
+      }
+    ]
+  },
+  "commons-53915694": {
+    "t": 1798410999,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 37.23,
+        "action": "an orange cat lies down with its paw covering its eyes and face",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 37.23,
+        "end": 55.85,
+        "action": "the orange cat shifts its head and paw slightly while lying down",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-68960767": {
+    "t": 1798410974,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.02,
+        "action": "a cat leans down to sniff and investigate a small lizard on the ground",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.85
+        ]
+      },
+      {
+        "start": 7.02,
+        "end": 11.7,
+        "action": "the cat reaches its paw toward the lizard on the ground",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.85
+        ]
+      },
+      {
+        "start": 11.7,
+        "end": 14.04,
+        "action": "the cat sits up and looks away from the lizard on the ground",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-148537287": {
+    "t": 1798410786,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.62,
+        "action": "a wolf walks across the dry, dusty ground from left to right",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.42
+        ]
+      },
+      {
+        "start": 10.31,
+        "end": 30.93,
+        "action": "a wolf walks across the dry, dusty ground from left to right",
+        "energy": "lively",
+        "at": [
+          0.38,
+          0.87
+        ]
+      },
+      {
+        "start": 20.62,
+        "end": 41.24,
+        "action": "a wolf walks across the dry, dusty ground from left to right",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.67
+        ]
+      },
+      {
+        "start": 30.93,
+        "end": 51.55,
+        "action": "a wolf walks across the dry, dusty ground from left to right",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.27
+        ]
+      },
+      {
+        "start": 41.24,
+        "end": 61.86,
+        "action": "a wolf walks past a tree on the dry, dusty ground",
+        "energy": "lively",
+        "at": [
+          0.46,
+          0.58
+        ]
+      },
+      {
+        "start": 51.55,
+        "end": 72.17,
+        "action": "a wolf walks past a tree on the dry, dusty ground",
+        "energy": "lively",
+        "at": [
+          0.83,
+          0.9
+        ]
+      },
+      {
+        "start": 61.86,
+        "end": 82.48,
+        "action": "multiple wolves walk across the dry, dusty ground in the distance",
+        "energy": "lively",
+        "at": [
+          0.08,
+          0.24
+        ]
+      },
+      {
+        "start": 72.17,
+        "end": 92.79,
+        "action": "multiple wolves walk across the dry, dusty ground in the distance",
+        "energy": "lively",
+        "at": [
+          0.42,
+          0.61
+        ]
+      }
+    ]
+  },
+  "commons-48811454": {
+    "t": 1798410757,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-89461063": {
+    "t": 1798410682,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 23.96,
+        "action": "a large brindle dog lies curled up on a floral patterned bed",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.85
+        ]
+      },
+      {
+        "start": 23.96,
+        "end": 53.91,
+        "action": "a large brindle dog lies on its side on a floral bed",
+        "energy": "still",
+        "at": [
+          0.34,
+          0.98
+        ]
+      }
+    ]
+  },
+  "commons-64114654": {
+    "t": 1798410663,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.4,
+        "action": "the dog walks toward a blue bowl on the floor near a wooden cabinet",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "start": 2.2,
+        "end": 6.6,
+        "action": "the dog walks past a blue bowl and a pink object toward the right",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.9
+        ]
+      },
+      {
+        "start": 4.4,
+        "end": 11.0,
+        "action": "the dog walks across the room past a blue bowl and a wooden cabinet",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.45
+        ]
+      },
+      {
+        "start": 8.8,
+        "end": 15.4,
+        "action": "the dog walks toward the bottom left corner of the frame near a blue bowl",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.15
+        ]
+      },
+      {
+        "start": 13.2,
+        "end": 19.8,
+        "action": "the dog walks toward a blue bowl and a blue object on the floor",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-10794688": {
+    "t": 1798410618,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 12.76,
+        "action": "a black dog walks across the pink carpet towards the right side of the frame",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "start": 12.76,
+        "end": 38.27,
+        "action": "a black dog stands on the pink carpet and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.82
+        ]
+      },
+      {
+        "start": 38.27,
+        "end": 51.02,
+        "action": "a black dog stands on the pink carpet and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.04,
+          0.14
+        ]
+      },
+      {
+        "start": 51.02,
+        "end": 57.4,
+        "action": "a close up of a black dog looking towards the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.67,
+          0.93
+        ]
+      }
+    ]
+  },
+  "commons-204582122": {
+    "t": 1798410602,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.72,
+        "action": "a dog stands behind a chain link fence and looks towards the camera",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.21
+        ]
+      },
+      {
+        "start": 1.72,
+        "end": 3.45,
+        "action": "a dog stands behind a chain link fence and turns its head to the left",
+        "energy": "slow",
+        "at": [
+          0.12,
+          0.21
+        ]
+      }
+    ]
+  },
+  "commons-16719935": {
+    "t": 1798410572,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-164047059": {
+    "t": 1798410513,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 14.76,
+        "action": "many seabirds fly in the sky and some stand on the ground in a field",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 14.76,
+        "end": 33.2,
+        "action": "several seabirds stand and walk on the ground amidst low green vegetation",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-27615105": {
+    "t": 1798410497,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-515292": {
+    "t": 1798410357,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.11,
+        "action": "the octopus sits on the sandy floor near rocks and seaweed",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.85
+        ]
+      },
+      {
+        "start": 10.11,
+        "end": 20.21,
+        "action": "the octopus lifts its body and spreads its tentacles upward in the water",
+        "energy": "lively",
+        "at": [
+          0.5,
+          0.9
+        ]
+      },
+      {
+        "start": 20.21,
+        "end": 30.32,
+        "action": "the octopus swims through the water with its tentacles extended downwards",
+        "energy": "lively",
+        "at": [
+          0.35,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-26589882": {
+    "t": 1798410348,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-16160438": {
+    "t": 1798410332,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-61607953": {
+    "t": 1798410316,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.01,
+        "action": "an octopus lies on the rocky seabed among seaweed and sand",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.28
+        ]
+      },
+      {
+        "start": 7.01,
+        "end": 21.03,
+        "action": "the octopus looks around while resting on the seabed",
+        "energy": "slow",
+        "at": [
+          0.74,
+          0.87
+        ]
+      },
+      {
+        "start": 21.03,
+        "end": 42.05,
+        "action": "the octopus moves its head and eyes near the seabed",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.82
+        ]
+      },
+      {
+        "start": 42.05,
+        "end": 63.08,
+        "action": "the octopus shows a close up of its eye and skin",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-201168891": {
+    "t": 1798410300,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 19.99,
+        "action": "a small reddish octopus crawls slowly across the textured sandy seabed surface.",
+        "energy": "slow",
+        "at": [
+          0.14,
+          0.21
+        ]
+      }
+    ]
+  },
+  "commons-138539199": {
+    "t": 1798410290,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.92,
+        "action": "an octopus swims through the water above green seaweed and rocks",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.87
+        ]
+      },
+      {
+        "start": 4.92,
+        "end": 6.56,
+        "action": "the octopus swims towards the right side of the frame over seaweed",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.25
+        ]
+      },
+      {
+        "start": 6.56,
+        "end": 8.2,
+        "action": "the octopus swims quickly through the water, showing its long tentacles",
+        "energy": "lively",
+        "at": [
+          0.47,
+          0.66
+        ]
+      }
+    ]
+  },
+  "commons-179380105": {
+    "t": 1798410273,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.86,
+        "action": "An octopus rests motionless on a textured, green-colored reef surface among various marine growths.",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.3
+        ]
+      }
+    ]
+  },
+  "commons-65198118": {
+    "t": 1798410264,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.76,
+        "action": "the octopus crawls slowly across the sandy seabed near some rocks",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 9.76,
+        "end": 22.77,
+        "action": "the octopus spreads its arms wide while resting on the sand",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.85
+        ]
+      },
+      {
+        "start": 22.77,
+        "end": 29.28,
+        "action": "the octopus lifts its body and moves its arms through the water",
+        "energy": "lively",
+        "at": [
+          0.35,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-36507647": {
+    "t": 1798410247,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.18,
+        "action": "an octopus moves its body and tentacles over shells on the ground",
+        "energy": "slow",
+        "at": [
+          0.5,
+          0.85
+        ]
+      },
+      {
+        "start": 3.45,
+        "end": 10.36,
+        "action": "the octopus shifts its position and extends its tentacles over the shells",
+        "energy": "slow",
+        "at": [
+          0.5,
+          0.9
+        ]
+      }
+    ]
+  },
+  "commons-42623670": {
+    "t": 1798410220,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.56,
+        "action": "A lioness walks across the grass while a cub follows closely behind her.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 8.56,
+        "end": 17.13,
+        "action": "A lioness walks through the grass near some plants with a cub following her.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 17.13,
+        "end": 25.7,
+        "action": "A lioness walks across the grass while a cub follows her near some plants.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-102572901": {
+    "t": 1798410210,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.96,
+        "action": "a lioness walks through the snow and looks down at the ground",
+        "energy": "slow",
+        "at": [
+          0.13,
+          0.99
+        ]
+      },
+      {
+        "start": 6.96,
+        "end": 11.6,
+        "action": "a lioness walks through the snow and sniffs at the ground",
+        "energy": "slow",
+        "at": [
+          0.09,
+          0.67
+        ]
+      },
+      {
+        "start": 11.6,
+        "end": 13.92,
+        "action": "a lioness stands in the snow and looks toward the left",
+        "energy": "still",
+        "at": [
+          0.76,
+          0.99
+        ]
+      }
+    ]
+  },
+  "commons-92928915": {
+    "t": 1798410200,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 42.32,
+        "action": "the lioness leans down to drink water from a pool near a concrete edge",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "start": 42.32,
+        "end": 67.72,
+        "action": "the lioness walks across the snowy ground towards the right side of the frame",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.85
+        ]
+      },
+      {
+        "start": 67.72,
+        "end": 76.18,
+        "action": "the lioness lowers its head towards the ground near a wooden rail",
+        "energy": "slow",
+        "at": [
+          0.78,
+          1.0
+        ]
+      }
+    ]
+  },
+  "commons-41062500": {
+    "t": 1798410176,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.23,
+        "action": "the orca swims through the blue water in the tank",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "start": 20.23,
+        "end": 40.45,
+        "action": "the orca swims horizontally through the blue water",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 40.45,
+        "end": 60.68,
+        "action": "the orca swims downwards through the blue water",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-149028606": {
+    "t": 1798410155,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.97,
+        "action": "two orcas swim through the blue water near some pink coral on the seabed",
+        "energy": "slow",
+        "at": [
+          0.5,
+          0.65
+        ]
+      },
+      {
+        "start": 5.98,
+        "end": 17.95,
+        "action": "an orca swims in the water while a small fish swims near ice chunks",
+        "energy": "slow",
+        "at": [
+          0.55,
+          0.85
+        ]
+      },
+      {
+        "start": 11.97,
+        "end": 23.94,
+        "action": "an orca and a fish swim through the water near floating ice chunks",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.7
+        ]
+      },
+      {
+        "start": 17.95,
+        "end": 29.92,
+        "action": "an orca swims through the water amidst many floating white ice chunks",
+        "energy": "slow"
+      },
+      {
+        "start": 23.94,
+        "end": 35.91,
+        "action": "an orca swims through the water near a school of small fish",
+        "energy": "lively",
+        "at": [
+          0.85,
+          0.95
+        ]
+      },
+      {
+        "start": 29.92,
+        "end": 41.89,
+        "action": "an orca swims in the water above some pink coral on the seabed",
+        "energy": "slow"
+      },
+      {
+        "start": 35.91,
+        "end": 47.88,
+        "action": "two orcas swim in the water above a large grey whale",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "start": 41.89,
+        "end": 53.86,
+        "action": "two orcas swim in the water while wearing pink and white patterned clothing",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.9
+        ]
+      }
+    ]
+  },
+  "commons-190570097": {
+    "t": 1798410122,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-88022": {
+    "t": 1798409976,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.19,
+        "action": "two young lions stand on the ground near green plants and rocks",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.98
+        ]
+      },
+      {
+        "start": 7.19,
+        "end": 14.38,
+        "action": "two young lions walk across the dirt and grass area",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.98
+        ]
+      },
+      {
+        "start": 14.38,
+        "end": 21.57,
+        "action": "two young lions walk past each other on the ground",
+        "energy": "slow",
+        "at": [
+          0.02,
+          0.98
+        ]
+      }
+    ]
+  },
+  "pixabay-82311": {
+    "t": 1798409963,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.71,
+        "action": "a young lion looks towards the right side of the frame while standing still",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 16.71,
+        "end": 21.48,
+        "action": "the young lion turns its head to look towards the left side of the frame",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-225320": {
+    "t": 1798409950,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.94,
+        "action": "A lion cub lies still on the ground and looks toward the left side.",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-111690": {
+    "t": 1798409916,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.6,
+        "action": "the lion looks forward and slightly to the left while sitting in front of some greenery",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.95
+        ]
+      },
+      {
+        "start": 8.6,
+        "end": 17.21,
+        "action": "the lion looks forward with its eyes slightly squinted while sitting in front of some greenery",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.95
+        ]
+      },
+      {
+        "start": 17.21,
+        "end": 22.95,
+        "action": "the lion looks forward with its eyes closed while sitting in front of some greenery",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.95
+        ]
+      },
+      {
+        "start": 22.95,
+        "end": 25.81,
+        "action": "the lion turns its head to look towards the left side of the frame",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-328182": {
+    "t": 1798409901,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 14.53,
+        "action": "a lion stands in the grass and looks towards the left side of the frame",
+        "energy": "still",
+        "at": [
+          0.08,
+          0.98
+        ]
+      }
+    ]
+  },
+  "pixabay-134260": {
+    "t": 1798409892,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-139249": {
+    "t": 1798409879,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-80120": {
+    "t": 1798409868,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.0,
+        "action": "the lion lies on the ground and licks its nose while looking to the left",
+        "energy": "still",
+        "at": [
+          0.5,
+          0.95
+        ]
+      },
+      {
+        "start": 7.0,
+        "end": 21.01,
+        "action": "the lion lies on the ground and looks directly forward at the camera",
+        "energy": "still",
+        "at": [
+          0.5,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-120524": {
+    "t": 1798409855,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-64602": {
+    "t": 1798409714,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.06,
+        "action": "A black and grey dog stands still in the tall green grass.",
+        "energy": "still",
+        "at": [
+          0.8,
+          0.98
+        ]
+      }
+    ]
+  },
+  "pixabay-47893": {
+    "t": 1798409704,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.24,
+        "action": "the Bernese Mountain Dog lies on the ground with its tongue hanging out",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.85
+        ]
+      },
+      {
+        "start": 4.62,
+        "end": 13.87,
+        "action": "the dog lies on the ground and lifts its front right paw",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 9.24,
+        "end": 18.49,
+        "action": "the dog shifts its weight and begins to sit up from a lying position",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "start": 13.87,
+        "end": 23.11,
+        "action": "the dog sits up and begins to stand on its legs",
+        "energy": "slow",
+        "at": [
+          0.07,
+          0.58
+        ]
+      },
+      {
+        "start": 18.49,
+        "end": 27.73,
+        "action": "the dog stands on the ground and looks down towards the floor",
+        "energy": "slow",
+        "at": [
+          0.17,
+          0.86
+        ]
+      },
+      {
+        "start": 23.11,
+        "end": 32.36,
+        "action": "the dog lies back down on the ground facing the camera",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.15
+        ]
+      },
+      {
+        "start": 27.73,
+        "end": 36.98,
+        "action": "the dog lies still on the ground looking towards the right side",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "start": 32.36,
+        "end": 41.6,
+        "action": "the dog lies on the ground and opens its mouth",
+        "energy": "still",
+        "at": [
+          0.33,
+          0.84
+        ]
+      }
+    ]
+  },
+  "pixabay-110227": {
+    "t": 1798409684,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.68,
+        "action": "a brown dog stands on a rocky slope looking towards the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.9
+        ]
+      },
+      {
+        "start": 6.68,
+        "end": 13.36,
+        "action": "a brown dog stands on a rocky slope looking towards the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.9
+        ]
+      },
+      {
+        "start": 13.36,
+        "end": 20.04,
+        "action": "a brown dog stands on a rocky slope looking towards the right side of the frame",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-77509": {
+    "t": 1798409625,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.29,
+        "action": "A husky dog sits upright on the grass and looks toward the camera.",
+        "energy": "still",
+        "at": [
+          0.13,
+          0.28
+        ]
+      },
+      {
+        "start": 2.29,
+        "end": 4.58,
+        "action": "The husky dog lowers its head and yawns while on the grass.",
+        "energy": "slow",
+        "at": [
+          0.46,
+          0.58
+        ]
+      },
+      {
+        "start": 4.58,
+        "end": 13.74,
+        "action": "The husky dog lies down on the grass and looks around the field.",
+        "energy": "slow",
+        "at": [
+          0.78,
+          0.91
+        ]
+      }
+    ]
+  },
+  "commons-196753959": {
+    "t": 1798409357,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-35883272": {
+    "t": 1798409318,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.75,
+        "action": "a bottlenose dolphin swims through the turquoise water, tilting its body as it moves.",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.85
+        ]
+      },
+      {
+        "start": 8.75,
+        "end": 20.42,
+        "action": "a bottlenose dolphin swims downwards towards the sandy bottom of the water.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.8
+        ]
+      },
+      {
+        "start": 20.42,
+        "end": 26.26,
+        "action": "a bottlenose dolphin swims near the sandy bottom of the water.",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.85
+        ]
+      }
+    ]
+  },
+  "commons-28202624": {
+    "t": 1798409307,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "action": "a bottlenose dolphin swims upwards through the blue water near some rocks",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.95
+        ]
+      },
+      {
+        "start": 4.0,
+        "end": 8.01,
+        "action": "a bottlenose dolphin swims downwards through the blue water near some rocks",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.8
+        ]
+      }
+    ]
+  },
+  "commons-22189230": {
+    "t": 1798409299,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-166812270": {
+    "t": 1798409290,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-196536856": {
+    "t": 1798409272,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-196753892": {
+    "t": 1798409262,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-196807781": {
+    "t": 1798409245,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-196977248": {
+    "t": 1798409239,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-196927850": {
+    "t": 1798409203,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-196807807": {
+    "t": 1798409193,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-44020": {
+    "t": 1798409106,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.69,
+        "action": "Two parrots sit on a tree trunk, one preening the other's feathers",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 3.69,
+        "end": 5.54,
+        "action": "One parrot looks up while the other parrot is partially visible below",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.9
+        ]
+      },
+      {
+        "start": 5.54,
+        "end": 12.93,
+        "action": "One parrot preens the back feathers of the other parrot on the tree",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 12.93,
+        "end": 16.62,
+        "action": "One parrot moves its head and body, shaking feathers on the tree",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-142944": {
+    "t": 1798409085,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 31.04,
+        "action": "A single parrot perches on a large green leaf, turning its head slightly to look around.",
+        "energy": "still",
+        "at": [
+          0.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-46026": {
+    "t": 1798409058,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.25,
+        "action": "A red macaw stands still, facing left with its head turned slightly toward the camera.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.4
+        ]
+      },
+      {
+        "start": 10.25,
+        "end": 13.67,
+        "action": "The red macaw turns its head to face directly forward, looking straight at the camera.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.4
+        ]
+      },
+      {
+        "start": 13.67,
+        "end": 15.38,
+        "action": "The red macaw turns its head to the right, looking away from the camera.",
+        "energy": "slow",
+        "at": [
+          0.6,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-138178": {
+    "t": 1798409033,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.71,
+        "action": "Pink parrot stands on a wooden perch facing left next to a blue parrot",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.45
+        ]
+      },
+      {
+        "start": 1.71,
+        "end": 3.42,
+        "action": "Pink parrot turns its body away from the camera, blurring its movement",
+        "energy": "lively",
+        "at": [
+          0.25,
+          0.55
+        ]
+      },
+      {
+        "start": 3.42,
+        "end": 6.84,
+        "action": "Pink parrot stands on the perch facing away from the camera",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.5
+        ]
+      },
+      {
+        "start": 6.84,
+        "end": 10.27,
+        "action": "Pink parrot leans forward to nuzzle against the back of a white parrot",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "pixabay-30410": {
+    "t": 1798409018,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.03,
+        "action": "A green and blue parrot perches on a tree branch, turning its head slightly to look around.",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.45
+        ]
+      }
+    ]
+  },
+  "pixabay-15664": {
+    "t": 1798409001,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.13,
+        "action": "A parrot perches on a bare tree branch, turning its head slightly while looking around.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.3
+        ]
+      }
+    ]
+  },
+  "pixabay-19665": {
+    "t": 1798408986,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.03,
+        "action": "A green parrot with a blue head stands on a palm frond, turning its head to look around.",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.55
+        ]
+      }
+    ]
+  },
   "commons-18831093": {
     "t": 1798406972,
     "by": "qwen3.8-27b",
