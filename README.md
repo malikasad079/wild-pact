@@ -37,7 +37,8 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 
 ## Shorts on the PC (spare, not in use)
 Shorts run on GitHub, long videos on the PC (owner's choice, 23 Dec 2026). This repo is public, so its standard
-GitHub runs are free and leave the private projects' minutes alone. If GitHub is ever down, `scripts/run_short.bat`
+GitHub runs are free and leave the private projects' minutes alone. If GitHub cannot run tonight's review (limit, outage),
+the 23:00 task makes it on the PC, then also tries the daily Shorts there; Claude is asked only when the PC fails too (`src/backup.py`). If GitHub is ever down, `scripts/run_short.bat`
 makes the missing Shorts on the PC; it asks YouTube which slots are filled first and again right before the upload.
 It needs `GROQ_API_KEY` and `PIXABAY_API_KEY` in `.env` (`CF_ACCOUNT_ID` + `CF_API_TOKEN`: right-animal check).
 
