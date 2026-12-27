@@ -36,7 +36,7 @@ def start(workflow: str, log) -> str | None:
 
 def without_github(kinds: list[str], log) -> int:
     """Needs the lock: a long video that is being made here uses the same folder."""
-    from run_long import BOT, save_data, sh, take_lock
+    from run_long import BOT, save_data, sh, sync_packages, take_lock
     print(f"GitHub could not run: {', '.join(kinds)}. This PC does it now.", file=log, flush=True)
     lock = take_lock(wait_hours=5)
     if not lock:
@@ -44,6 +44,7 @@ def without_github(kinds: list[str], log) -> int:
         return 1
     try:
         sh(["git", *BOT, "pull", "-q", "--rebase", "--autostash"], log)
+        sync_packages(log)
         ok = [backup.review_here(kind, log) for kind in kinds if backup.due(kind)]
         sh(["git", "add", "reports"], log)
         save_data(log, "review made on the PC")
