@@ -537,5 +537,44 @@
     ],
     "script": "939ddd976e13",
     "video_id": "LbUFfbfmoro"
+  },
+  {
+    "type": "short",
+    "topic": "penguin-waddle",
+    "theme": null,
+    "kind": "funny",
+    "format": "funny_ready_job_review",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Opposite‑Stream Waddle: Penguin Office Antics 🐧💼",
+    "created": "2026-12-27T17:28:32.557325+00:00",
+    "look": {
+      "layout": "film",
+      "palette": "midnight",
+      "font": "bangers",
+      "captions": "tile",
+      "opening": "sticker",
+      "change": "sweep",
+      "grade": "golden",
+      "pattern": "grid",
+      "sound": "quiet",
+      "lead": "house",
+      "pace": 0.86,
+      "group": "funny",
+      "title": "on"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "Two penguins zip in opposite lanes, proving teamwork is a two‑way street.",
+    "clips": [
+      "pixabay-224258",
+      "pixabay-28469",
+      "pixabay-136325",
+      "pixabay-327101",
+      "pixabay-115178"
+    ],
+    "script": "bbc5082ad6a5",
+    "video_id": "VcidgrqIf0Q"
   }
 ]

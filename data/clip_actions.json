@@ -1,4 +1,221 @@
 {
+  "pixabay-147547": {
+    "t": 1798392302,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-115178": {
+    "t": 1798392298,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 24.44,
+        "action": "A large colony of penguins stands densely packed, with individuals shifting heads and bodies slightly.",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-137574": {
+    "t": 1798392290,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.84,
+        "action": "Penguins stand mostly still on the beach while the camera pans left.",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-346346": {
+    "t": 1798392278,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.08,
+        "action": "Penguins stand on the sandy beach near large rocks and the shoreline",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 5.08,
+        "end": 10.17,
+        "action": "Penguins stand on the sandy beach near the water's edge",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 10.17,
+        "end": 15.25,
+        "action": "Penguins stand on the sandy beach near a large white rock",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-327101": {
+    "t": 1798392265,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.98,
+        "action": "Penguin stands on rock, bows its head down, then straightens back up",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.3
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-30474": {
+    "t": 1798392253,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-127477": {
+    "t": 1798392247,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.05,
+        "action": "Two penguins stand on sand, one bending its head down while the other stands upright.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 8.05,
+        "end": 12.08,
+        "action": "A single penguin stands on the sand, turning its body and head to the right.",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-346329": {
+    "t": 1798392239,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.33,
+        "action": "Penguin stands on top of a large rock, turning its head and body slightly",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-185273": {
+    "t": 1798392225,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.67,
+        "action": "Penguins stand on the snow, some facing forward, others turning their heads",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-136325": {
+    "t": 1798392220,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.14,
+        "action": "Penguin stands upright on sand, facing left with flippers at its sides",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.5
+        ]
+      },
+      {
+        "start": 4.14,
+        "end": 12.41,
+        "action": "Penguin bends forward at the waist, lowering its head towards the ground",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      },
+      {
+        "start": 12.41,
+        "end": 20.69,
+        "action": "Penguin stands upright again, turning its body to face away from the camera",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      },
+      {
+        "start": 20.69,
+        "end": 37.24,
+        "action": "Penguin bends down deeply, bringing its head close to the sandy ground",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      }
+    ]
+  },
+  "pixabay-147555": {
+    "t": 1798392205,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 6.78,
+        "end": 13.57,
+        "action": "Penguins stand still on the snow field near the rocks.",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "ok": true
+      }
+    ]
+  },
   "pixabay-190996": {
     "t": 1798387245,
     "by": "gemma-4-26b-a4b-it",
@@ -9307,16 +9524,11 @@
     "by": "test runs 22-23 Dec",
     "moments": [
       {
-        "start": 0.0,
-        "end": 2.1,
-        "action": "Penguin swims in water, dipping its head down to the surface",
-        "energy": "slow"
-      },
-      {
         "start": 3.1,
         "end": 6.3,
-        "action": "Penguin surfaces with head up, swimming forward through the water",
-        "energy": "lively"
+        "action": "Penguin floats on its back in the water, not swimming forward with head up",
+        "energy": "slow",
+        "ok": true
       }
     ]
   },
@@ -9327,14 +9539,9 @@
       {
         "start": 0.0,
         "end": 3.7,
-        "action": "Penguin swims horizontally near the surface while another penguin dives downward into the water.",
-        "energy": "lively"
-      },
-      {
-        "start": 3.7,
-        "end": 7.3,
-        "action": "Penguin swims vertically upward toward the surface, passing a smaller penguin swimming horizontally.",
-        "energy": "lively"
+        "action": "Two penguins swim horizontally in opposite directions at different depths in the tank.",
+        "energy": "lively",
+        "ok": true
       }
     ]
   },
@@ -9370,7 +9577,8 @@
         "start": 0.0,
         "end": 6.8,
         "action": "Penguin swims horizontally through the blue water, moving from left to right",
-        "energy": "lively"
+        "energy": "lively",
+        "ok": true
       },
       {
         "start": 6.8,
