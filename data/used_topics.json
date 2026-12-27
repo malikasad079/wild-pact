@@ -576,5 +576,40 @@
     ],
     "script": "bbc5082ad6a5",
     "video_id": "VcidgrqIf0Q"
+  },
+  {
+    "type": "long",
+    "topic": null,
+    "theme": "7 Animals Who Became Famous (All True Stories)",
+    "kind": null,
+    "format": "story_long",
+    "voice": "en-US-ChristopherNeural",
+    "title": "7 Animals Who Became Famous (All True Stories)",
+    "created": "2026-12-26T19:30:09.498542+00:00",
+    "look": {
+      "layout": "header",
+      "palette": "moss",
+      "font": "oswald",
+      "captions": "capitals",
+      "card": "plate",
+      "change": "sweep",
+      "grade": "cool",
+      "pattern": "stripes",
+      "sound": "whoosh",
+      "lead": "bells",
+      "pace": 1.2,
+      "thumb": "frame"
+    },
+    "stories": [
+      "pickles-world-cup",
+      "tama-station-master",
+      "hoover-seal",
+      "sergeant-reckless",
+      "nils-olav",
+      "winnie-bear",
+      "lin-wang"
+    ],
+    "script": "f0b4e77d969f",
+    "video_id": "r_O2JSvjN0c"
   }
 ]
