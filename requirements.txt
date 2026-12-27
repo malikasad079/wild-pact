@@ -8,3 +8,4 @@ numpy>=1.26
 imageio-ffmpeg>=0.4.9
 pytest>=8
 onnxruntime>=1.18          # auto-framing: finds the animal in every clip (src/framing.py)
+tzdata; sys_platform == 'win32'      # Windows has no time zone data of its own (src/night.py)
