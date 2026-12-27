@@ -1,4 +1,1148 @@
 {
+  "pixabay-190996": {
+    "t": 1798387245,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.36,
+        "action": "a black and white dog wearing a harness looks around on the grass",
+        "energy": "slow",
+        "at": [
+          0.5,
+          0.85
+        ]
+      },
+      {
+        "start": 5.36,
+        "end": 10.71,
+        "action": "a black and white dog wearing a harness walks forward across the grass",
+        "energy": "lively",
+        "at": [
+          0.1,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-256244": {
+    "t": 1798387220,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 19.05,
+        "action": "a small white and black dog walks forward across a paved outdoor area toward the camera",
+        "energy": "lively",
+        "at": [
+          0.16,
+          0.82
+        ]
+      }
+    ]
+  },
+  "pixabay-353383": {
+    "t": 1798387211,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.88,
+        "action": "a black dog walks forward across the sand on a beach",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.51
+        ]
+      },
+      {
+        "start": 4.44,
+        "end": 13.32,
+        "action": "a black dog walks forward across the sand on a beach",
+        "energy": "lively",
+        "at": [
+          0.48,
+          0.85
+        ]
+      },
+      {
+        "start": 8.88,
+        "end": 17.77,
+        "action": "a black dog walks forward across the sand on a beach",
+        "energy": "lively",
+        "at": [
+          0.12,
+          0.17
+        ]
+      },
+      {
+        "start": 13.32,
+        "end": 22.21,
+        "action": "a black dog stands still on the sand near the water",
+        "energy": "still",
+        "at": [
+          0.45,
+          0.51
+        ]
+      },
+      {
+        "start": 17.77,
+        "end": 26.65,
+        "action": "a black dog walks away from the camera on the sand",
+        "energy": "slow"
+      },
+      {
+        "start": 22.21,
+        "end": 31.09,
+        "action": "a black dog walks across the sand towards the left",
+        "energy": "slow",
+        "at": [
+          0.13,
+          0.17
+        ]
+      },
+      {
+        "start": 26.65,
+        "end": 35.53,
+        "action": "a black dog walks with its head down on the sand",
+        "energy": "slow",
+        "at": [
+          0.46,
+          0.51
+        ]
+      },
+      {
+        "start": 31.09,
+        "end": 39.97,
+        "action": "a black dog walks with its head down on the sand",
+        "energy": "slow",
+        "at": [
+          0.79,
+          0.84
+        ]
+      }
+    ]
+  },
+  "pixabay-8752": {
+    "t": 1798387180,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-258656": {
+    "t": 1798387171,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 12.0,
+        "action": "Thick white clouds drift across the rugged, snow-capped mountain peaks under a bright blue sky.",
+        "energy": "slow"
+      }
+    ]
+  },
+  "pixabay-205423": {
+    "t": 1798387166,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 30.56,
+        "action": "Snowy mountains and a village under a blue sky with clouds drifting slowly overhead.",
+        "energy": "slow"
+      }
+    ]
+  },
+  "pixabay-157137": {
+    "t": 1798387158,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 58.59,
+        "action": "Snowy mountains stand under a blue sky as white clouds drift slowly over the water.",
+        "energy": "slow"
+      }
+    ]
+  },
+  "pixabay-260705": {
+    "t": 1798387140,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.62,
+        "action": "a black and white dog walks away from the camera on a dirt path",
+        "energy": "lively",
+        "at": [
+          0.47,
+          0.89
+        ]
+      },
+      {
+        "start": 6.62,
+        "end": 11.04,
+        "action": "the black and white dog walks away from the camera on a dirt path",
+        "energy": "lively",
+        "at": [
+          0.17,
+          0.55
+        ]
+      },
+      {
+        "start": 11.04,
+        "end": 17.66,
+        "action": "the black and white dog walks away from the camera on a dirt path",
+        "energy": "lively",
+        "at": [
+          0.53,
+          0.89
+        ]
+      },
+      {
+        "start": 17.66,
+        "end": 19.87,
+        "action": "the black and white dog walks on the grass near the dirt path",
+        "energy": "slow",
+        "at": [
+          0.9,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-111924": {
+    "t": 1798387105,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-364452": {
+    "t": 1798387088,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-98824": {
+    "t": 1798387067,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.27,
+        "action": "a black dog walks forward along a paved path through a foggy field",
+        "energy": "lively",
+        "at": [
+          0.13,
+          0.89
+        ]
+      },
+      {
+        "start": 5.27,
+        "end": 10.54,
+        "action": "the black dog continues walking forward on the path towards the camera",
+        "energy": "lively",
+        "at": [
+          0.06,
+          0.9
+        ]
+      },
+      {
+        "start": 10.54,
+        "end": 15.81,
+        "action": "the black dog walks closer to the camera while looking around the field",
+        "energy": "slow",
+        "at": [
+          0.08,
+          0.93
+        ]
+      }
+    ]
+  },
+  "pixabay-32971": {
+    "t": 1798387052,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.9,
+        "action": "two white fluffy dogs lie close together on a dark surface, resting their heads near each other",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-57181": {
+    "t": 1798387038,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 3.69,
+        "action": "a golden dog walks forward on the sand towards the camera while sticking its tongue out",
+        "energy": "lively",
+        "at": [
+          0.17,
+          0.58
+        ]
+      },
+      {
+        "start": 1.84,
+        "end": 7.38,
+        "action": "the golden dog moves its head closer to the camera lens on the beach",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.75
+        ]
+      },
+      {
+        "start": 5.53,
+        "end": 11.07,
+        "action": "the golden dog walks away from the camera across the sand towards the ocean",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.92
+        ]
+      },
+      {
+        "start": 9.22,
+        "end": 16.6,
+        "action": "the golden dog walks across the sand while looking around the beach area",
+        "energy": "slow",
+        "at": [
+          0.47,
+          0.98
+        ]
+      }
+    ]
+  },
+  "pixabay-22485": {
+    "t": 1798386960,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.01,
+        "action": "a green parrot sits still on a tree branch facing left",
+        "energy": "still",
+        "at": [
+          0.65,
+          0.7
+        ]
+      },
+      {
+        "start": 3.34,
+        "end": 15.02,
+        "action": "the green parrot turns its body and head to face right on the branch",
+        "energy": "slow",
+        "at": [
+          0.84,
+          0.88
+        ]
+      }
+    ]
+  },
+  "pixabay-21856": {
+    "t": 1798386936,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.06,
+        "action": "a small green parrot perches on a tree trunk against a background of green leaves",
+        "energy": "still",
+        "at": [
+          0.14,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-219305": {
+    "t": 1798386924,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 30.03,
+        "action": "a green parrot with a blue head sits still on a large green leaf",
+        "energy": "still",
+        "at": [
+          0.71,
+          0.92
+        ]
+      }
+    ]
+  },
+  "pixabay-104923": {
+    "t": 1798386889,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.02,
+        "action": "a green parrot sits still on a large green leaf among brown dried leaves",
+        "energy": "still",
+        "at": [
+          0.14,
+          0.26
+        ]
+      }
+    ]
+  },
+  "pixabay-142945": {
+    "t": 1798386878,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 22.04,
+        "action": "a parrot sits still on a large green leaf of a plant",
+        "energy": "still",
+        "at": [
+          0.13,
+          0.26
+        ]
+      }
+    ]
+  },
+  "pixabay-305765": {
+    "t": 1798386866,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.5,
+        "action": "the grey parrot sits on a tree branch and looks around the green foliage",
+        "energy": "still",
+        "at": [
+          0.65,
+          0.85
+        ]
+      },
+      {
+        "start": 4.5,
+        "end": 9.0,
+        "action": "the grey parrot sits on a tree branch and turns its head slightly",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-114417": {
+    "t": 1798386853,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.11,
+        "action": "the grey parrot sits still on a tree branch and looks around the environment",
+        "energy": "still",
+        "at": [
+          0.85,
+          0.9
+        ]
+      },
+      {
+        "start": 6.11,
+        "end": 10.18,
+        "action": "the grey parrot sits on a tree branch and tilts its head slightly",
+        "energy": "slow",
+        "at": [
+          0.85,
+          0.9
+        ]
+      },
+      {
+        "start": 10.18,
+        "end": 18.32,
+        "action": "the grey parrot turns its body and head while perched on a tree branch",
+        "energy": "slow",
+        "at": [
+          0.75,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-139248": {
+    "t": 1798386721,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-123829": {
+    "t": 1798386710,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-132664": {
+    "t": 1798386699,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-136354": {
+    "t": 1798386686,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-136350": {
+    "t": 1798386667,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-249466": {
+    "t": 1798386653,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.87,
+        "action": "a lion stands in a dry field next to a tree and looks toward the right",
+        "energy": "still"
+      }
+    ]
+  },
+  "pixabay-94169": {
+    "t": 1798386647,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.2,
+        "action": "a lion lies on the ground and looks towards the right side of the frame",
+        "energy": "still"
+      },
+      {
+        "start": 2.2,
+        "end": 4.4,
+        "action": "a lion lies on the ground and licks its nose with its tongue",
+        "energy": "slow"
+      },
+      {
+        "start": 4.4,
+        "end": 8.8,
+        "action": "a lion lies on the ground and looks towards the right side of the frame",
+        "energy": "still"
+      },
+      {
+        "start": 8.8,
+        "end": 11.0,
+        "action": "a lion lies on the ground and opens its mouth wide",
+        "energy": "lively"
+      },
+      {
+        "start": 11.0,
+        "end": 19.8,
+        "action": "a lion lies on the ground and looks towards the right side of the frame",
+        "energy": "still"
+      }
+    ]
+  },
+  "pixabay-221469": {
+    "t": 1798386636,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.25,
+        "action": "two lions lie on a large rock under a clear blue sky",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-218667": {
+    "t": 1798386632,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-22752": {
+    "t": 1798386415,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.03,
+        "action": "A tan dog lies still on the green grass, looking towards the camera.",
+        "energy": "still",
+        "at": [
+          0.22,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-248856": {
+    "t": 1798386393,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.29,
+        "action": "a dog runs across a grassy field towards the right side of the frame",
+        "energy": "lively"
+      },
+      {
+        "start": 1.15,
+        "end": 3.44,
+        "action": "a dog runs across a grassy field towards the right side of the frame",
+        "energy": "lively"
+      },
+      {
+        "start": 2.29,
+        "end": 4.58,
+        "action": "a dog runs across a grassy field towards the right side of the frame",
+        "energy": "lively"
+      },
+      {
+        "start": 3.44,
+        "end": 5.73,
+        "action": "a dog stands still in a grassy field looking towards the right",
+        "energy": "still"
+      },
+      {
+        "start": 4.58,
+        "end": 6.87,
+        "action": "a dog stands still in a grassy field looking towards the right",
+        "energy": "still"
+      }
+    ]
+  },
+  "pixabay-81": {
+    "t": 1798386383,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.98,
+        "action": "the dog face looks forward while resting its head on a white cloth",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 9.98,
+        "end": 29.95,
+        "action": "the dog slowly closes its eyes while resting on a white cloth",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-360120": {
+    "t": 1798386375,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.81,
+        "action": "a brown and white dog lies on a rug and licks its nose",
+        "energy": "still",
+        "at": [
+          0.45,
+          0.85
+        ]
+      },
+      {
+        "start": 2.81,
+        "end": 8.43,
+        "action": "the brown and white dog lies on a rug and looks to the right",
+        "energy": "slow",
+        "at": [
+          0.45,
+          0.85
+        ]
+      },
+      {
+        "start": 8.43,
+        "end": 16.85,
+        "action": "the brown and white dog lies on a rug and looks to the right",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 16.85,
+        "end": 22.47,
+        "action": "the brown and white dog lies on a rug and looks to the right",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.85
+        ]
+      },
+      {
+        "start": 22.47,
+        "end": 25.28,
+        "action": "the brown and white dog lies on a rug and looks down",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-57179": {
+    "t": 1798386354,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.83,
+        "action": "a dog stands on the sand and moves its head towards the camera",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.6
+        ]
+      },
+      {
+        "start": 5.83,
+        "end": 11.67,
+        "action": "a dog stands on the sand and looks around at the beach",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.88
+        ]
+      }
+    ]
+  },
+  "pixabay-332799": {
+    "t": 1798386341,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.55,
+        "action": "a pug looks forward towards the camera with its mouth closed",
+        "energy": "still",
+        "at": [
+          0.65,
+          1.0
+        ]
+      },
+      {
+        "start": 1.55,
+        "end": 4.64,
+        "action": "the pug sticks its pink tongue out of its mouth",
+        "energy": "slow"
+      },
+      {
+        "start": 4.64,
+        "end": 6.19,
+        "action": "the pug looks forward towards the camera with its mouth closed",
+        "energy": "still",
+        "at": [
+          0.8,
+          1.0
+        ]
+      },
+      {
+        "start": 6.19,
+        "end": 9.28,
+        "action": "the pug sticks its pink tongue out of its mouth",
+        "energy": "slow"
+      }
+    ]
+  },
+  "pixabay-110225": {
+    "t": 1798386331,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.26,
+        "action": "the dog looks forward and then turns its head to the right side of the frame",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.98
+        ]
+      },
+      {
+        "start": 7.26,
+        "end": 14.53,
+        "action": "the dog keeps its head turned to the right and remains still",
+        "energy": "still",
+        "at": [
+          0.08,
+          0.98
+        ]
+      },
+      {
+        "start": 14.53,
+        "end": 19.37,
+        "action": "the dog opens its mouth wide to yawn while facing the right side",
+        "energy": "lively",
+        "at": [
+          0.03,
+          0.98
+        ]
+      },
+      {
+        "start": 19.37,
+        "end": 21.79,
+        "action": "the dog looks down towards the ground with its head lowered",
+        "energy": "still",
+        "at": [
+          0.68,
+          0.89
+        ]
+      }
+    ]
+  },
+  "pixabay-45587": {
+    "t": 1798386314,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.4,
+        "action": "A pug dog lies still on a white surface outdoors.",
+        "energy": "still",
+        "at": [
+          0.58,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-368117": {
+    "t": 1798386304,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "action": "A brown dog lies on a blanket with its head resting on its paws, looking forward.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-132257": {
+    "t": 1798386283,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.47,
+        "action": "A fluffy dog lies on the floor with its head resting on its paws",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 7.47,
+        "end": 13.08,
+        "action": "The dog lifts its head slightly and licks its nose with its tongue",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "start": 13.08,
+        "end": 16.82,
+        "action": "The dog rests its head back down on the floor and looks forward",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-363636": {
+    "t": 1798386210,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.58,
+        "action": "Two meerkats sit upright on a rock, with the front one looking forward",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 5.58,
+        "end": 7.44,
+        "action": "The taller meerkat turns its head to the right while the front one stays still",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 7.44,
+        "end": 9.3,
+        "action": "The taller meerkat turns its head to the left while the front one stays still",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 9.3,
+        "end": 16.73,
+        "action": "Both meerkats sit upright on the rock, looking forward with slight head movements",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-302534": {
+    "t": 1798386044,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 19.95,
+        "action": "Bear sits in water, holding its front paws together in front of its chest",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "start": 19.95,
+        "end": 33.26,
+        "action": "Bear lowers its head into the water, then lifts it to look left",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "start": 33.26,
+        "end": 46.56,
+        "action": "Bear tilts its head upward, looking up and to the left",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "start": 46.56,
+        "end": 59.86,
+        "action": "Bear turns its head forward, then splashes water vigorously with its head",
+        "energy": "lively",
+        "at": [
+          0.35,
+          0.75
+        ]
+      }
+    ]
+  },
+  "pixabay-6643": {
+    "t": 1798386007,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.36,
+        "action": "Polar bear is not visible in the frame, only dark rocks",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 7.36,
+        "end": 9.81,
+        "action": "Polar bear head appears low behind the rock ledge",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.3
+        ]
+      },
+      {
+        "start": 9.81,
+        "end": 12.27,
+        "action": "Polar bear raises head and upper body above the rock",
+        "energy": "lively",
+        "at": [
+          0.35,
+          0.6
+        ]
+      },
+      {
+        "start": 12.27,
+        "end": 14.72,
+        "action": "Polar bear lowers its head down towards the rock surface",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.9
+        ]
+      },
+      {
+        "start": 14.72,
+        "end": 19.63,
+        "action": "Polar bear lowers body until only the top of its head is visible",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.55
+        ]
+      },
+      {
+        "start": 19.63,
+        "end": 22.08,
+        "action": "Polar bear is completely hidden behind the rock ledge",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-89031": {
+    "t": 1798385992,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.45,
+        "action": "Brown bear lies on a rock, resting its front paws while looking forward",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.65
+        ]
+      },
+      {
+        "start": 11.45,
+        "end": 13.74,
+        "action": "Brown bear turns its head to the right while lying on the rock",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.75
+        ]
+      }
+    ]
+  },
+  "pixabay-81455": {
+    "t": 1798385979,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-93231": {
+    "t": 1798385956,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 14.4,
+        "action": "Brown bear stands behind a rock, turning its head and licking its nose",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-23224": {
+    "t": 1798385933,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 14.22,
+        "action": "Brown bear walks slowly across a grassy area with its head lowered",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.95
+        ]
+      },
+      {
+        "start": 14.22,
+        "end": 32.0,
+        "action": "Brown bear stands close to another bear, pressing its head against its side",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-29038": {
+    "t": 1798385922,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.75,
+        "action": "Brown bear sits on rocky ground, head turned to the right",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.4
+        ]
+      },
+      {
+        "start": 6.75,
+        "end": 20.24,
+        "action": "Brown bear lowers head to the ground, sniffing or eating dirt",
+        "energy": "slow",
+        "at": [
+          0.15,
+          0.45
+        ]
+      },
+      {
+        "start": 20.24,
+        "end": 30.36,
+        "action": "Brown bear lifts head to look directly forward at the camera",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.45
+        ]
+      }
+    ]
+  },
   "pixabay-221316": {
     "t": 1798283854,
     "by": "qwen3.8-27b",

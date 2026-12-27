@@ -1,0 +1,141 @@
+{
+  "meerkat-school": {
+    "facts": [
+      "Scientists from the University of Cambridge published in 2006 that wild meerkats teach their pups",
+      "Pups under 90 days old cannot find their own prey and beg for food",
+      "Older helpers bring them scorpions, a normal meerkat meal",
+      "Helpers kill the prey or remove the sting for the youngest pups",
+      "As the begging calls get older, helpers hand over more and more live prey",
+      "Helpers watch the pup, nudge the prey back to it and fetch it if it escapes"
+    ],
+    "chapter": {
+      "heading": "Meerkat Pup Scorpion School",
+      "story": "meerkat-school",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "meerkat",
+        "meerkat pup",
+        "meerkats"
+      ],
+      "lines": [
+        {
+          "text": "A young meerkat pup watches a sibling lift a scorpion, trembling in the sand",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "The pup cannot hunt yet, its tiny claws useless against the stinger",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "An older meerkat steps forward, cradling the dangerous prey like a parent",
+          "footage": "meerkat"
+        },
+        {
+          "text": "It removes the sting, a careful motion like untying a knot",
+          "footage": "meerkat"
+        },
+        {
+          "text": "The pup receives the harmless shell, eyes wide as if seeing a new toy",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "Soon the calls grow louder, begging for something alive, not just a shell",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "Another helper brings a live scorpion, its tail twitching, heart racing",
+          "footage": "meerkats"
+        },
+        {
+          "text": "The helper nudges the scorpion toward the pup, then watches the chase begin",
+          "footage": "meerkats"
+        },
+        {
+          "text": "The pup lunges, claws missing, the scorpion darts away in a flash",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "The helper darts after it, catches the escapee, and returns it safely",
+          "footage": "meerkat"
+        },
+        {
+          "text": "Each round the pup gains confidence, its jumps steadier, its growls louder",
+          "footage": "meerkat pup"
+        },
+        {
+          "text": "At the end the young meerkat holds a scorpion, proud as a child with a new skill",
+          "footage": "meerkat pup"
+        }
+      ]
+    }
+  },
+  "generous-parrots": {
+    "facts": [
+      "In 2020 researchers published a test with African grey parrots",
+      "The parrots learned to swap small tokens for food",
+      "Then one parrot got all the tokens but could not use them, while its neighbour could trade but had none",
+      "Seven of the eight African greys passed tokens to their neighbour, although they got nothing for it themselves",
+      "Blue-headed macaws given the same test hardly shared at all"
+    ],
+    "chapter": {
+      "heading": "Grey Parrot Token Sharing",
+      "story": "generous-parrots",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "grey parrot",
+        "parrot",
+        "parrots together"
+      ],
+      "lines": [
+        {
+          "text": "A grey parrot clutches a bright token, eyes fixed on the feeder nearby.",
+          "footage": "grey parrot holding"
+        },
+        {
+          "text": "Researchers watch as it cannot exchange the token itself, frustration evident.",
+          "footage": "grey parrot waiting"
+        },
+        {
+          "text": "Next cage, another parrot watches, hungry but without a single token.",
+          "footage": "parrot watching"
+        },
+        {
+          "text": "The token‑rich bird slides the piece across the mesh to its neighbor.",
+          "footage": "grey parrot passing"
+        },
+        {
+          "text": "The neighbour grabs the token, then darts to the dispenser and trades it for seed.",
+          "footage": "parrot trading"
+        },
+        {
+          "text": "Seven of eight grey parrots repeat the hand‑off, even though they receive nothing back.",
+          "footage": "parrots together passing"
+        },
+        {
+          "text": "Each exchange raises the tension: who will keep the reward, who will give?",
+          "footage": "grey parrot pondering"
+        },
+        {
+          "text": "One bird hoards all tokens, yet cannot use them, watching the feast unfold.",
+          "footage": "grey parrot hoarding"
+        },
+        {
+          "text": "The hungry neighbor continues to trade, its belly filling while the giver stays empty.",
+          "footage": "parrot eating"
+        },
+        {
+          "text": "The pattern persists, a silent pact forming without any promise of return.",
+          "footage": "parrots together sharing"
+        },
+        {
+          "text": "When a blue‑headed macaw faces the same test, sharing nearly disappears.",
+          "footage": "parrot observing"
+        },
+        {
+          "text": "The greys keep passing tokens, a quiet glimpse of cooperation in the lab.",
+          "footage": "parrots together concluding"
+        }
+      ]
+    }
+  }
+}
