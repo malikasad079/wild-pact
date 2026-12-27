@@ -359,5 +359,226 @@
         }
       ]
     }
+  },
+  "goat-asks-help": {
+    "facts": [
+      "In 2016 researchers from Queen Mary University of London worked with goats at a sanctuary in Kent, England",
+      "The goats learned to lift a lid from a box to get a reward",
+      "Then the box was sealed so it could not be opened",
+      "The goats looked from the box to the person and back again, as if asking for help",
+      "They looked more when the person was facing them than when the person had turned away",
+      "Dogs do the same thing, but goats were first kept for farming, not as companions"
+    ],
+    "chapter": {
+      "heading": "Goat Eyes Ask for Help",
+      "story": "goat-asks-help",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "goat",
+        "goat face",
+        "goats farm"
+      ],
+      "lines": [
+        {
+          "text": "A sealed box sits on a Kent sanctuary table, lid locked tight.",
+          "footage": "goat"
+        },
+        {
+          "text": "Researchers place a tasty treat inside, then cover it with the lid.",
+          "footage": "goat"
+        },
+        {
+          "text": "The goats quickly learn to lift the lid and claim the reward.",
+          "footage": "goat"
+        },
+        {
+          "text": "When the lid can no longer be opened, the treat stays out of reach.",
+          "footage": "goat"
+        },
+        {
+          "text": "One goat pauses, eyes fixed on the box, then lifts its gaze to the human.",
+          "footage": "goat face"
+        },
+        {
+          "text": "It looks back at the box, then again at the person, as if asking.",
+          "footage": "goat face"
+        },
+        {
+          "text": "The human turns away; the goat’s stare softens, but it still watches the box.",
+          "footage": "goat face"
+        },
+        {
+          "text": "When the person faces the goat, the animal’s glances become longer, more urgent.",
+          "footage": "goat face"
+        },
+        {
+          "text": "The scene feels like a child pointing to a closed jar, needing help.",
+          "footage": "goats farm"
+        },
+        {
+          "text": "The goat’s eyes hold a simple request, clear as a raised hand.",
+          "footage": "goat face"
+        },
+        {
+          "text": "Researchers note the pattern, comparing it to dogs that seek assistance.",
+          "footage": "goats farm"
+        },
+        {
+          "text": "Unlike pets, these goats were once farm animals, not companions.",
+          "footage": "goats farm"
+        },
+        {
+          "text": "The moment stays with anyone watching, a reminder that even farm beasts can plead.",
+          "footage": "goat"
+        },
+        {
+          "text": "A quiet pause ends the test, the goat steps back, hopeful.",
+          "footage": "goat"
+        }
+      ]
+    }
+  },
+  "lion-nursery": {
+    "facts": [
+      "Lion mothers hide newborn cubs for the first few weeks, then bring them to the pride",
+      "When pridemates give birth within a few months of each other they form a creche and raise the cubs together",
+      "The creche is a defence, not a way to find more food",
+      "Outside males may kill cubs, and one female has no chance against a grown male one on one",
+      "Groups of mothers can fight back, and cubs in a creche are far more likely to survive"
+    ],
+    "chapter": {
+      "heading": "Lioness Creche Survival",
+      "story": "lion-nursery",
+      "provider": "groq:openai/gpt-oss-120b",
+      "seeds": [
+        "lion cubs",
+        "lioness",
+        "lioness cub"
+      ],
+      "lines": [
+        {
+          "text": "A lone lioness lies low, a newborn cub hidden in the tall grass, danger nearby.",
+          "footage": "lioness"
+        },
+        {
+          "text": "A roaming male lion circles the perimeter, eyes searching for any unguarded cubs.",
+          "footage": "lioness"
+        },
+        {
+          "text": "She knows a single male can end her litter in seconds of attack.",
+          "footage": "lioness"
+        },
+        {
+          "text": "Another lioness appears, her own hidden cub shivering in the shade beside her.",
+          "footage": "lioness"
+        },
+        {
+          "text": "Without a word they understand the risk and move toward the pride together.",
+          "footage": "lioness"
+        },
+        {
+          "text": "At dawn they bring their cubs to the central clearing where other mothers wait.",
+          "footage": "lioness"
+        },
+        {
+          "text": "The pride forms a creche, dozens of lion cubs huddled like a crowded sofa.",
+          "footage": "lion cubs"
+        },
+        {
+          "text": "A new male approaches, muscles tensed, ready to strike at any lone cub.",
+          "footage": "lioness"
+        },
+        {
+          "text": "The mothers form a tight circle, teeth bared, standing shoulder to shoulder.",
+          "footage": "lioness"
+        },
+        {
+          "text": "Their united roar forces the intruder to pause, then turn back toward the horizon.",
+          "footage": "lioness"
+        },
+        {
+          "text": "In that instant the cubs’ chance of survival jumps as numbers protect them.",
+          "footage": "lion cubs"
+        },
+        {
+          "text": "Each mother watches the others’ young, sharing vigilance as a family would share chores.",
+          "footage": "lioness cub"
+        },
+        {
+          "text": "The creche lasts weeks, and the cubs grow stronger, knowing safety comes from many mothers together.",
+          "footage": "lion cubs"
+        }
+      ]
+    }
+  },
+  "cher-ami": {
+    "facts": [
+      "In October 1918, in World War I, about 500 American soldiers were trapped in the Argonne Forest, later called the Lost Battalion",
+      "Their own side was shelling them by mistake",
+      "Their last hope was a homing pigeon named Cher Ami carrying a note",
+      "She was badly hurt while flying but still reached her loft about 25 miles away in around 25 minutes",
+      "The shelling stopped and 194 survivors were rescued",
+      "She received the French Croix de Guerre and is on display at the Smithsonian"
+    ],
+    "chapter": {
+      "heading": "Cher Ami the Pigeon",
+      "story": "cher-ami",
+      "provider": "cloudflare:gpt-oss-120b",
+      "seeds": [
+        "pigeon flying",
+        "pigeon",
+        "forest fog"
+      ],
+      "lines": [
+        {
+          "text": "A pigeon bursts from the trees as shells roar, wings thudding like a frantic heartbeat.",
+          "footage": "pigeon flying"
+        },
+        {
+          "text": "In the Argonne Forest, 500 American soldiers are trapped, their own artillery mistakenly raining down.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "Radio silence hangs; a single note tied to a pigeon becomes their last desperate hope.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "The message begs for a cease‑fire, scribbled in haste on a crumpled paper.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "Cher Ami, already wounded, launches into the sky, covering 25 miles in about 25 minutes.",
+          "footage": "pigeon flying"
+        },
+        {
+          "text": "Each flap feels like a child sprinting home before night, racing against a ticking clock.",
+          "footage": "pigeon flying"
+        },
+        {
+          "text": "The pigeon darts through forest fog, the canopy swallowing the sound of distant guns.",
+          "footage": "forest fog"
+        },
+        {
+          "text": "At the loft, the note is read; the mistaken shelling stops within minutes.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "Rescue teams advance, pulling 194 exhausted soldiers from the tangled woods.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "The bird lands, exhausted but alive, having turned a hopeless night into a chance for rescue.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "Later the French award her the Croix de Guerre, a brass medal glinting on her chest.",
+          "footage": "pigeon"
+        },
+        {
+          "text": "Now she rests in the Smithsonian, a reminder that a single wing can alter history.",
+          "footage": "pigeon"
+        }
+      ]
+    }
   }
 }
