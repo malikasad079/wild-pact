@@ -1,4 +1,123 @@
 {
+  "commons-18831093": {
+    "t": 1798406972,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 26.43,
+        "action": "Dolphin swims near the surface, moving its body alongside a ship's chain",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "ok": true
+      },
+      {
+        "start": 26.43,
+        "end": 44.05,
+        "action": "Dolphin breaches the water surface, creating a large white splash",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "start": 44.05,
+        "end": 79.3,
+        "action": "Dolphin submerges back into the water, disappearing beneath the surface",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ]
+      }
+    ]
+  },
+  "commons-18830827": {
+    "t": 1798406960,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 26.44,
+        "action": "Dolphin swims near the surface, partially obscured by a rope and green algae",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.8
+        ]
+      },
+      {
+        "start": 26.44,
+        "end": 44.07,
+        "action": "Dolphin breaches the water surface, creating a large white splash",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "ok": true
+      },
+      {
+        "start": 44.07,
+        "end": 79.33,
+        "action": "Dolphin submerges back into the water, disappearing beneath the surface",
+        "energy": "slow",
+        "at": [
+          0.4,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-349298": {
+    "t": 1798406943,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.48,
+        "action": "Multiple dolphins swim in a line across the surface of the green water",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ],
+        "ok": true
+      },
+      {
+        "start": 16.48,
+        "end": 29.67,
+        "action": "A single dolphin swims alone, leaving a trail of ripples in the water",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.7
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "pixabay-378772": {
+    "t": 1798406916,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 29.0,
+        "action": "Dolphins swim in a group near the surface of the blue water",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ],
+        "ok": true
+      }
+    ]
+  },
   "pixabay-147547": {
     "t": 1798392302,
     "by": "qwen3.8-27b",
@@ -2301,8 +2420,9 @@
       {
         "start": 0.0,
         "end": 8.67,
-        "action": "a humpback whale swims vertically through the blue water towards the surface",
-        "energy": "slow"
+        "action": "A humpback whale hovers horizontally near the water surface, facing the camera.",
+        "energy": "slow",
+        "ok": true
       }
     ]
   },
@@ -2313,12 +2433,13 @@
       {
         "start": 0.0,
         "end": 6.04,
-        "action": "a humpback whale breaches the surface of the blue ocean water in the distance",
-        "energy": "lively",
+        "action": "A whale blows a spout of water in the distance",
+        "energy": "slow",
         "at": [
           0.4,
           0.6
-        ]
+        ],
+        "ok": true
       }
     ]
   },

@@ -611,5 +611,46 @@
     ],
     "script": "f0b4e77d969f",
     "video_id": "r_O2JSvjN0c"
+  },
+  {
+    "type": "short",
+    "topic": "moko",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Rescuers Gave Up. Then a Dolphin Took Over. 🐬",
+    "created": "2026-12-27T21:28:17.781470+00:00",
+    "look": {
+      "layout": "viewfinder",
+      "palette": "coral",
+      "font": "archivo-black",
+      "captions": "underline",
+      "opening": "stack",
+      "change": "flash",
+      "grade": "film",
+      "pattern": "rings",
+      "sound": "drop",
+      "lead": "bells",
+      "pace": 1.15,
+      "group": "story",
+      "title": "off"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "The humans couldn't save them.",
+    "clips": [
+      "pixabay-349298",
+      "pixabay-378772",
+      "pixabay-124502",
+      "pixabay-244188",
+      "pixabay-349298",
+      "commons-18831093",
+      "commons-18830827"
+    ],
+    "script": "ec16e1e2dcff",
+    "video_id": "MfVqEq7msCQ"
   }
 ]
