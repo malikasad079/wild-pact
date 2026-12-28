@@ -1,20 +1,48 @@
 {
-  "updated": "2026-12-27T22:14:47.124926+00:00",
+  "updated": "2026-12-28T22:00:56.826386+00:00",
   "progress": {
-    "subscribers": 20,
-    "views": 16558,
+    "subscribers": 21,
+    "views": 17237,
     "watch_hours": 0.0,
-    "shorts_views": 6736
+    "shorts_views": 7053
   },
   "faults": {},
   "lean": {
-    "true": 1.24,
-    "funny": 0.83,
+    "true": 1.28,
+    "funny": 0.81,
     "journey": 0.88,
-    "ally": 1.22,
-    "clever": 0.91
+    "ally": 1.21,
+    "clever": 0.9
   },
   "videos": [
+    {
+      "id": "MfVqEq7msCQ",
+      "title": "Rescuers Gave Up. Then a Dolphin Took Over. 🐬",
+      "published": "2026-12-28T21:00:38Z",
+      "type": "short",
+      "kind": "true",
+      "hook": "The humans couldn't save them.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 20,
+      "likes": 2
+    },
+    {
+      "id": "VcidgrqIf0Q",
+      "title": "Penguin Waddle Office Antics – Opposite‑Stream Fun 🐧",
+      "published": "2026-12-28T16:00:33Z",
+      "type": "short",
+      "kind": "funny",
+      "hook": "Two penguins zip in opposite lanes, proving teamwork is a two‑way street.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 31,
+      "likes": 0
+    },
     {
       "id": "LbUFfbfmoro",
       "title": "The Real Hero Dog Everyone Forgot 🐺❄️ | Togo True Story",
@@ -26,8 +54,8 @@
         "ok": true,
         "problems": []
       },
-      "views": 17,
-      "likes": 1
+      "views": 219,
+      "likes": 12
     },
     {
       "id": "wB-cP59khY0",
@@ -37,7 +65,7 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 2,
+      "views": 10,
       "likes": 0
     },
     {
@@ -51,8 +79,11 @@
         "ok": true,
         "problems": []
       },
-      "views": 268,
-      "likes": 5
+      "views": 329,
+      "likes": 5,
+      "stayed": 27.5,
+      "avg_viewed_pct": 128.9,
+      "subs": 0
     },
     {
       "id": "XjzNEO5O9xA",
@@ -62,11 +93,13 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 731,
-      "likes": 27,
-      "stayed": 53.7,
-      "avg_viewed_pct": 67.1,
-      "subs": 1
+      "views": 753,
+      "likes": 28,
+      "stayed": 54.1,
+      "avg_viewed_pct": 66.0,
+      "subs": 1,
+      "score": 1.43,
+      "verdict": "strong"
     },
     {
       "id": "pzHUSs9QH0Y",
@@ -78,9 +111,11 @@
       "check": null,
       "views": 787,
       "likes": 17,
-      "stayed": 19.8,
+      "stayed": 19.9,
       "avg_viewed_pct": 72.8,
-      "subs": 1
+      "subs": 1,
+      "score": 0.76,
+      "verdict": "usual"
     },
     {
       "id": "OlyJsefP6Qo",
@@ -90,12 +125,12 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 3718,
-      "likes": 109,
-      "stayed": 50.6,
-      "avg_viewed_pct": 86.7,
+      "views": 3807,
+      "likes": 110,
+      "stayed": 50.7,
+      "avg_viewed_pct": 86.0,
       "subs": 3,
-      "score": 1.48,
+      "score": 1.46,
       "verdict": "strong"
     },
     {
@@ -108,8 +143,8 @@
       "check": null,
       "views": 505,
       "likes": 37,
-      "stayed": 15.3,
-      "avg_viewed_pct": 44.5,
+      "stayed": 16.1,
+      "avg_viewed_pct": 43.0,
       "subs": 6,
       "score": 0.54,
       "verdict": "weak"
@@ -122,12 +157,12 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 399,
+      "views": 400,
       "likes": 10,
       "stayed": 46.7,
       "avg_viewed_pct": 53.3,
       "subs": 1,
-      "score": 1.23,
+      "score": 1.22,
       "verdict": "strong"
     },
     {
@@ -138,7 +173,7 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 983,
+      "views": 984,
       "likes": 1,
       "stayed": 22.3,
       "avg_viewed_pct": 106.5,
@@ -159,7 +194,7 @@
       "stayed": 22.2,
       "avg_viewed_pct": 40.3,
       "subs": 2,
-      "score": 0.66,
+      "score": 0.65,
       "verdict": "weak"
     },
     {
@@ -172,7 +207,7 @@
       "check": null,
       "views": 344,
       "likes": 5,
-      "stayed": 27.8,
+      "stayed": 27.6,
       "avg_viewed_pct": 221.0,
       "subs": 0,
       "score": 1.05,
@@ -191,7 +226,7 @@
       "stayed": 34.1,
       "avg_viewed_pct": 64.4,
       "subs": 1,
-      "score": 1.02,
+      "score": 1.01,
       "verdict": "usual"
     },
     {
@@ -204,10 +239,10 @@
       "check": null,
       "views": 422,
       "likes": 9,
-      "stayed": 34.5,
+      "stayed": 34.4,
       "avg_viewed_pct": 60.7,
       "subs": 0,
-      "score": 1.01,
+      "score": 1.0,
       "verdict": "usual"
     },
     {
@@ -234,7 +269,7 @@
       "stayed": 33.3,
       "avg_viewed_pct": 50.1,
       "subs": 0,
-      "score": 0.94,
+      "score": 0.93,
       "verdict": "usual"
     },
     {
@@ -250,7 +285,7 @@
       "stayed": 31.1,
       "avg_viewed_pct": 59.2,
       "subs": 0,
-      "score": 0.94,
+      "score": 0.92,
       "verdict": "usual"
     },
     {
@@ -266,7 +301,7 @@
       "stayed": 45.5,
       "avg_viewed_pct": 67.9,
       "subs": 3,
-      "score": 1.28,
+      "score": 1.26,
       "verdict": "strong"
     },
     {
@@ -282,7 +317,7 @@
       "stayed": 33.9,
       "avg_viewed_pct": 90.0,
       "subs": 0,
-      "score": 1.15,
+      "score": 1.13,
       "verdict": "usual"
     },
     {
@@ -298,7 +333,7 @@
       "stayed": 35.3,
       "avg_viewed_pct": 43.0,
       "subs": 4,
-      "score": 0.94,
+      "score": 0.93,
       "verdict": "usual"
     },
     {
@@ -325,7 +360,7 @@
       "stayed": 50.4,
       "avg_viewed_pct": 56.1,
       "subs": 0,
-      "score": 1.32,
+      "score": 1.31,
       "verdict": "strong"
     },
     {
@@ -341,7 +376,7 @@
       "stayed": 22.3,
       "avg_viewed_pct": 36.0,
       "subs": 0,
-      "score": 0.64,
+      "score": 0.63,
       "verdict": "weak"
     },
     {
@@ -352,12 +387,12 @@
       "kind": "ally",
       "hook": null,
       "check": null,
-      "views": 1894,
+      "views": 1895,
       "likes": 34,
       "stayed": 48.4,
       "avg_viewed_pct": 68.6,
       "subs": 0,
-      "score": 1.34,
+      "score": 1.33,
       "verdict": "strong"
     }
   ]
