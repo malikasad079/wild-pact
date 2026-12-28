@@ -373,6 +373,9 @@ def test_funny_shorts_only_on_their_days(monkeypatch):
     from src import pipeline
     monkeypatch.setitem(pipeline.CONFIG["schedule"], "funnyDays", ["Monday", "Wednesday", "Friday"])
     week = [datetime(2026, 12, 21 + i, 16, tzinfo=timezone.utc) for i in range(7)]      # Monday to Sunday
+    monkeypatch.setitem(pipeline.CONFIG["schedule"], "funnyDaysFrom", {"2026-12-25": ["Sunday"]})
+    assert [pipeline.funny_day(d) for d in week] == [True, False, True, False, False, False, True]
+    monkeypatch.delitem(pipeline.CONFIG["schedule"], "funnyDaysFrom")
     assert [pipeline.funny_day(d) for d in week] == [True, False, True, False, True, False, False]
     monkeypatch.setattr(pipeline, "next_funny_slot", lambda: week[1])
     monkeypatch.setattr(pipeline, "already_scheduled", lambda *a, **k: 1 / 0)            # must stop before this
