@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src import framing, look as looks, look_long as wide
+from src import framing, look as looks, look_long as wide, thumb as thumbs
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.smooth import FPS, SLOWEST, breaks
@@ -24,6 +24,7 @@ from src.vision import shows_animal
 from src.voice import KOKORO, LONG_PACE, RATE, TAKE, Line, _read, narrate, pauses
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
+THUMB_CLIPS = 14                 # so many of the video's clips are searched for its thumbnail
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
 
 
@@ -684,6 +685,16 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
     return lines
 
 
+def _thumbnail(script: dict, credits: list[dict], video: Path, size: tuple[int, int]) -> Path | None:
+    """The big thumbnail (src/thumb.py), from the very clips that are in the video."""
+    if script.get("visual") == "illustrated":
+        return None
+    clips = [p for c in credits[:THUMB_CLIPS] if (p := download(c))]          # already on disk
+    text = script.get("thumbnail_text") or script.get("hook_text") or ""
+    query = script["lines"][0]["footage"] if size == thumbs.SHORT else ""      # a long video has many animals
+    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny")
+
+
 def _shot_at(shots: list[Path], t: float) -> Path:
     for s in shots:
         t -= duration(s)
@@ -732,7 +743,8 @@ def render_short(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=True, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}
+    thumb = _thumbnail(script, credits, out, thumbs.SHORT)
+    return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06), "thumbnail": thumb}
 
 
 def render_long(script: dict) -> dict:
@@ -770,7 +782,8 @@ def render_long(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=False, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""),
-                      out.with_suffix(".jpg"), 1280, 720, look)
+    thumb = _thumbnail(script, credits, out, thumbs.LONG) or thumbnail(
+        _shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""),
+        out.with_suffix(".jpg"), 1280, 720, look)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
             "captions": _cues(lines, 0.25)}

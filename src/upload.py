@@ -161,10 +161,7 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
     print(f"Uploaded {vid}: {title} (publishAt={publish_at or privacy}, tags {len(body['snippet']['tags'])}, "
           f"languages {len(locs) + 1})")
     if thumb and Path(thumb).exists():
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
-        except Exception as exc:  # noqa: BLE001  (needs a verified channel)
-            print(f"thumbnail not set: {exc}")
+        set_thumbnail(yt, vid, Path(thumb), wait=script.get("type") == "short")
     add_to_playlist(yt, vid, script, pid)
     upload_captions(yt, vid, script, captions)
     if script.get("question"):
@@ -174,6 +171,24 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         except Exception as exc:  # noqa: BLE001  (comments open only after publish on some channels)
             print(f"comment skipped: {exc}")
     return vid
+
+
+def set_thumbnail(yt, vid: str, thumb: Path, wait: bool = False, tries: int = 16, pause: float = 30) -> bool:
+    """50 units. YouTube only takes a Short's thumbnail once the Short is processed, so `wait` asks first (1 unit each)."""
+    import time
+    from googleapiclient.http import MediaFileUpload
+    try:
+        for _ in range(tries if wait else 0):
+            items = yt.videos().list(part="processingDetails", id=vid).execute().get("items", [])
+            if items and items[0].get("processingDetails", {}).get("processingStatus") != "processing":
+                break
+            time.sleep(pause)
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
+        print("thumbnail set")
+        return True
+    except Exception as exc:  # noqa: BLE001  (never fail an upload over a thumbnail)
+        print(f"thumbnail not set: {exc}")
+        return False
 
 
 def playlist_for(script: dict) -> str | None:

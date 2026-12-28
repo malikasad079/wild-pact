@@ -93,6 +93,9 @@ What it adds over the old renderer, modelled on the top editors:
   combination ever comes twice (the look is saved in `data/used_topics.json`). Long videos have wide templates of their
   own, with chapter titles and a thumbnail to match (`src/look_long.py`). Stories written by the AI also change
   the way they are told (`ANGLES` in `src/story.py`). The narrator, the WILD PACT mark and still captions stay.
+* **Thumbnails for Shorts and long videos** (`src/thumb.py`): the best frame of the video's own clips, the animal cut out
+  in front of a glowing background, with the script's 2-5 words very big. Colours and font change with every video. Only
+  what the video really shows, so YouTube has no reason to call it misleading.
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
