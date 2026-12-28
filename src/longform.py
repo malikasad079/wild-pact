@@ -26,7 +26,7 @@ from pathlib import Path
 from src.common import CONFIG, DATA, ROOT, load_json, save_json, slugify
 from src import match
 from src.llm import LLMError, generate_json
-from src.script import USED, insights_brief, text_problems
+from src.script import USED, insights_brief, pick_voice, text_problems
 
 PLANS = DATA / "long_plans"
 QUEUE = ROOT / "studio" / "queue_long"
