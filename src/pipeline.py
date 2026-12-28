@@ -241,12 +241,13 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
     _look_once_more(script, res)
     from src.upload import description, upload
     script["clips"] = [c["id"] for c in res["credits"]]
-    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
+    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), thumb=res.get("thumbnail"),
+                 captions=res.get("captions"))
     remember(script, vid)
     if queue_file:
         from src.studio import mark_done
         mark_done(queue_file)
-    cleanup(res["video"], WORK / script["slug"])
+    cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
     return 0
 
 
@@ -272,7 +273,7 @@ def _look_once_more(script: dict, res: dict) -> None:
         why = "; ".join(script["check"]["problems"])
         _held_back.append(script["title"])
         save_json(HELD, load_json(HELD, {}) | {fingerprint(script): {"day": str(date.today()), "title": script["title"], "why": why}})
-        cleanup(res["video"], WORK / script["slug"])
+        cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
         raise NoFootage(f"the finished Short is not good enough: {why}")
 
 
