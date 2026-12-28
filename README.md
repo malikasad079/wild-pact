@@ -6,7 +6,7 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
-| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
+| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Fri, from 11 Jan 2027 Mon + Wed + Fri again (11 AM New York, 4 PM London), uploaded a day ahead |
 | Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup, +11:13 makes up a missed one), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
 | Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
@@ -17,7 +17,8 @@ Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late af
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
 
-**Weekly plan: 2 long videos + 10 Shorts (7 story, 3 funny).** Only long videos earn the watch hours monetization needs;
+**Weekly plan: 2 long videos + 7 story Shorts + 1 funny Short (3 from 11 Jan 2027, `schedule.funnyDaysFrom`).** Since 28 Dec 2026
+the stories are true rescues and heroes: 15 are ready in `studio/queue/`, and each opens in the middle of the danger. Only long videos earn the watch hours monetization needs;
 Shorts watched in the feed don't count. Days are `schedule.longDays` and `schedule.funnyDays` in `config/channel.json`.
 Next step: a third long video on Thursday, once 4 in a row have published cleanly.
 
@@ -128,7 +129,7 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * When the animal comes back, the free writer makes a new story in which every line names its clip. Lines may only use what the clip shows and the facts listed there (each with
   its source page). A line that does not match its picture is rewritten, then cut; a wrong first line or an invented
   fact means another animal. An animal rests for 14 other stories.
-* **The famous stories wait in `studio/waiting/`** (Magawa, the crow mask, Shirley and Jenny...): no free clip shows their
+* **The famous stories wait in `studio/waiting/`** (the crow mask, Tamworth's pigs, Capitan...): no free clip shows their
   moments. Move a file back to `studio/queue/` when its scenes can be shown, and it goes out next. Your own scripts in
   `studio/queue/` still go first. Without a queue there is no "next story" line on screen, so nothing is promised.
 * Animals whose clips were watched on an earlier day go first, so a day without free AI left still gets matched pictures.

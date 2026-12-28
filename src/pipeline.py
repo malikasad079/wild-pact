@@ -77,8 +77,11 @@ def next_funny_slot() -> datetime:
 
 
 def funny_day(slot: datetime) -> bool:
-    """Funny Shorts go out on schedule.funnyDays only (no list = every day)."""
+    """Funny Shorts go out on schedule.funnyDays only (no list = every day); funnyDaysFrom = {date: the days from then on}."""
     days = CONFIG["schedule"].get("funnyDays")
+    for start, later in sorted(CONFIG["schedule"].get("funnyDaysFrom", {}).items()):
+        if f"{slot:%Y-%m-%d}" >= start:
+            days = later
     return not days or slot.strftime("%A") in days
 
 
