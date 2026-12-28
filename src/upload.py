@@ -66,7 +66,7 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     funny = script.get("kind") == "funny"
     if funny:
         parts = ([f"😂 {lead}", ""] if lead else []) + [f"{'' if lead else '😂 '}{body.strip()}", "",
-                 "🐾 Real animals, real footage, our own silly voice-over. New funny animal Short every day! 🎬", ""]
+                 "🐾 Real animals, real footage, our own silly voice-over. 🎬", ""]
     if script.get("visual") == "illustrated":
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
@@ -96,7 +96,7 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts.append(PLAYLIST_LINE)          # filled with the real playlist link at upload time
     handle = str(CONFIG.get("handle", "")).lstrip("@")
     sub = f" 👉 https://www.youtube.com/@{handle}?sub_confirmation=1" if handle else ""
-    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a funny animal Short and a true animal story every day! 🐶🐱🦦{sub}"
+    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a true animal story every day, and funny animals every week! 🐶🐱🦦{sub}"
                  if funny else f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.{sub}")
     parts.append("")
     if credits:
