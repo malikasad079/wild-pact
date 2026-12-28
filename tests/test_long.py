@@ -260,3 +260,16 @@ def test_a_long_video_only_tells_stories_nobody_heard(monkeypatch, tmp_path):
     monkeypatch.setattr(story, "_bank", lambda: {"stories": bank})
     ids = [s["id"] for s in longform.new_stories()]
     assert set(ids) == {"new", "sourced", "salmon"} and ids[-1] == "salmon"
+
+
+def test_a_plan_from_our_own_stories_is_finished(monkeypatch):
+    """27 Dec 2026: seven chapters were written and then a missing import lost the plan."""
+    animals = ["octopus", "parrot", "cat", "meerkat", "goat", "lion", "pigeon"]
+    stories = [{"id": a, "kind": "true", "facts": [f"The {a} was real"], "footage": [a, a, a]} for a in animals]
+    chapter = {"heading": "A true one", "lines": [{"text": "It was real.", "footage": "cat"}] * 9}
+    monkeypatch.setattr(longform, "new_stories", lambda: stories)
+    monkeypatch.setattr(longform, "clip_pool", lambda seeds, taken: [{"id": f"{seeds[0]}{i}"} for i in range(8)])
+    monkeypatch.setattr(longform, "_kept_chapter", lambda s: {**chapter, "story": s["id"]})
+    monkeypatch.setattr(longform, "generate_json", lambda *a, **k: ({"title": "7 Animals Nobody Saw Coming", "tags": []}, "test"))
+    script, pools = longform.write_script()
+    assert script["stories"] == animals and len(pools) == 7 and script["voice"] and script["type"] == "long"
