@@ -18,7 +18,9 @@ Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so You
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
 
 **Weekly plan: 2 long videos + 7 story Shorts + 1 funny Short (3 from 11 Jan 2027, `schedule.funnyDaysFrom`).** Since 28 Dec 2026
-the stories are true rescues and heroes: 15 are ready in `studio/queue/`, and each opens in the middle of the danger. Only long videos earn the watch hours monetization needs;
+the stories are true rescues and heroes: 13 are ready in `studio/queue/`.
+Two wait in `studio/waiting/` because a child is the victim of a crime in them (missing girl, abandoned baby): YouTube limits ads
+on such topics. Only long videos earn the watch hours monetization needs;
 Shorts watched in the feed don't count. Days are `schedule.longDays` and `schedule.funnyDays` in `config/channel.json`.
 Next step: a third long video on Thursday, once 4 in a row have published cleanly.
 
