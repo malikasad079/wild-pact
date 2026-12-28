@@ -1,4 +1,484 @@
 {
+  "pixabay-13989": {
+    "t": 1798493701,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.04,
+        "action": "a crocodile lies still underwater near rocks and small fish in the water",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-139245": {
+    "t": 1798493696,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-32415": {
+    "t": 1798493689,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.5,
+        "action": "several buffalo walk through the shallow water in a large lake near mountains",
+        "energy": "slow",
+        "at": [
+          0.22,
+          0.67
+        ]
+      }
+    ]
+  },
+  "pixabay-210587": {
+    "t": 1798493671,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.4,
+        "action": "a crocodile lies partially submerged in the water near the grassy bank",
+        "energy": "still",
+        "at": [
+          0.15,
+          0.85
+        ]
+      },
+      {
+        "start": 10.4,
+        "end": 17.33,
+        "action": "a crocodile swims slowly through the water near the grassy bank",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "start": 17.33,
+        "end": 31.2,
+        "action": "the crocodile swims away into the water leaving ripples behind it",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-134261": {
+    "t": 1798493660,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-83832": {
+    "t": 1798493654,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 14.4,
+        "action": "a crocodile swims slowly through the water among scattered leaves",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-210310": {
+    "t": 1798493641,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 18.8,
+        "action": "Buffalo herd stands submerged in water, with heads and backs visible above surface",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-111289": {
+    "t": 1798493633,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-127478": {
+    "t": 1798493624,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 31.57,
+        "action": "African buffalo stands still in a grassy clearing, facing forward with slight head shifts",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.55
+        ]
+      }
+    ]
+  },
+  "pixabay-32416": {
+    "t": 1798493618,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 13.7,
+        "action": "Buffalo wades slowly through a wide river, moving from left to right",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-369749": {
+    "t": 1798493608,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.2,
+        "action": "Buffalo herd stands in water and grazes on the grassy bank",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 10.2,
+        "end": 20.4,
+        "action": "Buffalo herd remains in water while some individuals graze on the bank",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 20.4,
+        "end": 30.6,
+        "action": "Buffalo herd lies submerged in the water with only backs visible",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-81787": {
+    "t": 1798493596,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.93,
+        "action": "African buffalo stand in a grassy field and graze on the vegetation",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-107408": {
+    "t": 1798493588,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-139199": {
+    "t": 1798493580,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.45,
+        "action": "Black buffalo stands on dirt ground, head lowered to graze on scattered hay",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      }
+    ]
+  },
+  "pixabay-173059": {
+    "t": 1798493575,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.63,
+        "action": "Crocodile lies motionless on the muddy bank with its tail in the water",
+        "energy": "still",
+        "at": [
+          0.05,
+          0.3
+        ]
+      },
+      {
+        "start": 2.63,
+        "end": 3.94,
+        "action": "Crocodile splashes into the water, creating a large burst of spray",
+        "energy": "lively",
+        "at": [
+          0.75,
+          0.95
+        ],
+        "ok": true
+      },
+      {
+        "start": 3.94,
+        "end": 7.88,
+        "action": "Crocodile is submerged in the water, leaving only ripples on the surface",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.4
+        ]
+      }
+    ]
+  },
+  "pixabay-114145": {
+    "t": 1798493557,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.25,
+        "action": "Three lions rest on a large rock, lying down and looking around",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-81783": {
+    "t": 1798493552,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.8,
+        "action": "African buffalo herd stands in tall grass while one grazes near a tree",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 4.8,
+        "end": 7.2,
+        "action": "A large African buffalo walks into the frame from the left foreground",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-373499": {
+    "t": 1798493543,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-37012521": {
+    "t": 1798493535,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-840000": {
+    "t": 1798493497,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-28317186": {
+    "t": 1798493487,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.04,
+        "action": "A Yorkshire terrier lies motionless on a wooden floor with its head resting on its paws.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-28272956": {
+    "t": 1798493475,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-28317076": {
+    "t": 1798493468,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.91,
+        "action": "A Yorkshire terrier stands on a wooden floor, looking down and shifting its weight.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "start": 6.91,
+        "end": 15.55,
+        "action": "The Yorkshire terrier lies down on the floor in front of a bookshelf, resting.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.95
+        ]
+      }
+    ]
+  },
+  "commons-28272953": {
+    "t": 1798493453,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "commons-28272497": {
+    "t": 1798493445,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 22.56,
+        "action": "Yorkshire terrier lies on wooden floor, turning head left and right",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "commons-114363802": {
+    "t": 1798493434,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.72,
+        "action": "Yorkshire terrier stands on wooden stairs, looking down and shifting its weight",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.6
+        ]
+      },
+      {
+        "start": 2.72,
+        "end": 5.44,
+        "action": "Yorkshire terrier walks down the stairs and moves across the wooden floor",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ]
+      }
+    ]
+  },
+  "pixabay-138304": {
+    "t": 1798493374,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.23,
+        "action": "Elephant splashes water vigorously in a pool, creating large white waves.",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 5.23,
+        "end": 10.47,
+        "action": "Elephant stands in water, raising its trunk and spraying water around its head.",
+        "energy": "lively",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 10.47,
+        "end": 15.7,
+        "action": "Elephant submerges its body in the water, leaving only its back visible.",
+        "energy": "slow",
+        "at": [
+          0.3,
+          0.7
+        ]
+      }
+    ]
+  },
+  "pixabay-49785": {
+    "t": 1798493357,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.71,
+        "action": "Gorilla sits facing forward, mouth slightly open, then closes its mouth",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 6.71,
+        "end": 8.95,
+        "action": "Gorilla raises its hand to its mouth, holding a small object",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "start": 8.95,
+        "end": 20.14,
+        "action": "Gorilla turns its head to the left and looks sideways",
+        "energy": "still",
+        "at": [
+          0.2,
+          0.8
+        ]
+      }
+    ]
+  },
   "pixabay-258893": {
     "t": 1798417506,
     "by": "gemma-4-26b-a4b-it",

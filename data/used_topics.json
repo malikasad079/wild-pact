@@ -652,5 +652,51 @@
     ],
     "script": "ec16e1e2dcff",
     "video_id": "MfVqEq7msCQ"
+  },
+  {
+    "type": "short",
+    "topic": "kruger-battle",
+    "theme": null,
+    "kind": "pact",
+    "format": "story_pact",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Lions Had the Calf. Then the Whole Herd Came Back. 🐃",
+    "created": "2026-12-28T21:32:15.121295+00:00",
+    "look": {
+      "layout": "bands",
+      "palette": "berry",
+      "font": "alfa-slab-one",
+      "captions": "bar",
+      "opening": "label",
+      "change": "dip",
+      "grade": "bright",
+      "pattern": "paws",
+      "sound": "swish",
+      "lead": "strings",
+      "pace": 1.0,
+      "group": "story",
+      "title": "on"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "Lions had the calf.",
+    "clips": [
+      "pixabay-81783",
+      "pixabay-114145",
+      "pixabay-325740",
+      "pixabay-88022",
+      "pixabay-173059",
+      "pixabay-221469",
+      "pixabay-328182",
+      "pixabay-369749",
+      "pixabay-81787",
+      "pixabay-369157",
+      "pixabay-215936",
+      "pixabay-210310"
+    ],
+    "script": "48093ce6fb29",
+    "video_id": "RXhu0HblVgo"
   }
 ]
