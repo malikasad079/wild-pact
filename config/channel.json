@@ -47,6 +47,11 @@
     "en-US-EricNeural": -15,
     "en-US-SteffanNeural": -25
   },
+  "topChannels": [
+    "TheDodo", "LatestSightings", "BraveWilderness", "NatGeoAnimals", "BBCEarth", "Animalogic", "CasualGeographic", "zefrank1",
+    "RobTheRanger", "thehopewild", "wildlife.animals379", "animallovestories", "animalsappaloosaofficial", "ViralHog",
+    "thepetcollective", "petcollective", "KritterKlub", "pawshearts1231", "corbinmaxey", "RobertEFuller", "EpicWildlife", "Factoholic"
+  ],
   "competitors": {
     "LatestSightings": 1.0,
     "BBCEarth": 1.0,

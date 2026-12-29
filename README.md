@@ -164,6 +164,11 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   subscribers) and writes `reports/videos.md` in this order: the channel, the videos, the decisions for the next
   scripts (kinds of story that do well are picked more often, `review.leaning`). The best and weakest openings go into every new script. Few views are no
   reason for a remake; a real fault is.
+* **The top channels are studied every night** (`src/rivals.py`), without Claude: the newest videos of ~30 big animal channels
+  (`topChannels` in the config, plus the channels behind public hits). A video is compared with its own channel's usual one, trait by
+  trait: length, title, theme, thumbnail. Clear differences that our videos lack are listed as our weaknesses in `reports/videos.md` and
+  go into every new script and title (`rivals.brief`); animals that pull more are chosen more often (`rivals.favour`). Hand-written
+  scripts stay as they are. Other channels' spoken words cannot be read, and nothing of theirs is copied.
 * **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
   not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.
   Only a video with a problem may be made again: `replace` (below), or `instead_of` in the Studio workflow, with its video id.

@@ -162,6 +162,7 @@ def _llm(script: dict, kw: dict) -> dict:
     from src.llm import generate_json
     keep_title = bool(script.get("hand_written"))
     blob = _blob(script)[:1500]
+    from src.rivals import brief
     user = f"""You are a YouTube SEO expert for the animal channel "{CONFIG['name']}" ({CONFIG.get('tagline', '')}).
 Video type: {'YouTube Short' if script.get('type') == 'short' else 'long video'}, kind: {script.get('kind') or 'wildlife'}.
 Current title: {script.get('title')}
@@ -176,6 +177,7 @@ Return JSON only:
 
 Rules:
 - Title: {'copy the current title unchanged.' if keep_title else 'keep the curiosity hook of the current title but put the primary keyword (or its main word, e.g. the animal or the name) in the first 40 characters. 20-70 characters. No clickbait that the video does not deliver. Max one emoji. No "Animal: Subtitle" colon titles.'}
+{'' if keep_title else brief('long' if script.get('type') == 'long' else 'short')}
 - Lead: one natural, exciting sentence that contains the primary keyword word for word and makes people want to watch. No hashtags.
 - Tags: exact search phrases from the list first, then the animal, the name, the place, broad ones (animals, wildlife, true story / funny animals).
 - Hashtags: exactly 3, the first about the animal or the name, lowercase, no spaces.

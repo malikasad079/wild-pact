@@ -405,7 +405,7 @@ Rules:
 - Outro: one question for comments + one sentence on why to subscribe.
 - Title: 40-70 chars, emotional curiosity (e.g. "7 Animals Who Refused to Give Up (True Stories)").
 - Description: 3-4 search-rich sentences, no timestamps. 15-20 tags. Never use the words educational, study, lesson.
-{insights_brief()}
+{insights_brief("long")}
 
 JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],

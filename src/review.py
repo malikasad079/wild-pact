@@ -4,7 +4,8 @@
    be swapped on YouTube, so a fault has to be found here: no animal in the first picture, pictures that contradict the
    words, unreadable text. A Short that fails is not uploaded and the run takes another script.
 2. Every night (run), ~5 of the 10,000 free API units, in the owner's order: the channel (growth, way to monetization),
-   then each published video by its numbers and its state on YouTube, then the decisions for the next scripts.
+   then each published video by its numbers and its state on YouTube, then what the top animal channels do and where we are
+   weaker (src/rivals.py, ~70 units more and up to three free AI requests), then the decisions for the next scripts.
    -> data/reviews.json (the script writer reads the best and weakest openings and which kinds of story to lean to),
    reports/videos.md
 """
@@ -208,6 +209,7 @@ def lean(weights: dict[str, float]) -> dict[str, float]:
 def run() -> int:
     from googleapiclient.discovery import build
     from src.upload import client
+    from src.rivals import STUDY, _seconds, study
     from src.weekly import RETENTION, retention
     yt, now = client(), datetime.now(timezone.utc)
     up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -232,11 +234,16 @@ def run() -> int:
         rows.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"],
                      "type": u.get("type") or "short", "kind": u.get("kind"), "hook": u.get("hook"), "check": u.get("check"),
                      "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)),
-                     **numbers.get(v["id"], {})})
+                     "seconds": _seconds(v["contentDetails"].get("duration", "")), **numbers.get(v["id"], {})})
     verdicts(rows, now)
     bad = faults(videos, now)
     save_json(REVIEWS, {"updated": now.isoformat(), "progress": goal, "faults": bad, "lean": leaning(rows), "videos": rows})
-    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before, coming(videos, used))
+    try:
+        rivals = study(yt, sorted(rows, key=lambda r: r["published"], reverse=True), now)
+    except Exception as exc:  # noqa: BLE001  (our own review is saved either way; the writers keep the last study)
+        print(f"::warning::the top channels could not be studied tonight: {str(exc)[:300]}")
+        rivals = load_json(STUDY, {})
+    text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before, coming(videos, used), rivals)
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "videos.md").write_text(text, encoding="utf-8")
     print(text)
@@ -261,7 +268,8 @@ def coming(videos: list[dict], used: dict) -> list[str]:
 
 
 def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime, before: dict | None = None,
-           next_up: list[str] | None = None) -> str:
+           next_up: list[str] | None = None, rivals: dict | None = None) -> str:
+    from src.rivals import report as top_channels
     md = [f"# Channel and videos, reviewed {now:%Y-%m-%d}", "", "## 1. The channel", ""]
     if not goal:
         md += ["- YouTube gave no channel numbers tonight", ""]
@@ -282,7 +290,8 @@ def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime,
         title = r["title"].replace("|", "/")
         md.append(f"| [{title}](https://youtu.be/{r['id']}) | {r['views']:,} | {stay} | {seen} | {r.get('subs', '-')} | {r.get('verdict', 'too early')} |")
     say = {k: "more often" if f > 1.05 else "less often" if f < 0.95 else "as before" for k, f in leaning(rows).items()}
-    md += ["", "## 3. Decisions for the next scripts", "",
+    md += ["", *top_channels(rivals or {}), "## 5. Decisions for the next scripts", "",
+           *[f"- From the top channels, for {name}: {rule}" for k, name in (("short", "Shorts"), ("long", "long videos")) for rule in (rivals or {}).get(k, [])],
            *[f"- Stories of the kind \"{k}\": {s}" for k, s in say.items()],
            f"- {openings(rows) or 'Too few videos with enough views to learn from their openings yet.'}"]
     return "\n".join(md) + "\n"

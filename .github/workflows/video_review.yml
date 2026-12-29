@@ -1,7 +1,8 @@
 name: Wild Pact review of every video
 
 # Every night from 23:00 Stockholm time: is every published video really public, who stayed, what brought subscribers, how far is monetization.
-# No AI, about 5 of the 10,000 free YouTube units, under 2 minutes. Result: reports/videos.md and data/reviews.json.
+# Then what the top animal channels do and where we are weaker (src/rivals.py), for the next scripts.
+# No Claude; about 80 of the 10,000 free YouTube units and up to 3 free AI requests. Result: reports/videos.md, data/*.json.
 # It only fails (and GitHub sends a mail) when a video has a real problem on YouTube.
 # The owner's PC starts it at 23:00 (scripts/run_review.py); the schedule below is the backup and often starts hours late.
 on:
@@ -26,10 +27,15 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
       CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,7 +73,7 @@ jobs:
         run: |
           git config user.name "wild-pact-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/reviews.json data/retention.json reports/videos.md
+          git add data reports/videos.md
           git commit -qm "review of every video $(date -u +%F)" || { echo "nothing to save"; exit 0; }
           for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
           echo "::error::the review could not be saved"; exit 1
