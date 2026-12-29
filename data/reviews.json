@@ -1,20 +1,45 @@
 {
-  "updated": "2026-12-28T22:00:56.826386+00:00",
+  "updated": "2026-12-29T22:00:45.488336+00:00",
   "progress": {
     "subscribers": 21,
-    "views": 17237,
-    "watch_hours": 0.0,
-    "shorts_views": 7053
+    "views": 18546,
+    "watch_hours": 0.1,
+    "shorts_views": 7240
   },
   "faults": {},
   "lean": {
-    "true": 1.28,
+    "true": 1.26,
     "funny": 0.81,
-    "journey": 0.88,
-    "ally": 1.21,
-    "clever": 0.9
+    "journey": 0.87,
+    "ally": 1.2,
+    "clever": 0.89
   },
   "videos": [
+    {
+      "id": "RXhu0HblVgo",
+      "title": "Lions Had the Calf. Then the Whole Herd Came Back. 🐃 | Kruger Battle",
+      "published": "2026-12-29T21:00:04Z",
+      "type": "short",
+      "kind": "pact",
+      "hook": "Lions had the calf.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 12,
+      "likes": 0
+    },
+    {
+      "id": "r_O2JSvjN0c",
+      "title": "7 Animals Who Became Famous (All True Stories)",
+      "published": "2026-12-29T15:00:03Z",
+      "type": "long",
+      "kind": null,
+      "hook": null,
+      "check": null,
+      "views": 3,
+      "likes": 0
+    },
     {
       "id": "MfVqEq7msCQ",
       "title": "Rescuers Gave Up. Then a Dolphin Took Over. 🐬",
@@ -26,8 +51,8 @@
         "ok": true,
         "problems": []
       },
-      "views": 20,
-      "likes": 2
+      "views": 1107,
+      "likes": 30
     },
     {
       "id": "VcidgrqIf0Q",
@@ -40,7 +65,7 @@
         "ok": true,
         "problems": []
       },
-      "views": 31,
+      "views": 71,
       "likes": 0
     },
     {
@@ -54,8 +79,11 @@
         "ok": true,
         "problems": []
       },
-      "views": 219,
-      "likes": 12
+      "views": 308,
+      "likes": 16,
+      "stayed": 41.9,
+      "avg_viewed_pct": 80.4,
+      "subs": 0
     },
     {
       "id": "wB-cP59khY0",
@@ -65,7 +93,7 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 10,
+      "views": 16,
       "likes": 0
     },
     {
@@ -79,11 +107,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 329,
+      "views": 331,
       "likes": 5,
-      "stayed": 27.5,
-      "avg_viewed_pct": 128.9,
-      "subs": 0
+      "stayed": 23.4,
+      "avg_viewed_pct": 98.0,
+      "subs": 0,
+      "score": 0.94,
+      "verdict": "usual"
     },
     {
       "id": "XjzNEO5O9xA",
@@ -93,12 +123,12 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 753,
+      "views": 752,
       "likes": 28,
-      "stayed": 54.1,
-      "avg_viewed_pct": 66.0,
+      "stayed": 53.2,
+      "avg_viewed_pct": 63.9,
       "subs": 1,
-      "score": 1.43,
+      "score": 1.4,
       "verdict": "strong"
     },
     {
@@ -112,9 +142,9 @@
       "views": 787,
       "likes": 17,
       "stayed": 19.9,
-      "avg_viewed_pct": 72.8,
+      "avg_viewed_pct": 72.5,
       "subs": 1,
-      "score": 0.76,
+      "score": 0.75,
       "verdict": "usual"
     },
     {
@@ -125,12 +155,12 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 3807,
+      "views": 3839,
       "likes": 110,
-      "stayed": 50.7,
-      "avg_viewed_pct": 86.0,
+      "stayed": 50.6,
+      "avg_viewed_pct": 85.6,
       "subs": 3,
-      "score": 1.46,
+      "score": 1.45,
       "verdict": "strong"
     },
     {
@@ -141,12 +171,12 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 505,
+      "views": 501,
       "likes": 37,
-      "stayed": 16.1,
-      "avg_viewed_pct": 43.0,
+      "stayed": 15.8,
+      "avg_viewed_pct": 43.2,
       "subs": 6,
-      "score": 0.54,
+      "score": 0.53,
       "verdict": "weak"
     },
     {
@@ -157,12 +187,12 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 400,
+      "views": 401,
       "likes": 10,
-      "stayed": 46.7,
+      "stayed": 46.5,
       "avg_viewed_pct": 53.3,
       "subs": 1,
-      "score": 1.22,
+      "score": 1.21,
       "verdict": "strong"
     },
     {
@@ -175,8 +205,8 @@
       "check": null,
       "views": 984,
       "likes": 1,
-      "stayed": 22.3,
-      "avg_viewed_pct": 106.5,
+      "stayed": 22.4,
+      "avg_viewed_pct": 106.0,
       "subs": 1,
       "score": 0.94,
       "verdict": "usual"
@@ -191,7 +221,7 @@
       "check": null,
       "views": 204,
       "likes": 3,
-      "stayed": 22.2,
+      "stayed": 22.1,
       "avg_viewed_pct": 40.3,
       "subs": 2,
       "score": 0.65,
@@ -269,7 +299,7 @@
       "stayed": 33.3,
       "avg_viewed_pct": 50.1,
       "subs": 0,
-      "score": 0.93,
+      "score": 0.92,
       "verdict": "usual"
     },
     {
@@ -312,12 +342,12 @@
       "kind": "clever",
       "hook": null,
       "check": null,
-      "views": 283,
+      "views": 286,
       "likes": 2,
       "stayed": 33.9,
       "avg_viewed_pct": 90.0,
       "subs": 0,
-      "score": 1.13,
+      "score": 1.12,
       "verdict": "usual"
     },
     {
@@ -360,7 +390,7 @@
       "stayed": 50.4,
       "avg_viewed_pct": 56.1,
       "subs": 0,
-      "score": 1.31,
+      "score": 1.3,
       "verdict": "strong"
     },
     {
@@ -392,7 +422,7 @@
       "stayed": 48.4,
       "avg_viewed_pct": 68.6,
       "subs": 0,
-      "score": 1.33,
+      "score": 1.32,
       "verdict": "strong"
     }
   ]
