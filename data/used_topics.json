@@ -698,5 +698,45 @@
     ],
     "script": "48093ce6fb29",
     "video_id": "RXhu0HblVgo"
+  },
+  {
+    "type": "short",
+    "topic": "shirley-jenny",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Two Elephants Recognized Each Other After 22 Years Apart 🐘",
+    "created": "2026-12-29T22:43:52.708014+00:00",
+    "look": {
+      "layout": "polaroid",
+      "palette": "arctic",
+      "font": "montserrat",
+      "captions": "reveal",
+      "opening": "typed",
+      "change": "blinds",
+      "grade": "vivid",
+      "pattern": "dots",
+      "sound": "whoosh",
+      "lead": "house",
+      "pace": 0.86,
+      "group": "story",
+      "title": "off"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "22 years apart. They knew each other in seconds.",
+    "clips": [
+      "pixabay-376536",
+      "pixabay-346518",
+      "pixabay-376536",
+      "commons-29760936",
+      "commons-14917537",
+      "commons-199969384"
+    ],
+    "script": "ba2c856e878a",
+    "video_id": "Tsae0Ll7fQw"
   }
 ]
