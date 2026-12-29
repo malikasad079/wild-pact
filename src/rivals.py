@@ -369,7 +369,9 @@ def report(data: dict) -> list[str]:
     if not data:
         return ["## 3. What the top animal channels do", "", "- could not be read tonight", ""]
     up, down = ([a for a, x in data["animals"].items() if ok(x["times"])] for ok in (lambda t: t >= 1.15, lambda t: t <= 0.85))
+    old = datetime.now(timezone.utc) - datetime.fromisoformat(data["updated"]) > timedelta(hours=12)
     md = ["## 3. What the top animal channels do", "",
+          *([f"Tonight they could not be read; this is the study of {data['updated'][:10]}.", ""] if old else []),
           f"{data['compared']:,} videos of {len([c for c in data['channels'].values() if c.get('videos')])} channels compared, each with its own channel's usual video.", "",
           *([f"- {_sentence(f)}" for f in data["found"]] or ["- no clear difference between their big and usual videos tonight"]),
           *([f"- Animals that pull more than usual: {', '.join(up[:8])}"] if up else []),

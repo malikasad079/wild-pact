@@ -98,6 +98,7 @@ def test_a_whole_night(monkeypatch, tmp_path):
     out = rivals.study(_YouTube(), [{**o, "verdict": None} for o in _ours()], NOW)
     assert out["no_use"] == ["game"] and set(out["channels"]) == set("abcdef") and out["compared"] == 120
     assert any("person" in w for w in out["weaknesses"]) and out["short"] and len(out["hits"]) == 12
+    assert "could not be read; this is the study of 2020-01-01" in "\n".join(rivals.report(out | {"updated": "2020-01-01T22:00:00+00:00"}))
     text = "\n".join(rivals.report(out))
     assert "120 videos of 6 channels" in text and "0% of ours" in text and "4. Our weaknesses" in text
     # with a free LLM: its advice is used, without what we never do

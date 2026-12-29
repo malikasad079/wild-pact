@@ -209,7 +209,7 @@ def lean(weights: dict[str, float]) -> dict[str, float]:
 def run() -> int:
     from googleapiclient.discovery import build
     from src.upload import client
-    from src.rivals import _seconds, study
+    from src.rivals import STUDY, _seconds, study
     from src.weekly import RETENTION, retention
     yt, now = client(), datetime.now(timezone.utc)
     up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -242,7 +242,7 @@ def run() -> int:
         rivals = study(yt, sorted(rows, key=lambda r: r["published"], reverse=True), now)
     except Exception as exc:  # noqa: BLE001  (our own review is saved either way; the writers keep the last study)
         print(f"::warning::the top channels could not be studied tonight: {str(exc)[:300]}")
-        rivals = {}
+        rivals = load_json(STUDY, {})
     text = report(rows, bad, goal, {v["id"]: v["snippet"]["title"] for v in videos}, now, before, coming(videos, used), rivals)
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "videos.md").write_text(text, encoding="utf-8")
