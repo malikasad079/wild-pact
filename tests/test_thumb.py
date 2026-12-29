@@ -85,3 +85,24 @@ def test_a_short_is_processed_first(tmp_path):
     yt = _YT([])
     assert U.set_thumbnail(yt, "x", Path(pic)) and yt.calls == ["set"]
     assert not U.set_thumbnail(_YT([], broken=True), "x", Path(pic))
+
+
+@pytest.mark.parametrize("answer,expected", [
+    ('{"best": [2, 4, 2]}', [1, 3]), ('{"best": []}', []), ('{"best": [9, 1]}', [0]), ("no idea", [])])
+def test_the_viewer_picks_the_faces(monkeypatch, answer, expected):
+    from src import match
+    monkeypatch.setattr(match, "_eyes", lambda allow_groq=True: iter([("test-model", "url", "key")]))
+    monkeypatch.setattr(match, "_off", {})
+    monkeypatch.setattr(match, "_chat", lambda *a: answer)
+    assert T.ask_viewer([Image.new("RGB", (640, 360))] * 4) == expected
+
+
+def test_a_liked_face_wins_and_the_score_is_the_fallback(monkeypatch):
+    big, small, flat = _animal(), _animal((800, 400, 1150, 720)), _animal()
+    masks = {id(big[0]): big[1], id(small[0]): small[1], id(flat[0]): None}
+    monkeypatch.setattr(T, "cutout", lambda img: masks[id(img)])
+    pictures = [(0.9, small[0]), (0.5, flat[0]), (0.1, big[0])]
+    monkeypatch.setattr(T, "ask_viewer", lambda pictures, query: [])
+    assert T.best(pictures)[0] is big[0]
+    monkeypatch.setattr(T, "ask_viewer", lambda pictures, query: [1, 0])          # the first one cannot be cut out
+    assert T.best(pictures)[0] is small[0]

@@ -34,6 +34,11 @@ SCHEMES = [
     ("#00E0C6", "#00201F", "#FFE100"),
 ]
 CUT_FRAMES = 10                 # so many of the best frames are cut out and compared
+SHOWN = 12                      # so many frames are shown to the free AI viewer, in one request
+VIEWER = """These are {n} numbered frames from one wildlife video. Choose the best ones for a YouTube thumbnail.
+Good: the face of the animal can be seen, turned to the camera or to the side, sharp, whole head in the picture, large.
+Never choose: only a back, a rump or legs, head down or cut off, blurred, a halter, a cage, a fence or people.
+Answer only with JSON, up to three numbers, best first: {{"best": [<number>, <number>, <number>]}}. If no frame shows a face: {{"best": []}}"""
 _state: dict = {"session": None, "tried": False}
 
 
@@ -95,7 +100,7 @@ def score(img: Image.Image, mask: Image.Image | None) -> float:
     light = ImageStat.Stat(small, solid)
     touching = (x0 < w * 0.01) + (x1 > w * 0.99) + 1.5 * (y0 < h * 0.01)
     good_light = 1 - min(1.0, abs(light.mean[0] - 125) / 125) ** 2
-    return min(area, 0.45) / 0.45 * min(1.0, edges / 28) * (0.4 + 0.6 * good_light) * min(1.0, 0.4 + light.stddev[0] / 80) * 0.7 ** touching
+    return min(area, 0.45) / 0.45 * min(1.0, edges / 28) * (0.4 + 0.6 * good_light) * min(1.0, 0.4 + light.stddev[0] / 80) * 0.5 ** touching
 
 
 # ---------------------------------------------------------------- the picture
@@ -222,8 +227,8 @@ def compose(img: Image.Image, mask: Image.Image | None, text: str, size: tuple[i
         top = (0.17 * h + label.height * 0.72) if tall and label else h * 0.05     # where the animal's head may start
         room_w, room_h = (w * 1.04, h - top) if tall else (w * 0.58, h * 0.97)
         k = min(room_w / bw, room_h / bh)
-        if tall and bh * k < h * 0.42:                       # a long, low animal: bigger, its tail may leave the picture
-            k = min(h * 0.42 / bh, 1.18 * w / bw)
+        if tall and bh * k < h * 0.42:                       # a long, low animal: bigger, as far as its face stays in
+            k = min(h * 0.42 / bh, 1.06 * w / bw)
         if not tall and cut_t and cut_b:                     # cut off above and below: it has to fill the height
             k = max(k, h * 1.01 / bh)
         nw, nh = max(1, round(img.width * k)), max(1, round(img.height * k))
@@ -250,7 +255,14 @@ def compose(img: Image.Image, mask: Image.Image | None, text: str, size: tuple[i
         quarter = full.resize((w // 4, h // 4))
         halo = ImageChops.lighter(quarter.filter(ImageFilter.GaussianBlur(w / 90)), quarter).resize(size, Image.BICUBIC)
         out.paste(_mix(glow, "#FFFFFF", 0.6), (0, 0), halo.point(lambda v: v * 200 // 255))
-        out.paste("#FFFFFF", (0, 0), _grow(full, max(w, h) // 190))
+        line = _grow(full, max(w, h) // 190)
+        if tall and cut_t:                                  # cut off at the top: it fades in, no straight edge
+            y, deep = round(sy0 + py), h // 9
+            fade = Image.new("L", size, 255)
+            fade.paste(0, (0, 0, w, max(0, y)))
+            fade.paste(Image.linear_gradient("L").resize((w, deep)), (0, y))
+            full, line = ImageChops.multiply(full, fade), ImageChops.multiply(line, fade)
+        out.paste("#FFFFFF", (0, 0), line)
         placed = Image.new("RGB", size)
         placed.paste(animal, (px, py))
         out.paste(placed, (0, 0), full)
@@ -268,8 +280,9 @@ def compose(img: Image.Image, mask: Image.Image | None, text: str, size: tuple[i
 def frames(clip: Path, query: str = "", most: int = 2) -> list[tuple[float, Image.Image]]:
     """The clip's best moments in full size: the animal big and surely seen, not at the picture's edge."""
     track = framing.analyse(clip, query)
+    sure = framing.detector_on() and framing.expects_animal(query)       # a known animal must really be seen
     ranked = sorted(((max(conf, 0.1) * min(0.5, (b[2] - b[0]) * (b[3] - b[1])) * (0.6 if b[0] < 0.01 or b[2] > 0.99 else 1), t)
-                     for t, b, conf in track["points"]), reverse=True)
+                     for t, b, conf in track["points"] if conf or not sure), reverse=True)
     took: list[tuple[float, float]] = []
     for s, t in ranked:
         if all(abs(t - o) > track["dur"] / 5 for _, o in took):
@@ -282,15 +295,57 @@ def frames(clip: Path, query: str = "", most: int = 2) -> list[tuple[float, Imag
                             "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True)
         if r.stdout:
             import io
-            out.append((s, Image.open(io.BytesIO(r.stdout)).convert("RGB")))
+            # every clip's best frame comes before any clip's second one, so the viewer sees all the animals
+            out.append((s - len(out), Image.open(io.BytesIO(r.stdout)).convert("RGB")))
     return out
 
 
-def best(pictures: list[tuple[float, Image.Image]]) -> tuple[Image.Image, Image.Image | None]:
-    """The strongest picture and its cut-out."""
-    first = sorted(pictures, key=lambda p: -p[0])[:CUT_FRAMES]
-    done = [(img, cutout(img)) for _, img in first]
+def best(pictures: list[tuple[float, Image.Image]], query: str = "") -> tuple[Image.Image, Image.Image | None]:
+    """The strongest picture and its cut-out. The free AI viewer names the best faces first; a face it liked only loses
+    when the animal cannot be cut out. Without the viewer the measured score decides."""
+    order = [img for _, img in sorted(pictures, key=lambda p: -p[0])]
+    liked = ask_viewer(order[:SHOWN], query) if len(order) > 1 else []
+    faces = [(img, mask) for i in liked if score(img := order[i], mask := cutout(img)) > 0]
+    if faces:                                               # the whole head before one that is cut off at the top
+        return min(faces, key=lambda p: _box(p[1])[1] < p[0].height * 0.01)
+    done = [(img, cutout(img)) for img in order[:CUT_FRAMES]]
     return max(done, key=lambda p: score(*p))
+
+
+def _sheet(pictures: list[Image.Image]) -> bytes:
+    """The pictures side by side with big numbers, for one single question."""
+    import io
+    sheet = Image.new("RGB", (4 * 400, -(-len(pictures) // 4) * 400))
+    d, f = ImageDraw.Draw(sheet), ImageFont.truetype(str(FONTS / "anton.ttf"), 60)
+    for i, img in enumerate(pictures):
+        x, y = i % 4 * 400, i // 4 * 400
+        small = ImageOps.contain(img, (396, 396))
+        sheet.paste(small, (x, y))
+        d.text((x + 10, y), str(i + 1), font=f, fill="#FFE100", stroke_width=5, stroke_fill="#000000")
+    out = io.BytesIO()
+    sheet.save(out, "JPEG", quality=85)
+    return out.getvalue()
+
+
+def ask_viewer(pictures: list[Image.Image], query: str = "") -> list[int]:
+    """The pictures with the best faces, best first. One request to the free AI viewer (src/match.py) per video;
+    [] = no answer or no face."""
+    try:
+        from src.llm import extract_json
+        from src.match import _ask, _chat
+        jpg, text = _sheet(pictures), VIEWER.format(n=len(pictures))
+        if query:
+            text += f"\nThe video is about: {query}. Prefer that animal; another one only if its face cannot be seen in any frame."
+
+        def question(model: str, url: str, key: str) -> list[int]:
+            named = [int(x) - 1 for x in extract_json(_chat(url, key, model, text, jpg))["best"]]
+            return [i for i in dict.fromkeys(named) if 0 <= i < len(pictures)][:3]
+        liked = _ask(question, "the thumbnail frames") or []
+        print(f"[thumb] the viewer likes {[i + 1 for i in liked]} of {len(pictures)}")
+        return liked
+    except Exception as exc:  # noqa: BLE001
+        print(f"[thumb] no viewer: {str(exc)[:140]}")
+        return []
 
 
 def make(clips: list[Path], text: str, out: Path, size: tuple[int, int], query: str = "", seed: str = "",
@@ -300,7 +355,7 @@ def make(clips: list[Path], text: str, out: Path, size: tuple[int, int], query: 
         pictures = [p for c in clips for p in frames(c, query)]
         if not pictures:
             return None
-        compose(*best(pictures), text, size, seed, playful).save(out, quality=92)
+        compose(*best(pictures, query), text, size, seed, playful).save(out, quality=92)
         print(f"[thumb] {out.name}: '{text}' from {len(pictures)} frames")
         return out
     except Exception as exc:  # noqa: BLE001  (a thumbnail must never stop a video)
