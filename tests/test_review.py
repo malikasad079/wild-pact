@@ -91,7 +91,7 @@ def test_the_night_ends_with_decisions_for_the_next_scripts(monkeypatch):
     assert review.lean({"true": 1.0, "hunt": 1.0, "ally": 0.5}) == {"true": 1.2, "hunt": 0.7, "ally": 0.5}
     goal = {"subscribers": 21, "views": 16600, "watch_hours": 0.0, "shorts_views": 5}
     text = review.report(videos, {}, goal, {}, NOW, {"subscribers": 20, "views": 16000})
-    assert text.index("1. The channel") < text.index("2. The videos") < text.index("3. Decisions")
+    assert text.index("1. The channel") < text.index("2. The videos") < text.index("3. What the top") < text.index("5. Decisions")
     assert "(+1 since the last review)" in text and "+600" in text and '"hunt": less often' in text
 
 

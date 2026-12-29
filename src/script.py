@@ -97,10 +97,12 @@ def pick_voice() -> str:
     return CONFIG["voices"][0]
 
 
-def insights_brief() -> str:
+def insights_brief(kind: str = "short") -> str:
     data = load_json(INSIGHTS, {})
     lines = []
-    if data.get("top_titles"):
+    from src import rivals
+    top = rivals.brief(kind)
+    if data.get("top_titles") and not top:
         lines.append("Titles working for top wildlife channels this week (for style only, never copy): "
                      + " | ".join(data["top_titles"][:4]))
     hits = load_json(DATA / "viral_hits.json", [])
@@ -110,7 +112,9 @@ def insights_brief() -> str:
     viral = load_json(ROOT / "content" / "viral_lessons.json", {}).get("lessons")
     if viral:
         lines.append("What animal Shorts with millions of views have in common: " + " ".join(viral))
-    if data.get("top_words"):
+    if top:                                  # measured every night; the weekly lists are only the fallback
+        lines.append(top)
+    elif data.get("top_words"):
         lines.append("Words that appear most in their best titles: " + ", ".join(data["top_words"][:15]))
     from src.review import REVIEWS, openings
     if own := openings(load_json(REVIEWS, {}).get("videos", [])):
@@ -240,7 +244,7 @@ Rules:
 - Rank chapters so the strongest is last. Outro: one question for comments + why to subscribe in one sentence.
 - Title: 40-70 chars, curiosity + animals. Description: 3-4 search-rich sentences, no timestamps (added later).
 - 15-20 tags. Never use the words educational, study, lesson.
-{insights_brief()}
+{insights_brief("long")}
 
 JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],

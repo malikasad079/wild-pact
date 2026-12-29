@@ -237,7 +237,7 @@ Write what goes around them:
 - "description": 3-4 search-rich sentences naming the animals, no timestamps. "tags": 15-20.
 - "thumbnail_text": 2-4 words. "question": the comment question.
 Only use facts and numbers from the chapters. Never use the words educational, study, lesson.
-{insights_brief()}
+{insights_brief("long")}
 
 JSON shape: {{"title": "...", "intro": "...", "outro": "...", "description": "...", "tags": ["..."],
  "thumbnail_text": "...", "question": "..."}}"""
