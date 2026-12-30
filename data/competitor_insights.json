@@ -1,45 +1,45 @@
 {
   "updated": "2026-12-27T22:00:46.268703+00:00",
   "top_titles": [
-    "Could concrete become a surprising environmental ally? #Shorts",
-    "The Ancient Fossils That Baffled Scientists | BBC Earth Science",
-    "What 4-Billion-Year-Old Moon Rocks Revealed | BBC Earth Science",
-    "What could the future of nuclear power look like? ⚡️ #Shorts",
-    "The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science",
-    "From food waste to garden gold🪴 #Shorts",
-    "The Perfect Hunter Who Took Over The World",
-    "The Dark Matter Mystery That Baffles Astronomers | BBC Earth Science",
     "Hilarious Elephant Moment",
     "This woman found an ostrich egg on a farm and decided to take it home to hatch…",
-    "The Violent Birth Of Earth's Atmosphere | BBC Earth Science",
-    "The green tech that could future-proof your home | Fixing The Planet | BBC Earth Science"
+    "I Built a Fish Pond & Waterfalls Around My Kittens’ House!",
+    "I Built a Giant Mud Tree House & Fish Pond for My Puppies",
+    "I Built a Giant FIFA World Cup Trophy Dog House 🏆🐶 With a Beautiful Fish Pond!",
+    "The Only Seal Species on Earth That Lives in Fresh Water",
+    "Somebody Found An Extinct Turtle On A Volcano Island",
+    "I Built My Puppies a Dog House Shaped Like a Christmas Train",
+    "I Built a Fish Pond & Bridge for My Puppies’ Pumpkin House",
+    "The Animals That Rule the Coldest Places on Earth",
+    "I Built a Giant Clay Octopus Cat House with a Red Fish Pond! 🐙🐱",
+    "8 Curious Lion Cubs Discover A Vulture For The First Time"
   ],
   "top_words": [
-    "earth",
-    "science",
-    "bbc",
-    "home",
-    "took",
-    "care",
     "built",
     "house",
-    "man",
-    "found",
-    "decided",
-    "then",
+    "giant",
+    "puppies",
     "fish",
     "pond",
+    "home",
+    "took",
     "family",
-    "could",
-    "puppies",
-    "earth's",
-    "baby",
-    "scientists",
-    "woman",
+    "care",
+    "found",
+    "dog",
+    "man",
+    "decided",
+    "then",
     "water",
-    "giant",
-    "reindeer",
-    "become"
+    "earth",
+    "clay",
+    "baby",
+    "seal",
+    "mud",
+    "woman",
+    "farm",
+    "kittens",
+    "parrot"
   ],
   "best_hours_utc": [
     [
@@ -84,15 +84,6 @@
   "median_title_len": 68.0,
   "rows": [
     {
-      "channel": "BBCEarth",
-      "title": "Could concrete become a surprising environmental ally? #Shorts",
-      "views": 661545,
-      "vpd": 64277.92179285487,
-      "published": "2026-12-17T15:00:22+00:00",
-      "hour_utc": 15,
-      "weekday": "Thursday"
-    },
-    {
       "channel": "wildlife.animals379",
       "title": "This man found a stray goat and decided to adopt it, then...",
       "views": 205476,
@@ -102,33 +93,6 @@
       "weekday": "Friday"
     },
     {
-      "channel": "BBCEarth",
-      "title": "The Ancient Fossils That Baffled Scientists | BBC Earth Science",
-      "views": 795869,
-      "vpd": 51552.86538044439,
-      "published": "2026-12-12T11:30:10+00:00",
-      "hour_utc": 11,
-      "weekday": "Saturday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "What 4-Billion-Year-Old Moon Rocks Revealed | BBC Earth Science",
-      "views": 20520,
-      "vpd": 41040.0,
-      "published": "2026-12-27T14:00:30+00:00",
-      "hour_utc": 14,
-      "weekday": "Sunday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "What could the future of nuclear power look like? ⚡️ #Shorts",
-      "views": 926930,
-      "vpd": 38157.584871535095,
-      "published": "2026-12-03T15:00:04+00:00",
-      "hour_utc": 15,
-      "weekday": "Thursday"
-    },
-    {
       "channel": "wildernesstvchannel",
       "title": "I Rescued Abandoned Puppies and Built Them an Amazing Mud House with a Crystal Blue Fish Pond 🐶🐟",
       "views": 7318668,
@@ -136,42 +100,6 @@
       "published": "2026-06-26T11:00:23+00:00",
       "hour_utc": 11,
       "weekday": "Friday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Hidden Evidence Of Earth's Deadliest Mass Extinction | BBC Earth Science",
-      "views": 950983,
-      "vpd": 29430.394550675985,
-      "published": "2026-11-25T14:30:07+00:00",
-      "hour_utc": 14,
-      "weekday": "Wednesday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "From food waste to garden gold🪴 #Shorts",
-      "views": 915752,
-      "vpd": 29303.572690841116,
-      "published": "2026-11-26T16:00:01+00:00",
-      "hour_utc": 16,
-      "weekday": "Thursday"
-    },
-    {
-      "channel": "Animalogic",
-      "title": "The Perfect Hunter Who Took Over The World",
-      "views": 103013,
-      "vpd": 28521.912803309617,
-      "published": "2026-12-25T18:00:15+00:00",
-      "hour_utc": 18,
-      "weekday": "Friday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Dark Matter Mystery That Baffles Astronomers | BBC Earth Science",
-      "views": 80623,
-      "vpd": 24183.266741020187,
-      "published": "2026-12-24T14:00:03+00:00",
-      "hour_utc": 14,
-      "weekday": "Thursday"
     },
     {
       "channel": "LatestSightings",
@@ -201,24 +129,6 @@
       "weekday": "Saturday"
     },
     {
-      "channel": "BBCEarth",
-      "title": "The Violent Birth Of Earth's Atmosphere | BBC Earth Science",
-      "views": 443536,
-      "vpd": 12552.719521314251,
-      "published": "2026-11-22T14:00:01+00:00",
-      "hour_utc": 14,
-      "weekday": "Sunday"
-    },
-    {
-      "channel": "wildlife.animals379",
-      "title": "This woman adopted a newly hatched chick from an egg tray and decided to care for it.",
-      "views": 49857,
-      "vpd": 10964.265402263845,
-      "published": "2026-12-24T17:37:10+00:00",
-      "hour_utc": 17,
-      "weekday": "Thursday"
-    },
-    {
       "channel": "wildlife.animals379",
       "title": "This family took in a stray tiger and brought it home to care for it, then…",
       "views": 42129,
@@ -226,33 +136,6 @@
       "published": "2026-12-25T04:53:58+00:00",
       "hour_utc": 4,
       "weekday": "Friday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The green tech that could future-proof your home | Fixing The Planet | BBC Earth Science",
-      "views": 182613,
-      "vpd": 10535.31425075434,
-      "published": "2026-12-10T14:00:39+00:00",
-      "hour_utc": 14,
-      "weekday": "Thursday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Hidden Evidence Of Earth's Oxygen Revolution | BBC Earth Science",
-      "views": 261839,
-      "vpd": 9943.107773250964,
-      "published": "2026-12-01T14:00:13+00:00",
-      "hour_utc": 14,
-      "weekday": "Tuesday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Wildest Things Science Discovered About Your Brain | BBC Earth Science",
-      "views": 61410,
-      "vpd": 8256.212256095887,
-      "published": "2026-12-20T11:30:00+00:00",
-      "hour_utc": 11,
-      "weekday": "Sunday"
     },
     {
       "channel": "wildlife.animals379",
@@ -301,33 +184,6 @@
     },
     {
       "channel": "wildlife.animals379",
-      "title": "Every gentle touch tells a story of hope and compassion…",
-      "views": 27345,
-      "vpd": 6292.25144768832,
-      "published": "2026-12-24T21:00:11+00:00",
-      "hour_utc": 21,
-      "weekday": "Thursday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "Could Mars Ever Become Humanity's Second Home? | BBC Earth Science",
-      "views": 137523,
-      "vpd": 6129.119985374625,
-      "published": "2026-12-05T11:30:34+00:00",
-      "hour_utc": 11,
-      "weekday": "Saturday"
-    },
-    {
-      "channel": "wildlife.animals379",
-      "title": "This man found an abandoned baby bird and took it home to care for it, then…",
-      "views": 30271,
-      "vpd": 5841.512748055264,
-      "published": "2026-12-24T06:57:16+00:00",
-      "hour_utc": 6,
-      "weekday": "Thursday"
-    },
-    {
-      "channel": "wildlife.animals379",
       "title": "This family found a lost baby eagle and decided to adopt it, then…",
       "views": 22173,
       "vpd": 5793.9757578983545,
@@ -343,24 +199,6 @@
       "published": "2026-09-18T12:00:19+00:00",
       "hour_utc": 12,
       "weekday": "Friday"
-    },
-    {
-      "channel": "Animalogic",
-      "title": "Scientists Finally Know Why Female Reindeer Keep Their Antlers All Winter #Shorts #Reindeer",
-      "views": 37387,
-      "vpd": 5546.879146726728,
-      "published": "2026-12-23T20:57:15+00:00",
-      "hour_utc": 20,
-      "weekday": "Wednesday"
-    },
-    {
-      "channel": "Animalogic",
-      "title": "Scientists Finally Know Why Female Reindeer Keep Their Antlers And Eat Them",
-      "views": 79179,
-      "vpd": 5343.126576603318,
-      "published": "2026-12-19T00:37:17+00:00",
-      "hour_utc": 0,
-      "weekday": "Saturday"
     },
     {
       "channel": "wildernesstvchannel",
@@ -399,15 +237,6 @@
       "weekday": "Friday"
     },
     {
-      "channel": "BBCEarth",
-      "title": "How Earth's First Landmasses Emerged From The Oceans | BBC Earth Science",
-      "views": 130029,
-      "vpd": 4572.405049273469,
-      "published": "2026-11-29T11:30:23+00:00",
-      "hour_utc": 11,
-      "weekday": "Sunday"
-    },
-    {
       "channel": "Animalogic",
       "title": "The Only Seal Species on Earth That Lives in Fresh Water",
       "views": 165345,
@@ -444,47 +273,11 @@
       "weekday": "Friday"
     },
     {
-      "channel": "Animalogic",
-      "title": "30 Prehistoric Discoveries You Missed in 2026",
-      "views": 98247,
-      "vpd": 3666.974696596628,
-      "published": "2026-12-11T20:12:09+00:00",
-      "hour_utc": 20,
-      "weekday": "Friday"
-    },
-    {
-      "channel": "wildernesstvchannel",
-      "title": "I Built a Halloween Pumpkin House for Puppies 🎃🐶",
-      "views": 233124,
-      "vpd": 3138.8228499466622,
-      "published": "2026-10-29T12:00:24+00:00",
-      "hour_utc": 12,
-      "weekday": "Thursday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Unexpected Cause Of Earth's Ancient Global Cooling | BBC Earth Science",
-      "views": 57989,
-      "vpd": 3001.000759270651,
-      "published": "2026-12-08T14:15:20+00:00",
-      "hour_utc": 14,
-      "weekday": "Tuesday"
-    },
-    {
       "channel": "wildernesstvchannel",
       "title": "I Built a Giant Clay Lighthouse House for Rescued Kittens! 🐱💡",
       "views": 314226,
       "vpd": 2908.935250983488,
       "published": "2026-10-02T12:00:37+00:00",
-      "hour_utc": 12,
-      "weekday": "Friday"
-    },
-    {
-      "channel": "wildernesstvchannel",
-      "title": "I Built a Giant Train House for Rescued Puppies to Celebrate New Year 2027!",
-      "views": 8323,
-      "vpd": 2754.7610760149714,
-      "published": "2026-12-25T12:00:13+00:00",
       "hour_utc": 12,
       "weekday": "Friday"
     },
@@ -507,15 +300,6 @@
       "weekday": "Tuesday"
     },
     {
-      "channel": "Animalogic",
-      "title": "How Did Stegosaurus Go From This To That?",
-      "views": 119562,
-      "vpd": 2390.5913780486712,
-      "published": "2026-11-27T21:49:03+00:00",
-      "hour_utc": 21,
-      "weekday": "Friday"
-    },
-    {
       "channel": "wildernesstvchannel",
       "title": "I Built a Giant Clay Octopus Cat House with a Red Fish Pond! 🐙🐱",
       "views": 504895,
@@ -531,15 +315,6 @@
       "vpd": 2300.126306271697,
       "published": "2026-10-20T13:51:34+00:00",
       "hour_utc": 13,
-      "weekday": "Tuesday"
-    },
-    {
-      "channel": "BBCEarth",
-      "title": "The Extraordinary History Of Earth Before Humans Evolved | BBC Earth Science",
-      "views": 28323,
-      "vpd": 2296.381299951818,
-      "published": "2026-12-15T14:00:10+00:00",
-      "hour_utc": 14,
       "weekday": "Tuesday"
     },
     {
@@ -595,15 +370,6 @@
       "published": "2026-08-07T11:30:20+00:00",
       "hour_utc": 11,
       "weekday": "Friday"
-    },
-    {
-      "channel": "Animalogic",
-      "title": "The Most Surprising Dinosaur Discoveries Ever Made",
-      "views": 58222,
-      "vpd": 1038.8414733018237,
-      "published": "2026-11-24T06:57:47+00:00",
-      "hour_utc": 6,
-      "weekday": "Tuesday"
     },
     {
       "channel": "LatestSightings",

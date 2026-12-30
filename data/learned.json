@@ -14,14 +14,11 @@
   "story_weights": {
     "true": 1.138,
     "journey": 0.273,
-    "ally": 0.255,
-    "clever": 0.363,
     "seen": 0.3
   },
   "tips": [
     "Open with a vivid, unexpected visual within the first 0.5 s (e.g., a close‑up of a rare behavior) and state the hook in the first sentence",
     "Show the key animal action in the first frame; avoid title cards until after 2 s of footage",
-    "Use titles that pair a curiosity word with a high‑search term, e.g. \"Why dogs get zoomies – the science behind it\"",
     "Maintain a rapid 2‑3 s beat: cut to a new angle or fact every 2‑3 seconds to keep watch time high"
   ],
   "updated": "2026-12-27T22:00:52.738596+00:00",

@@ -182,9 +182,52 @@ def openings(rows: list[dict]) -> str:
         return ""
 
     def show(r: dict) -> str:
-        return f"\"{r.get('hook') or r['title']}\" ({r['stayed']:.0f} of 100 stayed)"
+        line = f"\"{r['hook']}\"" if r.get("hook") else f"the Short titled \"{r['title']}\""     # never a title sold as a first line
+        return f"{line} ({r['stayed']:.0f} of 100 stayed)"
     return ("Openings our own viewers stayed for: " + "; ".join(map(show, judged[:3]))
             + ". Openings they swiped away: " + "; ".join(map(show, judged[-3:])) + ". Learn from the difference, never copy.")
+
+
+EARLY = (4, 12)                       # seconds: after the first look, before the story has them
+
+
+def _at(curve: list, seconds: float, second: float) -> float:
+    return min(curve, key=lambda p: abs(p[0] * seconds - second))[1]
+
+
+def leaks(ya, rows: list[dict]) -> None:
+    """row["left_early"]: of 100 people who still watch at second 4, how many are gone at second 12. YouTube's own retention
+    curve, one Analytics request per Short (their own free limit, not the 10,000 units). "stayed" only says who did not swipe."""
+    for r in rows:
+        if r["type"] != "short" or r["views"] < MIN_VIEWS or r.get("seconds", 0) < EARLY[1] + 3:
+            continue
+        try:
+            curve = ya.reports().query(ids="channel==MINE", startDate=r["published"][:10], endDate=str(date.today()), metrics="audienceWatchRatio",
+                                       dimensions="elapsedVideoTimeRatio", filters=f"video=={r['id']}").execute().get("rows", [])
+        except Exception as exc:  # noqa: BLE001
+            print(f"[review] no retention curve tonight: {str(exc)[:160]}")
+            return
+        if len(curve) >= 50 and _at(curve, r["seconds"], EARLY[0]) > 0:
+            r["left_early"] = round(100 * (1 - _at(curve, r["seconds"], EARLY[1]) / _at(curve, r["seconds"], EARLY[0])))
+
+
+def leak(rows: list[dict]) -> dict:
+    """Our newest 15 Shorts with a curve: {"usual": 48, "best": row, "worst": row}, {} without enough of them."""
+    import statistics
+    got = sorted((r for r in rows if "left_early" in r), key=lambda r: r["published"], reverse=True)[:15]
+    if len(got) < 5:
+        return {}
+    got.sort(key=lambda r: r["left_early"])
+    return {"usual": round(statistics.median(r["left_early"] for r in got)), "best": got[0], "worst": got[-1]}
+
+
+def early_rule(rows: list[dict]) -> str:
+    """For the script writer, as long as the second to fourth line lose more than a third of the viewers."""
+    if not (d := leak(rows)) or d["usual"] < 33:
+        return ""
+    return (f"Our weakest spot, measured by YouTube: of 100 people still watching at second 4, {d['usual']} are gone by second 12 (best: only "
+            f"{d['best']['left_early']} in \"{d['best']['title']}\"). So lines 2 to 4 must carry the danger or the open question on, each with something "
+            "new happening. No date, place, age or background there: say those later, in a few words inside an action.")
 
 
 LEAN_FROM, LEAN = 3, (0.7, 1.4)       # judged Shorts a kind needs, and how far one night may lean
@@ -217,7 +260,7 @@ def run() -> int:
            yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute().get("items", [])]
     videos = yt.videos().list(part="snippet,status,contentDetails,statistics,localizations", id=",".join(ids)).execute().get("items", []) if ids else []
     used = {u.get("video_id"): u for u in load_json(DATA / "used_topics.json", [])}
-    numbers, goal, before = load_json(RETENTION, {}), {}, load_json(REVIEWS, {}).get("progress", {})
+    ya, numbers, goal, before = None, load_json(RETENTION, {}), {}, load_json(REVIEWS, {}).get("progress", {})
     try:
         ya = build("youtubeAnalytics", "v2", credentials=yt._http.credentials, cache_discovery=False)
         goal = progress(yt, ya)
@@ -236,6 +279,8 @@ def run() -> int:
                      "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)),
                      "seconds": _seconds(v["contentDetails"].get("duration", "")), **numbers.get(v["id"], {})})
     verdicts(rows, now)
+    if ya:
+        leaks(ya, rows)
     bad = faults(videos, now)
     save_json(REVIEWS, {"updated": now.isoformat(), "progress": goal, "faults": bad, "lean": leaning(rows), "videos": rows})
     try:
@@ -289,9 +334,17 @@ def report(rows: list[dict], bad: dict, goal: dict, titles: dict, now: datetime,
         stay, seen = (f"{r[k]:.0f}%" if k in r else "-" for k in ("stayed", "avg_viewed_pct"))
         title = r["title"].replace("|", "/")
         md.append(f"| [{title}](https://youtu.be/{r['id']}) | {r['views']:,} | {stay} | {seen} | {r.get('subs', '-')} | {r.get('verdict', 'too early')} |")
-    say = {k: "more often" if f > 1.05 else "less often" if f < 0.95 else "as before" for k, f in leaning(rows).items()}
+    from src.story import story_weights
+    used = {*story_weights(), "funny"}                      # only kinds that are still made: a decision nobody follows is none
+    say = {k: "more often" if f > 1.05 else "less often" if f < 0.95 else "as before" for k, f in leaning(rows).items() if k in used}
+    if say.get("funny") == "less often" and leaning(rows)["funny"] < 0.9:
+        say["funny"] = "one a week, until more people stay"
+    if lost := leak(rows):
+        md += ["", f"Where people leave: of 100 who still watch a Short at second {EARLY[0]}, {lost['usual']} are gone at second {EARLY[1]}. "
+                   f"Best: {lost['best']['title']} ({lost['best']['left_early']}), worst: {lost['worst']['title']} ({lost['worst']['left_early']})."]
     md += ["", *top_channels(rivals or {}), "## 5. Decisions for the next scripts", "",
            *[f"- From the top channels, for {name}: {rule}" for k, name in (("short", "Shorts"), ("long", "long videos")) for rule in (rivals or {}).get(k, [])],
            *[f"- Stories of the kind \"{k}\": {s}" for k, s in say.items()],
+           *([f"- {early_rule(rows)}"] if early_rule(rows) else []),
            f"- {openings(rows) or 'Too few videos with enough views to learn from their openings yet.'}"]
     return "\n".join(md) + "\n"

@@ -169,6 +169,10 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   trait: length, title, theme, thumbnail. Clear differences that our videos lack are listed as our weaknesses in `reports/videos.md` and
   go into every new script and title (`rivals.brief`); animals that pull more are chosen more often (`rivals.favour`). Hand-written
   scripts stay as they are. Other channels' spoken words cannot be read, and nothing of theirs is copied.
+* **Where people leave** (`review.leaks`, every night): YouTube's retention curve of each Short. On 30 Dec 2026, of 100 people still
+  watching at second 4, 48 were gone at second 12, which is where our scripts put date, place and names. While that stays above 33,
+  every new script is told to keep the action going in lines 2 to 4 (`review.early_rule`). The queued scripts were changed the same way.
+* **The review's decisions choose the kind of story** (`story.from_clips`): until 30 Dec 2026 every AI story was a "seen" one, whatever the numbers said.
 * **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
   not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.
   Only a video with a problem may be made again: `replace` (below), or `instead_of` in the Studio workflow, with its video id.

@@ -116,7 +116,9 @@ def insights_brief(kind: str = "short") -> str:
         lines.append(top)
     elif data.get("top_words"):
         lines.append("Words that appear most in their best titles: " + ", ".join(data["top_words"][:15]))
-    from src.review import REVIEWS, openings
+    from src.review import REVIEWS, early_rule, openings
+    if kind == "short" and (early := early_rule(load_json(REVIEWS, {}).get("videos", []))):
+        lines.append(early)
     if own := openings(load_json(REVIEWS, {}).get("videos", [])):
         lines.append(own)
     tips = _learned().get("tips")

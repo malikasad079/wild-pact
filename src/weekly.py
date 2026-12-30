@@ -40,7 +40,7 @@ NOT_A_SCRIPT_TIP = re.compile(r"\b(UTC|hashtags?|tags?|publish\w*|upload\w*|post
                               r"subscrib\w*|call[- ]to[- ]action|CTA)\b"
                               # and these break our own script rules (slow "did you know" hooks, length, banned words)
                               r"|did you know|have you ever|\b\d+ (?:seconds|words) total|under \d+ (?:seconds|words)|"
-                              r"explained|rescued?|educational", re.I)
+                              r"explained|rescued?|educational|science|scientific|BBC|earth\b", re.I)
 
 
 def safe(texts) -> list[str]:
@@ -72,6 +72,12 @@ def _channel_id(handle: str, cache: dict) -> str | None:
     return cache.get(handle)
 
 
+def _about_animals(title: str) -> bool:
+    from src.rivals import ANIMALISH
+    from src.studio import _animal_in
+    return bool(_animal_in(title) or ANIMALISH.search(title))
+
+
 def benchmark() -> dict:
     cache = load_json(IDS, {})
     now = datetime.now(timezone.utc)
@@ -87,6 +93,8 @@ def benchmark() -> dict:
             continue
         for e in root.findall("a:entry", NS):
             title = e.findtext("a:title", "", NS)
+            if not _about_animals(title):                    # BBC Earth's concrete and moon rocks taught us nothing
+                continue
             pub = datetime.fromisoformat(e.findtext("a:published", "", NS).replace("Z", "+00:00"))
             stats = e.find("m:group/m:community/m:statistics", NS)
             views = int(stats.get("views", 0)) if stats is not None else 0
@@ -224,12 +232,12 @@ def reweight(mine: list[dict]) -> dict:
     learned = load_json(LEARNED, {})
     shorts = [m for m in mine if m.get("type") == "short"]
     if len(shorts) >= 6:
-        story = [m for m in shorts if str(m.get("format", "")).startswith("story")]
+        story = [m for m in shorts if str(m.get("format", "")).startswith("story_")]
         funny = [m for m in shorts if str(m.get("format", "")).startswith("funny")]
         classic = [m for m in shorts if m not in story and m not in funny]
         for field, key, base, subset in (("kind", "kind_weights", {"ally": .45, "hunt": .35, "clever": .2}, classic),
                                          ("format", "format_weights", {}, classic),
-                                         ("kind", "story_weights", {"true": .3, "journey": .15, "pet": .3, "trained": .25, "pact": .3}, story),
+                                         ("kind", "story_weights", {"true": .3, "journey": .15, "pet": .3, "trained": .25, "pact": .4, "seen": .3}, story),
                                          ("format", "funny_weights", {}, funny)):
             if len(subset) < 4:
                 continue
@@ -237,6 +245,8 @@ def reweight(mine: list[dict]) -> dict:
             for m in subset:
                 groups[m.get(field)].append(appeal(m, shorts))
             old = learned.get(key, base)
+            if field == "kind":                      # kinds that got in by mistake (ally and clever among the stories)
+                old = {k: w for k, w in old.items() if k in base}
             new = dict(old)
             for g, scores in groups.items():
                 if g:   # move 30% toward observed performance, never below 0.08 so every kind keeps being tested
@@ -267,13 +277,14 @@ def run() -> str:
         learned["opening_title"] = test["winner"]
     ours = sorted(mine, key=lambda m: (m.get("stayed", 0), m["vpd"]), reverse=True)
     asked = trending_questions()
+    from src.rivals import STUDY, _sentence
+    measured = [_sentence(f) for f in load_json(STUDY, {}).get("found", [])]
     prompt = f"""You are the growth analyst for the wildlife YouTube channel {CONFIG['name']} (real footage, narrated Shorts
 daily + long videos twice a week). Compare us with the leading wildlife channels and find our weaknesses.
 
 Leaders' best recent titles (views/day order): {comp['top_titles']}
 Animal Shorts from all of YouTube with over a million views: {[f"{h['title']} ({h['views'] / 1e6:.0f}M)" for h in hits[:12]]}
-Words in their best titles: {comp['top_words']}
-Their best upload hours UTC: {comp['best_hours_utc']}; days: {comp['best_days']}
+Measured differences between the biggest and the usual videos of top animal channels: {measured or '(none yet)'}
 What decides reach on Shorts: how many people stay instead of swiping away in the first second, how much of it they
 watch, and whether they liked it. Publish time, tags and upload frequency do not, so give no tips about them.
 
@@ -283,7 +294,7 @@ Our recent videos, best "stayed" first (title | type | kind | format | stayed % 
 What people type into YouTube search about pets and clever animals right now: {asked}
 
 Return JSON: {{"weaknesses": ["...5 concrete weaknesses vs the leaders..."],
- "tips": ["...5 short, specific instructions for next week's scripts (first line, first picture, titles, pacing, topics), drawn from what our best 'stayed' videos have in common..."],
+ "tips": ["...5 short, specific instructions for next week's scripts (first line, first picture, titles, pacing, topics), drawn from what our best 'stayed' videos have in common; warm stories, never "the science behind it" or a channel's name..."],
  "fresh_topics": [{{"kind": "ally|hunt|clever", "topic": "...true, well documented animal behaviour...",
                    "footage": ["animal word", "animal action", "habitat"]}}  ...10 items],
  "fresh_stories": [{{"kind": "pet|trained|true|journey|pact", "id": "short-kebab-id", "title_seed": "one-line hook of the story",

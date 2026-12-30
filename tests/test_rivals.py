@@ -103,11 +103,23 @@ def test_a_whole_night(monkeypatch, tmp_path):
     assert "120 videos of 6 channels" in text and "0% of ours" in text and "4. Our weaknesses" in text
     # with a free LLM: its advice is used, without what we never do
     monkeypatch.setattr("src.llm.generate_json", lambda s, u, n, validate: (
-        {"weaknesses": ["Ours name no person"], "short": ["Ask viewers to subscribe", "Open on the meeting"], "long": ["Go deeper"]}, "x"))
+        {"weaknesses": ["Made up"], "short": ["Ask viewers to subscribe", "Start with: you won't believe this", "Open on the meeting"], "long": ["Go deeper"]}, "x"))
     out = rivals.study(_YouTube(), _ours(), NOW)
-    assert "Open on the meeting" in out["short"] and not any("subscribe" in t for t in out["short"]) and out["weaknesses"] == ["Ours name no person"]
+    assert "Open on the meeting" in out["short"] and not any("subscribe" in t or "believe" in t for t in out["short"])
+    assert any("person" in w for w in out["weaknesses"]) and "Made up" not in out["weaknesses"]
+    # what an earlier night read still counts, once
+    kept = json.loads(rivals.STUDY.read_text())
+    assert len(kept["videos"]) == 120
+    kept["videos"].append(["aold", "a", "A lion alone", 30, "short", 200000, "2026-12-20"])
+    rivals.STUDY.write_text(json.dumps(kept))
+    assert rivals.study(_YouTube(), _ours(), NOW)["compared"] == 121
 
 
 @pytest.mark.parametrize("iso, want", [("PT58S", 58), ("PT1M3S", 63), ("PT1H2S", 3602), ("P0D", 0), ("", 0)])
 def test_seconds(iso, want):
     assert rivals._seconds(iso) == want
+
+
+def test_nothing_measured_means_nothing_claimed(monkeypatch):
+    monkeypatch.setattr("src.llm.generate_json", lambda *a, **k: 1 / 0)
+    assert rivals.advise([], [], []) == {"weaknesses": [], "short": [], "long": []}

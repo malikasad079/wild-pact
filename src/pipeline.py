@@ -82,6 +82,8 @@ def funny_day(slot: datetime) -> bool:
     for start, later in sorted(CONFIG["schedule"].get("funnyDaysFrom", {}).items()):
         if f"{slot:%Y-%m-%d}" >= start:
             days = later
+    if days and len(days) > 1 and load_json(DATA / "reviews.json", {}).get("lean", {}).get("funny", 1) < 0.9:
+        days = days[-1:]                             # people swipe them away: one a week until the numbers get better
     return not days or slot.strftime("%A") in days
 
 
@@ -127,13 +129,13 @@ def _has_footage(story: dict, need: int = 6) -> bool:
     return len(seen) >= need
 
 
-def _story_script(story_id: str | None) -> dict:
+def _story_script(story_id: str | None, clips: bool = True) -> dict:
     from src.common import CONFIG as C
     from src.llm import LLMError
     from src.story import pick_story, write_story_short
     from src.seen import pick_animal
     pick = pick_story
-    if C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
+    if clips and C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
         def pick(story_id=None):         # the famous stories wait: a plain story about an animal our clips do show
             return pick_animal(story_id)
     story = pick(story_id=story_id)
@@ -158,6 +160,7 @@ replacing: str | None = None             # the faulty scheduled Short this run m
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
              classic: bool = False, slot: datetime | None = None) -> int:
+    from src.llm import LLMError
     from src.render import NoFootage, render_short
     slot = slot or next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
@@ -181,6 +184,13 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
             except NoFootage as exc:                 # stays in the queue; today gets the next one
                 print(f"[short] {queued[1].name}: {exc}; telling another story today")
                 waiting.add(queued[1].name)
+        from src.story import from_clips
+        if CONFIG.get("storySource") == "clips" and not story and not replacing and not from_clips():
+            for _ in range(2):                       # a true story of the bank, if our clips can carry it
+                try:
+                    return _finish_short(_story_script(None, clips=False), slot, dry, render_short)
+                except (NoFootage, LLMError) as exc:
+                    print(f"[short] {str(exc)[:200]}; trying another story")
         if CONFIG.get("storySource") == "clips":
             from src.seen import pick_animal, write_seen_short
             script = write_seen_short(story) if not story or pick_animal(story) else None

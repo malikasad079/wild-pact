@@ -231,6 +231,7 @@ def test_the_fact_bank_is_complete_and_clean():
 def test_the_daily_story_comes_from_the_clips_and_the_famous_ones_wait(monkeypatch):
     made = []
     monkeypatch.setattr(pipeline, "_finish_short", lambda script, *a, **k: made.append(script) or 0)
+    monkeypatch.setattr("src.story.from_clips", lambda: True)               # the review's numbers chose it this time
     monkeypatch.setattr("src.studio.next_queued", lambda **k: None)
     monkeypatch.setattr(seen, "write_seen_short", lambda i=None: {"kind": "seen"})
     assert pipeline.do_short(True) == 0 and made == [{"kind": "seen"}]
