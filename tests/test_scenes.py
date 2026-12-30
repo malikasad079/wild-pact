@@ -96,6 +96,7 @@ def test_a_picture_is_drawn_only_once(monkeypatch, tmp_path):
         Path(cmd[cmd.index("-o") + 1]).write_bytes(b"x" * 30000)
         return type("R", (), {"returncode": 0, "stderr": "", "stdout": ""})
     monkeypatch.setenv("SCENE_HOME", str(tmp_path))
+    monkeypatch.setattr(scenes, "installed", lambda: True)
     monkeypatch.setattr(scenes.subprocess, "run", engine)
     assert scenes.draw("a gorilla", tmp_path / "a.png", 1) and scenes.draw("a gorilla", tmp_path / "b.png", 1)
     assert len(runs) == 1 and (tmp_path / "b.png").exists()
@@ -137,27 +138,71 @@ def test_story_scene_words_and_limits(monkeypatch):
     assert seen._drawn("*", "goat", [real]) is None and seen._drawn("climbs", "goat", []) is None
     assert seen._drawn("climbs", "goat", [real, own]) is None                       # never two in a row
     assert seen._drawn("climbs", "goat", [real, own, real, own, real]) is None      # at most two
-    assert seen._drawn("climbs", "goat", [real], "word " * 14) is None                # longer than the clip
+    assert seen._drawn("climbs", "goat", [real], "word " * 30) is None                # one still picture for too long
     monkeypatch.setattr(scenes, "per_story", lambda: 0)
     assert seen._drawn("climbs", "goat", [real]) is None
 
 
 def test_failed_scene_takes_its_line_and_what_follows_from_it(monkeypatch, tmp_path):
-    monkeypatch.setattr(scenes, "install", lambda: False)
+    monkeypatch.setattr(scenes, "WORK", tmp_path)
+    monkeypatch.setattr(scenes, "ready", lambda: False)
     s = {"slug": "s", "lines": [{"text": "one", "moment": {}}, {"text": "two", "scene": "x"},
                                 {"text": "so three", "goes_on": True, "moment": {}}, {"text": "four", "moment": {}}]}
     scenes.fill(s)
     assert [x["text"] for x in s["lines"]] == ["one", "four"]
+    hand = _script() | {"scenes": None}
+    scenes.fill(hand)
+    assert len(hand["lines"]) == 3 and not hand.get("synthetic")            # written by hand: these lines get clips
 
 
-def test_weekly_minutes_stop_the_drawing(monkeypatch, tmp_path):
-    monkeypatch.setattr(scenes, "LEDGER", tmp_path / "scenes.json")
-    monkeypatch.setattr(scenes, "can_install", lambda: True)
+def test_daily_story_has_few_scenes_and_only_checked_ones(monkeypatch, tmp_path):
+    drawn = _fake_engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(scenes, "WORK", tmp_path)
     monkeypatch.setitem(scenes.SET, "perStory", 2)
-    monkeypatch.setitem(scenes.SET, "weeklyMinutes", 30)
-    assert scenes.per_story() == 2
-    scenes._note("a", 31 * 60, 3)
-    assert scenes.per_story() == 0
+    for good in (True, False):
+        drawn.clear()
+        monkeypatch.setattr(scenes, "looks_right", lambda *a, good=good: good)
+        s = _script()
+        for x in s["lines"]:
+            x["scene"] = f"A gorilla: {x['text']}"
+        scenes.fill(s)
+        assert len(drawn) == 2 and sum(1 for x in s["lines"] if x.get("picture")) == (2 if good else 0)
+        assert bool(s.get("synthetic")) is good
+
+
+def test_viewer_must_find_no_mistake(monkeypatch, tmp_path):
+    from PIL import Image
+    from src import match
+    Image.new("RGB", (768, 1344)).save(tmp_path / "p.png")
+    for answer, good in ((None, False), ({"shows_it": True, "mistake": "five legs"}, False), ({"shows_it": False, "mistake": ""}, False),
+                         ({"shows_it": True, "mistake": "none"}, True)):
+        monkeypatch.setattr(match, "_ask", lambda *a, answer=answer: answer)
+        assert scenes.looks_right(tmp_path / "p.png", "goat", "a goat climbs") is good
+
+
+def test_cloudflare_draws_and_stops_when_the_day_is_used_up(monkeypatch, tmp_path):
+    import base64
+    import io
+    import json
+    import urllib.error
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.effect_noise((200, 300), 60).convert("RGB").save(buf, "JPEG")
+    answers = [json.dumps({"result": {"image": base64.b64encode(buf.getvalue()).decode()}}).encode(), None]
+
+    def urlopen(req, timeout):
+        raw = answers.pop(0)
+        if raw is None:
+            raise urllib.error.HTTPError(req.full_url, 429, "used", {}, io.BytesIO(b"daily free allocation"))
+        return io.BytesIO(raw)
+    monkeypatch.setenv("CF_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CF_API_TOKEN", "t")
+    monkeypatch.setenv("SCENE_HOME", str(tmp_path / "home"))
+    monkeypatch.setattr(scenes, "_off", [])
+    monkeypatch.setattr(scenes.urllib.request, "urlopen", urlopen)
+    monkeypatch.setitem(scenes.SET, "perStory", 2)
+    assert scenes.per_story() == 2 and scenes.draw("a goat", tmp_path / "a.png", 1) and Image.open(tmp_path / "a.png").size == (200, 300)
+    assert scenes.draw("a cow", tmp_path / "b.png", 1) is None and scenes.per_story() == 0
 
 
 def test_two_videos_never_share_a_picture(monkeypatch, tmp_path):

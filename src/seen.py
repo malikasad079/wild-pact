@@ -21,7 +21,6 @@ from datetime import datetime, timezone
 from src import demand, match, scenes
 from src.common import ROOT, load_json, slugify
 from src.llm import LLMError, generate_json
-from src.motion import LONGEST
 from src.script import USED, insights_brief, pick_voice, text_problems
 from src.story import ANGLES, STORY_SYSTEM, critique, number_problems, pick_angle
 
@@ -33,6 +32,7 @@ SEARCH_SECONDS = 900               # looking for an animal we can show, before t
 READY_CLIPS = 8                    # watched clips that make an animal ready to be told
 REST = 14                          # an animal comes back after this many other stories at the earliest
 ROUNDS = 3
+DRAWN_SECONDS = 6.0                # a scene of our own can stay this long
 GOOD = 6                           # editor's score for hook and arc: a duller story is only used when no animal gives a better one
 
 
@@ -247,7 +247,7 @@ def _cast(animal: dict, shots: list[dict]) -> dict | None:
         elif scene := _drawn(script["shows"][i], animal["footage"][0], kept, x["text"]):
             kept.append({"scene": scene, "text": x["text"], "footage": animal["footage"][0],
                          **({"goes_on": True} if needs_before else {})})
-            shot = {"start": 0.0, "end": LONGEST}
+            shot = {"start": 0.0, "end": DRAWN_SECONDS}
             print(f"[seen] our own scene for: {x['text']}")
         last = shot
         if not shot:
@@ -262,8 +262,8 @@ def _drawn(shows: str, animal: str, kept: list[dict], text: str = "") -> str | N
     line, never two in a row, at most a few in a Short."""
     if shows == "*" or not kept or kept[-1].get("scene") or sum(1 for x in kept if x.get("scene")) >= scenes.per_story():
         return None
-    if len(text.split()) / match.WORDS_PER_SECOND > LONGEST:
-        return None                                    # the clip would end before the sentence
+    if len(text.split()) / match.WORDS_PER_SECOND > DRAWN_SECONDS:
+        return None                                    # one still picture for too long
     first = re.split(r",\s*(?:or\b)?|\s+or\s+", shows)[0].strip()          # "climbs, or stands on something high"
     if re.search(rf"\b{re.escape(animal.split()[-1])}s?\b", first):
         return f"{first[:1].upper()}{first[1:]}, in its natural habitat"

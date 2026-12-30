@@ -18,7 +18,5 @@ def _no_free_quota_used(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _no_drawing(monkeypatch, tmp_path):
-    """Tests run on GitHub too: they never install or start the picture model, nor write its list of minutes."""
-    from src import scenes
-    monkeypatch.setattr(scenes, "LEDGER", tmp_path / "scenes.json")
-    monkeypatch.setattr(scenes, "can_install", lambda: False)
+    """A picture model that is installed on this computer is never started by a test."""
+    monkeypatch.setenv("SCENE_HOME", str(tmp_path / "no_model"))

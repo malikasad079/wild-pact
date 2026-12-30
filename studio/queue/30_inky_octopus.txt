@@ -12,8 +12,8 @@ source: content/stories.json: inky-octopus
 
 In the morning, one octopus is missing. The tank is not broken. [octopus]
 But at the top, there was a small gap. And he has no bones. [octopus underwater]
-People think he climbed out, and slid across the floor in the dark. [octopus swimming]
-Then he found a drain pipe, only 15 centimetres wide. [octopus]
+People think he climbed out, and slid across the floor in the dark. [octopus swimming] [scene: An octopus crawls across the wet tiled floor of a dark aquarium room at night, a glowing blue fish tank behind it, low shot]
+Then he found a drain pipe, only 15 centimetres wide. [octopus] [scene: An octopus reaches with two arms into a small round floor drain on a wet tiled floor, close shot, dim blue light]
 50 metres long. And at the other end, the sea. [octopus swimming]
 His tank mate Blotchy could have gone too. He stayed. [octopus underwater]
 His name was Inky. The National Aquarium of New Zealand, 2016. [octopus]

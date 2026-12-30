@@ -32,8 +32,10 @@ Script format (plain text; everything except the lines is optional):
 
 A [footage phrase] at the end of a line picks the clips for it. Without one, the animal named in the line (or
 the `animal:` header, or the previous line's) is used. Long paragraphs are split into one sentence per scene.
-AI pictures made by our own free model: `scenes: auto` (only where no real clip fits), `scenes: all`, or
+"[photo wojtek-1]" shows a free photograph of the real animal, from content/real_photos.json (src/real.py).
+AI pictures made by a free model: `scenes: auto` (only where no real clip fits), `scenes: all`, or
 [scene: what the picture shows] after a line, plus a `character:` header with the animal's looks (src/scenes.py).
+Both can stand after a footage phrase, which is used when they fail: "She guards it. [lioness lying] [scene: ...]"
 "[film 897]" is one exact cut of a public-domain film, picked by hand in content/free_films.json. When a script has one,
 its other lines are searched by name, so give every line its own cut.
 A .json file in the pipeline's own format is accepted too.
@@ -48,6 +50,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from src.common import CONFIG, ROOT, WORK, save_json, slugify
+from src import real
 from src.footage import film_moment
 from src.script import made_before
 
@@ -129,11 +132,12 @@ def parse_script(text: str, long: bool = False) -> dict:
             chapters.append({"heading": line.lstrip("#").strip(), "lines": []})
             continue
         line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line)        # bullets / numbering
+        own = re.search(r"\s*\[(scene:|photo )\s*([^\]]+)\]\s*$", line, re.I)       # beside a [clip] tag, or instead of one
+        scene = own[2].strip() if own and own[1].lower() == "scene:" else None   # an AI picture made for this line (src/scenes.py)
+        photo = real.photo(own[2].strip())["id"] if own and not scene else None  # a photograph of the real animal (src/real.py)
+        line = line[:own.start()] if own else line
         tag = FOOTAGE_TAG.search(line)
         query = tag.group(1).strip() if tag else None
-        scene = None
-        if query and query.lower().startswith("scene:"):               # an AI picture made for this line (src/scenes.py)
-            scene, query = query[6:].strip(), None
         if tag:
             line = line[:tag.start()].strip()
         for k, sent in enumerate(_scenes(line, short)):
@@ -149,7 +153,8 @@ def parse_script(text: str, long: bool = False) -> dict:
             if film:                                                   # a cut picked by hand from a public-domain film
                 chapters[-1]["lines"].append({"text": sent, "footage": last_animal, "moment": film_moment(int(film[1]), last_animal)})
                 continue
-            chapters[-1]["lines"].append({"text": sent, "footage": q, **({"scene": scene} if scene else {})})
+            chapters[-1]["lines"].append({"text": sent, "footage": q, **({"scene": scene} if scene else {}),
+                                          **({"photo": photo} if photo else {})})
     chapters = [c for c in chapters if c["lines"]]
     if not chapters:
         raise ValueError("the script has no lines to narrate")
@@ -293,10 +298,14 @@ def make(script: dict, upload: bool = False, publish_at: str | None = None, inst
     if script["type"] != "long":
         from src.match import align
         from src.scenes import MAX_NEW, paint, ready
+        real.fetch(script)
         # every line gets a picture: no clips to watch
+        if script.get("scenes") != "auto":
+            paint(script, WORK / script["slug"])        # what the script asks for comes first; the clips fill the rest
         if not (script.get("scenes") == "all" and ready() and len(script["lines"]) <= MAX_NEW):
             align(script)
-        paint(script, WORK / script["slug"])
+        if script.get("scenes") == "auto":
+            paint(script, WORK / script["slug"])
     res = render_long(script) if script["type"] == "long" else render_short(script)
     print(f"[studio] rendered {res['video']} ({res['duration']:.1f}s)")
     save_json(Path(res["video"]).with_suffix(".json"), script)

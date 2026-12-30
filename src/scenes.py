@@ -6,28 +6,35 @@
     motion: on        two pictures, the animal's first, become moving clips (src/motion.py), the others get a slow camera move
     character: ...    how the animal looks, repeated in every picture so it stays the same animal
 
-FLUX.2 klein 4B (Apache 2.0, commercial use allowed) draws the picture through stable-diffusion.cpp on plain CPU cores;
-ffmpeg adds the camera move. scripts/get_scene_model.sh installs both into SCENE_HOME. Without them nothing breaks:
-the lines are shown with real clips, as before. A video with even one AI picture is uploaded with YouTube's
-altered-content label and says so on screen and in the description.
+FLUX.2 klein 4B (Apache 2.0, commercial use allowed) draws the picture, in seconds and free, at Cloudflare: about 104 of the
+10,000 free units a day that our keys have. Without keys, or when the day's units are used, the same model can draw on plain
+CPU cores (scripts/get_scene_model.sh installs it into SCENE_HOME; 3 to 8 minutes a picture on GitHub). Without either
+nothing breaks: the lines are shown with real clips, as before.
 
-Careful with GitHub: its runners are meant for software work, so drawing is limited on purpose. At most `maxPictures` a
-Studio video and `perStory` a daily story. Both stop drawing after `weeklyMinutes` in 7 days (studio.yml counts its own
-runs, the daily Shorts count in data/scenes.json). A picture that was drawn once is kept and not drawn again.
+A video with even one AI picture is uploaded with YouTube's altered-content label and says so on screen and in the
+description. Scenes stay few on purpose (`perStory`), and a real photograph (src/real.py) always comes before one: YouTube
+does not pay channels for series of animals in exaggerated distress or for mass-produced AI clips. So a scene shows the
+brave or kind moment of the story, never an animal suffering.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
+import io
+import json
 import os
 import re
 import shutil
 import subprocess
 import time
+import urllib.error
+import urllib.request
+import uuid
 import zlib
 from pathlib import Path
 
 from src import motion
-from src.common import CONFIG, DATA, ROOT, WORK, load_json, save_json
+from src.common import CONFIG, WORK
 from src.illustrate import STYLE
 
 SET = CONFIG.get("scenes", {})
@@ -36,7 +43,9 @@ MAX_NEW = int(SET.get("maxPictures", 5))        # per video, 3 to 8 minutes each
 MAX_MOVING = int(SET.get("maxMoving", 2))        # Studio scripts with "motion: on": 10 to 30 minutes each, the others zoom
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
-LEDGER = DATA / "scenes.json"                    # minutes spent drawing, for the weekly limit
+CLOUD = "https://api.cloudflare.com/client/v4/accounts/{}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
+CLOUD_SIZE = (768, 1344)                        # costs the same as anything up to one megapixel
+_off: list[str] = []                             # why Cloudflare draws no more in this run
 
 
 def home() -> Path:
@@ -49,8 +58,16 @@ def _files() -> dict[str, Path]:
     return {"exe": exe, "model": h / "model.gguf", "llm": h / "text.gguf", "vae": h / "vae.safetensors"}
 
 
-def ready(moving: bool = False) -> bool:
-    return all(f.exists() for f in _files().values()) and (not moving or motion.ready(home()))
+def cloud() -> bool:
+    return bool(os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")) and not _off
+
+
+def installed() -> bool:
+    return all(f.exists() for f in _files().values())
+
+
+def ready() -> bool:
+    return cloud() or installed()
 
 
 def wanted(line: dict, mode: str) -> bool:
@@ -83,6 +100,7 @@ Describe ONE realistic photograph for each of these lines, showing exactly what 
 Rules: 15-35 words each; what the animal does, where, and the framing (wide, medium or close-up). Concrete things only.
 Never invent an event the narration does not tell. No text or signs. No injuries, blood or dead animals. People only when
 the line needs them, seen from behind or far away, their faces never visible.
+Show the brave, kind or clever moment, calm and dignified. Never an animal that suffers, bleeds or is terrified.
 JSON: {{"scenes": [{{"line": 1, "scene": "..."}}]}}"""
     try:
         data, _ = generate_json("You brief a wildlife photographer. Reply with JSON only.", user, 1500,
@@ -110,6 +128,32 @@ def prompt(script: dict, scene: str) -> str:
     return f"{scene.rstrip('. ')}. {f'The animal: {who}. ' if who else ''}{STYLE}"
 
 
+def _from_cloud(text: str, out: Path, seed: int) -> bool:
+    from PIL import Image
+    edge = uuid.uuid4().hex
+    fields = {"prompt": text, "width": CLOUD_SIZE[0], "height": CLOUD_SIZE[1], "seed": seed}
+    body = "".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()) + f"--{edge}--\r\n"
+    req = urllib.request.Request(CLOUD.format(os.environ["CF_ACCOUNT_ID"].strip()), data=body.encode(), headers={
+        "Authorization": f"Bearer {os.environ['CF_API_TOKEN'].strip()}", "Content-Type": f"multipart/form-data; boundary={edge}"})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = r.read()
+            if raw[:1] == b"{":
+                raw = base64.b64decode(json.loads(raw)["result"]["image"])
+            with Image.open(io.BytesIO(raw)) as im:
+                im.convert("RGB").save(out, "PNG")
+            return True
+        except urllib.error.HTTPError as exc:
+            print(f"[scenes] cloudflare: HTTP {exc.code} {exc.read()[:200]!r}")
+            if exc.code in (401, 403, 429):                 # no permission, or today's free units are used
+                _off.append(str(exc.code))
+                break
+        except Exception as exc:  # noqa: BLE001
+            print(f"[scenes] cloudflare: {str(exc)[:160]}")
+    return False
+
+
 def draw(text: str, out: Path, seed: int) -> Path | None:
     """One picture. The seed comes from the video and the words: a retry gets its picture back, no other video ever does."""
     f = _files()
@@ -119,6 +163,13 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
         shutil.copy(kept, out)
         print(f"[scenes] {out.name} was drawn before: {text[:90]}")
         return out
+    if cloud() and _from_cloud(text, out, seed):
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(out, kept)
+        print(f"[scenes] {out.name} in {time.time() - began:.0f} s: {text[:90]}")
+        return out
+    if not installed():
+        return None
     cmd = [str(f["exe"]), "--diffusion-model", str(f["model"]), "--llm", str(f["llm"]), "--vae", str(f["vae"]),
            "-p", text, "--cfg-scale", "1.0", "--steps", str(STEPS), "-W", str(WIDTH), "-H", str(HEIGHT),
            "--seed", str(seed), "-t", str(os.cpu_count() or 4), "--diffusion-fa", "-o", str(out)]
@@ -139,44 +190,40 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
 def paint(script: dict, work: Path, daily: bool = False) -> int:
     """Gives lines their own picture (line["picture"]). Returns how many lines got one; a failed one keeps real clips."""
     mode = str(script.get("scenes") or SET.get("mode", "off")).lower()
-    lines = script.get("lines") or []
-    chosen = [x for x in lines if wanted(x, mode)]
+    lines, most = script.get("lines") or [], min(MAX_NEW, int(SET.get("perStory", 0))) if daily else MAX_NEW
+    chosen = [x for x in lines if not x.get("picture") and wanted(x, "off" if daily else mode)]
     # the limit goes to pictures the script asks for, then to the lines with the worst real clip
     chosen.sort(key=lambda x: (0, 0) if x.get("scene") else (1, (x.get("moment") or {}).get("score") or 0))
     asked = {x["scene"] for x in chosen if x.get("scene")}
-    chosen = chosen[:sum(1 for x in chosen if x.get("scene")) + max(0, MAX_NEW - len(asked))]
+    chosen = chosen[:sum(1 for x in chosen if x.get("scene")) + max(0, most - len(asked))]
     if not chosen:
         return 0
-    moving = daily or str(script.get("motion", "")).lower() in ("on", "yes", "true")
-    if not ready(moving):
-        print("[scenes] the models are not installed here: real clips are used")
+    if not ready():
+        print("[scenes] nobody can draw here: real clips are used")
         return 0
+    moving = str(script.get("motion", "")).lower() in ("on", "yes", "true") and installed() and motion.ready(home())
     describe(script, chosen)
-    texts = list(dict.fromkeys(prompt(script, x["scene"]) for x in chosen))[:MAX_NEW]
-    # Studio: the animal moves first, people in the background can stay a picture. Daily: only moving scenes are shown.
-    films = set(texts if daily else sorted(texts, key=lambda t: t.endswith(PLAIN))[:MAX_MOVING]) if moving else set()
+    texts = list(dict.fromkeys(prompt(script, x["scene"]) for x in chosen))[:most]
+    # the animal moves first, people in the background can stay a picture
+    films = set(sorted(texts, key=lambda t: t.endswith(PLAIN))[:MAX_MOVING]) if moving else set()
     made: dict[str, Path | None] = {}
-    began = time.time()
     work.mkdir(parents=True, exist_ok=True)
     for x in chosen:
         text = prompt(script, x["scene"])
         if text not in made:
-            if len(made) >= MAX_NEW:
+            if len(made) >= most:
                 continue
             made[text] = picture = draw(text, work / f"scene{len(made):02d}.png",
                                                 zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
             if picture and text in films:
-                clip = motion.film(picture, x["scene"], picture.with_suffix(".mp4"), zlib.crc32(text.encode()) % 10 ** 6,
-                                   home(), _files()["exe"])
-                if daily and (not clip or not motion.looks_real(clip, script["footage_seed"][0], x["scene"])):
-                    made[text] = None
-                elif clip:
-                    made[text] = clip
+                made[text] = motion.film(picture, x["scene"], picture.with_suffix(".mp4"), zlib.crc32(text.encode()) % 10 ** 6,
+                                         home(), _files()["exe"]) or picture
+            elif picture and daily and not looks_right(picture, script["footage_seed"][0], x["scene"]):
+                made[text] = None
         if made[text]:
             x["picture"] = str(made[text])
             x.pop("moment", None)
-    _note(script["slug"], time.time() - began, len(made))
-    done = sum(1 for x in lines if x.get("picture"))
+    done = sum(1 for x in lines if x.get("picture") and not x.get("real"))
     if done:
         script["synthetic"] = True                      # YouTube's altered-content label (src/upload.py)
         script["ai_scenes"] = "all" if done == len(lines) else "some"
@@ -184,50 +231,53 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
     return done
 
 
-_drew: list[str] = []
-
-
 def per_story() -> int:
-    """How many scenes a daily story may draw today: 0 when switched off or when this week's minutes are used."""
-    most = 0 if _drew else int(SET.get("perStory", 0))       # one try a run: a second story must not wait another hour
-    return most if most and can_install() and drawn_minutes() < float(SET.get("weeklyMinutes", 180)) else 0
+    """How many scenes of our own a daily story may have: 0 when switched off or when nobody can draw them quickly."""
+    return int(SET.get("perStory", 0)) if cloud() else 0
 
 
-def can_install() -> bool:
-    return ready() or os.getenv("GITHUB_ACTIONS") == "true"
+def looks_right(picture: Path, animal: str, what: str) -> bool:
+    """Nobody sees the daily video before it goes out, so the free AI viewer has to say that this picture is fine."""
+    from PIL import Image
 
+    from src import match
+    from src.llm import extract_json
+    small = io.BytesIO()
+    with Image.open(picture) as im:
+        im = im.convert("RGB")
+        im.thumbnail((640, 1120))
+        im.save(small, "JPEG", quality=88)
+    question = f"""This is ONE computer-made picture. It should show: {what}
+The animal of the story is: {animal}.
+Look for mistakes: a wrong number of legs, heads, tails, eyes or ears, melting bodies, the wrong species, letters or signs,
+an animal that is hurt or bleeding, a clearly visible human face. Be strict. Reply with JSON only:
+{{"shows_it": true or false, "mistake": "what is wrong, or empty"}}"""
 
-def drawn_minutes(days: int = 7) -> float:
-    return sum(r["minutes"] for r in load_json(LEDGER, []) if time.time() - r["t"] < days * 86400)
-
-
-def _note(slug: str, seconds: float, count: int) -> None:
-    rows = load_json(LEDGER, []) + [{"t": int(time.time()), "slug": slug, "minutes": round(seconds / 60, 1), "scenes": count}]
-    save_json(LEDGER, rows[-200:])
-
-
-def install() -> bool:
-    """The model is fetched only on the day a story needs it (about a minute on GitHub)."""
-    if not ready(True) and can_install():
-        r = subprocess.run(["bash", str(ROOT / "scripts" / "get_scene_model.sh"), "motion"], capture_output=True, text=True,
-                           env={**os.environ, "SCENE_HOME": str(home())})
-        if r.returncode:
-            print(f"[scenes] the picture model could not be installed: {(r.stderr or r.stdout)[-200:]}")
-    return ready(True)
+    def ask(model: str, url: str, key: str) -> dict:
+        data = extract_json(match._chat(url, key, model, question, small.getvalue()))
+        if not isinstance(data.get("shows_it"), bool):
+            raise ValueError("no yes or no in the answer")
+        return data
+    data = match._ask(ask, "our own scene")
+    good = bool(data) and data["shows_it"] and str(data.get("mistake") or "").strip().lower() in ("", "none", "empty", "no")
+    print(f"[scenes] {picture.name} checked: {'good' if good else data or 'nobody could look, so it is not used'}")
+    return good
 
 
 def fill(script: dict) -> None:
-    """Daily story: draw the scenes it asks for. A line whose scene failed is left out, with the lines that need it."""
-    if not any(x.get("scene") for x in script.get("lines") or []):
+    """Daily story: draws the scenes it asks for. When one fails, a line written by hand gets a clip after all; a line of a
+    story made from clips has none, so it is left out, with the lines that need it."""
+    lines = script.get("lines") or []
+    if not any(x.get("scene") for x in lines):
         return
     try:
-        if install():
-            _drew.append(script["slug"])
-            paint(script, WORK / script["slug"], daily=True)
+        paint(script, WORK / script["slug"], daily=True)
     except Exception as exc:  # noqa: BLE001  (our own scenes must never cost us the daily video)
         print(f"[scenes] skipped: {str(exc)[:200]}")
+    if script.get("hand_written"):
+        return
     kept, lost = [], False
-    for x in script["lines"]:
+    for x in lines:
         lost = bool(x.get("scene") and not x.get("picture")) or (lost and bool(x.get("goes_on")))
         if lost:
             print(f"[scenes] left out: {x['text']}")

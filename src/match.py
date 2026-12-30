@@ -609,7 +609,7 @@ def align(script: dict, strict: bool = False) -> None:
     """Stories and Studio Shorts: the words stay, every line gets the moment that shows it best.
     `strict` (daily videos): raises NoFootage when there are too few clips of the story's own animal or breed."""
     from src.render import NoFootage
-    lines = script.get("lines") or []
+    lines = [x for x in script.get("lines") or [] if not x.get("picture")]         # a photograph or a scene of our own needs no clip
     breed = script.get("kind") != "funny" and BREED.search(" ".join(x.get("footage", "") for x in lines))
     if not lines or script.get("visual") == "illustrated" or any(x.get("moment") for x in lines):
         return
@@ -623,7 +623,9 @@ def align(script: dict, strict: bool = False) -> None:
     try:
         shots = library(script.get("shot_queries") or [*script.get("footage_seed", []), *(x["footage"] for x in lines)],
                         story=script.get("kind") != "funny")
-        few = script.get("kind") != "funny" and MIN_STORY_CLIPS > len(
+        # photographs and scenes of our own carry part of the story: then fewer clips are enough
+        needed = MIN_STORY_CLIPS if len(lines) == len(script["lines"]) else min(MIN_STORY_CLIPS, len(lines) // 2 + 1)
+        few = script.get("kind") != "funny" and needed > len(
             {s["clip"]["id"] for s in shots if not is_scenery(s["clip"].get("query", "x"))})
         if few and (breed or strict):
             shots = []

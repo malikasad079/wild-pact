@@ -1,7 +1,7 @@
 """Our own scenes really move: the picture drawn by src/scenes.py becomes two seconds of video on plain CPU cores.
 
 FastWan 2.2 TI2V 5B (Apache 2.0, three steps) through the same engine as the pictures. Measured on GitHub's slowest
-runner: 30 minutes for one clip, so a daily story gets one at most. The clip is played a little slower, like wildlife films do.
+runner: 30 minutes for one clip, so only Studio scripts that ask for it (`motion: on`) get one. The clip is played a little slower, like wildlife films do.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ from src.common import ffmpeg, run
 
 W, H, FRAMES, RATE = 480, 832, 49, 24
 SLOWEST = 2.2                   # slower than this looks like slow motion for no reason
-LONGEST = 3.8                   # seconds one clip can carry a line
 TIMEOUT = 3000
 
 
@@ -93,26 +92,3 @@ def play(clip: Path, span: float, w: int, h: int, out: Path, frames: int) -> Non
          "noise=alls=4:allf=t,tpad=stop_mode=clone:stop_duration=2,setsar=1,format=yuv420p",
          "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
 
-
-def looks_real(clip: Path, animal: str, what: str) -> bool:
-    """Nobody watches the daily video before it goes out, so a free vision model has to say this scene is fine."""
-    from src import match
-    from src.llm import extract_json
-    jpg, spans = match.sheet(clip)
-    question = f"""These {len(spans)} numbered frames come from ONE computer-made video clip, in time order. It should show: {what}.
-Look for mistakes: a wrong number of legs, heads, tails, eyes or ears, melting or merging bodies, a body part that appears or
-vanishes, another species than {animal}. Be strict. Reply with JSON only:
-{{"right_animal": true or false, "shows_it": true or false, "mistake": "what is wrong, or empty"}}"""
-
-    def ask(model: str, url: str, key: str) -> dict:
-        data = extract_json(match._chat(url, key, model, question, jpg))
-        if not isinstance(data.get("right_animal"), bool) or not isinstance(data.get("shows_it"), bool):
-            raise ValueError("no yes or no in the answer")
-        return data
-    data = match._ask(ask, "our own scene")
-    if not data:
-        print("[motion] nobody could check the scene: not used")
-        return False
-    good = data["right_animal"] and data["shows_it"] and not str(data.get("mistake") or "").strip()
-    print(f"[motion] scene check: {'good' if good else data}")
-    return good

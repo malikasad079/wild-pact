@@ -114,7 +114,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 pictures: list[str | None] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
     `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py).
-    `pictures`: an AI picture made for the line (src/scenes.py), shown with a slow camera move."""
+    `pictures`: a photograph of the real animal (src/real.py) or an AI picture (src/scenes.py), with a slow camera move."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
@@ -139,6 +139,9 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
             if str(pictures[idx]).endswith(".mp4"):
                 from src.motion import play
                 play(Path(pictures[idx]), span, w, h, out, frames(span))
+            elif Path(pictures[idx]).name.startswith("real_"):
+                from src.real import show
+                show(Path(pictures[idx]), w, h, out, move, frames(span))
             else:
                 animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
             _silence(span, a)
@@ -660,6 +663,10 @@ def story_tag(script: dict) -> tuple[str, str] | None:
             big = series[script["kind"]] + (f" #{script['episode']}" if script.get("episode") else "")
         if script.get("visual") == "illustrated":
             return big, "AI-generated visuals"
+        if script.get("photos"):
+            if script.get("ai_scenes"):
+                return big, "Real photos, some scenes AI-generated"
+            return big, "Real photos" if all(x.get("real") for x in script["lines"]) else "Real photos and illustrative footage"
         if script.get("ai_scenes"):
             return big, "AI-generated visuals" if script["ai_scenes"] == "all" else "Some scenes are AI-generated"
         return big, "Illustrative footage" if script.get("illustrative") else ""
@@ -712,7 +719,8 @@ def _thumbnail(script: dict, credits: list[dict], video: Path, size: tuple[int, 
     clips = [p for c in credits[:THUMB_CLIPS] if (p := download(c))]          # already on disk
     text = script.get("thumbnail_text") or script.get("hook_text") or ""
     query = script["lines"][0]["footage"] if size == thumbs.SHORT else ""      # a long video has many animals
-    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny")
+    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny",
+                       [Path(x["picture"]) for x in script["lines"] if x.get("real")])
 
 
 def _shot_at(shots: list[Path], t: float) -> Path:

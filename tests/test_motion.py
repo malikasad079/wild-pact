@@ -1,7 +1,7 @@
-"""Our own moving scenes: exact length, the picture's light, and nothing unchecked in a daily Short."""
+"""Our own moving scenes: exact length and the picture's light."""
 from pathlib import Path
 
-from src import match, motion, scenes
+from src import motion
 from src.common import duration, ffmpeg, run
 
 
@@ -30,26 +30,3 @@ def test_the_picture_gives_its_light_back(tmp_path):
         return np.asarray(Image.open(tmp_path / "f.png").convert("L")).mean()
     wanted = np.asarray(Image.open(pic).convert("L")).mean()
     assert abs(light(tmp_path / "o.mp4") - wanted) < 0.5 * abs(light(clip) - wanted)
-
-
-def test_a_scene_with_a_mistake_or_unchecked_is_not_shown(monkeypatch, tmp_path):
-    monkeypatch.setattr(match, "sheet", lambda clip: (b"x", [(0, 1)]))
-    for answer, good in ((None, False), ({"right_animal": True, "shows_it": True, "mistake": "five legs"}, False),
-                         ({"right_animal": True, "shows_it": True, "mistake": ""}, True)):
-        monkeypatch.setattr(match, "_ask", lambda *a, answer=answer: answer)
-        assert motion.looks_real(tmp_path / "c.mp4", "goat", "a goat climbs") is good
-
-
-def test_daily_story_shows_only_checked_moving_scenes(monkeypatch, tmp_path):
-    monkeypatch.setattr(scenes, "_drew", [])
-    monkeypatch.setattr(scenes, "WORK", tmp_path)
-    monkeypatch.setattr(scenes, "install", lambda: True)
-    monkeypatch.setattr(scenes, "ready", lambda *a: True)
-    monkeypatch.setattr(scenes, "draw", lambda text, out, seed: out)
-    monkeypatch.setattr(motion, "film", lambda picture, what, out, *a: out)
-    for real, texts in ((True, ["one", "two"]), (False, ["one"])):
-        monkeypatch.setattr(motion, "looks_real", lambda *a, real=real: real)
-        s = {"slug": "s", "footage_seed": ["goat"], "lines": [{"text": "one", "moment": {"score": 9}}, {"text": "two", "scene": "A goat climbs"}]}
-        scenes.fill(s)
-        assert [x["text"] for x in s["lines"]] == texts and bool(s.get("synthetic")) is real
-    assert scenes.per_story() == 0                     # one story a run

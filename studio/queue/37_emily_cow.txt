@@ -10,10 +10,10 @@ hashtags: #cow, #farmanimals, #truestory
 question: Would you have hidden her? 🐄
 source: https://en.wikipedia.org/wiki/Emily_(cow)
 
-This cow weighs 1,600 pounds. And she just jumped over a five-foot gate. [cow running]
+This cow weighs 1,600 pounds. And she just jumped over a five-foot gate. [cow running] [scene: A brown and white cow jumps over a metal farm gate, all four legs in the air, side view, grey daylight]
 She had only minutes left. So she ran. [cow]
 Everyone looks for her. Nobody can catch her. [cow walking]
-Then people see her in the snow, running with a herd of deer. [deer snow]
+Then people see her in the snow, running with a herd of deer. [deer snow] [scene: A brown and white cow stands in a snowy forest clearing between several wild deer, winter morning, wide shot]
 She has new friends now. And people help her, and leave her food. [cow face]
 For 40 days, she is free. [cow walking]
 Then one family buys her, and on Christmas Eve they give her a home for life. [cow]
