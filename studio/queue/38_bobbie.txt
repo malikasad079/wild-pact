@@ -10,7 +10,7 @@ hashtags: #dog, #loyaldog, #truestory
 question: Would your dog find the way back? 🐕
 source: https://en.wikipedia.org/wiki/Bobbie_the_Wonder_Dog
 
-This dog is lost, and his family has to drive home without him. [collie dog]
+This dog is lost, and his family has to drive home without him. [collie dog] [scene: A brown and white Scotch collie walks alone along a snowy mountain road, huge mountains behind, seen from the side, wide shot]
 They searched for days. Now home is about 2,500 miles away. [dog walking]
 He starts walking. [dog running]
 He crosses rivers. He crosses mountains, in the middle of winter. [dog snow] [scene: A brown and white Scotch collie walks alone along a snowy mountain road, huge mountains behind, seen from the side, wide shot]

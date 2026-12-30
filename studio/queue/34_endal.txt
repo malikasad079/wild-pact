@@ -10,7 +10,7 @@ hashtags: #labrador, #herodog, #truestory
 question: What is the cleverest thing your dog has done? 🐕
 source: https://en.wikipedia.org/wiki/Endal
 
-A car knocks a man out of his wheelchair. And his dog takes over. [labrador]
+A car knocks a man out of his wheelchair. And his dog takes over. [labrador] [scene: A yellow Labrador carries a folded grey blanket in its mouth across a car park, front view]
 He pulls him onto his side, so that he is safe. [labrador]
 Then he fetches a blanket. [labrador running] [scene: A yellow Labrador carries a folded grey blanket in its mouth across a car park, front view]
 Then the phone. It is under the car, so he crawls and gets it. [labrador]

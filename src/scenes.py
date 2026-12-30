@@ -232,8 +232,8 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
 
 
 def per_story() -> int:
-    """How many scenes of our own a daily story may have: 0 when switched off or when nobody can draw them quickly."""
-    return int(SET.get("perStory", 0)) if cloud() else 0
+    """How many scenes of our own a story written from clips may have: 0 when switched off or when nobody can draw them quickly."""
+    return min(2, int(SET.get("perStory", 0))) if cloud() else 0
 
 
 def looks_right(picture: Path, animal: str, what: str) -> bool:

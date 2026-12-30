@@ -113,7 +113,7 @@
     "steps": 4,
     "maxPictures": 5,
     "maxMoving": 2,
-    "perStory": 2,
+    "perStory": 3,
     "_perStoryNote": "Daily story Shorts: at most this many scenes of our own, drawn free at Cloudflare in seconds and checked by the free AI viewer; a real photo or clip comes first (0 = off). weeklyMinutes limits only the slow drawing on GitHub's own computers (Studio, motion: on).",
     "weeklyMinutes": 180
   },
