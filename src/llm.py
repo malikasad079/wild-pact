@@ -1,4 +1,4 @@
-"""Free LLM chain: Groq -> Cloudflare Workers AI -> Groq (small model) -> OpenRouter free -> Pollinations (keyed, then anonymous). No paid API."""
+"""Free LLM chain: Groq -> Cloudflare Workers AI -> Google Gemini -> Groq (small model) -> OpenRouter free -> Pollinations (keyed, then anonymous). No paid API."""
 from __future__ import annotations
 
 import json
@@ -7,6 +7,12 @@ import re
 import time
 import urllib.error
 import urllib.request
+
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+# Free of charge. Tested with our key on 30 Dec 2026: Flash-Lite answered every time in 3 to 5 seconds, while 3.8 Flash,
+# 3.6 Flash and 4 Hydrogen were overloaded, silent or at their free limit after a few questions.
+GEMINI = "gemini-3.5-flash-lite"
 
 
 class LLMError(RuntimeError):
@@ -34,6 +40,9 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
     if "gpt-oss" in model:
         payload["reasoning_effort"] = "low"
         payload["max_tokens"] = max_tokens + 1500
+    if model == GEMINI:                             # it always thinks a little, and that counts as output
+        payload.pop("temperature")                  # Google: leave it at its default for these models
+        payload.update(reasoning_effort="low", max_tokens=max_tokens + 3000)
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
                "User-Agent": "animal-channel-auto/1.0", **(extra or {})}
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
@@ -41,7 +50,9 @@ def _post(url: str, key: str, model: str, system: str, user: str, max_tokens: in
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
-        raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}: {exc.read()[:600]!r}") from exc
+        detail = exc.read()
+        spent = " (limit per day)" if exc.code == 429 and b"PerDay" in detail else ""      # Google names it at the end
+        raise LLMError(f"{url.split('/')[2]} HTTP {exc.code}{spent}: {detail[:600]!r}") from exc
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         raise LLMError(f"{url.split('/')[2]}: {exc}") from exc
     try:
@@ -65,6 +76,9 @@ def _providers():
         yield "cloudflare:gpt-oss-120b", lambda s, u, n: _post(
             f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok,
             "@cf/openai/gpt-oss-120b", s, u, n)
+    gem = os.getenv("GEMINI_API_KEY", "").strip()
+    if gem:                                         # backup: only asked when the two above have nothing left or fail
+        yield f"gemini:{GEMINI}", lambda s, u, n: _post(GEMINI_URL, gem, GEMINI, s, u, n, json_mode=True)
     if groq:                                        # smaller and weaker: scripts and checks only as a later choice
         yield "groq:openai/gpt-oss-20b", lambda s, u, n: _post(
             "https://api.groq.com/openai/v1/chat/completions", groq, "openai/gpt-oss-20b", s, u, n, json_mode=True)
