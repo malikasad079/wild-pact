@@ -746,5 +746,50 @@
     ],
     "script": "ba2c856e878a",
     "video_id": "Tsae0Ll7fQw"
+  },
+  {
+    "type": "short",
+    "topic": "jambo",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "The Silverback Stood Guard Over an Unconscious Boy 🦍",
+    "created": "2026-12-30T22:47:57.200645+00:00",
+    "look": {
+      "layout": "arch",
+      "palette": "reef",
+      "font": "league-spartan",
+      "captions": "clean",
+      "opening": "hollow",
+      "change": "slant",
+      "grade": "natural",
+      "pattern": "stripes",
+      "sound": "tick",
+      "lead": "pluck",
+      "pace": 1.0,
+      "group": "story",
+      "title": "on"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "A boy lies unconscious in a gorilla enclosure.",
+    "clips": [
+      "commons-161159629",
+      "commons-532245",
+      "commons-532161",
+      "pixabay-49785",
+      "commons-170062983",
+      "commons-161159603",
+      "commons-48743290",
+      "commons-161159604",
+      "commons-532162",
+      "commons-161159603",
+      "commons-532163"
+    ],
+    "script": "a391277b33ea",
+    "video_id": "V4TvVTlVrTg"
   }
 ]
