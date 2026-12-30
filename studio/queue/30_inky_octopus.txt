@@ -1,0 +1,21 @@
+story: inky-octopus
+title: This Octopus Escaped at Night and Was Never Found 🐙
+teaser: The octopus who escaped
+hook: HE'S GONE.
+animal: octopus
+kind: true
+mood: tense
+tags: inky the octopus, octopus escape, smart octopus, octopus intelligence, aquarium escape, new zealand, true animal story
+hashtags: #octopus, #ocean, #truestory
+question: Team Inky, or team Blotchy? 🐙
+source: content/stories.json: inky-octopus
+
+In the morning, one octopus is missing. The tank is not broken. [octopus]
+But at the top, there was a small gap. And he has no bones. [octopus underwater]
+People think he climbed out, and slid across the floor in the dark. [octopus swimming]
+Then he found a drain pipe, only 15 centimetres wide. [octopus]
+50 metres long. And at the other end, the sea. [octopus swimming]
+His tank mate Blotchy could have gone too. He stayed. [octopus underwater]
+His name was Inky. The National Aquarium of New Zealand, 2016. [octopus]
+He was never found. Now he is in children's books. [octopus swimming]
+So if a tank is empty one morning, check the drain. [octopus]

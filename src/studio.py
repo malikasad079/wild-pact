@@ -50,7 +50,7 @@ from src.footage import film_moment
 from src.script import made_before
 
 HEADERS = {"title", "hook", "animal", "mood", "voice", "kind", "tags", "hashtags", "question", "description", "story",
-           "type", "thumbnail", "footage", "teaser"}
+           "type", "thumbnail", "footage", "teaser", "source"}
 FOOTAGE_TAG = re.compile(r"\s*[\[{]\s*(?:footage\s*:\s*)?([^\]}]+?)\s*[\]}]\s*$", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 ANIMALS = sorted({

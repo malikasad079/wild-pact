@@ -1,0 +1,21 @@
+story: emily-cow
+title: This Cow Jumped a Gate and Hid With the Deer for 40 Days 🐄
+teaser: The cow who ran with the deer
+hook: SHE JUMPED IT
+animal: cow
+kind: true
+mood: playful
+tags: emily the cow, cow escape, famous cow, cow and deer, runaway cow, smart cow, true animal story
+hashtags: #cow, #farmanimals, #truestory
+question: Would you have hidden her? 🐄
+source: https://en.wikipedia.org/wiki/Emily_(cow)
+
+This cow weighs 1,600 pounds. And she just jumped over a five-foot gate. [cow running]
+She had only minutes left. So she ran. [cow]
+Everyone looks for her. Nobody can catch her. [cow walking]
+Then people see her in the snow, running with a herd of deer. [deer snow]
+She has new friends now. And people help her, and leave her food. [cow face]
+For 40 days, she is free. [cow walking]
+Then one family buys her, and on Christmas Eve they give her a home for life. [cow]
+Her name was Emily. Massachusetts, 1995. [cow face]
+Today there is a bronze statue of her. All because she jumped. [cow running]

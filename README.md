@@ -169,6 +169,7 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   trait: length, title, theme, thumbnail. Clear differences that our videos lack are listed as our weaknesses in `reports/videos.md` and
   go into every new script and title (`rivals.brief`); animals that pull more are chosen more often (`rivals.favour`). Hand-written
   scripts stay as they are. Other channels' spoken words cannot be read, and nothing of theirs is copied.
+* **Scripts are written in batches** (`studio/queue/`, `source:` = where the facts were checked). The free AI writes a Short only when the queue is empty.
 * **Where people leave** (`review.leaks`, every night): YouTube's retention curve of each Short. On 30 Dec 2026, of 100 people still
   watching at second 4, 48 were gone at second 12, which is where our scripts put date, place and names. While that stays above 33,
   every new script is told to keep the action going in lines 2 to 4 (`review.early_rule`). The queued scripts were changed the same way.
