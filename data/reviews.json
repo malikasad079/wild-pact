@@ -1,20 +1,35 @@
 {
-  "updated": "2026-12-29T22:00:45.488336+00:00",
+  "updated": "2026-12-30T22:00:41.548634+00:00",
   "progress": {
     "subscribers": 21,
-    "views": 18546,
+    "views": 18886,
     "watch_hours": 0.1,
-    "shorts_views": 7240
+    "shorts_views": 7815
   },
   "faults": {},
   "lean": {
-    "true": 1.26,
-    "funny": 0.81,
+    "true": 1.25,
+    "funny": 0.8,
     "journey": 0.87,
     "ally": 1.2,
     "clever": 0.89
   },
   "videos": [
+    {
+      "id": "Tsae0Ll7fQw",
+      "title": "Two Elephants Recognized Each Other After 22 Years Apart 🐘",
+      "published": "2026-12-30T21:00:31Z",
+      "type": "short",
+      "kind": "true",
+      "hook": "22 years apart. They knew each other in seconds.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 0,
+      "likes": 0,
+      "seconds": 35
+    },
     {
       "id": "RXhu0HblVgo",
       "title": "Lions Had the Calf. Then the Whole Herd Came Back. 🐃 | Kruger Battle",
@@ -26,8 +41,9 @@
         "ok": true,
         "problems": []
       },
-      "views": 12,
-      "likes": 0
+      "views": 127,
+      "likes": 1,
+      "seconds": 33
     },
     {
       "id": "r_O2JSvjN0c",
@@ -38,7 +54,8 @@
       "hook": null,
       "check": null,
       "views": 3,
-      "likes": 0
+      "likes": 0,
+      "seconds": 510
     },
     {
       "id": "MfVqEq7msCQ",
@@ -51,8 +68,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 1107,
-      "likes": 30
+      "views": 1181,
+      "likes": 31,
+      "seconds": 32,
+      "stayed": 57.2,
+      "avg_viewed_pct": 88.5,
+      "subs": 0,
+      "left_early": 38
     },
     {
       "id": "VcidgrqIf0Q",
@@ -66,7 +88,8 @@
         "problems": []
       },
       "views": 71,
-      "likes": 0
+      "likes": 0,
+      "seconds": 24
     },
     {
       "id": "LbUFfbfmoro",
@@ -79,11 +102,15 @@
         "ok": true,
         "problems": []
       },
-      "views": 308,
+      "views": 316,
       "likes": 16,
-      "stayed": 41.9,
-      "avg_viewed_pct": 80.4,
-      "subs": 0
+      "seconds": 39,
+      "stayed": 43.2,
+      "avg_viewed_pct": 68.8,
+      "subs": 0,
+      "score": 1.21,
+      "verdict": "strong",
+      "left_early": 51
     },
     {
       "id": "wB-cP59khY0",
@@ -93,8 +120,9 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 16,
-      "likes": 0
+      "views": 24,
+      "likes": 0,
+      "seconds": 530
     },
     {
       "id": "CVdPTynkrc0",
@@ -107,13 +135,15 @@
         "ok": true,
         "problems": []
       },
-      "views": 331,
+      "views": 333,
       "likes": 5,
-      "stayed": 23.4,
-      "avg_viewed_pct": 98.0,
+      "seconds": 27,
+      "stayed": 23.3,
+      "avg_viewed_pct": 90.9,
       "subs": 0,
-      "score": 0.94,
-      "verdict": "usual"
+      "score": 0.9,
+      "verdict": "usual",
+      "left_early": 47
     },
     {
       "id": "XjzNEO5O9xA",
@@ -121,15 +151,17 @@
       "published": "2026-12-25T22:00:01Z",
       "type": "short",
       "kind": "true",
-      "hook": null,
+      "hook": "One young monkey jumped into a hot spring, and started a trend that never ended.",
       "check": null,
       "views": 752,
       "likes": 28,
+      "seconds": 38,
       "stayed": 53.2,
       "avg_viewed_pct": 63.9,
       "subs": 1,
-      "score": 1.4,
-      "verdict": "strong"
+      "score": 1.39,
+      "verdict": "strong",
+      "left_early": 45
     },
     {
       "id": "pzHUSs9QH0Y",
@@ -141,11 +173,13 @@
       "check": null,
       "views": 787,
       "likes": 17,
-      "stayed": 19.9,
+      "seconds": 19,
+      "stayed": 20.1,
       "avg_viewed_pct": 72.5,
       "subs": 1,
       "score": 0.75,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 60
     },
     {
       "id": "OlyJsefP6Qo",
@@ -153,15 +187,17 @@
       "published": "2026-12-24T21:00:01Z",
       "type": "short",
       "kind": "true",
-      "hook": null,
+      "hook": "A three-year-old falls 18 feet into a gorilla enclosure.",
       "check": null,
-      "views": 3839,
+      "views": 3850,
       "likes": 110,
-      "stayed": 50.6,
-      "avg_viewed_pct": 85.6,
-      "subs": 3,
-      "score": 1.45,
-      "verdict": "strong"
+      "seconds": 35,
+      "stayed": 50.5,
+      "avg_viewed_pct": 92.1,
+      "subs": 4,
+      "score": 1.47,
+      "verdict": "strong",
+      "left_early": 27
     },
     {
       "id": "M3GL1vdKZhM",
@@ -173,11 +209,13 @@
       "check": null,
       "views": 501,
       "likes": 37,
-      "stayed": 15.8,
-      "avg_viewed_pct": 43.2,
+      "seconds": 23,
+      "stayed": 15.4,
+      "avg_viewed_pct": 43.0,
       "subs": 6,
-      "score": 0.53,
-      "verdict": "weak"
+      "score": 0.52,
+      "verdict": "weak",
+      "left_early": 72
     },
     {
       "id": "sjlPeeemprg",
@@ -185,15 +223,17 @@
       "published": "2026-12-22T21:00:28Z",
       "type": "short",
       "kind": "true",
-      "hook": null,
+      "hook": "POV: your best friend never came home.",
       "check": null,
       "views": 401,
       "likes": 10,
+      "seconds": 33,
       "stayed": 46.5,
       "avg_viewed_pct": 53.3,
       "subs": 1,
       "score": 1.21,
-      "verdict": "strong"
+      "verdict": "strong",
+      "left_early": 52
     },
     {
       "id": "Y1ADrHNfJMk",
@@ -201,15 +241,17 @@
       "published": "2026-12-22T16:00:23Z",
       "type": "short",
       "kind": "funny",
-      "hook": null,
+      "hook": "This goat has never once taken the easy path.",
       "check": null,
       "views": 984,
       "likes": 1,
+      "seconds": 22,
       "stayed": 22.4,
       "avg_viewed_pct": 106.0,
       "subs": 1,
       "score": 0.94,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 47
     },
     {
       "id": "d8FMe1-V5to",
@@ -221,11 +263,13 @@
       "check": null,
       "views": 204,
       "likes": 3,
+      "seconds": 31,
       "stayed": 22.1,
       "avg_viewed_pct": 40.3,
       "subs": 2,
-      "score": 0.65,
-      "verdict": "weak"
+      "score": 0.64,
+      "verdict": "weak",
+      "left_early": 65
     },
     {
       "id": "yXkGldWwNjQ",
@@ -237,11 +281,13 @@
       "check": null,
       "views": 344,
       "likes": 5,
+      "seconds": 33,
       "stayed": 27.6,
       "avg_viewed_pct": 221.0,
       "subs": 0,
       "score": 1.05,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 21
     },
     {
       "id": "zAUUfoh5X0Q",
@@ -251,13 +297,15 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 1151,
+      "views": 1153,
       "likes": 5,
+      "seconds": 23,
       "stayed": 34.1,
       "avg_viewed_pct": 64.4,
       "subs": 1,
-      "score": 1.01,
-      "verdict": "usual"
+      "score": 1.0,
+      "verdict": "usual",
+      "left_early": 56
     },
     {
       "id": "kzU7Pntt3lg",
@@ -269,11 +317,13 @@
       "check": null,
       "views": 422,
       "likes": 9,
+      "seconds": 30,
       "stayed": 34.4,
       "avg_viewed_pct": 60.7,
       "subs": 0,
-      "score": 1.0,
-      "verdict": "usual"
+      "score": 0.99,
+      "verdict": "usual",
+      "left_early": 53
     },
     {
       "id": "fAExXLdojdQ",
@@ -284,7 +334,8 @@
       "hook": null,
       "check": null,
       "views": 58,
-      "likes": 1
+      "likes": 1,
+      "seconds": 26
     },
     {
       "id": "y5fLq5oyrpA",
@@ -296,11 +347,13 @@
       "check": null,
       "views": 162,
       "likes": 3,
+      "seconds": 30,
       "stayed": 33.3,
       "avg_viewed_pct": 50.1,
       "subs": 0,
       "score": 0.92,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 60
     },
     {
       "id": "KwFQmn_Zrvw",
@@ -312,11 +365,13 @@
       "check": null,
       "views": 1144,
       "likes": 4,
+      "seconds": 25,
       "stayed": 31.1,
       "avg_viewed_pct": 59.2,
       "subs": 0,
       "score": 0.92,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 56
     },
     {
       "id": "kUbl_X2zt9I",
@@ -328,11 +383,13 @@
       "check": null,
       "views": 888,
       "likes": 13,
+      "seconds": 40,
       "stayed": 45.5,
       "avg_viewed_pct": 67.9,
       "subs": 3,
-      "score": 1.26,
-      "verdict": "strong"
+      "score": 1.25,
+      "verdict": "strong",
+      "left_early": 47
     },
     {
       "id": "zMg37Blc9is",
@@ -344,11 +401,13 @@
       "check": null,
       "views": 286,
       "likes": 2,
+      "seconds": 42,
       "stayed": 33.9,
       "avg_viewed_pct": 90.0,
       "subs": 0,
       "score": 1.12,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 38
     },
     {
       "id": "d32cf2eS_yk",
@@ -360,11 +419,13 @@
       "check": null,
       "views": 1198,
       "likes": 12,
+      "seconds": 41,
       "stayed": 35.3,
       "avg_viewed_pct": 43.0,
       "subs": 4,
       "score": 0.93,
-      "verdict": "usual"
+      "verdict": "usual",
+      "left_early": 57
     },
     {
       "id": "xGCaS80Rt8I",
@@ -375,7 +436,8 @@
       "hook": null,
       "check": null,
       "views": 28,
-      "likes": 1
+      "likes": 1,
+      "seconds": 47
     },
     {
       "id": "2hzRU6TqpnY",
@@ -387,11 +449,13 @@
       "check": null,
       "views": 1335,
       "likes": 26,
+      "seconds": 32,
       "stayed": 50.4,
       "avg_viewed_pct": 56.1,
       "subs": 0,
       "score": 1.3,
-      "verdict": "strong"
+      "verdict": "strong",
+      "left_early": 49
     },
     {
       "id": "T1Qxx02oI0E",
@@ -401,13 +465,15 @@
       "kind": "clever",
       "hook": null,
       "check": null,
-      "views": 443,
+      "views": 444,
       "likes": 5,
+      "seconds": 50,
       "stayed": 22.3,
       "avg_viewed_pct": 36.0,
       "subs": 0,
       "score": 0.63,
-      "verdict": "weak"
+      "verdict": "weak",
+      "left_early": 58
     },
     {
       "id": "e1rpOg7YUzY",
@@ -419,11 +485,13 @@
       "check": null,
       "views": 1895,
       "likes": 34,
-      "stayed": 48.4,
+      "seconds": 32,
+      "stayed": 48.3,
       "avg_viewed_pct": 68.6,
       "subs": 0,
       "score": 1.32,
-      "verdict": "strong"
+      "verdict": "strong",
+      "left_early": 43
     }
   ]
 }

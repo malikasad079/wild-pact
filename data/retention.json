@@ -1,6 +1,6 @@
 {
   "e1rpOg7YUzY": {
-    "stayed": 48.4,
+    "stayed": 48.3,
     "avg_viewed_pct": 68.6,
     "subs": 0
   },
@@ -75,17 +75,17 @@
     "subs": 4
   },
   "M3GL1vdKZhM": {
-    "stayed": 15.8,
-    "avg_viewed_pct": 43.2,
+    "stayed": 15.4,
+    "avg_viewed_pct": 43.0,
     "subs": 6
   },
   "OlyJsefP6Qo": {
-    "stayed": 50.6,
-    "avg_viewed_pct": 85.6,
-    "subs": 3
+    "stayed": 50.5,
+    "avg_viewed_pct": 92.1,
+    "subs": 4
   },
   "pzHUSs9QH0Y": {
-    "stayed": 19.9,
+    "stayed": 20.1,
     "avg_viewed_pct": 72.5,
     "subs": 1
   },
@@ -95,13 +95,18 @@
     "subs": 1
   },
   "CVdPTynkrc0": {
-    "stayed": 23.4,
-    "avg_viewed_pct": 98.0,
+    "stayed": 23.3,
+    "avg_viewed_pct": 90.9,
     "subs": 0
   },
   "LbUFfbfmoro": {
-    "stayed": 41.9,
-    "avg_viewed_pct": 80.4,
+    "stayed": 43.2,
+    "avg_viewed_pct": 68.8,
+    "subs": 0
+  },
+  "MfVqEq7msCQ": {
+    "stayed": 57.2,
+    "avg_viewed_pct": 88.5,
     "subs": 0
   }
 }
