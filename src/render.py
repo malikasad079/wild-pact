@@ -111,10 +111,11 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 shot_len: float, workdir: Path, gap: float = 0.10,
                 chosen: list[list[dict]] | None = None,
                 moments: list[dict | None] | None = None, grade: str = GRADE,
-                pictures: list[str | None] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+                pictures: list[str | None] | None = None, at: list[float] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
     `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py).
-    `pictures`: a photograph of the real animal (src/real.py) or an AI picture (src/scenes.py), with a slow camera move."""
+    `pictures`: a photograph of the real animal (src/real.py) or an AI picture (src/scenes.py), with a slow camera move.
+    `at`: where the animal is in a photograph, from left (0) to right (1)."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
@@ -141,7 +142,7 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 play(Path(pictures[idx]), span, w, h, out, frames(span))
             elif Path(pictures[idx]).name.startswith("real_"):
                 from src.real import show
-                show(Path(pictures[idx]), w, h, out, move, frames(span))
+                show(Path(pictures[idx]), w, h, out, move, frames(span), at[idx] if at else 0.5)
             else:
                 animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
             _silence(span, a)
@@ -764,7 +765,8 @@ def render_short(script: dict) -> dict:
                                            script.get("shot_len", 1.8) * look["pace"], work, gap=0.06,
                                            grade=looks.GRADES[look["grade"]],
                                            moments=[x.get("moment") for x in script["lines"]],
-                                           pictures=[x.get("picture") for x in script["lines"]])
+                                           pictures=[x.get("picture") for x in script["lines"]],
+                                           at=[x.get("at", 0.5) for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),

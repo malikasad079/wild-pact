@@ -67,7 +67,7 @@ def fetch(script: dict) -> int:
             work.mkdir(parents=True, exist_ok=True)
             got[name] = (p, out) if _load(p, out) else None
         if got[name]:
-            x["picture"], x["real"] = str(got[name][1]), True
+            x["picture"], x["real"], x["at"] = str(got[name][1]), True, got[name][0].get("at", 0.5)
             x.pop("scene", None)
     script["photos"] = [{k: p[k] for k in ("id", "shows", "credit", "license", "page", "other_animal") if k in p} for p, _ in filter(None, got.values())]
     return sum(1 for x in script["lines"] if x.get("real"))
@@ -81,19 +81,21 @@ def about(photos: list[dict]) -> str:
     return "The photographs show the real animal." if not others else "Most photographs show the real animal, some show others in the same situation."
 
 
-def show(img: Path, w: int, h: int, out: Path, move: int, frames: int) -> None:
-    """The whole photograph, slowly closer (or back), in front of its own blurred, darker enlargement."""
+def show(img: Path, w: int, h: int, out: Path, move: int, frames: int, at: float = 0.5) -> None:
+    """The photograph as wide as the screen, slowly closer (or back), in front of its own blurred, darker enlargement.
+    `at`: where the animal is, 0 = left, 1 = right."""
     from PIL import Image, ImageEnhance, ImageFilter, ImageOps
     with Image.open(img) as im:
         pic = im.convert("RGB")
     back = ImageOps.fit(pic, (w // 4, h // 4)).filter(ImageFilter.GaussianBlur(12)).resize((w, h), Image.BICUBIC)
     back = ImageEnhance.Brightness(back).enhance(0.45)
-    # a wide photograph would be a thin strip on a phone: it may fill the width and lose up to a fifth on each side
+    # a wide photograph would be a thin strip on a phone: it may lose up to 38% of its width, never the animal
     iw, ih = pic.size
     if iw / ih > 1.25 * w / h:
         keep = max(0.62, 1.0 * w / h * ih / iw)
-        pic = pic.crop((round(iw * (1 - keep) / 2), 0, round(iw * (1 + keep) / 2), ih))
-    scale = min(w * 0.94 / pic.width, h * 0.8 / pic.height)
+        left = min(max(0.0, at - keep / 2), 1 - keep)
+        pic = pic.crop((round(iw * left), 0, round(iw * (left + keep)), ih))
+    scale = min(w / pic.width, h / pic.height)
     big = pic.resize((round(pic.width * scale), round(pic.height * scale)), Image.LANCZOS)
     p = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "30",
                           "-i", "-", "-vf", "setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
