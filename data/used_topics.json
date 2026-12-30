@@ -184,7 +184,8 @@
     "voice": "en-US-AndrewNeural",
     "title": "POV: You're the Most Loyal Dog in History 🥺",
     "created": "2026-12-21T23:35:43.530247+00:00",
-    "video_id": "sjlPeeemprg"
+    "video_id": "sjlPeeemprg",
+    "hook": "POV: your best friend never came home."
   },
   {
     "type": "short",
@@ -195,7 +196,8 @@
     "voice": "en-GB-RyanNeural",
     "title": "This Goat Treats Every Rock Like a Boss Fight 😂",
     "created": "2026-12-21T23:45:11.310779+00:00",
-    "video_id": "Y1ADrHNfJMk"
+    "video_id": "Y1ADrHNfJMk",
+    "hook": "This goat has never once taken the easy path."
   },
   {
     "type": "long",
@@ -227,7 +229,8 @@
     "voice": "en-US-AndrewNeural",
     "title": "The Real Hero Dog Everyone Forgot 🐺❄️",
     "created": "2026-12-22T22:01:00+00:00",
-    "video_id": "er-eXXkpl0M"
+    "video_id": "er-eXXkpl0M",
+    "hook": "Balto got the statue."
   },
   {
     "type": "short",
@@ -249,7 +252,8 @@
     "voice": "en-US-ChristopherNeural",
     "title": "A Boy Fell Into the Gorilla Enclosure. She Walked Over. 🦍",
     "created": "2026-12-23T22:28:57.388432+00:00",
-    "video_id": "soq3jDoIgjI"
+    "video_id": "soq3jDoIgjI",
+    "hook": "A three-year-old falls 18 feet into a gorilla enclosure."
   },
   {
     "type": "short",
@@ -260,7 +264,8 @@
     "voice": "en-US-ChristopherNeural",
     "title": "A Boy Fell Into the Gorilla Enclosure. She Walked Over. 🦍",
     "created": "2026-12-24T08:01:51.870188+00:00",
-    "video_id": "3pCUYKm4bi0"
+    "video_id": "3pCUYKm4bi0",
+    "hook": "A three-year-old falls 18 feet into a gorilla enclosure."
   },
   {
     "type": "short",
@@ -284,7 +289,8 @@
       "lead": "pluck",
       "pace": 0.86
     },
-    "video_id": "OlyJsefP6Qo"
+    "video_id": "OlyJsefP6Qo",
+    "hook": "A three-year-old falls 18 feet into a gorilla enclosure."
   },
   {
     "type": "short",
@@ -310,7 +316,8 @@
       "group": "story",
       "title": "off"
     },
-    "video_id": "wG-lW7DJu4w"
+    "video_id": "wG-lW7DJu4w",
+    "hook": "One young monkey jumped into a hot spring, and started a trend that never ended."
   },
   {
     "type": "short",
@@ -362,7 +369,8 @@
       "group": "story",
       "title": "on"
     },
-    "video_id": "XjzNEO5O9xA"
+    "video_id": "XjzNEO5O9xA",
+    "hook": "One young monkey jumped into a hot spring, and started a trend that never ended."
   },
   {
     "type": "short",

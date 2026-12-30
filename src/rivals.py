@@ -2,12 +2,14 @@
 
 1. The newest 50 uploads of ~30 animal channels with many millions of views (config "topChannels", plus the channels behind
    the public hits in data/viral_hits.json) are read through the API: ~70 of the 10,000 free units.
-2. A video counts as BIG when it got 2.5 times what its own channel usually gets, so a huge channel's fame does not count,
+2. A video counts as BIG when it got twice what its own channel usually gets, so a huge channel's fame does not count,
    only what this one video did differently. Big and usual videos of the same channel are compared trait by trait
    (length, wording of the title, who is in it, what the thumbnail shows); only clear differences are kept.
 3. The same traits are counted in our own videos. Where the big videos do something and we do not (or the other way round),
    that is a weakness.
-4. One free LLM request turns the weaknesses into instructions for the next scripts; without it the measured ones are used.
+   What was read is remembered, so the comparison rests on more videos every night. No clear difference = nothing is claimed.
+4. One free LLM request turns the measured differences into instructions for the next scripts. It is not asked when nothing
+   was measured: on 30 Dec 2026 it then made up weaknesses and told us to open with "You won't believe".
    -> data/rivals.json: every script and title prompt reads it (brief), and the choice of the animal leans to it (favour).
 
 The spoken words of other channels cannot be read through the API, so nothing here claims to know their openings. Their
@@ -28,7 +30,7 @@ from pathlib import Path
 from src.common import CONFIG, DATA, ffmpeg, load_json, save_json
 
 STUDY = DATA / "rivals.json"
-BIG, USUAL = 2.5, 1.2                 # times the channel's own median
+BIG, USUAL = 2.0, 1.0                 # times the channel's own median
 RIPE, OLD = timedelta(days=4), timedelta(days=540)
 SHORT = 180                           # seconds
 MIN_CHANNEL, MIN_VIDEOS = 8, 25       # ripe videos per channel; big videos before a trait is judged
@@ -73,11 +75,15 @@ TRAITS = {
     "pic_text": ("both", lambda v: v["pic"]["text"], "have big words in the thumbnail", "put 2 to 4 big words on the first picture", "keep words off the first picture"),
     "pic_action": ("both", lambda v: v["pic"]["action"], "show an animal in fast action in the thumbnail", "open on the fastest, most dramatic movement", "open on a calm, clear moment"),
 }
+CLICKBAIT = re.compile(r"won.t believe|shock(?:ing|ed)|mind.?blow|insane|crazy|goes wrong", re.I)
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF]")
 ANIMALISH = re.compile(r"\banimals?\b|\bwildlife\b|\bpets?\b|\bspecies\b|\bcreatures?\b", re.I)
 
 
 # ---------------------------------------------------------------- reading YouTube
+MEMORY = ("id", "channel", "title", "seconds", "type", "views", "seen")
+
+
 def _seconds(iso: str) -> int:
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
     d, h, mi, s = (int(x or 0) for x in m.groups()) if m else (0, 0, 0, 0)
@@ -282,6 +288,8 @@ def advise(found: list[dict], hits: list[dict], rows: list[dict]) -> dict:
     from src.weekly import script_tips
     plain = {"weaknesses": [_sentence(f) for f in found if f["weak"]][:5],
              **{k: [f["do"] for f in found if f["type"] == k][:5] for k in ("short", "long")}}
+    if not found:
+        return plain
     judged = sorted((r for r in rows if r.get("verdict")), key=lambda r: -r.get("score", 0))
 
     def show(rs):
@@ -289,22 +297,21 @@ def advise(found: list[dict], hits: list[dict], rows: list[dict]) -> dict:
     prompt = f"""You reverse engineer top animal channels for {CONFIG['name']}, a small channel with narrated true animal stories over
 real stock footage. Learn how their biggest videos work. Never copy a title, a story or a scene.
 
-Measured on their newest videos (biggest = {BIG} times what the same channel usually gets):
+Measured on their newest videos (biggest = {BIG:.0f} times what the same channel usually gets):
 {chr(10).join(f"{i}. {_sentence(f)}{' <- OUR WEAKNESS' if f['weak'] else ''}" for i, f in enumerate(found, 1)) or '(no clear difference tonight)'}
 Their biggest videos against their own usual one: {'; '.join(f"{h['title']} ({h['type']}, {h['times']:.0f}x)" for h in hits[:16])}
 Our Shorts that people stayed for: {show(judged[:4])}
 Our Shorts that people swiped away: {show(judged[-4:])}
 
 Return JSON:
-{{"weaknesses": ["3-5 sentences: what their biggest videos do, what we do instead. Use only the numbers above, or what the titles above show"],
- "short": ["3-5 instructions of at most 25 words each for the script writer of our next Shorts: idea, first line, turn, title"],
+{{"short": ["3-5 instructions of at most 25 words each for the script writer of our next Shorts: idea, first line, turn, title"],
  "long": ["2-3 instructions of at most 25 words each for our next long video"]}}
 Every instruction must follow from the lists above and be something a script or title can do. No publish times, tags, "subscribe" lines,
 rescue or suffering bait, slang, or claims that you know how their videos open: you only see titles, length and thumbnails."""
 
     def check(d: dict) -> list[str]:
-        ok = all(isinstance(d.get(k), list) and d[k] for k in ("weaknesses", "short", "long"))
-        return [] if ok and script_tips(d["short"]) else ["give weaknesses, short and long as lists of sentences that follow the rules"]
+        ok = all(isinstance(d.get(k), list) and d[k] for k in ("short", "long"))
+        return [] if ok and script_tips(d["short"]) else ["give short and long as lists of sentences that follow the rules"]
     try:
         got, _ = generate_json("You are a precise YouTube analyst. Use only the data given. Reply with JSON only.", prompt, 1500, validate=check)
     except Exception as exc:  # noqa: BLE001
@@ -312,9 +319,9 @@ rescue or suffering bait, slang, or claims that you know how their videos open: 
         return plain
 
     def fit(texts) -> list[str]:
-        return [" ".join(t.split()[:32]) for t in script_tips(texts) if not text_problems(t)]
+        return [" ".join(t.split()[:32]) for t in script_tips(texts) if not text_problems(t) and not CLICKBAIT.search(t)]
     measured = {k: [f["do"] for f in found if f["type"] == k and f["weak"]][:2] for k in ("short", "long")}
-    return {"weaknesses": [str(w)[:260] for w in got["weaknesses"]][:5],
+    return {"weaknesses": plain["weaknesses"],               # measured ones only, never an opinion
             **{k: list(dict.fromkeys(measured[k] + (fit(got[k]) or plain[k])))[:5] for k in ("short", "long")}}
 
 
@@ -336,6 +343,13 @@ def study(yt, rows: list[dict], now: datetime | None = None) -> dict:
             continue
         c["videos"] = len(got)
         videos += got
+    now_read = {v["id"] for v in videos}
+    first = now.date().isoformat()
+    for v in videos:
+        v["seen"] = first
+    keep = (now - OLD).date().isoformat()
+    videos += [dict(zip(MEMORY, row)) for row in known.get("videos", []) if row[0] not in now_read and row[6] >= keep and row[1] in channels
+               and row[1] not in no_use]
     rivals = measure(videos)
     if len(rivals) < 100:
         raise RuntimeError(f"only {len(rivals)} videos of other channels could be compared")
@@ -351,7 +365,10 @@ def study(yt, rows: list[dict], now: datetime | None = None) -> dict:
     out = {"updated": now.isoformat(), "handles": known["handles"], "no_use": no_use[-200:],
            "channels": {k: c for k, c in channels.items() if k not in no_use}, "compared": len(rivals), "found": found, "animals": animals(rivals),
            "hits": hits, **advise(found, hits, rows), "pictures": pics}
-    save_json(STUDY, out)
+    # one line per video: a readable file would be ten times as long
+    save_json(STUDY, out | {"videos": [[v[k] for k in MEMORY] for v in videos[:8000]]})
+    STUDY.write_text(re.sub(r"\[\s+(\"[^\n]*\",)\s+(\"[^\n]*\",)\s+(\"[^\n]*\",)\s+(\d+,)\s+(\"\w+\",)\s+(\d+,)\s+(\"[\d-]+\")\s+\]",
+                            r"[\1 \2 \3 \4 \5 \6 \7]", STUDY.read_text(encoding="utf-8")), encoding="utf-8")
     return out
 
 
