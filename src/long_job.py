@@ -119,7 +119,7 @@ def _plan(keep_going: bool = True) -> Path:
     ready = plans()
     if ready:
         return ready[0]
-    if keep_going and (os.getenv("GROQ_API_KEY") or os.getenv("OPENROUTER_API_KEY")):
+    if keep_going and (os.getenv("GROQ_API_KEY") or os.getenv("OPENROUTER_API_KEY") or os.getenv("GEMINI_API_KEY")):
         from src.longform import make_plan
         return make_plan()
     raise NoPlan("no long video is planned yet: run the 'Wild Pact long video plan' workflow on GitHub")
