@@ -30,7 +30,8 @@ if _env.exists():
     import os
     for _line in _env.read_text(encoding="utf-8").splitlines():
         _k, _, _v = _line.partition("=")
-        if _k.strip() and _v.strip() and not os.getenv(_k.strip()):
+        # Gemini: this project's own key counts, also when Windows holds another project's key under the same name
+        if _k.strip() and _v.strip() and (_k.strip() == "GEMINI_API_KEY" or not os.getenv(_k.strip())):
             os.environ[_k.strip()] = _v.strip()
 for _d in (DATA, OUT, WORK):
     _d.mkdir(parents=True, exist_ok=True)
