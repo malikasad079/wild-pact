@@ -80,3 +80,14 @@ def test_the_replacement_passes_the_check_before_the_render(used, monkeypatch):
     def render(_): raise RuntimeError("reached the render")
     with pytest.raises(RuntimeError, match="reached the render"):
         pipeline._finish_short(a, datetime.now(timezone.utc), False, render)
+
+
+def test_a_faulty_clip_story_is_replaced_by_another_animal(used, monkeypatch):
+    S.remember({**_parsed("one", "A giraffe eats."), "kind": "seen", "topic": "giraffe-height"}, "vid1")
+    asked = []
+    monkeypatch.setattr("src.seen.write_seen_short", lambda story=None: asked.append(story) or {"title": "t"})
+    monkeypatch.setattr(pipeline, "_finish_short", lambda *a, **k: 0)
+    monkeypatch.setattr("src.studio.next_queued", lambda **k: None)
+    monkeypatch.setattr(pipeline, "replacing", "vid1")
+    pipeline.do_short(False, force=True, slot=datetime.now(timezone.utc))
+    assert asked == [None]

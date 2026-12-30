@@ -130,7 +130,24 @@ def test_a_note_that_was_wrong_costs_that_picture(studio, monkeypatch):
 def test_the_editor_lists_the_shots_for_each_picture(monkeypatch):
     monkeypatch.setattr(seen, "generate_json", lambda s, u, n, validate=None: (
         {"pictures": [{"picture": 1, "shots": ["S2", "S99"]}, {"picture": 3, "shots": []}]}, "x"))
-    assert seen._fitting("otter", ["eats", "*", "climbs"], _shots(2)) == [["S2"], ["S1", "S2"], []]
+    assert seen._fitting("otter", ["a clear view of it", "*", "climbs"], _shots(2)) == [["S2"], ["S1", "S2"], []]
+
+
+def test_a_walk_is_not_a_meal():
+    walk = "Giraffe walks slowly from left to right through tall grass and bushes"
+    assert not seen._really("reaches for or eats leaves", walk)                    # shown on 25 Dec 2026
+    assert not seen._really("eats or uses its tongue", "Giraffe stands at a feeder, head still")
+    assert not seen._really("eats leaves or drinks", "Giraffe stands in a grassy field with scattered bushes")
+    assert seen._really("reaches for or eats leaves", "Giraffe stretches its neck to a branch")
+    assert seen._really("eats", "Goat lowers its head to graze") and seen._really("eats or sniffs the ground", "Bear, head down, walks")
+    assert seen._really("eats, or a close view of the head", walk) and seen._really("stands, walks or lies calmly", walk)
+
+
+def test_a_shot_the_editor_got_wrong_is_not_used(monkeypatch):
+    monkeypatch.setattr(seen, "generate_json", lambda s, u, n, validate=None: ({"pictures": [{"picture": 1, "shots": ["S1", "S2"]}]}, "x"))
+    shots = _shots(2)
+    shots[0]["action"], shots[1]["action"] = "Otter lies still", "Otter eats a clam"
+    assert seen._fitting("otter", ["eats"], shots) == [["S2"]]
 
 
 def test_a_bent_fact_is_cut(studio):
@@ -171,6 +188,15 @@ def test_an_animal_rests_and_is_not_the_one_of_yesterday(monkeypatch):
     assert OTTER not in ids and "goat-climb" not in ids and len(ids) > 15
 
 
+def test_an_untold_story_goes_before_an_animal_that_comes_back(monkeypatch):
+    ids = [a["id"] for a in seen.animals()]
+    told = [{"type": "short", "kind": "seen", "topic": i, "title": "x"} for i in ids[:-2]]          # two are left untold
+    monkeypatch.setattr(seen.demand, "choose", lambda pool, **k: pool)
+    monkeypatch.setattr(seen, "load_json", lambda p, d: told if p == seen.USED else __import__("json").loads(p.read_text()))
+    monkeypatch.setattr(seen, "_watched", lambda a: 0)
+    assert {a["id"] for a in seen.pick_animal()} <= set(ids[-2:])
+
+
 def test_an_animal_whose_clips_were_watched_before_goes_first(monkeypatch):
     notes = {f"c{i}": {"moments": [{"action": "a giraffe eats leaves"}]} for i in range(9)}
     notes |= {f"b{i}": {"moments": [{"action": "a black bear climbs"}]} for i in range(9)}          # not a brown bear
@@ -205,6 +231,7 @@ def test_the_fact_bank_is_complete_and_clean():
 def test_the_daily_story_comes_from_the_clips_and_the_famous_ones_wait(monkeypatch):
     made = []
     monkeypatch.setattr(pipeline, "_finish_short", lambda script, *a, **k: made.append(script) or 0)
+    monkeypatch.setattr("src.story.from_clips", lambda: True)               # the review's numbers chose it this time
     monkeypatch.setattr("src.studio.next_queued", lambda **k: None)
     monkeypatch.setattr(seen, "write_seen_short", lambda i=None: {"kind": "seen"})
     assert pipeline.do_short(True) == 0 and made == [{"kind": "seen"}]
@@ -229,3 +256,11 @@ def test_a_line_that_goes_on_stays_on_the_picture_or_leaves_with_its_line(studio
     monkeypatch.setattr(seen, "KEEP_LINES", 5)
     texts = [x["text"][:1] + str(len(x["text"].split())) for x in seen._cast(animal, _shots())["lines"]]
     assert texts == ["a20", "c10", "f10", "g10", "h10"]
+
+
+def test_a_draft_that_does_not_fit_its_pictures_is_not_checked_further(studio, monkeypatch):
+    checks = []
+    monkeypatch.setattr(seen, "unsupported", lambda d, a: checks.append(1) or [])
+    studio["bad"] = [[1, 2, 3, 4], []]
+    assert seen.write_seen_short(OTTER)["title"] == _draft()["title"]
+    assert len(studio["prompts"]) == 2 and len(checks) == 1      # the second draft fits: only that one is checked

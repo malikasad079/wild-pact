@@ -77,8 +77,13 @@ def next_funny_slot() -> datetime:
 
 
 def funny_day(slot: datetime) -> bool:
-    """Funny Shorts go out on schedule.funnyDays only (no list = every day)."""
+    """Funny Shorts go out on schedule.funnyDays only (no list = every day); funnyDaysFrom = {date: the days from then on}."""
     days = CONFIG["schedule"].get("funnyDays")
+    for start, later in sorted(CONFIG["schedule"].get("funnyDaysFrom", {}).items()):
+        if f"{slot:%Y-%m-%d}" >= start:
+            days = later
+    if days and len(days) > 1 and load_json(DATA / "reviews.json", {}).get("lean", {}).get("funny", 1) < 0.9:
+        days = days[-1:]                             # people swipe them away: one a week until the numbers get better
     return not days or slot.strftime("%A") in days
 
 
@@ -107,6 +112,9 @@ def already_scheduled(slot: datetime, max_seconds: int, window_hours: float | No
                 print(f"Already have one for {slot.date()}: {v['title']}")
                 return True
     except Exception as exc:  # noqa: BLE001  (never block on the guard)
+        if again and "quota" in str(exc).lower():      # nothing can be uploaded either: keep the free AI for a run that can
+            print("::warning::YouTube's free daily limit is used up; the next run fills this slot")
+            return True
         print(f"guard skipped: {exc}")
     return False
 
@@ -121,13 +129,13 @@ def _has_footage(story: dict, need: int = 6) -> bool:
     return len(seen) >= need
 
 
-def _story_script(story_id: str | None) -> dict:
+def _story_script(story_id: str | None, clips: bool = True) -> dict:
     from src.common import CONFIG as C
     from src.llm import LLMError
     from src.story import pick_story, write_story_short
     from src.seen import pick_animal
     pick = pick_story
-    if C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
+    if clips and C.get("storySource") == "clips" and (not story_id or pick_animal(story_id)):
         def pick(story_id=None):         # the famous stories wait: a plain story about an animal our clips do show
             return pick_animal(story_id)
     story = pick(story_id=story_id)
@@ -152,6 +160,7 @@ replacing: str | None = None             # the faulty scheduled Short this run m
 
 def do_short(dry: bool, topic: str | None = None, force: bool = False, story: str | None = None,
              classic: bool = False, slot: datetime | None = None) -> int:
+    from src.llm import LLMError
     from src.render import NoFootage, render_short
     slot = slot or next_short_slot()
     if not dry and not force and already_scheduled(slot, 180, window_hours=3):
@@ -161,7 +170,8 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
         from src.studio import script_of
         if old := script_of(replacing):
             return _finish_short(old[0], slot, dry, render_short, old[1])
-        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing), None)
+        story = next((u.get("topic") for u in load_json(USED, []) if u.get("video_id") == replacing
+                      and u.get("kind") != "seen"), None)      # its own story had a problem with these clips: another animal
     if not topic and not classic and CONFIG.get("shortMode", "story") == "story":
         from src.studio import next_queued
         waiting: set[str] = set()
@@ -174,6 +184,13 @@ def do_short(dry: bool, topic: str | None = None, force: bool = False, story: st
             except NoFootage as exc:                 # stays in the queue; today gets the next one
                 print(f"[short] {queued[1].name}: {exc}; telling another story today")
                 waiting.add(queued[1].name)
+        from src.story import from_clips
+        if CONFIG.get("storySource") == "clips" and not story and not replacing and not from_clips():
+            for _ in range(2):                       # a true story of the bank, if our clips can carry it
+                try:
+                    return _finish_short(_story_script(None, clips=False), slot, dry, render_short)
+                except (NoFootage, LLMError) as exc:
+                    print(f"[short] {str(exc)[:200]}; trying another story")
         if CONFIG.get("storySource") == "clips":
             from src.seen import pick_animal, write_seen_short
             script = write_seen_short(story) if not story or pick_animal(story) else None
@@ -236,12 +253,13 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
     _look_once_more(script, res)
     from src.upload import description, upload
     script["clips"] = [c["id"] for c in res["credits"]]
-    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), captions=res.get("captions"))
+    vid = upload(res["video"], script, description(script, res["credits"]), _iso(slot), thumb=res.get("thumbnail"),
+                 captions=res.get("captions"))
     remember(script, vid)
     if queue_file:
         from src.studio import mark_done
         mark_done(queue_file)
-    cleanup(res["video"], WORK / script["slug"])
+    cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
     return 0
 
 
@@ -267,13 +285,16 @@ def _look_once_more(script: dict, res: dict) -> None:
         why = "; ".join(script["check"]["problems"])
         _held_back.append(script["title"])
         save_json(HELD, load_json(HELD, {}) | {fingerprint(script): {"day": str(date.today()), "title": script["title"], "why": why}})
-        cleanup(res["video"], WORK / script["slug"])
+        cleanup(res["video"], res.get("thumbnail"), WORK / script["slug"])
         raise NoFootage(f"the finished Short is not good enough: {why}")
 
 
 def _seo_preview(script: dict, res: dict) -> None:
-    """Dry runs show the exact title, description and tags the upload would use."""
+    """Dry runs show the title, description and tags without the free AI's part (its title, translations): a test must
+    not use up the requests the real videos need."""
+    from src import seo
     from src.upload import description, tags_for, title_for
+    seo.prepare(script, ai=False)
     desc = description(script, res["credits"], res.get("chapters"))
     script["seo_preview"] = {"title": title_for(script), "description": desc, "tags": tags_for(script)}
     print(f"[seo] title: {script['seo_preview']['title']}\n[seo] tags: {', '.join(script['seo_preview']['tags'])}"
@@ -328,6 +349,18 @@ def do_long(dry: bool, theme: str | None) -> int:
     return 0
 
 
+def _review_unless_limit(run) -> int:
+    """At 23:00 YouTube's daily limit may be used up (it renews at 09:00 Stockholm time). Then nothing is saved and the
+    next night makes the review; that is no failure to mail the owner about."""
+    try:
+        run()
+    except Exception as exc:  # noqa: BLE001
+        if "quota" not in str(exc).lower():
+            raise
+        print("::warning::YouTube's daily limit is used up, the review is made the next night")
+    return 0
+
+
 def do_banner() -> int:
     from googleapiclient.http import MediaFileUpload
     from src.common import ROOT
@@ -371,13 +404,15 @@ def main() -> int:
         try:
             if a.funny:
                 return do_funny(a.dry_run, a.force, a.seed)
-            if a.short and a.replace and not a.dry_run:
+            if a.short and a.replace:
                 from src.upload import hold_back, scheduled_for
                 global replacing
                 replacing = a.replace
                 from src import footage                     # its good clips may be shown again: the faulty video goes private
                 footage.again_for = {c for u in load_json(DATA / "used_topics.json", []) if u.get("video_id") == replacing
                                      for c in u.get("clips") or []}
+                if a.dry_run:                               # a look at the new version first: nothing on the channel changes
+                    return do_short(True, a.topic, True, a.story, a.classic)
                 at = scheduled_for(a.replace)
                 done = do_short(False, a.topic, True, a.story, a.classic, slot=at or free_short_slot())
                 try:
@@ -392,12 +427,10 @@ def main() -> int:
                 free_space()
     if a.review:
         from src.review import run
-        run()
-        return 0
+        return _review_unless_limit(run)
     if a.weekly:
         from src.weekly import run
-        run()
-        return 0
+        return _review_unless_limit(run)
     if a.banner:
         return do_banner()
     ap.print_help()

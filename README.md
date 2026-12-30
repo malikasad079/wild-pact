@@ -6,17 +6,21 @@ Real licensed wildlife footage + varied neural narration about animals helping e
 ## What runs where
 | Job | Where | When (UTC) | Publishes |
 |---|---|---|---|
-| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Mon + Wed + Fri (11 AM New York, 4 PM London), uploaded a day ahead |
-| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
+| Funny animal Short (22-30 s) | Same `daily_short.yml` run, after the story Short | 16:00 Fri, from 11 Jan 2027 Mon + Wed + Fri again (11 AM New York, 4 PM London), uploaded a day ahead |
+| Daily Short (45-55 s, 1080x1920) | GitHub Actions `daily_short.yml` | 17:13 (+19:53 backup, +11:13 makes up a missed one), after your other channels | 21:00 daily, 22:00 Fri (4-5 PM New York, 9-10 PM London) |
 | Long video plan (script, clips, SEO) | GitHub Actions `long_plan.yml` | Fri + Sun 08:37 | `data/long_plans/` |
 | Long video (8-11 min, 1920x1080) | Your PC, Task Scheduler | Fri-Mon 20:30 local, or when the PC is next on | Sun + Tue 15:00 (10 AM New York) |
-| Weekly competitor review | GitHub Actions `weekly_review.yml` | Mon 06:11 | `reports/weekly_DATE.md` |
+| Review of every video | GitHub Actions `video_review.yml`, started by the PC (`run_review.py`) | every night 23:00 Stockholm; GitHub's own schedule is the backup | `reports/videos.md` |
+| Weekly competitor review | GitHub Actions `weekly_review.yml`, started the same way | Sunday night 23:00 Stockholm | `reports/weekly_DATE.md` |
 
 Why these slots: Buffer's study of 1.8M videos found Shorts peak Thu-Sat late afternoon (Friday 4 PM best) and long-form peaks
 Sunday 10 AM, then Tuesday/Monday. Videos go up as *private + publishAt*, so YouTube releases them on the minute.
 The weekly review checks the leaders' best upload hours and notes if the schedule should move.
 
-**Weekly plan: 2 long videos + 10 Shorts (7 story, 3 funny).** Only long videos earn the watch hours monetization needs;
+**Weekly plan: 2 long videos + 7 story Shorts + 1 funny Short (3 from 11 Jan 2027, `schedule.funnyDaysFrom`).** Since 28 Dec 2026
+the stories are true rescues and heroes: 13 are ready in `studio/queue/`.
+Two wait in `studio/waiting/` because a child is the victim of a crime in them (missing girl, abandoned baby): YouTube limits ads
+on such topics. Only long videos earn the watch hours monetization needs;
 Shorts watched in the feed don't count. Days are `schedule.longDays` and `schedule.funnyDays` in `config/channel.json`.
 Next step: a third long video on Thursday, once 4 in a row have published cleanly.
 
@@ -27,7 +31,7 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
   The weekly review adds new seeds to `data/fresh_stories.json`.
 * `src/story.py` writes the script, then a second LLM pass scores it like a strict editor (hook, arc, emotion, title,
   accuracy, invented details, policy risks). Below 8/8/7/8, or any invented detail or policy risk, it is rewritten
-  (3 drafts max; a story that still carries a policy risk is dropped for another one).
+  (2 drafts max; a story that still carries a policy risk is dropped for another one).
 * True stories show "TRUE STORY / Illustrative footage" on screen for 4 s and say so in the description, because the
   clips are real footage of the same species, not of that exact animal. No AI visuals, so `containsSyntheticMedia` stays false.
 * Videos go into series playlists ("True Animal Stories", "Wild Journeys") so viewers binge.
@@ -36,9 +40,16 @@ Every Short is now ONE animal story with an arc (hook -> setup -> struggle -> tu
 
 ## Shorts on the PC (spare, not in use)
 Shorts run on GitHub, long videos on the PC (owner's choice, 23 Dec 2026). This repo is public, so its standard
-GitHub runs are free and leave the private projects' minutes alone. If GitHub is ever down, `scripts/run_short.bat`
+GitHub runs are free and leave the private projects' minutes alone. If GitHub cannot run tonight's review (limit, outage),
+the 23:00 task makes it on the PC, then also tries the daily Shorts there; Claude is asked only when the PC fails too (`src/backup.py`). If GitHub is ever down, `scripts/run_short.bat`
 makes the missing Shorts on the PC; it asks YouTube which slots are filled first and again right before the upload.
 It needs `GROQ_API_KEY` and `PIXABAY_API_KEY` in `.env` (`CF_ACCOUNT_ID` + `CF_API_TOKEN`: right-animal check).
+
+## Free AI requests (shared by every video: Groq gives 100 writing requests a day)
+* A true, complete chapter is written once. An unfinished long plan keeps its chapters in `data/long_chapters.json` for the next run.
+* A writer whose daily limit is reached is skipped for 15 minutes, and a correction gets the draft it has to correct.
+* A Short draft that doesn't fit its pictures is not fact-checked or scored. Test renders use no AI for titles and translations.
+* GitHub: this repo is public, so its runs cost none of the monthly minutes that private repos share.
 
 ## Long videos: planned on GitHub, made on the PC (since 22 Dec 2026)
 The PC has no API keys, so `long_plan.yml` does everything that needs one: it writes the script chapter by chapter,
@@ -82,6 +93,9 @@ What it adds over the old renderer, modelled on the top editors:
   combination ever comes twice (the look is saved in `data/used_topics.json`). Long videos have wide templates of their
   own, with chapter titles and a thumbnail to match (`src/look_long.py`). Stories written by the AI also change
   the way they are told (`ANGLES` in `src/story.py`). The narrator, the WILD PACT mark and still captions stay.
+* **Thumbnails for Shorts and long videos** (`src/thumb.py`): the best frame of the video's own clips, the animal cut out
+  in front of a glowing background, with the script's 2-5 words very big. Colours and font change with every video. Only
+  what the video really shows, so YouTube has no reason to call it misleading.
 * **Camera motion:** a slow drift across every real clip, like a documentary camera move.
 * `config/channel.json -> music` sets the levels or turns it off.
 
@@ -137,7 +151,7 @@ Stock tags name the animal, not what it does, so "speedrun up the rock" once pla
 * When the animal comes back, the free writer makes a new story in which every line names its clip. Lines may only use what the clip shows and the facts listed there (each with
   its source page). A line that does not match its picture is rewritten, then cut; a wrong first line or an invented
   fact means another animal. An animal rests for 14 other stories.
-* **The famous stories wait in `studio/waiting/`** (Magawa, the crow mask, Shirley and Jenny...): no free clip shows their
+* **The famous stories wait in `studio/waiting/`** (the crow mask, Tamworth's pigs, Capitan...): no free clip shows their
   moments. Move a file back to `studio/queue/` when its scenes can be shown, and it goes out next. Your own scripts in
   `studio/queue/` still go first. Without a queue there is no "next story" line on screen, so nothing is promised.
 * Animals whose clips were watched on an earlier day go first, so a day without free AI left still gets matched pictures.
@@ -163,9 +177,20 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   the Google project; until then it uses the Studio numbers saved in `data/retention.json`.
 * **Every video is reviewed** (`src/review.py`), without Claude. Before the upload a free vision model looks at the finished
   Short (first picture, pictures against the words, subtitles); one that fails twice is not uploaded and the run takes another
-  script. Every morning `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
-  subscribers) and writes `reports/videos.md`. The best and weakest openings go into every new script. Few views are no
+  script. Every night `video_review.yml` checks all published videos (public, blocked, same script twice, stayed to watch,
+  subscribers) and writes `reports/videos.md` in this order: the channel, the videos, the decisions for the next
+  scripts (kinds of story that do well are picked more often, `review.leaning`). The best and weakest openings go into every new script. Few views are no
   reason for a remake; a real fault is.
+* **The top channels are studied every night** (`src/rivals.py`), without Claude: the newest videos of ~30 big animal channels
+  (`topChannels` in the config, plus the channels behind public hits). A video is compared with its own channel's usual one, trait by
+  trait: length, title, theme, thumbnail. Clear differences that our videos lack are listed as our weaknesses in `reports/videos.md` and
+  go into every new script and title (`rivals.brief`); animals that pull more are chosen more often (`rivals.favour`). Hand-written
+  scripts stay as they are. Other channels' spoken words cannot be read, and nothing of theirs is copied.
+* **Scripts are written in batches** (`studio/queue/`, `source:` = where the facts were checked). The free AI writes a Short only when the queue is empty.
+* **Where people leave** (`review.leaks`, every night): YouTube's retention curve of each Short. On 30 Dec 2026, of 100 people still
+  watching at second 4, 48 were gone at second 12, which is where our scripts put date, place and names. While that stays above 33,
+  every new script is told to keep the action going in lines 2 to 4 (`review.early_rule`). The queued scripts were changed the same way.
+* **The review's decisions choose the kind of story** (`story.from_clips`): until 30 Dec 2026 every AI story was a "seen" one, whatever the numbers said.
 * **One script, one video** (`script.made_before`): a script that already became a video is never rendered for upload again,
   not from the queue, the daily run or the Studio workflow. `data/used_topics.json` keeps a fingerprint of every narration.
   Only a video with a problem may be made again: `replace` (below), or `instead_of` in the Studio workflow, with its video id.
@@ -219,7 +244,8 @@ Settings: `config/channel.json` -> `seo`.
 `src/script.py` picks a topic (weighted by what our viewers watch), a narrative format that differs from the last 3 videos,
 then a free LLM (Groq -> OpenRouter free -> GitHub Models -> Pollinations) writes the script.
 Guards reject banned words (educational/study, gore) and enforce hook length, word count and a seamless loop ending.
-`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and never shows a clip in a second video.
+`src/footage.py` pulls real clips from Pexels / Pixabay (Wikimedia Commons fallback) and hand-picked cuts of
+public-domain films (`content/free_films.json`), and never shows a clip in a second video.
 `src/voice.py` voices each line with word timings: one deep, calm male narrator for every video (first of `voices` in
 `config/channel.json`; the others are sound-alike backups, all lowered to the same depth by `voicePitch`).
 Every line is trimmed, set to the same loudness and its long pauses shortened with soft joins; a video whose narration

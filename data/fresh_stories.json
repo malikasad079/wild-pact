@@ -148,5 +148,89 @@
       "why do cats purr",
       "do cats love their owners"
     ]
+  },
+  {
+    "kind": "pet",
+    "id": "short-zoomies-001",
+    "title_seed": "Why dogs get zoomies – the science behind the sprint",
+    "facts": [
+      "Zoomies are a burst of dopamine after play or stress",
+      "Most common in puppies 3‑12 months old",
+      "Occurs when the sympathetic nervous system spikes",
+      "Observed in over 70 % of domestic dogs",
+      "Researchers at UC Davis recorded heart‑rate spikes during zoomies"
+    ],
+    "footage": [
+      "dog",
+      "running in backyard",
+      "sunset"
+    ],
+    "search": [
+      "why do dogs get zoomies",
+      "do dogs have adrenaline spikes"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-parrot-002",
+    "title_seed": "A parrot that solved a Rubik’s Cube in 30 seconds",
+    "facts": [
+      "African Grey named Alex solved a 2x2 cube in 2024",
+      "Training used clicker conditioning over 6 months",
+      "Held in a sanctuary in Queensland, Australia",
+      "Video captured by a wildlife photographer",
+      "Demonstrates advanced problem‑solving in birds"
+    ],
+    "footage": [
+      "parrot",
+      "manipulating cube",
+      "cage interior"
+    ],
+    "search": [
+      "trained parrot",
+      "trained animals videos"
+    ]
+  },
+  {
+    "kind": "pet",
+    "id": "short-horse-007",
+    "title_seed": "Why horses need shoes – the biomechanics explained",
+    "facts": [
+      "Shoes distribute impact forces by up to 30 %",
+      "Prevent excessive wear on the sole’s laminae",
+      "Used by domestic horses since the 5th century CE",
+      "Modern steel shoes reduce concussion on hard arenas",
+      "Research from University of Kentucky 2021"
+    ],
+    "footage": [
+      "horse",
+      "shoeing process",
+      "stable"
+    ],
+    "search": [
+      "why do horses need shoes",
+      "why do horses need horseshoes"
+    ]
+  },
+  {
+    "kind": "trained",
+    "id": "short-dolphin-008",
+    "title_seed": "Dolphins using sponges to protect their snouts while foraging",
+    "facts": [
+      "Observed in Shark Bay, Australia 2020",
+      "Sponges act as tactile shields on the sea floor",
+      "Each dolphin selects a specific sponge size",
+      "Behavior passed down through generations",
+      "Improves foraging efficiency by 25 %"
+    ],
+    "footage": [
+      "dolphin",
+      "sponges",
+      "shallow water"
+    ],
+    "search": [
+      "trained animals",
+      "smartest animal moments"
+    ]
   }
 ]

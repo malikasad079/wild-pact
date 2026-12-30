@@ -69,3 +69,13 @@ def test_the_old_one_is_held_back_only_after_the_new_upload(monkeypatch):
     with pytest.raises(RuntimeError):
         pipeline.main()
     assert steps == []                                       # the old one still goes out
+
+
+def test_a_preview_of_the_new_version_changes_nothing(monkeypatch):
+    def never(*a, **k): raise AssertionError("the channel was touched")
+    monkeypatch.setattr(upload, "scheduled_for", never)
+    monkeypatch.setattr(upload, "hold_back", never)
+    monkeypatch.setattr(pipeline, "replacing", None)
+    monkeypatch.setattr(pipeline, "do_short", lambda dry, *a, **k: 0 if dry else never())
+    monkeypatch.setattr(sys, "argv", ["p", "--short", "--dry-run", "--replace", "old"])
+    assert pipeline.main() == 0 and pipeline.replacing == "old"

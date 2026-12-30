@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src import framing, look as looks, look_long as wide
+from src import framing, look as looks, look_long as wide, thumb as thumbs
 from src.common import CONFIG, OUT, WORK, duration, ffmpeg, has_audio, run
 from src.footage import download, find_clips, mark_used
 from src.smooth import FPS, SLOWEST, breaks
@@ -24,6 +24,7 @@ from src.vision import shows_animal
 from src.voice import KOKORO, LONG_PACE, RATE, TAKE, Line, _read, narrate, pauses
 
 FONT = os.getenv("CAPTION_FONT") or ("Arial Black" if sys.platform == "win32" else "DejaVu Sans")
+THUMB_CLIPS = 14                 # so many of the video's clips are searched for its thumbnail
 GRADE = "eq=contrast=1.06:saturation=1.12:gamma=0.98,unsharp=5:5:0.5,vignette=angle=PI/6"   # + soft cinematic vignette
 
 
@@ -33,14 +34,15 @@ class NoFootage(RuntimeError):
 
 
 def _shot(src: Path, dur: float, w: int, h: int, out: Path, avoid: list[float], query: str = "",
-          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0, grade: str = GRADE) -> None:
+          window: tuple[float, float] | None = None, at: list[float] | None = None, frames: int = 0, grade: str = GRADE,
+          exact: bool = False) -> None:
     """One shot, framed on the animal (src/framing.py). `avoid` = starts already used from this clip."""
     total = duration(src)
     frames = frames or round(dur * FPS)
     slow = min(SLOWEST, max(1.0, (dur + 0.15) / max(0.5, total)))       # a little too short: slower, not twice
     real = dur / slow
     loop = ["-stream_loop", "-1"] if total < real + 0.1 else []
-    p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src))
+    p = framing.plan(framing.analyse(src, query), real, w, h, avoid, window, at, breaks(src), exact)
     avoid.append(p["start"])
     chain = (f"setpts={slow:.4f}*(PTS-STARTPTS)," if slow > 1 else "") + framing.filters(p, dur, w, h, grade)
     run([ffmpeg(), "-y", "-loglevel", "error", *loop, "-ss", f"{p['start']:.2f}", "-i", str(src),
@@ -89,7 +91,7 @@ def _opening(src: Path, dur: float, w: int, h: int, workdir: Path, query: str, g
     test = workdir / "opening_test.mp4"
     try:
         _shot(src, dur, w, h, test, [], query, (moment["start"], moment["end"]) if moment else None,
-              moment.get("at") if moment else None, grade=grade)
+              moment.get("at") if moment else None, grade=grade, exact=bool(moment and moment.get("exact")))
         return framing.opening(test, query)
     except RuntimeError as exc:
         print(f"[opening] {src.name} could not be tested: {str(exc)[:100]}")
@@ -152,12 +154,12 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         first = idx == 0 and portrait and not ready_made       # the opening shot decides whether people swipe
         if path and first:
             moment_mark = _opening(path, min(span, framing.OPEN_SECONDS), w, h, workdir, query, grade, moment)
-            if moment_mark < framing.OPEN_OK:                  # weak: only used if the search finds nothing better
+            if moment_mark < framing.OPEN_OK and not moment.get("exact"):                  # weak: only used if the search finds nothing better
                 path = None
         for clip, path in [(moment["clip"], path)] if path else []:   # one unbroken shot of the action, for the whole line
             out = workdir / f"shot{n:03d}.mp4"
             _shot(path, span, w, h, out, starts.setdefault(clip["id"], []), query, (moment["start"], moment["end"]),
-                  moment.get("at"), frames(span), grade)
+                  moment.get("at"), frames(span), grade, bool(moment.get("exact")))
             if not _too_dark(out):
                 a = workdir / f"amb{n:03d}.wav"
                 _ambience(path, span, a) or _silence(span, a)
@@ -703,6 +705,16 @@ def _voice_once(texts: list[str], voice: str, work: Path) -> list[Line]:
     return lines
 
 
+def _thumbnail(script: dict, credits: list[dict], video: Path, size: tuple[int, int]) -> Path | None:
+    """The big thumbnail (src/thumb.py), from the very clips that are in the video."""
+    if script.get("visual") == "illustrated":
+        return None
+    clips = [p for c in credits[:THUMB_CLIPS] if (p := download(c))]          # already on disk
+    text = script.get("thumbnail_text") or script.get("hook_text") or ""
+    query = script["lines"][0]["footage"] if size == thumbs.SHORT else ""      # a long video has many animals
+    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny")
+
+
 def _shot_at(shots: list[Path], t: float) -> Path:
     for s in shots:
         t -= duration(s)
@@ -752,7 +764,8 @@ def render_short(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=True, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06)}
+    thumb = _thumbnail(script, credits, out, thumbs.SHORT)
+    return {"video": out, "credits": credits, "duration": duration(out), "captions": _cues(lines, 0.06), "thumbnail": thumb}
 
 
 def render_long(script: dict) -> dict:
@@ -790,7 +803,8 @@ def render_long(script: dict) -> dict:
     problems = quality_check(out, work / "voice.wav", short=False, window=window) + frame_problems(out, work / "frame.png")
     if problems:
         raise RuntimeError("quality check failed, not uploading: " + "; ".join(problems))
-    thumb = thumbnail(_shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""),
-                      out.with_suffix(".jpg"), 1280, 720, look)
+    thumb = _thumbnail(script, credits, out, thumbs.LONG) or thumbnail(
+        _shot_at(shots, chapters[-1][0] + 1) if chapters else shots[len(shots) // 2], script.get("thumbnail_text", ""),
+        out.with_suffix(".jpg"), 1280, 720, look)
     return {"video": out, "credits": credits, "duration": duration(out), "chapters": chapters, "thumbnail": thumb,
             "captions": _cues(lines, 0.25)}

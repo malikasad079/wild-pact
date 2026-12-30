@@ -64,18 +64,33 @@ def _bank() -> dict:
     return load_json(STORIES, {"kinds": {}, "stories": []})
 
 
+def story_weights() -> dict[str, float]:
+    return {**_bank().get("kinds", {}), "seen": 0.3, **load_json(DATA / "learned.json", {}).get("story_weights", {})}
+
+
+def from_clips() -> bool:
+    """Is the next Short a plain story written from an animal's clips ("seen"), or a story from the bank? The numbers of our
+    own Shorts decide (review.lean). Before 30 Dec 2026 it was always "seen", so every decision for the other kinds had no effect."""
+    from src.review import lean
+    weights = lean({k: w for k, w in story_weights().items() if k == "seen" or k in _bank().get("kinds", {})})
+    seen = random.random() < weights["seen"] / sum(weights.values())
+    print(f"[story] chance of a story from the clips {weights['seen'] / sum(weights.values()):.0%} -> {'clips' if seen else 'story bank'}")
+    return seen
+
+
 def pick_story(kind: str | None = None, story_id: str | None = None) -> dict:
+    from src.review import lean
     bank = _bank()
-    pool = bank["stories"] + [s for s in load_json(FRESH, []) if s.get("facts") and s.get("footage")]
+    pool = bank["stories"] + [s for s in load_json(FRESH, []) if s.get("facts") and s.get("footage") and s.get("sources")]
     if story_id:
         hit = [s for s in pool if s["id"] == story_id]
         if hit:
             return hit[0]
     used = load_json(USED, [])
-    recent = {u.get("topic") for u in used}                   # every story we ever told
-    weights = {**bank.get("kinds", {}), **load_json(DATA / "learned.json", {}).get("story_weights", {})}
-    have = {s["kind"] for s in pool}
-    weights = {k: w for k, w in weights.items() if k in have}
+    from src.longform import told_stories
+    recent = {u.get("topic") for u in used} | told_stories()          # every story we ever told, in long videos too
+    have = {s["kind"] for s in pool if s["id"] not in recent} or {s["kind"] for s in pool}
+    weights = lean({k: w for k, w in story_weights().items() if k in have})
     if not kind:
         kind = random.choices(list(weights), weights=list(weights.values()))[0]
     fresh = [s for s in pool if s["kind"] == kind and s["id"] not in recent] or \
@@ -160,7 +175,7 @@ Story structure (label each line with "beat"):
 1. hook (1 line, max 12 words): open on the most emotional or shocking moment, mid-story, e.g.
    "He waited at this station every day. For nine years." / "She is 74 and still raising chicks."
    NEVER open with "Meet", "This is the story of", "Once upon a time", "Did you know", or scene-setting.
-2. setup (1 line): who and where, fast. Give the animal its real name if the facts have one{'' if true else ' (otherwise "one young salmon", "a mother bear"...)'}.
+2. setup (1 line, max 10 words): who it is, inside the action that goes on. Place and date come later, in passing. Give the animal its real name if the facts have one{'' if true else ' (otherwise "one young salmon", "a mother bear"...)'}.
 3. struggle (2-3 lines): rising stakes, one new true detail per line, an open loop ("but nobody expected what came next").
 4. turn (1 line): the surprising moment the story hinges on.
 5. payoff (1-2 lines): the emotional ending and the meaning, then a last line that flows straight back into the
@@ -314,8 +329,9 @@ def on_story_problems(d: dict, story: dict) -> list[str]:
     return p
 
 
-def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 3) -> dict:
+def write_story_short(story: dict | None = None, extra: str = "", rounds: int = 2) -> dict:
     story = story or pick_story()
+    # two drafts: the third was the best in none of the logged runs (25-26 Dec 2026)
     best, best_review, notes, angle = None, None, "", pick_angle()
     print(f"[story] way of telling: {angle}")
     for r in range(rounds):
@@ -403,7 +419,7 @@ Rules:
 - Outro: one question for comments + one sentence on why to subscribe.
 - Title: 40-70 chars, emotional curiosity (e.g. "7 Animals Who Refused to Give Up (True Stories)").
 - Description: 3-4 search-rich sentences, no timestamps. 15-20 tags. Never use the words educational, study, lesson.
-{insights_brief()}
+{insights_brief("long")}
 
 JSON shape: {{"title": "...", "intro": "...", "intro_footage": "...",
  "chapters": [{{"heading": "...", "lines": [{{"text": "...", "footage": "..."}}]}}],

@@ -201,15 +201,18 @@ def usable(track: dict, query: str) -> bool:
 
 def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = None,
          window: tuple[float, float] | None = None, at: list[float] | None = None,
-         breaks: list[tuple[float, float]] | None = None) -> dict:
+         breaks: list[tuple[float, float]] | None = None, exact: bool = False) -> dict:
     """Where to start and what to cut out: {'start', 'cw', 'ch', 'path': [(x0, y0), (x1, y1)], 'fit', 'seen'}
     (source pixels; the crop moves from the first to the second position during the shot).
     `window`: the seconds in which the animal does what the voice says (src/match.py); the shot stays inside them.
-    `at`: [left, right] of the animal doing it, 0..1: with two goats in view, the crop goes to the one that climbs."""
+    `at`: [left, right] of the animal doing it, 0..1: with two goats in view, the crop goes to the one that climbs.
+    `exact`: `at` was set by hand and wins over the detector; [0, 1] shows (nearly) the whole width."""
     sw, sh, total = track["w"], track["h"], track["dur"]
     pts = track["points"] or [(total / 2, (0.3, 0.2, 0.7, 0.8), 0.0)]
     unsure = False
-    if at and window:
+    if at and exact:
+        pts = [(t, (at[0], 0.15, at[1], 0.85), 0.5) for t, _, _ in pts]
+    elif at and window:
         inside = [p for p in pts if window[0] <= p[0] <= window[1]]
         if inside and not any(c for _, _, c in inside):         # a gorilla, say: the detector doesn't know it
             sharp = float(np.median([(b[0] + b[2]) / 2 for _, b, _ in inside]))
@@ -265,6 +268,8 @@ def plan(track: dict, dur: float, w: int, h: int, avoid: list[float] | None = No
     fit = found and h > w and bw > cw * 1.45
     if unsure and h > w:                         # show most of the picture rather than a corner without the animal
         fit, cw, ch = True, min(sw, sh * w / h * 2.5), float(sh)
+    elif exact and at[1] - at[0] > 0.9:
+        fit, cw, ch = True, min(sw, sh * w / h * 2.2), float(sh)
     elif fit:                                    # far too wide for 9:16: widen the view over a blurred background
         cw, ch = min(sw, bw * 0.92, sh * w / h * 1.9), float(sh)
     # the camera follows the animal, with a small drift so a still subject never looks like a photo

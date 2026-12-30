@@ -1,0 +1,45 @@
+{
+ "_about": "Public-domain films worth more than stock clips. Every cut was picked by looking at the film; the sound is never used. A cut may end with [left, right]: where to frame it by hand, 0..1; [0, 1] = the whole width. Add a film only when its page says it is public domain (or CC0).",
+ "films": [
+  {
+   "id": "nps-true-heart-of-winter",
+   "animal": "husky sled dog",
+   "asked_for": ["husky", "sled"],
+   "title": "The True Heart of Winter (Denali National Park sled dogs, 2017)",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/dena/8D6D6CCF-1DD8-B71B-0B3E1FA7000AF2C2/dena-TheTrueHeartofWinterMay20171_1280x720.mp4",
+   "page": "https://www.nps.gov/dena/learn/news/true-heart-of-winter-release.htm",
+   "w": 1280,
+   "h": 720,
+   "credit": "NPS Video / Mik Shain & Jayme Dittmar",
+   "license": "Public domain",
+   "cuts": [
+    [64.3, 69.2, "husky face close, looking around in the snow", [0.22, 0.72]],
+    [158, 166.8, "husky team pulls a red sled through snowy bushes toward the camera", [0.48, 0.88]],
+    [229.6, 233.1, "husky lying in the snow", [0.28, 0.78]],
+    [237, 241.4, "two huskies running toward the camera on snow", [0.3, 0.74]],
+    [349.9, 353.4, "husky face close, looking down, snow behind"],
+    [355.2, 361.9, "grey husky lying down on wooden boards", [0.28, 0.72]],
+    [388.8, 395, "husky team far away crossing a wide snowy plain below mountains"],
+    [406, 415.4, "huskies running across a frozen lake, ice, mountains behind"],
+    [434.6, 438.4, "two huskies running up a snowy trail in evening light", [0.3, 0.7]],
+    [463.5, 469.6, "husky team from behind on a snowy forest trail"],
+    [535.3, 540, "husky team and sled crossing smooth lake ice", [0, 1]],
+    [543.5, 552, "many huskies in harness waiting together in the snow", [0.3, 0.7]],
+    [555, 564.8, "husky team running from behind across snow", [0.3, 0.7]],
+    [753.6, 758.6, "husky team running through snow at sunset", [0.3, 0.7]],
+    [857.9, 862.8, "huskies walking through a snowstorm, fog, almost no view", [0, 1]],
+    [872.3, 874.8, "huskies covered in snow standing in a storm"],
+    [880.9, 885.7, "huskies in harness standing on frozen river ice"],
+    [897.6, 905.2, "husky team and sled crossing wet, broken river ice", [0, 1]],
+    [998, 1003.2, "husky team and red sled passing on snow", [0.32, 0.78]],
+    [1009.6, 1014.2, "husky team running along an open icy river"],
+    [1027.9, 1034, "huskies running close to the camera on snow"],
+    [1040, 1044.4, "huskies jumping over a snow bank"],
+    [1121.5, 1124.9, "husky team running toward the camera"],
+    [1125.4, 1130.6, "huskies in harness, faces close, in deep snow", [0.28, 0.76]],
+    [1136.9, 1140.9, "husky team racing past below a snowy hill"],
+    [1172, 1175.4, "husky howling in front of a forest"]
+   ]
+  }
+ ]
+}

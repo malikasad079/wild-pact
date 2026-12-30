@@ -86,10 +86,21 @@ def _providers():
                 "https://text.pollinations.ai/openai", "none", m, s, u, n)
 
 
+DAILY = re.compile(r"per day|daily free allocation", re.I)     # Groq's and Cloudflare's words for "nothing left today"
+REST = 15 * 60                      # a free day's limit frees up bit by bit: ask again after this many seconds
+DRAFT_CHARS = 5000                  # a longer reply (17 translations) is not sent back: tokens are limited too
+_used_up: dict[str, tuple[float, str]] = {}
+
+
 def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None) -> tuple[dict, str]:
     """Return (parsed JSON, provider). `validate(dict)` may return a list of problems to force a retry."""
     errors: list[str] = []
+    task = user
     for name, fn in _providers():
+        since, why = _used_up.get(name, (0.0, ""))
+        if why and time.time() - since < REST:      # its day is used up: asking for every line of work only wastes time
+            errors.append(f"{name}: {why}")
+            continue
         tries = 3 if name.startswith("pollinations") else 2     # last free option: give it one more rewrite
         for attempt in range(tries):
             try:
@@ -99,15 +110,20 @@ def generate_json(system: str, user: str, max_tokens: int = 2500, validate=None)
                     errors.append(f"{name}: {problems[:3]}")
                     if name.startswith("pollinations"):
                         time.sleep(50)        # its free tier allows one reply per 45 s
-                    user = user + "\n\nYour last draft had these problems, fix them: " + "; ".join(problems)
+                    # the draft itself goes along: without it the writer started over and made the same mistake again
+                    draft = json.dumps(data, ensure_ascii=False)
+                    user = task + (f"\n\nYour last draft:\n{draft}" if len(draft) <= DRAFT_CHARS else "") \
+                        + "\n\nYour last draft had these problems, fix them and keep the rest: " + "; ".join(problems)
                     continue
                 print(f"[llm] used {name}")
                 return data, name
             except LLMError as exc:
                 msg = str(exc)
                 errors.append(f"{name}: {msg[:260]}")
-                if any(k in msg for k in ("429", "402", "503", "FREE_LIMIT", "at its limit")) and attempt < tries - 1 \
-                        and "per day" not in msg:       # waiting a minute does not bring back a daily limit
+                if DAILY.search(msg):
+                    _used_up[name] = (time.time(), msg[:260])
+                    break
+                if any(k in msg for k in ("429", "402", "503", "FREE_LIMIT", "at its limit")) and attempt < tries - 1:
                     time.sleep(50)
                     continue
                 break

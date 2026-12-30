@@ -66,7 +66,7 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     funny = script.get("kind") == "funny"
     if funny:
         parts = ([f"😂 {lead}", ""] if lead else []) + [f"{'' if lead else '😂 '}{body.strip()}", "",
-                 "🐾 Real animals, real footage, our own silly voice-over. New funny animal Short every day! 🎬", ""]
+                 "🐾 Real animals, real footage, our own silly voice-over. 🎬", ""]
     if script.get("visual") == "illustrated":
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
@@ -101,7 +101,7 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts.append(PLAYLIST_LINE)          # filled with the real playlist link at upload time
     handle = str(CONFIG.get("handle", "")).lstrip("@")
     sub = f" 👉 https://www.youtube.com/@{handle}?sub_confirmation=1" if handle else ""
-    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a funny animal Short and a true animal story every day! 🐶🐱🦦{sub}"
+    parts.append(f"🔔 Subscribe to {CONFIG['name']} for a true animal story every day, and funny animals every week! 🐶🐱🦦{sub}"
                  if funny else f"🔔 Subscribe to {CONFIG['name']} for a new true animal story every day.{sub}")
     parts.append("")
     if credits:
@@ -166,10 +166,7 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
     print(f"Uploaded {vid}: {title} (publishAt={publish_at or privacy}, tags {len(body['snippet']['tags'])}, "
           f"languages {len(locs) + 1})")
     if thumb and Path(thumb).exists():
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
-        except Exception as exc:  # noqa: BLE001  (needs a verified channel)
-            print(f"thumbnail not set: {exc}")
+        set_thumbnail(yt, vid, Path(thumb), wait=script.get("type") == "short")
     add_to_playlist(yt, vid, script, pid)
     upload_captions(yt, vid, script, captions)
     if script.get("question"):
@@ -179,6 +176,24 @@ def upload(path: Path, script: dict, desc: str, publish_at: str | None, privacy:
         except Exception as exc:  # noqa: BLE001  (comments open only after publish on some channels)
             print(f"comment skipped: {exc}")
     return vid
+
+
+def set_thumbnail(yt, vid: str, thumb: Path, wait: bool = False, tries: int = 16, pause: float = 30) -> bool:
+    """50 units. YouTube only takes a Short's thumbnail once the Short is processed, so `wait` asks first (1 unit each)."""
+    import time
+    from googleapiclient.http import MediaFileUpload
+    try:
+        for _ in range(tries if wait else 0):
+            items = yt.videos().list(part="processingDetails", id=vid).execute().get("items", [])
+            if items and items[0].get("processingDetails", {}).get("processingStatus") != "processing":
+                break
+            time.sleep(pause)
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
+        print("thumbnail set")
+        return True
+    except Exception as exc:  # noqa: BLE001  (never fail an upload over a thumbnail)
+        print(f"thumbnail not set: {exc}")
+        return False
 
 
 def playlist_for(script: dict) -> str | None:

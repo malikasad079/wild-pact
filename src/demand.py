@@ -48,11 +48,12 @@ def searches(idea: dict) -> list[str]:
 
 def choose(ideas: list[dict], sample: int = 6) -> dict:
     """Pick among a few random ideas, favouring those people search for (never only them: variety matters too)."""
+    from src.rivals import favour                # animals that pull on the top channels, measured every night
     few = random.sample(ideas, min(sample, len(ideas)))
     if len(few) < 2:
         return few[0]
     found = [len(searches(i)) for i in few]
-    pick = random.choices(few, weights=[1 + n for n in found])[0]
+    pick = random.choices(few, weights=[(1 + n) * favour(i) for i, n in zip(few, found)])[0]
     print(f"[demand] {', '.join(str(i.get('id')) + ':' + str(n) for i, n in zip(few, found))} -> {pick.get('id')}")
     return pick
 

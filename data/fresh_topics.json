@@ -178,5 +178,95 @@
       "waggle dance",
       "flower field"
     ]
+  },
+  {
+    "kind": "ally",
+    "topic": "How octopuses use tools to open shells",
+    "footage": [
+      "octopus",
+      "grasping a shell",
+      "kelp forest"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Crows solving multi‑step puzzles for food",
+    "footage": [
+      "crow",
+      "dropping nuts",
+      "urban park"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Leopard’s stealth ambush on a moving herd",
+    "footage": [
+      "leopard",
+      "stalking",
+      "savanna"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Cleaner fish removing parasites from giant grouper",
+    "footage": [
+      "cleaner fish",
+      "grouper",
+      "coral reef"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Dolphins using sponges to protect their snouts while foraging",
+    "footage": [
+      "dolphin",
+      "sponges",
+      "shallow bay"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Arctic fox tracking lemmings under snow",
+    "footage": [
+      "arctic fox",
+      "snow tunnel",
+      "tundra"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Elephants forming protective circles around calves during storms",
+    "footage": [
+      "elephant",
+      "calf",
+      "rainforest"
+    ]
+  },
+  {
+    "kind": "clever",
+    "topic": "Ravens caching food for future scarcity",
+    "footage": [
+      "raven",
+      "caching nuts",
+      "forest floor"
+    ]
+  },
+  {
+    "kind": "hunt",
+    "topic": "Peregrine falcon’s high‑speed dive on a pigeon",
+    "footage": [
+      "peregrine falcon",
+      "dive",
+      "cliff side"
+    ]
+  },
+  {
+    "kind": "ally",
+    "topic": "Meerkats sharing alarm calls across multiple colonies",
+    "footage": [
+      "meerkat",
+      "alarm call",
+      "dry savanna"
+    ]
   }
 ]

@@ -162,6 +162,7 @@ def _llm(script: dict, kw: dict) -> dict:
     from src.llm import generate_json
     keep_title = bool(script.get("hand_written"))
     blob = _blob(script)[:1500]
+    from src.rivals import brief
     user = f"""You are a YouTube SEO expert for the animal channel "{CONFIG['name']}" ({CONFIG.get('tagline', '')}).
 Video type: {'YouTube Short' if script.get('type') == 'short' else 'long video'}, kind: {script.get('kind') or 'wildlife'}.
 Current title: {script.get('title')}
@@ -176,6 +177,7 @@ Return JSON only:
 
 Rules:
 - Title: {'copy the current title unchanged.' if keep_title else 'keep the curiosity hook of the current title but put the primary keyword (or its main word, e.g. the animal or the name) in the first 40 characters. 20-70 characters. No clickbait that the video does not deliver. Max one emoji. No "Animal: Subtitle" colon titles.'}
+{'' if keep_title else brief('long' if script.get('type') == 'long' else 'short')}
 - Lead: one natural, exciting sentence that contains the primary keyword word for word and makes people want to watch. No hashtags.
 - Tags: exact search phrases from the list first, then the animal, the name, the place, broad ones (animals, wildlife, true story / funny animals).
 - Hashtags: exactly 3, the first about the animal or the name, lowercase, no spaces.
@@ -246,8 +248,9 @@ def local_searches(locs: dict) -> dict[str, list[str]]:
 
 
 # ---------------------------------------------------------------- the package
-def prepare(script: dict) -> dict:
-    """Compute (once) script['seo'] = title, lead, tags, hashtags, localizations, keywords. Never raises."""
+def prepare(script: dict, ai: bool = True) -> dict:
+    """Compute (once) script['seo'] = title, lead, tags, hashtags, localizations, keywords. Never raises.
+    `ai`: False for test renders, which are never uploaded and need no free AI requests for titles and translations."""
     if script.get("seo") or not SEO.get("enabled", True):
         return script.get("seo") or {}
     try:
@@ -255,14 +258,15 @@ def prepare(script: dict) -> dict:
     except Exception as exc:  # noqa: BLE001
         print(f"[seo] keyword research skipped: {exc}")
         kw = {"primary": "", "keywords": []}
+    ai = ai and SEO.get("llm", True)
     pack: dict = {"primary": kw["primary"], "keywords": kw["keywords"]}
-    if SEO.get("llm", True) and kw["primary"]:
+    if ai and kw["primary"]:
         try:
             pack.update({k: v for k, v in _llm(script, kw).items() if k in ("title", "lead", "tags", "hashtags")})
         except Exception as exc:  # noqa: BLE001  (free LLMs all busy: keep the writer's metadata)
             print(f"[seo] LLM pass skipped: {str(exc)[:200]}")
     pack["title"] = best_title(script, pack)
-    if SEO.get("llm", True):
+    if ai:
         try:                                   # global reach: native titles + descriptions + local searches
             pack["localizations"] = _translate(script, pack)
             pack["local_keywords"] = local_searches(pack["localizations"])

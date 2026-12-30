@@ -1,27 +1,32 @@
 {
   "kind_weights": {
-    "ally": 0.505,
-    "hunt": 0.172,
-    "clever": 0.146
+    "ally": 0.515,
+    "hunt": 0.121,
+    "clever": 0.13
   },
   "format_weights": {
-    "question": 0.496,
-    "versus": 0.941,
-    "myth": 1.214,
-    "countdown": 0.78,
-    "pov": 1.684
+    "question": 0.35,
+    "versus": 0.914,
+    "myth": 1.364,
+    "countdown": 0.744,
+    "pov": 1.905
   },
   "story_weights": {
-    "true": 1.083,
-    "journey": 0.315,
-    "ally": 0.266,
-    "clever": 0.35
+    "true": 1.138,
+    "journey": 0.273,
+    "seen": 0.3
   },
   "tips": [
-    "Our most watched openings show the whole animal, in daylight, from the very first frame: the first line must name or show that animal.",
-    "Start with the bond or the standoff itself (one calf, a whole herd between it and lions), not with a place, a date or the weather.",
-    "One animal species per Short: our Short comparing two species kept only 19 of 100 viewers.",
-    "Plain words anyone from 15 to 75 understands; no gaming or internet slang in the first line."
+    "Open with a vivid, unexpected visual within the first 0.5 s (e.g., a close‑up of a rare behavior) and state the hook in the first sentence",
+    "Show the key animal action in the first frame; avoid title cards until after 2 s of footage",
+    "Maintain a rapid 2‑3 s beat: cut to a new angle or fact every 2‑3 seconds to keep watch time high"
   ],
-  "updated": "2026-12-24T21:30:38.040021+00:00"
+  "updated": "2026-12-27T22:00:52.738596+00:00",
+  "funny_weights": {
+    "funny_ready_sports": 1.299,
+    "funny_studio": 1.278,
+    "funny_ready_inner_voice": 1.098,
+    "funny_ready_deadpan_doc": 1.248,
+    "funny_ready_job_review": 0.7
+  }
 }

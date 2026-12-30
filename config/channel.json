@@ -19,11 +19,12 @@
     "longPublishUtc": "15:00",
     "funnyPublishUtc": "16:00",
     "funnyDays": [
-      "Monday",
-      "Wednesday",
       "Friday"
     ],
-    "_weeklyPlan": "Per week: 2 long videos (Sun, Tue), 7 story Shorts, 3 funny Shorts. Only long videos earn the watch hours monetization needs, so they come first. Add Thursday to longDays (and a Wednesday PC task) once 4 long videos in a row have published cleanly. Remove funnyDays to go back to a funny Short every day.",
+    "funnyDaysFrom": {
+      "2027-01-11": ["Monday", "Wednesday", "Friday"]
+    },
+    "_weeklyPlan": "Per week: 2 long videos (Sun, Tue), 7 rescue and hero stories (studio/queue), and until 10 Jan 2027 only 1 funny Short instead of 3: a test, see funnyDaysFrom (date = the funny days from then on). Only long videos earn the watch hours monetization needs, so they come first. Add Thursday to longDays (and a Wednesday PC task) once 4 long videos in a row have published cleanly. Remove funnyDays to go back to a funny Short every day.",
     "_funnyNote": "Funny animal Short, on funnyDays at 16:00 UTC (11 AM New York, 4 PM London, 9 PM Pakistan), 5 h before the story Short so the two never compete. Uploaded the day before, so a late GitHub run never misses it."
   },
   "music": {
@@ -46,11 +47,15 @@
     "en-US-EricNeural": -15,
     "en-US-SteffanNeural": -25
   },
+  "topChannels": [
+    "TheDodo", "LatestSightings", "BraveWilderness", "NatGeoAnimals", "BBCEarth", "Animalogic", "CasualGeographic", "zefrank1",
+    "RobTheRanger", "thehopewild", "wildlife.animals379", "animallovestories", "animalsappaloosaofficial", "ViralHog",
+    "thepetcollective", "petcollective", "KritterKlub", "pawshearts1231", "corbinmaxey", "RobertEFuller", "EpicWildlife", "Factoholic"
+  ],
   "competitors": {
     "LatestSightings": 1.0,
     "BBCEarth": 1.0,
     "NatGeoWILD": 0.9,
-    "wildernesstvchannel": 0.8,
     "wildlife.animals379": 0.7,
     "Animalogic": 0.6,
     "AfricanWildlifeFoundation": 0.4

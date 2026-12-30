@@ -12,6 +12,7 @@ on:
   schedule:
     - cron: "13 17 * * *"     # main run
     - cron: "53 19 * * *"     # backup: GitHub sometimes drops scheduled runs; exits at once if today's Short exists
+    - cron: "13 11 * * *"     # makes up a slot missed yesterday (YouTube's daily limit renews at 08:00 UTC); else exits at once
   workflow_dispatch:
     inputs:
       dry_run:
@@ -141,6 +142,7 @@ jobs:
             ffmpeg -loglevel error -y -i "$f" -vf "fps=12/$d,scale=360:-1,tile=6x2" -frames:v 1 "prev/$n.jpg"
             ffmpeg -loglevel error -y -i "$f" -vn -ac 1 -b:a 64k "prev/$n.mp3"     # to check the music mix
             ffmpeg -loglevel error -y -i "$f" -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart "prev/$n.mp4"
+            [ -f "output/shorts/$n.jpg" ] && cp "output/shorts/$n.jpg" "prev/$n-thumbnail.jpg"
             [ -f "output/shorts/$n.json" ] && cp "output/shorts/$n.json" "prev/$n.json"
           done
           cp data/clip_actions.json prev/ || true     # what the test watched, so it need not be watched again
