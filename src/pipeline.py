@@ -238,6 +238,10 @@ def _finish_short(script: dict, slot: datetime, dry: bool, render_short, queue_f
         raise NoFootage(f"this script is already a video ({old}), one script is one video")      # callers take another one
     if not dry and not replacing and (why := held_back(script)):
         raise NoFootage(f"held back earlier: {why}")            # the same clips would only be rendered and refused again
+    from src.real import fetch
+    from src.scenes import fill
+    fetch(script)                       # the real animal itself, where a free photograph of it exists
+    fill(script)                        # then a few scenes of our own, for moments no clip can show
     align(script, strict)               # funny scripts are already written from their shots; stories are matched here
     print(f"[short] {script['title']}  ({script['kind']}/{script['format']}, {script['voice']}) -> {slot}")
     print("[short] script:\n  " + "\n  ".join(f"[{x.get('beat', '-')}] {x['text']}  ({x['footage']})"

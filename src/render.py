@@ -110,14 +110,18 @@ def _too_dark(shot: Path) -> bool:
 def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w: int, h: int,
                 shot_len: float, workdir: Path, gap: float = 0.10,
                 chosen: list[list[dict]] | None = None,
-                moments: list[dict | None] | None = None, grade: str = GRADE) -> tuple[list[Path], list[Path], list[dict]]:
+                moments: list[dict | None] | None = None, grade: str = GRADE,
+                pictures: list[str | None] | None = None, at: list[float] | None = None,
+                labels: list[str] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
-    `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py)."""
+    `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py).
+    `pictures`: a photograph of the real animal (src/real.py) or an AI picture (src/scenes.py), with a slow camera move.
+    `at`: where the animal is in a photograph, from left (0) to right (1). `labels`: what each picture is."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
     shot_queries: list[str] = []
-    n, clock = 0, 0.0
+    n, clock, move = 0, 0.0, 0
 
     def frames(sec: float) -> int:
         """Exact frame count up to the shot's end on the video's clock, so cuts never drift away from the voice."""
@@ -129,6 +133,26 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         span = line.dur + (gap if idx < len(lines) - 1 else 0.0)   # keep picture locked to the voice incl. pauses
         pieces = max(1, round(span / shot_len))
         piece_dur = span / pieces
+        if pictures and pictures[idx]:
+            from src.illustrate import animate
+            said = labels[idx] if labels else ""             # what this picture is, on the picture itself
+            again = idx and pictures[idx - 1] == pictures[idx]
+            move = move + 1 if again else idx                  # push in, pull out, pans: never the same move twice
+            out, a = workdir / f"shot{n:03d}.mp4", workdir / f"amb{n:03d}.wav"
+            if str(pictures[idx]).endswith(".mp4"):
+                from src.motion import play
+                play(Path(pictures[idx]), span, w, h, out, frames(span), said)
+            elif Path(pictures[idx]).name.startswith("real_"):
+                from src.real import show
+                show(Path(pictures[idx]), w, h, out, move, frames(span), at[idx] if at else 0.5, said)
+            else:
+                animate(Path(pictures[idx]), span, w, h, out, move, frames(span), said)
+            _silence(span, a)
+            shots.append(out)
+            ambi.append(a)
+            shot_queries.append("")                            # nothing for the framing report to check
+            n += 1
+            continue
         moment = moments[idx] if moments else None
         path = download(moment["clip"]) if moment else None
         began, moment_mark = clock, 0.0
@@ -642,6 +666,12 @@ def story_tag(script: dict) -> tuple[str, str] | None:
             big = series[script["kind"]] + (f" #{script['episode']}" if script.get("episode") else "")
         if script.get("visual") == "illustrated":
             return big, "AI-generated visuals"
+        if script.get("photos"):
+            if script.get("ai_scenes"):
+                return big, "Real photos, some scenes AI-generated"
+            return big, "Real photos" if all(x.get("real") for x in script["lines"]) else "Real photos and illustrative footage"
+        if script.get("ai_scenes"):
+            return big, "AI-generated visuals" if script["ai_scenes"] == "all" else "Some scenes are AI-generated"
         return big, "Illustrative footage" if script.get("illustrative") else ""
     return None
 
@@ -692,7 +722,8 @@ def _thumbnail(script: dict, credits: list[dict], video: Path, size: tuple[int, 
     clips = [p for c in credits[:THUMB_CLIPS] if (p := download(c))]          # already on disk
     text = script.get("thumbnail_text") or script.get("hook_text") or ""
     query = script["lines"][0]["footage"] if size == thumbs.SHORT else ""      # a long video has many animals
-    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny")
+    return thumbs.make(clips, text, video.with_suffix(".jpg"), size, query, script["slug"], script.get("kind") == "funny",
+                       [Path(x["picture"]) for x in script["lines"] if x.get("real")])
 
 
 def _shot_at(shots: list[Path], t: float) -> Path:
@@ -735,7 +766,10 @@ def render_short(script: dict) -> dict:
         shots, ambi, credits = build_shots(lines, queries, script["footage_seed"], w, h,
                                            script.get("shot_len", 1.8) * look["pace"], work, gap=0.06,
                                            grade=looks.GRADES[look["grade"]],
-                                           moments=[x.get("moment") for x in script["lines"]])
+                                           moments=[x.get("moment") for x in script["lines"]],
+                                           pictures=[x.get("picture") for x in script["lines"]],
+                                           at=[x.get("at", 0.5) for x in script["lines"]],
+                                           labels=[x.get("label", "") for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),

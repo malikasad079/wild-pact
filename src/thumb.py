@@ -349,10 +349,13 @@ def ask_viewer(pictures: list[Image.Image], query: str = "") -> list[int]:
 
 
 def make(clips: list[Path], text: str, out: Path, size: tuple[int, int], query: str = "", seed: str = "",
-         playful: bool = False) -> Path | None:
-    """The thumbnail of a video made of `clips`; None (and YouTube's own thumbnail) when anything goes wrong."""
+         playful: bool = False, photos: list[Path] | None = None) -> Path | None:
+    """The thumbnail of a video made of `clips` and `photos` (src/real.py); None (and YouTube's own thumbnail) when anything goes wrong."""
     try:
         pictures = [p for c in clips for p in frames(c, query)]
+        for i, f in enumerate(photos or []):                # the real animal: before every clip of another one
+            with Image.open(f) as im:
+                pictures.append((2.0 - i / 10, im.convert("RGB")))
         if not pictures:
             return None
         compose(*best(pictures, query), text, size, seed, playful).save(out, quality=92)

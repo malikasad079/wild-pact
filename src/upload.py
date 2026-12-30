@@ -71,6 +71,16 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
         parts += ["Visuals are AI-generated (realistic recreations, not real footage), narrated with an AI voice. "
                   + ("The story itself is true." if script.get("kind") == "true" else
                      "Based on the real life of this species."), ""]
+    elif script.get("photos"):
+        from src.real import about
+        parts += [f"True story. {about(script['photos'])} "
+                  + ("Some scenes are AI-generated recreations. " if script.get("ai_scenes") else "")
+                  + ("The film clips show other animals of the same kind." if credits else ""), ""]
+    elif script.get("ai_scenes"):
+        real = "" if script["ai_scenes"] == "all" else " The other clips are real footage of the same species."
+        parts += [("The story is true. " if script.get("kind") == "true" else "")
+                  + ("Its scenes are" if script["ai_scenes"] == "all" else "Some scenes are")
+                  + " AI-generated recreations, not film of the actual animal." + real, ""]
     elif script.get("illustrative"):
         parts += [("Real research, really published. " if script.get("kind") == "pet" else "True story. ")
                   + "The clips are real footage of the same species used to illustrate it, "
@@ -102,6 +112,8 @@ def description(script: dict, credits: list[dict], chapters: list[tuple[float, s
     if credits:
         parts.append("Footage: " + "; ".join(sorted({f"{c['credit']} ({c['license']})" for c in credits}))[:900])
         parts.append("")
+    if script.get("photos"):
+        parts += ["Photos: " + "; ".join(f"{p['shows']}: {p['credit']}, {p['license']}, {p['page']}" for p in script["photos"])[:2400], ""]
     parts.append(" ".join(seo.hashtags(script) + (["#shorts"] if script["type"] == "short" else [])))
     text = "\n".join(parts)
     return re.sub(r"[<>]", "", text)[:4900]      # YouTube rejects < and > in descriptions

@@ -105,6 +105,18 @@
     "long": "True Animal Stories (Full Episodes)",
     "funny": "Funny Animals 😂"
   },
+  "scenes": {
+    "_note": "Our own scene maker (src/scenes.py). mode: off = only where a script asks for it, auto = lines no real clip fits, all = every line.",
+    "mode": "off",
+    "width": 576,
+    "height": 1024,
+    "steps": 4,
+    "maxPictures": 5,
+    "maxMoving": 2,
+    "perStory": 3,
+    "_perStoryNote": "Daily story Shorts: at most this many scenes of our own, drawn free at Cloudflare in seconds and checked by the free AI viewer; a real photo or clip comes first (0 = off). weeklyMinutes limits only the slow drawing on GitHub's own computers (Studio, motion: on).",
+    "weeklyMinutes": 180
+  },
   "storySource": "clips",
   "_storySourceNote": "clips = the daily story Short is written from what the animal does in our clips (src/seen.py, content/animals.json). bank = the old way: famous stories from content/stories.json, clips searched afterwards.",
   "storyVisual": "footage",
