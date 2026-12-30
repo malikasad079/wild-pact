@@ -395,5 +395,5 @@ def report(data: dict) -> list[str]:
           *([f"- Animals that pull less: {', '.join(down[-8:])}"] if down else []), "",
           "Their biggest videos right now, against their own usual one:", "",
           *[f"- [{h['title'].replace('[', '(').replace(']', ')')}](https://youtu.be/{h['id']}), {h['name']}: {h['views']:,} views, {h['times']:.0f} times the usual" for h in data["hits"][:10]], "",
-          "## 4. Our weaknesses", "", *([f"- {w}" for w in data["weaknesses"]] or ["- none that the numbers show clearly"]), ""]
+          "## 4. Our weaknesses", "", *([f"- {w}" for w in data["weaknesses"]] or ["- compared with the top channels: none that the numbers show clearly. Our own weakest spot is under \"Where people leave\" in part 2"]), ""]
     return md
