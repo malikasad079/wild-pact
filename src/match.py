@@ -13,7 +13,7 @@ The renderer then starts the shot at that very second (line["moment"]).
 Vision models, tested on our own goat clips on 22 Dec 2026: Qwen 3.8 described the actions best. Groq serves it free
 (about 3 clips a minute, 100 a day, apart from the script writer's quota); while Groq is busy the same model on
 Cloudflare Workers AI takes over (about 120 of the free 10,000 neurons per clip, capped per run), then the much
-cheaper Gemma 4.
+cheaper Gemma 4, and Google Gemini as the last backup.
 What was seen is remembered in data/clip_actions.json, so no clip is ever looked at twice.
 Fails open: no key, no quota or too few clips -> the old search by animal name is used and the video still goes out.
 """
@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 
 from src.common import DATA, duration, ffmpeg, load_json, save_json
-from src.llm import LLMError, extract_json, generate_json
+from src.llm import GEMINI, GEMINI_URL, LLMError, extract_json, generate_json
 
 SEEN_ACTIONS = DATA / "clip_actions.json"
 KEEP = 1500                     # remembered clips (oldest forgotten first)
@@ -148,6 +148,8 @@ def _chat(url: str, key: str, model: str, text: str, jpg: bytes) -> str:
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpg).decode()}}]}]}
     if model == GROQ_MODEL:
         body["reasoning_effort"] = "none"
+    elif model == GEMINI:
+        body.update(reasoning_effort="low", max_tokens=3900)      # its thinking counts as output
     else:
         body["chat_template_kwargs"] = {"enable_thinking": False}
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
@@ -164,6 +166,9 @@ def _eyes(allow_groq: bool = True):
         for m in (CF_BEST, CF_CHEAP):
             if m != CF_BEST or _used[CF_BEST] < MAX_CF_BEST:
                 yield m, f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", tok
+    gem = os.getenv("GEMINI_API_KEY", "").strip()
+    if gem:
+        yield GEMINI, GEMINI_URL, gem
 
 
 def can_see(allow_groq: bool = True) -> bool:
@@ -230,11 +235,14 @@ def _ask(question, what: str, allow_groq: bool = True):
                 try:
                     return question(model, url, key)
                 except urllib.error.HTTPError as exc:
-                    detail = exc.read()[:400]
-                    if exc.code == 429 and b"per minute" in detail:
+                    detail = exc.read()
+                    if exc.code == 503 and not attempt:
+                        time.sleep(5)                         # overloaded for a moment
+                        continue
+                    if exc.code == 429 and (b"per minute" in detail or b"PerMinute" in detail) and b"PerDay" not in detail:
                         busy = True                           # the next model takes this one
                     else:
-                        print(f"[match] {model} off for this run: HTTP {exc.code} {detail!r}")
+                        print(f"[match] {model} off for this run: HTTP {exc.code} {detail[:400]!r}")
                         _off[model] = str(exc.code)
                     break
                 except Exception as exc:  # noqa: BLE001  (a garbled answer: ask once more, then the next model)

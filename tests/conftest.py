@@ -12,7 +12,7 @@ def _seo_offline(monkeypatch):
 @pytest.fixture(autouse=True)
 def _no_free_quota_used(monkeypatch):
     """Tests also run on GitHub, where the real keys are set: they must never watch clips or call a model."""
-    for k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "PIXABAY_API_KEY", "PEXELS_API_KEY"):
+    for k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GEMINI_API_KEY", "PIXABAY_API_KEY", "PEXELS_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
 

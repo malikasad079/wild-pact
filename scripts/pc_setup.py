@@ -23,7 +23,7 @@ CRED = ROOT / "credentials"
 REPO = "malikasad079/wild-pact"
 PY = sys.executable
 SEARCH = [r"C:\Shorts", r"D:\Margin Ledger", r"D:\Projects", r"C:\Users\*\Documents", r"D:\\"]
-KEYS = ("PEXELS_API_KEY", "PIXABAY_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")
+KEYS = ("PEXELS_API_KEY", "PIXABAY_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY")
 
 
 def find(pattern: str) -> list[str]:

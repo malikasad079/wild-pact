@@ -124,7 +124,7 @@ hooks but drop slang: every line must land with a teenager and a grandparent (`G
 
 ## The animal does what the voice says (`src/match.py`, since 22 Dec 2026)
 Stock tags name the animal, not what it does, so "speedrun up the rock" once played over a goat's nose. Now:
-* **Watch first.** A free vision model (Qwen 3.8 on Groq, the same model or Gemma 4 on Cloudflare while Groq is busy)
+* **Watch first.** A free vision model (Qwen 3.8 on Groq, the same model or Gemma 4 on Cloudflare while Groq is busy, Google Gemini as last backup)
   looks at numbered frames of each clip and notes every action with its seconds. Clips tagged with an action
   (climbing, running, scratching) are watched first. Results are kept in `data/clip_actions.json`, so a clip is
   watched once. Shots that claim movement get a second, closer look before they are used.
@@ -188,6 +188,7 @@ the animal in it from the first frame; the worst (goat, opossum, turtle: 17-19 %
   trait: length, title, theme, thumbnail. Clear differences that our videos lack are listed as our weaknesses in `reports/videos.md` and
   go into every new script and title (`rivals.brief`); animals that pull more are chosen more often (`rivals.favour`). Hand-written
   scripts stay as they are. Other channels' spoken words cannot be read, and nothing of theirs is copied.
+* **Gemini is the backup AI** (`GEMINI_API_KEY`, free): it writes when Groq and Cloudflare have nothing left, and looks at clips last.
 * **Scripts are written in batches** (`studio/queue/`, `source:` = where the facts were checked). The free AI writes a Short only when the queue is empty.
 * **Where people leave** (`review.leaks`, every night): YouTube's retention curve of each Short. On 30 Dec 2026, of 100 people still
   watching at second 4, 48 were gone at second 12, which is where our scripts put date, place and names. While that stays above 33,
