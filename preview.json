@@ -1,0 +1,225 @@
+{
+  "title": "Her Pig Lay Down in the Road. It Saved Her Life. 🐷",
+  "type": "short",
+  "hook_text": "THE PIG STOPPED TRAFFIC",
+  "thumbnail_text": "THE PIG STOPPED TRAFFIC",
+  "kind": "true",
+  "topic": "lulu-pig",
+  "mood": "tense",
+  "tags": [
+    "lulu the pig",
+    "pig saves owner",
+    "pot bellied pig",
+    "hero pig",
+    "smart pigs",
+    "true animal story",
+    "animals saving people"
+  ],
+  "hashtags": [
+    "#pigs",
+    "#heroanimals",
+    "#truestory"
+  ],
+  "question": "Would you have stopped for her? 🐷",
+  "teaser": "The pig who stopped the traffic",
+  "footage_seed": [
+    "pig",
+    "pot bellied pig",
+    "pig walking",
+    "pig lying"
+  ],
+  "lines": [
+    {
+      "text": "This pig lay down in front of a car.",
+      "footage": "pot bellied pig",
+      "scene": "A black pot-bellied pig lies calmly across the middle of a quiet country road, a car has stopped a few metres behind it, wide low shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene00.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "On purpose.",
+      "footage": "pig",
+      "scene": "A black pot-bellied pig lies calmly across the middle of a quiet country road, a car has stopped a few metres behind it, wide low shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene00.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "Inside the house, Jo Ann is having a heart attack, and nobody can hear her.",
+      "footage": "pig"
+    },
+    {
+      "text": "But her pig LuLu is there.",
+      "footage": "pig",
+      "scene": "A black pot-bellied pig sits on the front lawn of a small country house and looks straight at the camera, low close shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene01.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "She squeezes out through the pet door, and pushes open the gate.",
+      "footage": "pig walking",
+      "scene": "A black pot-bellied pig pushes open a small wooden garden gate with its snout, front garden of a small house, medium shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene02.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "Then she walks to the road, and lies down.",
+      "footage": "pig lying",
+      "scene": "A black pot-bellied pig lies calmly across the middle of a quiet country road, a car has stopped a few metres behind it, wide low shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene00.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "She runs back to check on Jo Ann.",
+      "footage": "pig running"
+    },
+    {
+      "text": "Then out again. And again.",
+      "footage": "pig",
+      "moment": {
+        "clip": {
+          "id": "pixabay-49651",
+          "url": "https://cdn.pixabay.com/video/2020/09/10/49651-459598287_medium.mp4",
+          "w": 1280,
+          "h": 720,
+          "text": "pig, piglet, hog, livestock, farm, farmyard, agriculture, mammal, herd, snout, walking, rooting, dusty, pen, rural, domestic, black, brown, spotted, close-up https://pixabay.com/videos/id-49651/",
+          "dur": 21,
+          "credit": "eemcgee",
+          "page": "https://pixabay.com/videos/id-49651/",
+          "license": "Pixabay Content License",
+          "query": "pig walking"
+        },
+        "start": 7.0,
+        "end": 20.99,
+        "action": "A dense crowd of pigs stands close together, shifting slightly",
+        "at": [
+          0.0,
+          1.0
+        ],
+        "score": 6.0
+      }
+    },
+    {
+      "text": "This is Pennsylvania, 1998.",
+      "footage": "pig",
+      "moment": {
+        "clip": {
+          "id": "pixabay-106563",
+          "url": "https://cdn.pixabay.com/video/2022/02/03/106563-673518309_medium.mp4",
+          "w": 1280,
+          "h": 720,
+          "text": "pig, domestic-pig, farm-animal, livestock, resting, lying, straw, hay, farm, pen, enclosure, fence, snout, mammal, animal, outdoor, sunlight, close-up, rural, calm https://pixabay.com/videos/id-106563/",
+          "dur": 23,
+          "credit": "Eaktas06",
+          "page": "https://pixabay.com/videos/id-106563/",
+          "license": "Pixabay Content License",
+          "query": "pig lying"
+        },
+        "start": 0.0,
+        "end": 23.02,
+        "action": "A pig lies on the ground in a pen, shifting its head slightly",
+        "at": [
+          0.1,
+          0.75
+        ],
+        "score": 6.0
+      }
+    },
+    {
+      "text": "One driver stops, but he is afraid to get out.",
+      "footage": "pig"
+    },
+    {
+      "text": "Then another driver does, and LuLu leads him to the house.",
+      "footage": "pig walking",
+      "moment": {
+        "clip": {
+          "id": "pixabay-197511",
+          "url": "https://cdn.pixabay.com/video/2024/01/21/197511-905005605_medium.mp4",
+          "w": 720,
+          "h": 1280,
+          "text": "pig, farm animal, farm, mud, wallowing, mud bath, water trough, trough, snout, black pig, livestock, rural, countryside, paddock, fence, dry grass, pasture, walking, sunny day, animal behavior https://pixabay.com/videos/id-197511/",
+          "dur": 21,
+          "credit": "pen_ash",
+          "page": "https://pixabay.com/videos/id-197511/",
+          "license": "Pixabay Content License",
+          "query": "pig walking"
+        },
+        "start": 14.26,
+        "end": 21.39,
+        "action": "Black pig walks to the water trough and lowers its head to drink",
+        "at": [
+          0.1,
+          0.7
+        ],
+        "score": 6.0
+      }
+    },
+    {
+      "text": "Doctors said 15 more minutes, and Jo Ann would probably have died.",
+      "footage": "pig",
+      "moment": {
+        "clip": {
+          "id": "pixabay-85656",
+          "url": "https://cdn.pixabay.com/video/2021/08/19/85656-591865430_medium.mp4",
+          "w": 2560,
+          "h": 1440,
+          "text": "wild boar, animal, mammal, wildlife, pig, foraging, rooting, sniffing, snout, bristle, fur, brown, stone, rock, nature, close-up, feeding, wilderness, outdoors, daylight, forest animal https://pixabay.com/videos/id-85656/",
+          "dur": 11,
+          "credit": "RoyBuri",
+          "page": "https://pixabay.com/videos/id-85656/",
+          "license": "Pixabay Content License",
+          "query": "pig"
+        },
+        "start": 0.0,
+        "end": 10.81,
+        "action": "Pig stands on rocky ground, head down, sniffing and rooting among the stones",
+        "at": [
+          0.1,
+          0.85
+        ],
+        "score": 6.0
+      }
+    },
+    {
+      "text": "She did not have a guard dog.",
+      "footage": "pig",
+      "scene": "A black pot-bellied pig sits on the front lawn of a small country house and looks straight at the camera, low close shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene01.png",
+      "label": "AI-generated scene"
+    },
+    {
+      "text": "She had LuLu.",
+      "footage": "dog",
+      "scene": "A black pot-bellied pig sits on the front lawn of a small country house and looks straight at the camera, low close shot",
+      "picture": "/home/runner/work/wild-pact/wild-pact/work/her-pig-lay-down-in-the-road-it-saved-her-life/scene01.png",
+      "label": "AI-generated scene"
+    }
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "slug": "her-pig-lay-down-in-the-road-it-saved-her-life",
+  "format": "story_true",
+  "illustrative": true,
+  "description": "This pig lay down in front of a car. On purpose. Inside the house, Jo Ann is having a heart attack, and nobody can hear her.",
+  "visual": "footage",
+  "hand_written": true,
+  "created": "2026-12-30T21:05:59.397496+00:00",
+  "shot_len": 2.8,
+  "max_seconds": 49.2,
+  "synthetic": true,
+  "ai_scenes": "some",
+  "look": {
+    "layout": "card",
+    "palette": "paper",
+    "font": "poppins",
+    "captions": "clean",
+    "opening": "ribbon",
+    "change": "slant",
+    "grade": "natural",
+    "pattern": "plain",
+    "sound": "quiet",
+    "lead": "bells",
+    "pace": 1.0,
+    "group": "story",
+    "title": "on"
+  }
+}
