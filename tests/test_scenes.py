@@ -39,7 +39,7 @@ def test_real_clips_that_fit_stay(monkeypatch, tmp_path):
     s["lines"][2]["moment"] = {"score": 9}
     assert scenes.paint(s, tmp_path) == 2 and len(drawn) == 2
     assert "picture" not in s["lines"][2] and s["lines"][2]["moment"] and "moment" not in s["lines"][1]
-    assert s["synthetic"] is True and s["ai_scenes"] == "some"
+    assert s["lines"][0]["label"] == "AI-generated scene" and s["synthetic"] is True and s["ai_scenes"] == "some"
 
 
 def test_honest_labels(monkeypatch, tmp_path):
@@ -68,7 +68,7 @@ def test_picture_becomes_a_moving_shot_of_the_exact_length(tmp_path):
     from src.illustrate import animate
     img = tmp_path / "p.png"
     Image.effect_noise((144, 256), 60).convert("RGB").save(img)
-    animate(img, 1.0, 270, 480, tmp_path / "o.mp4", 0, 37)
+    animate(img, 1.0, 270, 480, tmp_path / "o.mp4", 0, 37, "AI-generated scene")
     assert abs(duration(tmp_path / "o.mp4") - 37 / 30) < 0.05
 
 

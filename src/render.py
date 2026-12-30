@@ -111,11 +111,12 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
                 shot_len: float, workdir: Path, gap: float = 0.10,
                 chosen: list[list[dict]] | None = None,
                 moments: list[dict | None] | None = None, grade: str = GRADE,
-                pictures: list[str | None] | None = None, at: list[float] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
+                pictures: list[str | None] | None = None, at: list[float] | None = None,
+                labels: list[str] | None = None) -> tuple[list[Path], list[Path], list[dict]]:
     """`chosen`: clips already picked and checked for each line (long videos planned on GitHub); no search then.
     `moments`: the exact seconds of a clip in which the animal does what the line says (src/match.py).
     `pictures`: a photograph of the real animal (src/real.py) or an AI picture (src/scenes.py), with a slow camera move.
-    `at`: where the animal is in a photograph, from left (0) to right (1)."""
+    `at`: where the animal is in a photograph, from left (0) to right (1). `labels`: what each picture is."""
     portrait = h > w
     shots, ambi, credits, used_ids = [], [], [], set()
     starts: dict[str, list[float]] = {}
@@ -134,17 +135,18 @@ def build_shots(lines: list[Line], queries: list[str], seed_words: list[str], w:
         piece_dur = span / pieces
         if pictures and pictures[idx]:
             from src.illustrate import animate
+            said = labels[idx] if labels else ""             # what this picture is, on the picture itself
             again = idx and pictures[idx - 1] == pictures[idx]
             move = move + 1 if again else idx                  # push in, pull out, pans: never the same move twice
             out, a = workdir / f"shot{n:03d}.mp4", workdir / f"amb{n:03d}.wav"
             if str(pictures[idx]).endswith(".mp4"):
                 from src.motion import play
-                play(Path(pictures[idx]), span, w, h, out, frames(span))
+                play(Path(pictures[idx]), span, w, h, out, frames(span), said)
             elif Path(pictures[idx]).name.startswith("real_"):
                 from src.real import show
-                show(Path(pictures[idx]), w, h, out, move, frames(span), at[idx] if at else 0.5)
+                show(Path(pictures[idx]), w, h, out, move, frames(span), at[idx] if at else 0.5, said)
             else:
-                animate(Path(pictures[idx]), span, w, h, out, move, frames(span))
+                animate(Path(pictures[idx]), span, w, h, out, move, frames(span), said)
             _silence(span, a)
             shots.append(out)
             ambi.append(a)
@@ -766,7 +768,8 @@ def render_short(script: dict) -> dict:
                                            grade=looks.GRADES[look["grade"]],
                                            moments=[x.get("moment") for x in script["lines"]],
                                            pictures=[x.get("picture") for x in script["lines"]],
-                                           at=[x.get("at", 0.5) for x in script["lines"]])
+                                           at=[x.get("at", 0.5) for x in script["lines"]],
+                                           labels=[x.get("label", "") for x in script["lines"]])
     out = OUT / "shorts" / f"{script['slug']}.mp4"
     assemble(lines, shots, ambi, 1080, 1920, out, work, short=True, gap=0.06,
              hook_text=script.get("hook_text") or script.get("thumbnail_text", ""), tag=story_tag(script),

@@ -221,7 +221,7 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
             elif picture and daily and not looks_right(picture, script["footage_seed"][0], x["scene"]):
                 made[text] = None
         if made[text]:
-            x["picture"] = str(made[text])
+            x["picture"], x["label"] = str(made[text]), "AI-generated scene"
             x.pop("moment", None)
     done = sum(1 for x in lines if x.get("picture") and not x.get("real"))
     if done:

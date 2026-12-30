@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from src.common import ffmpeg, run
+from src.illustrate import mark
 
 W, H, FRAMES, RATE = 480, 832, 49, 24
 SLOWEST = 2.2                   # slower than this looks like slow motion for no reason
@@ -83,12 +84,12 @@ def same_light(clip: Path, picture: Path, out: Path) -> None:
         raise RuntimeError(f"clip not saved: {p.stderr[-200:]!r}")
 
 
-def play(clip: Path, span: float, w: int, h: int, out: Path, frames: int) -> None:
+def play(clip: Path, span: float, w: int, h: int, out: Path, frames: int, label: str = "") -> None:
     """The clip over the whole line, at 30 pictures a second with new ones in between."""
     slow = min(SLOWEST, max(1.0, (span + 0.1) / ((FRAMES - 1) / RATE)))
     run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(clip), "-vf",
          f"setpts={slow:.4f}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
          f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},unsharp=5:5:0.5,"
-         "noise=alls=4:allf=t,tpad=stop_mode=clone:stop_duration=2,setsar=1,format=yuv420p",
+         f"noise=alls=4:allf=t{mark(label, h)},tpad=stop_mode=clone:stop_duration=2,setsar=1,format=yuv420p",
          "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
 

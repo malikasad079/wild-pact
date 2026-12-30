@@ -38,6 +38,7 @@ def test_labels_and_credit(photos, monkeypatch):
     monkeypatch.setattr(real, "_load", lambda p, out: True)
     s = _script()
     assert real.fetch(s) == 1 and s["lines"][0]["picture"].endswith("real_bear-1.jpg")
+    assert s["lines"][0]["label"] == "Real photo"
     assert not s.get("synthetic") and story_tag(s)[1] == "Real photos and illustrative footage"
     s["lines"] = s["lines"][:1]
     assert story_tag(s)[1] == "Real photos"
@@ -68,7 +69,7 @@ def test_photo_fills_the_line_exactly(tmp_path, size):
     from PIL import Image
     from src.common import duration
     Image.effect_noise(size, 60).convert("RGB").save(tmp_path / "p.jpg")
-    real.show(tmp_path / "p.jpg", 270, 480, tmp_path / "o.mp4", 0, 37)
+    real.show(tmp_path / "p.jpg", 270, 480, tmp_path / "o.mp4", 0, 37, label="Real photo")
     assert abs(duration(tmp_path / "o.mp4") - 37 / 30) < 0.05
 
 

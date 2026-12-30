@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from src.common import ffmpeg, run
+from src.common import ROOT, ffmpeg, run
 
 STYLE = ("photorealistic wildlife documentary still, shot on a full-frame cinema camera with a telephoto lens, "
          "National Geographic quality, natural light, shallow depth of field, realistic fur and feather detail, "
@@ -127,14 +127,23 @@ MOVES = [
 ]
 
 
-def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int, frames: int = 0) -> None:
+def mark(text: str, h: int) -> str:
+    """Filter that says what this picture is, small, at the top, for as long as it is shown ("AI scene", "Real photo")."""
+    if not text:
+        return ""
+    font = str(ROOT / "assets" / "fonts" / "poppins.ttf").replace("\\", "/").replace(":", "\\:")
+    return (f",drawtext=fontfile='{font}':text='{text}':fontsize={round(h * 0.024)}:fontcolor=white@0.92:"
+            f"box=1:boxcolor=black@0.45:boxborderw={round(h * 0.008)}:x=(w-tw)/2:y=h*0.045")
+
+
+def animate(img: Path, dur: float, w: int, h: int, out: Path, move: int, frames: int = 0, label: str = "") -> None:
     """Ken Burns camera move on a still: upscale 2x first so the motion is smooth, not jittery."""
     frames = frames or max(2, int(round(dur * 30)))
     z, x, y = (s.format(n=frames) for s in MOVES[move % len(MOVES)])
     vf = (f"scale={w * 2}:{h * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w * 2}:{h * 2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,"
           f"eq=contrast=1.05:saturation=1.04:gamma=0.98,colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.03,"
-          f"noise=alls=5:allf=t,vignette=PI/5,fade=t=in:st=0:d=0.25,setsar=1,format=yuv420p")
+          f"noise=alls=5:allf=t,vignette=PI/5{mark(label, h)},fade=t=in:st=0:d=0.25,setsar=1,format=yuv420p")
     run([ffmpeg(), "-y", "-loglevel", "error", "-loop", "1", "-i", str(img), "-frames:v", str(frames),
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)])
 
