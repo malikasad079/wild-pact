@@ -791,5 +791,50 @@
     ],
     "script": "a391277b33ea",
     "video_id": "V4TvVTlVrTg"
+  },
+  {
+    "type": "short",
+    "topic": "otter-snack",
+    "theme": null,
+    "kind": "funny",
+    "format": "funny_ready_roast",
+    "voice": "en-US-ChristopherNeural",
+    "title": "Sea Otters Have Zero Table Manners 🦦",
+    "created": "2026-12-31T18:51:21.928447+00:00",
+    "look": {
+      "layout": "card",
+      "palette": "mono",
+      "font": "bangers",
+      "captions": "tile",
+      "opening": "poster",
+      "change": "shutter",
+      "grade": "cool",
+      "pattern": "plain",
+      "sound": "drop",
+      "lead": "bells",
+      "pace": 1.15,
+      "group": "funny",
+      "title": "off"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "This otter turned his own belly into a dinner table.",
+    "clips": [
+      "pixabay-301139",
+      "pixabay-306490",
+      "pixabay-251835",
+      "commons-97600405",
+      "commons-61711524",
+      "commons-165964461",
+      "commons-29899011",
+      "commons-165964540",
+      "commons-44622778",
+      "commons-11868023",
+      "commons-11867986"
+    ],
+    "script": "cb161a9a48bf",
+    "video_id": "mPhheVLAIrA"
   }
 ]
