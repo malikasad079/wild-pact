@@ -836,5 +836,48 @@
     ],
     "script": "cb161a9a48bf",
     "video_id": "mPhheVLAIrA"
+  },
+  {
+    "type": "short",
+    "topic": "willie-parrot",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "A Parrot Screamed \"Mama, Baby\" and Saved a Little Girl 🦜",
+    "created": "2026-12-31T22:41:49.018269+00:00",
+    "look": {
+      "layout": "footer",
+      "palette": "moss",
+      "font": "poppins",
+      "captions": "outline",
+      "opening": "sticker",
+      "change": "flash",
+      "grade": "golden",
+      "pattern": "grid",
+      "sound": "swish",
+      "lead": "house",
+      "pace": 0.86,
+      "group": "story",
+      "title": "off"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "\"Mama! Baby! Mama! Baby!\" This parrot is not playing.",
+    "clips": [
+      "pixabay-2471",
+      "pixabay-75201",
+      "pixabay-111446",
+      "pixabay-71370",
+      "pixabay-125483",
+      "pixabay-172943",
+      "pixabay-28188",
+      "pixabay-199861",
+      "pixabay-116776"
+    ],
+    "script": "c9cd88e3b549",
+    "video_id": "A4r0Wzequ8g"
   }
 ]
