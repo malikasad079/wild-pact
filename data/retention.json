@@ -40,13 +40,13 @@
     "subs": 1
   },
   "T1Qxx02oI0E": {
-    "stayed": 22.3,
-    "avg_viewed_pct": 36.0,
+    "stayed": 22.5,
+    "avg_viewed_pct": 36.5,
     "subs": 0
   },
   "zMg37Blc9is": {
     "stayed": 33.9,
-    "avg_viewed_pct": 90.0,
+    "avg_viewed_pct": 90.7,
     "subs": 0
   },
   "yXkGldWwNjQ": {
@@ -55,7 +55,7 @@
     "subs": 0
   },
   "sjlPeeemprg": {
-    "stayed": 46.5,
+    "stayed": 46.4,
     "avg_viewed_pct": 53.3,
     "subs": 1
   },
@@ -80,8 +80,8 @@
     "subs": 6
   },
   "OlyJsefP6Qo": {
-    "stayed": 50.5,
-    "avg_viewed_pct": 92.1,
+    "stayed": 50.6,
+    "avg_viewed_pct": 92.0,
     "subs": 4
   },
   "pzHUSs9QH0Y": {
@@ -95,18 +95,23 @@
     "subs": 1
   },
   "CVdPTynkrc0": {
-    "stayed": 23.3,
+    "stayed": 23.6,
     "avg_viewed_pct": 90.9,
     "subs": 0
   },
   "LbUFfbfmoro": {
-    "stayed": 43.2,
-    "avg_viewed_pct": 68.8,
+    "stayed": 42.9,
+    "avg_viewed_pct": 70.1,
     "subs": 0
   },
   "MfVqEq7msCQ": {
-    "stayed": 57.2,
-    "avg_viewed_pct": 88.5,
+    "stayed": 56.6,
+    "avg_viewed_pct": 79.0,
+    "subs": 0
+  },
+  "RXhu0HblVgo": {
+    "stayed": 18.0,
+    "avg_viewed_pct": 63.3,
     "subs": 0
   }
 }

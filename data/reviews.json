@@ -1,20 +1,35 @@
 {
-  "updated": "2026-12-30T22:00:41.548634+00:00",
+  "updated": "2026-12-31T22:00:57.060295+00:00",
   "progress": {
     "subscribers": 21,
-    "views": 18886,
-    "watch_hours": 0.1,
-    "shorts_views": 7815
+    "views": 18998,
+    "watch_hours": 0.4,
+    "shorts_views": 8047
   },
   "faults": {},
   "lean": {
-    "true": 1.25,
+    "true": 1.3,
     "funny": 0.8,
     "journey": 0.87,
-    "ally": 1.2,
+    "ally": 1.19,
     "clever": 0.89
   },
   "videos": [
+    {
+      "id": "V4TvVTlVrTg",
+      "title": "The Silverback Stood Guard Over an Unconscious Boy 🦍 | Jambo Gorilla Story",
+      "published": "2026-12-31T21:00:11Z",
+      "type": "short",
+      "kind": "true",
+      "hook": "A boy lies unconscious in a gorilla enclosure.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 24,
+      "likes": 3,
+      "seconds": 36
+    },
     {
       "id": "Tsae0Ll7fQw",
       "title": "Two Elephants Recognized Each Other After 22 Years Apart 🐘",
@@ -26,7 +41,7 @@
         "ok": true,
         "problems": []
       },
-      "views": 0,
+      "views": 11,
       "likes": 0,
       "seconds": 35
     },
@@ -41,9 +56,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 127,
+      "views": 214,
       "likes": 1,
-      "seconds": 33
+      "seconds": 33,
+      "stayed": 18.0,
+      "avg_viewed_pct": 63.3,
+      "subs": 0,
+      "left_early": 38
     },
     {
       "id": "r_O2JSvjN0c",
@@ -68,13 +87,15 @@
         "ok": true,
         "problems": []
       },
-      "views": 1181,
+      "views": 1188,
       "likes": 31,
       "seconds": 32,
-      "stayed": 57.2,
-      "avg_viewed_pct": 88.5,
+      "stayed": 56.6,
+      "avg_viewed_pct": 79.0,
       "subs": 0,
-      "left_early": 38
+      "score": 1.53,
+      "verdict": "strong",
+      "left_early": 41
     },
     {
       "id": "VcidgrqIf0Q",
@@ -102,15 +123,15 @@
         "ok": true,
         "problems": []
       },
-      "views": 316,
+      "views": 317,
       "likes": 16,
       "seconds": 39,
-      "stayed": 43.2,
-      "avg_viewed_pct": 68.8,
+      "stayed": 42.9,
+      "avg_viewed_pct": 70.1,
       "subs": 0,
       "score": 1.21,
       "verdict": "strong",
-      "left_early": 51
+      "left_early": 48
     },
     {
       "id": "wB-cP59khY0",
@@ -120,7 +141,7 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 24,
+      "views": 30,
       "likes": 0,
       "seconds": 530
     },
@@ -135,13 +156,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 333,
+      "views": 334,
       "likes": 5,
       "seconds": 27,
-      "stayed": 23.3,
+      "stayed": 23.6,
       "avg_viewed_pct": 90.9,
       "subs": 0,
-      "score": 0.9,
+      "score": 0.91,
       "verdict": "usual",
       "left_early": 47
     },
@@ -189,11 +210,11 @@
       "kind": "true",
       "hook": "A three-year-old falls 18 feet into a gorilla enclosure.",
       "check": null,
-      "views": 3850,
+      "views": 3863,
       "likes": 110,
       "seconds": 35,
-      "stayed": 50.5,
-      "avg_viewed_pct": 92.1,
+      "stayed": 50.6,
+      "avg_viewed_pct": 92.0,
       "subs": 4,
       "score": 1.47,
       "verdict": "strong",
@@ -228,10 +249,10 @@
       "views": 401,
       "likes": 10,
       "seconds": 33,
-      "stayed": 46.5,
+      "stayed": 46.4,
       "avg_viewed_pct": 53.3,
       "subs": 1,
-      "score": 1.21,
+      "score": 1.2,
       "verdict": "strong",
       "left_early": 52
     },
@@ -297,7 +318,7 @@
       "kind": "funny",
       "hook": null,
       "check": null,
-      "views": 1153,
+      "views": 1154,
       "likes": 5,
       "seconds": 23,
       "stayed": 34.1,
@@ -369,7 +390,7 @@
       "stayed": 31.1,
       "avg_viewed_pct": 59.2,
       "subs": 0,
-      "score": 0.92,
+      "score": 0.91,
       "verdict": "usual",
       "left_early": 56
     },
@@ -381,7 +402,7 @@
       "kind": "ally",
       "hook": null,
       "check": null,
-      "views": 888,
+      "views": 890,
       "likes": 13,
       "seconds": 40,
       "stayed": 45.5,
@@ -399,15 +420,15 @@
       "kind": "clever",
       "hook": null,
       "check": null,
-      "views": 286,
+      "views": 287,
       "likes": 2,
       "seconds": 42,
       "stayed": 33.9,
-      "avg_viewed_pct": 90.0,
+      "avg_viewed_pct": 90.7,
       "subs": 0,
       "score": 1.12,
       "verdict": "usual",
-      "left_early": 38
+      "left_early": 37
     },
     {
       "id": "d32cf2eS_yk",
@@ -423,7 +444,7 @@
       "stayed": 35.3,
       "avg_viewed_pct": 43.0,
       "subs": 4,
-      "score": 0.93,
+      "score": 0.92,
       "verdict": "usual",
       "left_early": 57
     },
@@ -468,8 +489,8 @@
       "views": 444,
       "likes": 5,
       "seconds": 50,
-      "stayed": 22.3,
-      "avg_viewed_pct": 36.0,
+      "stayed": 22.5,
+      "avg_viewed_pct": 36.5,
       "subs": 0,
       "score": 0.63,
       "verdict": "weak",
@@ -489,7 +510,7 @@
       "stayed": 48.3,
       "avg_viewed_pct": 68.6,
       "subs": 0,
-      "score": 1.32,
+      "score": 1.31,
       "verdict": "strong",
       "left_early": 43
     }
