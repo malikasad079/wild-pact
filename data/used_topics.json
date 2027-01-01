@@ -879,5 +879,37 @@
     ],
     "script": "c9cd88e3b549",
     "video_id": "A4r0Wzequ8g"
+  },
+  {
+    "type": "short",
+    "topic": "smoky",
+    "theme": null,
+    "kind": "true",
+    "format": "story_true",
+    "voice": "en-US-ChristopherNeural",
+    "title": "This 4-Pound Dog Did a Job No Soldier Could 🐶",
+    "created": "2027-01-01T22:46:02.239220+00:00",
+    "look": {
+      "layout": "header",
+      "palette": "slate",
+      "font": "bitter",
+      "captions": "underline",
+      "opening": "ribbon",
+      "change": "sweep",
+      "grade": "vivid",
+      "pattern": "paws",
+      "sound": "quiet",
+      "lead": "pluck",
+      "pace": 1.0,
+      "group": "story",
+      "title": "on"
+    },
+    "check": {
+      "ok": true,
+      "problems": []
+    },
+    "hook": "She weighed four pounds and saved soldiers three days of digging.",
+    "script": "f0dea2566455",
+    "video_id": "IrYk_-yBTqA"
   }
 ]
