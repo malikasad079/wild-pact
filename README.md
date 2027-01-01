@@ -107,7 +107,8 @@ Stock clips show a calm animal of the same kind. Three free things come before t
 2. **Scenes of our own (`src/scenes.py`):** `[scene: what the picture shows]` after a line, for a moment nobody filmed. FLUX.2 klein 4B
    (Apache 2.0) draws it at Cloudflare in about 3 seconds, for about 104 of the 10,000 free units a day. A daily Short gets at most
    `scenes.perStory` (3), and only pictures in which the free AI viewer finds no mistake. The seed comes from the video, so no two
-   videos share a scene. Such a video gets YouTube's altered-content label, and the screen and the description say so.
+   videos share a scene. A refused picture is drawn once more. A story with no clips at all (Smoky's breed) may ask for a scene on every
+   line: then up to 5 pictures tell it. Such a video gets YouTube's altered-content label, and the screen and the description say so.
 3. **Real clips** for all other lines, and for any line whose photo or scene fails.
 
 * **Why so few scenes:** YouTube does not pay channels for "a series showing repetitive scenarios of animals in exaggerated distress

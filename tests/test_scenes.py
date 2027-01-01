@@ -165,9 +165,23 @@ def test_daily_story_has_few_scenes_and_only_checked_ones(monkeypatch, tmp_path)
         s = _script()
         for x in s["lines"]:
             x["scene"] = f"A gorilla: {x['text']}"
+        s["lines"].append({"text": "Shown by a clip.", "footage": "gorilla"})
         scenes.fill(s)
-        assert len(drawn) == 2 and sum(1 for x in s["lines"] if x.get("picture")) == (2 if good else 0)
+        assert len(drawn) == (2 if good else 4) and sum(1 for x in s["lines"] if x.get("picture")) == (2 if good else 0)
         assert bool(s.get("synthetic")) is good
+
+
+def test_a_story_nobody_filmed_is_told_in_scenes_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(scenes, "WORK", tmp_path)
+    monkeypatch.setitem(scenes.SET, "perStory", 3)
+    for refused, told in (("s1", True), ("s1 s2", False)):
+        drawn = _fake_engine(monkeypatch, tmp_path)
+        monkeypatch.setattr(scenes, "looks_right", lambda p, a, what, refused=refused: what not in refused.split())
+        s = {"slug": "s", "hand_written": True, "footage_seed": ["dog"], "lines": [{"text": str(i), "scene": f"s{i % 5}"} for i in range(8)]}
+        scenes.fill(s)
+        assert len(drawn) == 5 + len(refused.split())                    # a refused one gets one more try
+        assert all(x.get("picture") for x in s["lines"]) is told
+        assert not told or (s["lines"][1]["picture"] == s["lines"][0]["picture"] and s["ai_scenes"] == "all")
 
 
 def test_viewer_must_find_no_mistake(monkeypatch, tmp_path):
