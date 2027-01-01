@@ -1,4 +1,1187 @@
 {
+  "pixabay-139246": {
+    "t": 1798824070,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-2021": {
+    "t": 1798824049,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.47,
+        "action": "A lion lies on the ground and lowers its head toward the water.",
+        "energy": "slow",
+        "at": [
+          0.09,
+          0.89
+        ]
+      },
+      {
+        "start": 5.47,
+        "end": 10.94,
+        "action": "The lion laps water from the small pool with its tongue.",
+        "energy": "lively",
+        "at": [
+          0.09,
+          0.89
+        ]
+      },
+      {
+        "start": 10.94,
+        "end": 16.41,
+        "action": "The lion lifts its head from the water and looks forward.",
+        "energy": "slow",
+        "at": [
+          0.09,
+          0.89
+        ]
+      }
+    ]
+  },
+  "pixabay-249454": {
+    "t": 1798824044,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.53,
+        "action": "the lion looks up and then turns its head slightly to the right in the grass",
+        "energy": "slow",
+        "at": [
+          0.07,
+          0.96
+        ]
+      }
+    ]
+  },
+  "pixabay-99890": {
+    "t": 1798824017,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 16.53,
+        "action": "A lion rests its head while looking slightly to the side in the grass.",
+        "energy": "still",
+        "at": [
+          0.58,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-162629": {
+    "t": 1798824004,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.57,
+        "action": "two lions lie on the ground, the lioness looks to the left and the male looks forward",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.88
+        ]
+      },
+      {
+        "start": 8.57,
+        "end": 17.14,
+        "action": "two lions lie on the ground, the lioness looks to the left and the male looks forward",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "start": 17.14,
+        "end": 25.71,
+        "action": "the lioness lies on the ground and opens her mouth wide while the male looks down",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-249449": {
+    "t": 1798823989,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.83,
+        "action": "A lion looks around and shifts its gaze slightly while sitting in the sunlight.",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.87
+        ]
+      }
+    ]
+  },
+  "pixabay-268507": {
+    "t": 1798823778,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 12.22,
+        "action": "a pigeon stands on the ground and looks around in the city environment",
+        "energy": "still",
+        "at": [
+          0.84,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-6093": {
+    "t": 1798823768,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-122295": {
+    "t": 1798823749,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.05,
+        "action": "several pigeons stand and walk along a stone ledge overlooking a body of water",
+        "energy": "lively",
+        "at": [
+          0.05,
+          0.95
+        ]
+      },
+      {
+        "start": 6.05,
+        "end": 12.1,
+        "action": "pigeons stand and move slightly on a stone ledge with water in the background",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.98
+        ]
+      },
+      {
+        "start": 12.1,
+        "end": 18.15,
+        "action": "pigeons stand and walk along a stone ledge near a large body of water",
+        "energy": "slow",
+        "at": [
+          0.05,
+          0.94
+        ]
+      }
+    ]
+  },
+  "pixabay-2936": {
+    "t": 1798823735,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.24,
+        "action": "the pigeon stands on a ledge and turns its head from left to right",
+        "energy": "slow",
+        "at": [
+          0.94,
+          1.0
+        ]
+      },
+      {
+        "start": 6.24,
+        "end": 12.47,
+        "action": "the pigeon stands on a ledge and looks towards the right side",
+        "energy": "still",
+        "at": [
+          0.3,
+          0.83
+        ]
+      }
+    ]
+  },
+  "pixabay-135726": {
+    "t": 1798823730,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.17,
+        "action": "a pigeon walks across the ground towards the right side of the frame",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.52
+        ]
+      },
+      {
+        "start": 2.09,
+        "end": 6.26,
+        "action": "a pigeon stands still on the ground looking towards the camera",
+        "energy": "still",
+        "at": [
+          0.44,
+          0.89
+        ]
+      },
+      {
+        "start": 4.17,
+        "end": 8.34,
+        "action": "a pigeon stands on the ground and then lowers its head towards the ground",
+        "energy": "slow",
+        "at": [
+          0.16,
+          0.89
+        ]
+      },
+      {
+        "start": 6.26,
+        "end": 10.43,
+        "action": "a pigeon stands on the ground and looks up towards the camera",
+        "energy": "slow",
+        "at": [
+          0.16,
+          0.63
+        ]
+      },
+      {
+        "start": 8.34,
+        "end": 12.51,
+        "action": "a pigeon stands on the ground and then lowers its head to peck at the ground",
+        "energy": "slow",
+        "at": [
+          0.5,
+          0.89
+        ]
+      }
+    ]
+  },
+  "pixabay-65485": {
+    "t": 1798823723,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 10.78,
+        "action": "several pigeons stand and walk on the ground in a group",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 10.78,
+        "end": 17.97,
+        "action": "a pigeon walks across the ground towards the left side",
+        "energy": "lively",
+        "at": [
+          0.35,
+          0.48
+        ]
+      },
+      {
+        "start": 17.97,
+        "end": 21.56,
+        "action": "multiple pigeons stand still on the ground in various directions",
+        "energy": "still",
+        "at": [
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "start": 21.56,
+        "end": 32.34,
+        "action": "several pigeons walk and stand on the ground in a group",
+        "energy": "slow",
+        "at": [
+          0.18,
+          0.96
+        ]
+      }
+    ]
+  },
+  "pixabay-315315": {
+    "t": 1798823713,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 44.48,
+        "action": "a pigeon sits still on a wire, looking around with its head slightly moving",
+        "energy": "still",
+        "at": [
+          0.65,
+          0.95
+        ]
+      },
+      {
+        "start": 44.48,
+        "end": 80.07,
+        "action": "a pigeon on a wire tucks its head into its feathers to rest",
+        "energy": "slow",
+        "at": [
+          0.65,
+          0.98
+        ]
+      }
+    ]
+  },
+  "pixabay-122837": {
+    "t": 1798823703,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 17.28,
+        "action": "A pigeon sits still on a brick ledge and looks around slightly.",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-219527": {
+    "t": 1798823697,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.34,
+        "action": "a pigeon stands still on a stone ledge overlooking the water",
+        "energy": "still",
+        "at": [
+          0.13,
+          0.2
+        ]
+      },
+      {
+        "start": 2.34,
+        "end": 4.68,
+        "action": "two pigeons stand on a stone ledge near the water",
+        "energy": "still",
+        "at": [
+          0.47,
+          0.59
+        ]
+      },
+      {
+        "start": 4.68,
+        "end": 7.02,
+        "action": "two pigeons stand on a stone ledge near the water",
+        "energy": "still",
+        "at": [
+          0.75,
+          0.98
+        ]
+      },
+      {
+        "start": 7.02,
+        "end": 9.36,
+        "action": "a pigeon stands on a stone ledge near the water",
+        "energy": "still",
+        "at": [
+          0.02,
+          0.14
+        ]
+      },
+      {
+        "start": 9.36,
+        "end": 11.71,
+        "action": "a pigeon stands on a stone ledge near the water",
+        "energy": "still",
+        "at": [
+          0.23,
+          0.33
+        ]
+      },
+      {
+        "start": 11.71,
+        "end": 14.05,
+        "action": "a pigeon stands on a stone ledge near the water",
+        "energy": "still",
+        "at": [
+          0.68,
+          0.79
+        ]
+      }
+    ]
+  },
+  "pixabay-4927": {
+    "t": 1798823685,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 17.92,
+        "action": "several pigeons walk across the stone ground in different directions",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 17.92,
+        "end": 35.84,
+        "action": "a pigeon walks towards the right and then pecks at the ground",
+        "energy": "lively",
+        "at": [
+          0.38,
+          0.85
+        ]
+      },
+      {
+        "start": 35.84,
+        "end": 53.76,
+        "action": "multiple pigeons walk and peck at the stone ground",
+        "energy": "lively",
+        "at": [
+          0.12,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-3028": {
+    "t": 1798823676,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.36,
+        "action": "a pigeon walks across the dirt ground from the left towards the right side.",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.8
+        ]
+      },
+      {
+        "start": 7.36,
+        "end": 14.72,
+        "action": "a pigeon walks across the dirt ground from the left towards the right side.",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.85
+        ]
+      },
+      {
+        "start": 14.72,
+        "end": 22.08,
+        "action": "a pigeon walks across the dirt ground from the left towards the right side.",
+        "energy": "lively",
+        "at": [
+          0.15,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-9266": {
+    "t": 1798823664,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.81,
+        "action": "many pigeons walk, stand, and peck at the grass on a sunny lawn",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-115822": {
+    "t": 1798823574,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 15.36,
+        "action": "a tortoise sits still on a dirt mound surrounded by green leaves",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.86
+        ]
+      }
+    ]
+  },
+  "pixabay-250358": {
+    "t": 1798823569,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "commons-10912224": {
+    "t": 1798823560,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 19.87,
+        "action": "two tortoises are stationary on the ground near green leaves and a wooden fence",
+        "energy": "still",
+        "at": [
+          0.07,
+          0.94
+        ]
+      }
+    ]
+  },
+  "pixabay-236565": {
+    "t": 1798823553,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-156816": {
+    "t": 1798823549,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.25,
+        "action": "a giant tortoise rests its head on a grey rock and looks forward",
+        "energy": "still",
+        "at": [
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "start": 6.25,
+        "end": 12.5,
+        "action": "the giant tortoise moves its head slightly while resting on a grey rock",
+        "energy": "slow",
+        "at": [
+          0.06,
+          1.0
+        ]
+      },
+      {
+        "start": 12.5,
+        "end": 18.75,
+        "action": "the giant tortoise shifts its head position while resting on a grey rock",
+        "energy": "slow",
+        "at": [
+          0.08,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-296063": {
+    "t": 1798823543,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 42.71,
+        "action": "A tortoise sits still on a rock in the water, looking towards the right side.",
+        "energy": "still",
+        "at": [
+          0.75,
+          0.87
+        ]
+      }
+    ]
+  },
+  "pixabay-263109": {
+    "t": 1798823523,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-263108": {
+    "t": 1798823502,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-26881": {
+    "t": 1798823359,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 20.02,
+        "action": "From a ship's deck, white waves crash against the blue sea under a clear sky.",
+        "energy": "lively"
+      }
+    ]
+  },
+  "pixabay-2945": {
+    "t": 1798823352,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 26.96,
+        "action": "A white ship cuts through the deep blue sea, leaving a long, frothy white wake behind.",
+        "energy": "lively"
+      }
+    ]
+  },
+  "pixabay-110751": {
+    "t": 1798823348,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 2.35,
+        "action": "a white cat sits still on the black and white piano keys",
+        "energy": "still",
+        "at": [
+          0.65,
+          0.85
+        ]
+      },
+      {
+        "start": 1.17,
+        "end": 4.69,
+        "action": "the white cat walks forward along the piano keys toward the left",
+        "energy": "slow",
+        "at": [
+          0.45,
+          0.85
+        ]
+      },
+      {
+        "start": 3.52,
+        "end": 5.87,
+        "action": "the white cat jumps or moves quickly off the piano toward the left",
+        "energy": "lively",
+        "at": [
+          0.05,
+          0.85
+        ]
+      },
+      {
+        "start": 4.69,
+        "end": 7.04,
+        "action": "the white cat is no longer visible on the piano",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.45
+        ]
+      }
+    ]
+  },
+  "pixabay-236681": {
+    "t": 1798823340,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 1.33,
+        "action": "a grey cat sits still on a chair and looks at the camera",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.55
+        ]
+      },
+      {
+        "start": 1.33,
+        "end": 3.98,
+        "action": "a tabby cat walks from left to right on the ground below the chair",
+        "energy": "slow",
+        "at": [
+          0.35,
+          0.9
+        ]
+      },
+      {
+        "start": 3.98,
+        "end": 7.97,
+        "action": "a tabby cat walks from left to right across the bottom of the frame",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.95
+        ]
+      }
+    ]
+  },
+  "pixabay-184923": {
+    "t": 1798823328,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.63,
+        "action": "a black and white cat walks forward along a reddish path through a grassy area",
+        "energy": "slow",
+        "at": [
+          0.13,
+          0.18
+        ]
+      },
+      {
+        "start": 5.63,
+        "end": 8.44,
+        "action": "the black and white cat stops walking and looks towards the camera",
+        "energy": "still",
+        "at": [
+          0.44,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-65484": {
+    "t": 1798823319,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.8,
+        "action": "a tortoiseshell cat walks forward and lowers its head toward the ground on a path",
+        "energy": "slow",
+        "at": [
+          0.88,
+          1.0
+        ]
+      },
+      {
+        "start": 6.8,
+        "end": 15.88,
+        "action": "the tortoiseshell cat stands still and looks toward the camera on a paved path",
+        "energy": "still",
+        "at": [
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "start": 15.88,
+        "end": 20.41,
+        "action": "the tortoiseshell cat walks forward across the ground toward the right side of the frame",
+        "energy": "lively"
+      }
+    ]
+  },
+  "pixabay-201239": {
+    "t": 1798823304,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.52,
+        "action": "an orange cat lies in the grass and turns its head towards the camera",
+        "energy": "slow",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 7.52,
+        "end": 15.04,
+        "action": "the orange cat lies in the grass and looks around with its eyes open",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 15.04,
+        "end": 20.05,
+        "action": "the orange cat lies in the grass and looks towards the camera",
+        "energy": "still",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 20.05,
+        "end": 22.56,
+        "action": "the orange cat walks across the frame from left to right on the ground",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-210533": {
+    "t": 1798823295,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.44,
+        "action": "A black and white cat wearing a red harness looks around in the green grass.",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.98
+        ]
+      },
+      {
+        "start": 7.44,
+        "end": 14.88,
+        "action": "The black and white cat moves its head and body through the green grass.",
+        "energy": "slow",
+        "at": [
+          0.0,
+          0.88
+        ]
+      },
+      {
+        "start": 14.88,
+        "end": 22.32,
+        "action": "The black and white cat looks forward and then closes its eyes in the grass.",
+        "energy": "slow",
+        "at": [
+          0.2,
+          0.99
+        ]
+      }
+    ]
+  },
+  "pixabay-213870": {
+    "t": 1798823280,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.2,
+        "action": "a black and white cat lies still on a cardboard surface, resting its head on its paws",
+        "energy": "still",
+        "at": [
+          0.35,
+          0.85
+        ]
+      }
+    ]
+  },
+  "pixabay-28699": {
+    "t": 1798823274,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 11.68,
+        "action": "two black and white cats wrestle and play together in the green grass",
+        "energy": "lively",
+        "at": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "start": 11.68,
+        "end": 35.03,
+        "action": "two black and white cats continue to roll and play in the grass",
+        "energy": "lively",
+        "at": [
+          0.3,
+          0.9
+        ]
+      }
+    ]
+  },
+  "pixabay-210531": {
+    "t": 1798823265,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 4.29,
+        "action": "the black and white cat lies still inside a clear pet carrier on the grass",
+        "energy": "still",
+        "at": [
+          0.7,
+          0.85
+        ]
+      },
+      {
+        "start": 2.15,
+        "end": 6.44,
+        "action": "the black and white cat rests its head down inside the clear pet carrier",
+        "energy": "slow",
+        "at": [
+          0.7,
+          0.9
+        ]
+      },
+      {
+        "start": 4.29,
+        "end": 8.59,
+        "action": "the black and white cat lies with its eyes closed inside the pet carrier",
+        "energy": "still",
+        "at": [
+          0.8,
+          0.95
+        ]
+      },
+      {
+        "start": 6.44,
+        "end": 12.88,
+        "action": "the black and white cat is no longer visible inside the clear pet carrier",
+        "energy": "still"
+      }
+    ]
+  },
+  "pixabay-187890": {
+    "t": 1798823255,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.22,
+        "action": "A black and white cat lies in the grass and looks around to the left.",
+        "energy": "still",
+        "at": [
+          0.1,
+          0.67
+        ]
+      },
+      {
+        "start": 7.22,
+        "end": 14.44,
+        "action": "The black and white cat lies in the grass and turns its head to the right.",
+        "energy": "slow",
+        "at": [
+          0.11,
+          0.67
+        ]
+      }
+    ]
+  },
+  "pixabay-187897": {
+    "t": 1798823239,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-209017": {
+    "t": 1798823153,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 6.83,
+        "action": "a brown bear cub walks along the edge of the water near some rocks",
+        "energy": "slow",
+        "at": [
+          0.16,
+          0.58
+        ]
+      },
+      {
+        "start": 6.83,
+        "end": 13.65,
+        "action": "the bear cub stands still on the grass and looks toward the left side",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.94
+        ]
+      },
+      {
+        "start": 13.65,
+        "end": 20.48,
+        "action": "the bear cub turns its head down toward the ground near the water",
+        "energy": "slow",
+        "at": [
+          0.12,
+          0.94
+        ]
+      }
+    ]
+  },
+  "pixabay-205374": {
+    "t": 1798823144,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 9.77,
+        "action": "a brown bear lies still on the ground near some rocks and grass",
+        "energy": "still",
+        "at": [
+          0.09,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pixabay-6712": {
+    "t": 1798823125,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.21,
+        "action": "a bear cub lies on the ground near a rock and sniffs the dirt",
+        "energy": "slow",
+        "at": [
+          0.1,
+          0.23
+        ]
+      }
+    ]
+  },
+  "pixabay-48711": {
+    "t": 1798823095,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 8.01,
+        "action": "a brown bear lies still on the grass near a rock wall",
+        "energy": "still",
+        "at": [
+          0.12,
+          0.22
+        ]
+      }
+    ]
+  },
+  "pixabay-82212": {
+    "t": 1798823085,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 7.34,
+        "action": "A brown bear stands on the grass near a rock wall and looks down.",
+        "energy": "still",
+        "at": [
+          0.13,
+          0.3
+        ]
+      }
+    ]
+  },
+  "pixabay-85698": {
+    "t": 1798823006,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": []
+  },
+  "pixabay-302893": {
+    "t": 1798822969,
+    "by": "gemma-4-26b-a4b-it",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 5.78,
+        "action": "several shorebirds stand on the sand near the ocean waves",
+        "energy": "still",
+        "at": [
+          0.18,
+          0.73
+        ]
+      },
+      {
+        "start": 5.78,
+        "end": 11.56,
+        "action": "shorebirds walk along the sandy shore near the water",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.93
+        ]
+      },
+      {
+        "start": 11.56,
+        "end": 17.33,
+        "action": "shorebirds walk and stand on the sand by the ocean",
+        "energy": "lively",
+        "at": [
+          0.0,
+          0.93
+        ]
+      }
+    ]
+  },
+  "pixabay-232737": {
+    "t": 1798822958,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-65801": {
+    "t": 1798822936,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-111562": {
+    "t": 1798822931,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-21617": {
+    "t": 1798822926,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-107291": {
+    "t": 1798822922,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-45977": {
+    "t": 1798822907,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-199498": {
+    "t": 1798822896,
+    "by": "qwen3.8-27b",
+    "moments": []
+  },
+  "pixabay-361729": {
+    "t": 1798822733,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 37.1,
+        "action": "Aerial view of white cliffs and green headlands with waves crashing on the shore.",
+        "energy": "lively"
+      }
+    ]
+  },
+  "pixabay-137002": {
+    "t": 1798822721,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 56.85,
+        "action": "Ocean waves crash against dark rocks under bright, sunny skies.",
+        "energy": "lively"
+      }
+    ]
+  },
+  "pixabay-388064": {
+    "t": 1798822712,
+    "by": "qwen3.8-27b",
+    "moments": [
+      {
+        "start": 0.0,
+        "end": 23.67,
+        "action": "Gentle ocean waves wash over a pebbled beach under a soft sunset sky.",
+        "energy": "slow"
+      }
+    ]
+  },
   "pixabay-84466": {
     "t": 1798757071,
     "by": "qwen3.8-27b",
