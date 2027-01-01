@@ -41,6 +41,7 @@ SET = CONFIG.get("scenes", {})
 WIDTH, HEIGHT, STEPS = int(SET.get("width", 576)), int(SET.get("height", 1024)), int(SET.get("steps", 4))
 MAX_NEW = int(SET.get("maxPictures", 5))        # per video, 3 to 8 minutes each on a GitHub runner
 MAX_MOVING = int(SET.get("maxMoving", 2))        # Studio scripts with "motion: on": 10 to 30 minutes each, the others zoom
+WHOLE = 4                                       # a story told in scenes only needs this many good ones, or it waits
 FIT = 7                                         # a real clip scoring this or more (match.assign) is always preferred
 PICTURE_TIMEOUT = 1500
 CLOUD = "https://api.cloudflare.com/client/v4/accounts/{}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
@@ -115,6 +116,7 @@ JSON: {{"scenes": [{{"line": 1, "scene": "..."}}]}}"""
         x.setdefault("scene", f"{who}. {x['text']}")
 
 
+ONE = "One single photograph, one moment, not a collage:"
 PLAIN = ("Photorealistic documentary photograph, natural light, true-to-life colours, sharp focus, no animals, "
          "no text, no signs, no watermark")
 
@@ -124,8 +126,8 @@ def prompt(script: dict, scene: str) -> str:
     who = script.get("character")
     noun = re.sub(r"e?s$", "", ((script.get("footage_seed") or [""])[0].split() or [""])[-1].lower())
     if noun and noun not in scene.lower():
-        return f"{scene.rstrip('. ')}. {PLAIN}"
-    return f"{scene.rstrip('. ')}. {f'The animal: {who}. ' if who else ''}{STYLE}"
+        return f"{ONE} {scene.rstrip('. ')}. {PLAIN}"
+    return f"{ONE} {scene.rstrip('. ')}. {f'The animal: {who}. ' if who else ''}{STYLE}"
 
 
 def _from_cloud(text: str, out: Path, seed: int) -> bool:
@@ -190,7 +192,10 @@ def draw(text: str, out: Path, seed: int) -> Path | None:
 def paint(script: dict, work: Path, daily: bool = False) -> int:
     """Gives lines their own picture (line["picture"]). Returns how many lines got one; a failed one keeps real clips."""
     mode = str(script.get("scenes") or SET.get("mode", "off")).lower()
-    lines, most = script.get("lines") or [], min(MAX_NEW, int(SET.get("perStory", 0))) if daily else MAX_NEW
+    lines = script.get("lines") or []
+    # a story nobody filmed and no clip library knows (Smoky's breed has none): its script asks for a scene on every line
+    whole = all(x.get("scene") or x.get("picture") for x in lines)
+    most = min(MAX_NEW, int(SET.get("perStory", 0))) if daily and not (whole and SET.get("perStory")) else MAX_NEW
     chosen = [x for x in lines if not x.get("picture") and wanted(x, "off" if daily else mode)]
     # the limit goes to pictures the script asks for, then to the lines with the worst real clip
     chosen.sort(key=lambda x: (0, 0) if x.get("scene") else (1, (x.get("moment") or {}).get("score") or 0))
@@ -213,16 +218,23 @@ def paint(script: dict, work: Path, daily: bool = False) -> int:
         if text not in made:
             if len(made) >= most:
                 continue
-            made[text] = picture = draw(text, work / f"scene{len(made):02d}.png",
-                                                zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6)
+            out, seed = work / f"scene{len(made):02d}.png", zlib.crc32(f"{script['slug']}|{text}".encode()) % 10 ** 6
+            made[text] = picture = draw(text, out, seed)
             if picture and text in films:
                 made[text] = motion.film(picture, x["scene"], picture.with_suffix(".mp4"), zlib.crc32(text.encode()) % 10 ** 6,
                                          home(), _files()["exe"]) or picture
             elif picture and daily and not looks_right(picture, script["footage_seed"][0], x["scene"]):
-                made[text] = None
+                made[text] = picture = draw(text, out, seed + 1)             # a mistake in it: one more try
+                if picture and not looks_right(picture, script["footage_seed"][0], x["scene"]):
+                    made[text] = None
         if made[text]:
             x["picture"], x["label"] = str(made[text]), "AI-generated scene"
             x.pop("moment", None)
+    if daily and whole and sum(1 for p in made.values() if p) >= WHOLE:          # no clip can step in: the picture before stays
+        shown = [x["picture"] for x in lines if x.get("picture")]
+        for i, x in enumerate(lines):
+            if not x.get("picture"):
+                x["picture"], x["label"] = lines[i - 1]["picture"] if i else shown[0], "AI-generated scene"
     done = sum(1 for x in lines if x.get("picture") and not x.get("real"))
     if done:
         script["synthetic"] = True                      # YouTube's altered-content label (src/upload.py)

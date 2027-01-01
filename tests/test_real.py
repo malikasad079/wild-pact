@@ -88,5 +88,7 @@ def test_waiting_stories_ask_for_photos_and_scenes_we_can_show():
     for f in sorted((ROOT / "studio" / "queue").glob("*.txt")):
         s = parse_script(f.read_text(encoding="utf-8"))
         assert not problems(s), f.name
-        assert len({x["scene"] for x in s["lines"] if x.get("scene")}) <= int(scenes.SET["perStory"]), f.name
+        whole = all(x.get("scene") or x.get("photo") for x in s["lines"])              # no clip exists: told in scenes only
+        most = scenes.MAX_NEW if whole else int(scenes.SET["perStory"])
+        assert len({x["scene"] for x in s["lines"] if x.get("scene")}) <= most, f.name
         assert not any("[" in x["text"] or "]" in x["footage"] for x in s["lines"]), f.name
