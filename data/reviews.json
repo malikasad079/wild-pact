@@ -1,20 +1,50 @@
 {
-  "updated": "2026-12-31T22:00:57.060295+00:00",
+  "updated": "2027-01-01T22:00:36.968908+00:00",
   "progress": {
-    "subscribers": 21,
-    "views": 18998,
-    "watch_hours": 0.4,
-    "shorts_views": 8047
+    "subscribers": 23,
+    "views": 19443,
+    "watch_hours": 0.5,
+    "shorts_views": 8078
   },
   "faults": {},
   "lean": {
-    "true": 1.3,
-    "funny": 0.8,
+    "true": 1.29,
+    "funny": 0.79,
     "journey": 0.87,
     "ally": 1.19,
     "clever": 0.89
   },
   "videos": [
+    {
+      "id": "A4r0Wzequ8g",
+      "title": "A Parrot Screamed \"Mama, Baby\" and Saved a Little Girl 🦜",
+      "published": "2027-01-01T22:00:11Z",
+      "type": "short",
+      "kind": "true",
+      "hook": "\"Mama! Baby! Mama! Baby!\" This parrot is not playing.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 0,
+      "likes": 0,
+      "seconds": 33
+    },
+    {
+      "id": "mPhheVLAIrA",
+      "title": "Sea Otter Table Manners Gone Wild 🦦 Funny Ocean Snack Hacks",
+      "published": "2027-01-01T16:00:05Z",
+      "type": "short",
+      "kind": "funny",
+      "hook": "This otter turned his own belly into a dinner table.",
+      "check": {
+        "ok": true,
+        "problems": []
+      },
+      "views": 120,
+      "likes": 4,
+      "seconds": 27
+    },
     {
       "id": "V4TvVTlVrTg",
       "title": "The Silverback Stood Guard Over an Unconscious Boy 🦍 | Jambo Gorilla Story",
@@ -26,8 +56,8 @@
         "ok": true,
         "problems": []
       },
-      "views": 24,
-      "likes": 3,
+      "views": 621,
+      "likes": 16,
       "seconds": 36
     },
     {
@@ -41,7 +71,7 @@
         "ok": true,
         "problems": []
       },
-      "views": 11,
+      "views": 20,
       "likes": 0,
       "seconds": 35
     },
@@ -56,13 +86,15 @@
         "ok": true,
         "problems": []
       },
-      "views": 214,
+      "views": 216,
       "likes": 1,
       "seconds": 33,
-      "stayed": 18.0,
-      "avg_viewed_pct": 63.3,
+      "stayed": 18.8,
+      "avg_viewed_pct": 139.6,
       "subs": 0,
-      "left_early": 38
+      "score": 0.87,
+      "verdict": "usual",
+      "left_early": 24
     },
     {
       "id": "r_O2JSvjN0c",
@@ -72,7 +104,7 @@
       "kind": null,
       "hook": null,
       "check": null,
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "seconds": 510
     },
@@ -87,13 +119,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 1188,
+      "views": 1202,
       "likes": 31,
       "seconds": 32,
-      "stayed": 56.6,
-      "avg_viewed_pct": 79.0,
+      "stayed": 56.5,
+      "avg_viewed_pct": 79.1,
       "subs": 0,
-      "score": 1.53,
+      "score": 1.52,
       "verdict": "strong",
       "left_early": 41
     },
@@ -108,7 +140,7 @@
         "ok": true,
         "problems": []
       },
-      "views": 71,
+      "views": 72,
       "likes": 0,
       "seconds": 24
     },
@@ -123,13 +155,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 317,
+      "views": 320,
       "likes": 16,
       "seconds": 39,
-      "stayed": 42.9,
-      "avg_viewed_pct": 70.1,
+      "stayed": 43.2,
+      "avg_viewed_pct": 69.8,
       "subs": 0,
-      "score": 1.21,
+      "score": 1.2,
       "verdict": "strong",
       "left_early": 48
     },
@@ -141,7 +173,7 @@
       "kind": "true",
       "hook": null,
       "check": null,
-      "views": 30,
+      "views": 35,
       "likes": 0,
       "seconds": 530
     },
@@ -156,13 +188,13 @@
         "ok": true,
         "problems": []
       },
-      "views": 334,
+      "views": 339,
       "likes": 5,
       "seconds": 27,
-      "stayed": 23.6,
-      "avg_viewed_pct": 90.9,
+      "stayed": 23.7,
+      "avg_viewed_pct": 90.0,
       "subs": 0,
-      "score": 0.91,
+      "score": 0.89,
       "verdict": "usual",
       "left_early": 47
     },
@@ -180,7 +212,7 @@
       "stayed": 53.2,
       "avg_viewed_pct": 63.9,
       "subs": 1,
-      "score": 1.39,
+      "score": 1.38,
       "verdict": "strong",
       "left_early": 45
     },
@@ -198,8 +230,8 @@
       "stayed": 20.1,
       "avg_viewed_pct": 72.5,
       "subs": 1,
-      "score": 0.75,
-      "verdict": "usual",
+      "score": 0.74,
+      "verdict": "weak",
       "left_early": 60
     },
     {
@@ -210,13 +242,13 @@
       "kind": "true",
       "hook": "A three-year-old falls 18 feet into a gorilla enclosure.",
       "check": null,
-      "views": 3863,
+      "views": 3885,
       "likes": 110,
       "seconds": 35,
-      "stayed": 50.6,
-      "avg_viewed_pct": 92.0,
+      "stayed": 50.5,
+      "avg_viewed_pct": 91.8,
       "subs": 4,
-      "score": 1.47,
+      "score": 1.45,
       "verdict": "strong",
       "left_early": 27
     },
@@ -234,7 +266,7 @@
       "stayed": 15.4,
       "avg_viewed_pct": 43.0,
       "subs": 6,
-      "score": 0.52,
+      "score": 0.51,
       "verdict": "weak",
       "left_early": 72
     },
@@ -252,8 +284,8 @@
       "stayed": 46.4,
       "avg_viewed_pct": 53.3,
       "subs": 1,
-      "score": 1.2,
-      "verdict": "strong",
+      "score": 1.19,
+      "verdict": "usual",
       "left_early": 52
     },
     {
@@ -321,10 +353,10 @@
       "views": 1154,
       "likes": 5,
       "seconds": 23,
-      "stayed": 34.1,
-      "avg_viewed_pct": 64.4,
+      "stayed": 34.2,
+      "avg_viewed_pct": 64.3,
       "subs": 1,
-      "score": 1.0,
+      "score": 0.99,
       "verdict": "usual",
       "left_early": 56
     },
@@ -342,7 +374,7 @@
       "stayed": 34.4,
       "avg_viewed_pct": 60.7,
       "subs": 0,
-      "score": 0.99,
+      "score": 0.98,
       "verdict": "usual",
       "left_early": 53
     },
@@ -372,7 +404,7 @@
       "stayed": 33.3,
       "avg_viewed_pct": 50.1,
       "subs": 0,
-      "score": 0.92,
+      "score": 0.91,
       "verdict": "usual",
       "left_early": 60
     },
@@ -408,7 +440,7 @@
       "stayed": 45.5,
       "avg_viewed_pct": 67.9,
       "subs": 3,
-      "score": 1.25,
+      "score": 1.24,
       "verdict": "strong",
       "left_early": 47
     },
@@ -420,15 +452,15 @@
       "kind": "clever",
       "hook": null,
       "check": null,
-      "views": 287,
+      "views": 291,
       "likes": 2,
       "seconds": 42,
-      "stayed": 33.9,
-      "avg_viewed_pct": 90.7,
+      "stayed": 34.1,
+      "avg_viewed_pct": 89.9,
       "subs": 0,
-      "score": 1.12,
+      "score": 1.11,
       "verdict": "usual",
-      "left_early": 37
+      "left_early": 38
     },
     {
       "id": "d32cf2eS_yk",
@@ -474,7 +506,7 @@
       "stayed": 50.4,
       "avg_viewed_pct": 56.1,
       "subs": 0,
-      "score": 1.3,
+      "score": 1.29,
       "verdict": "strong",
       "left_early": 49
     },
@@ -510,7 +542,7 @@
       "stayed": 48.3,
       "avg_viewed_pct": 68.6,
       "subs": 0,
-      "score": 1.31,
+      "score": 1.3,
       "verdict": "strong",
       "left_early": 43
     }
